@@ -213,6 +213,35 @@ pre.csv{margin:0;background:var(--well);border-radius:16px;padding:14px;font-fam
 .ppic{width:40px;height:52px;border-radius:8px;background:linear-gradient(135deg,#DCEBFA,#F4F7FB);flex:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .conv[disabled]{opacity:.5;cursor:not-allowed}
+/* room board day view */
+.rb-grid{display:grid;gap:12px;padding:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.rb-card{border:1px solid var(--line);border-radius:20px;background:#fff;padding:14px 15px 13px;display:flex;flex-direction:column;gap:7px;min-height:150px}
+.rb-c-vac{border:1px dashed #C9D4E3;background:var(--well)}
+.rb-c-alert{border:1.5px solid var(--blue)}
+.rb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rb-num{font-family:var(--mono);font-size:18px;font-weight:600;line-height:1;white-space:nowrap}
+.rb-hk{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.rb-vac{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px #C9D4E3}
+.rb-in{background:var(--blue);color:#fff}
+.rb-done{background:var(--ink);color:#fff}
+.rb-stay{background:var(--well);color:var(--ink)}
+.rb-out{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.rb-over{background:var(--act-bg);color:var(--act);box-shadow:inset 0 0 0 1px var(--blue)}
+.rb-guest{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:var(--ink)}
+.rb-guest b{font-weight:600;font-size:14px}
+.rb-meta{font-size:12px;color:var(--muted);display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.rb-mini{font-size:10.5px;padding:1px 7px}
+.rb-req{font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px}
+.rb-warn{font-size:12px;font-weight:600}
+.rb-side{border:0;background:none;padding:0;text-align:left;cursor:pointer;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-side b{color:var(--ink);font-weight:600}
+.rb-acts{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.rb-empty{margin-top:auto;font-size:12.5px;color:var(--muted)}
+.rb-dl{margin:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.rb-dl div{display:flex;gap:10px}
+.rb-dl dt{flex:0 0 150px;font-weight:600}
+.rb-dl dd{margin:0;color:var(--muted)}
+@media (max-width:560px){.rb-dl div{flex-direction:column;gap:0}.rb-dl dt{flex:none}}
 /* charts */
 svg.chart{width:100%;height:auto;display:block}
 svg.chart text{fill:var(--muted);font-family:var(--mono);font-size:10px}
@@ -485,9 +514,9 @@ lgRow('#1774ED','Occupied',o.n)+lgRow('#2E7D4F','Vacant',o.cap-o.n)+lgRow('#DC26
 function stat(l,v,s){return '<div class="stat"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>';}
 function lgRow(c,l,v){return '<div class="lg"><span class="dot" style="background:'+c+'"></span><span style="flex:1">'+l+'</span><span class="mono" style="color:var(--muted)">'+v+'</span></div>';}
 
-P.board=function(){
+function boardTimeline(){
 var start=D(-2+UI.calStart),days=[];for(var i=0;i<14;i++)days.push(addDays(start,i));var end=addDays(start,14);
-var h='<div class="ph"><div><div class="lb">14 days · every channel</div><h1>Room board</h1><div class="sub">Every channel in one grid. Click a booking to open it, or an empty day to add one.</div></div><div class="acts"><button class="btn sec sm" data-act="calPrev">‹ Earlier</button><button class="btn sec sm" data-act="calToday">Today</button><button class="btn sec sm" data-act="calNext">Later ›</button><button class="btn" data-act="newBooking">+ New booking</button></div></div>';
+var h='<div class="acts"><button class="btn sec sm" data-act="calPrev">‹ Earlier</button><button class="btn sec sm" data-act="calToday">Today</button><button class="btn sec sm" data-act="calNext">Later ›</button><button class="btn sm" data-act="newBooking">+ New booking</button></div>';
 h+='<div class="card"><div class="ch"><div style="display:flex;gap:6px;flex-wrap:wrap">'+['airbnb','booking','agoda','trip','direct','agent'].map(chPill).join('')+'</div><span class="cap"><span class="dot" style="background:var(--ok)"></span> Synced '+S.channels[0].last+'</span></div><div class="tw"><div class="board" style="grid-template-columns:110px repeat(14,minmax(0,1fr))"><span></span>';
 days.forEach(function(d){var dt=new Date(d+'T00:00:00Z');h+='<span class="d'+(d===TODAY?' today':'')+'">'+DOW[dt.getUTCDay()]+'<br>'+dt.getUTCDate()+'</span>';});
 S.rooms.forEach(function(r,ri){var row=ri+2;h+='<span class="r" style="grid-row:'+row+'">'+r.name+'<small>'+r.type+' · '+(r.lock==='ttlock'?'TTLock':'Key box '+r.box)+'</small></span>';
@@ -495,6 +524,52 @@ days.forEach(function(d,di){h+='<button class="cell'+(d===TODAY?' today':'')+'" 
 if(r.ooo&&r.ooo.to>start&&r.ooo.from<end){var a=Math.max(0,diff(start,r.ooo.from)),b=Math.min(14,diff(start,r.ooo.to));h+='<span class="bk ooo" style="grid-row:'+row+';grid-column:'+(a+2)+'/'+(b+2)+';display:flex;align-items:center">OOO · '+esc(r.ooo.why)+'</span>';}
 S.bookings.filter(function(b){return live(b)&&b.room===r.id&&b.out>start&&b.in<end;}).forEach(function(b){var a=Math.max(0,diff(start,b.in)),e=Math.min(14,diff(start,b.out));h+='<button class="bk '+CH[b.ch].c+(b.status==='checked_in'?' in':'')+'" style="grid-row:'+row+';grid-column:'+(a+2)+'/'+(e+2)+'" data-act="openB" data-id="'+b.id+'">'+esc(G(b.g).name)+' · '+CH[b.ch].n+'</button>';});});
 return h+'</div></div></div>';};
+
+/* ---------- room board (day view, like SANN) ---------- */
+var RB_STATE={
+vacant:{l:'Vacant',cls:'rb-vac'},due_in:{l:'Expect Arrival',cls:'rb-in'},checked_in:{l:'Actual Arrival',cls:'rb-done'},staying:{l:'Stayover',cls:'rb-stay'},due_out:{l:'Expect Departure',cls:'rb-out'},overdue_in:{l:'Overdue Arrival',cls:'rb-over'}};
+var RB_ORDER=['overdue_in','due_in','checked_in','staying','due_out','vacant'];
+var HKC={VR:['Vacant Ready','Inspected. The desk can check a guest straight in.','#E2F5EA','#1E6B3C',1],VC:['Vacant Clean','Cleaned, waiting for the supervisor to inspect.','#E3F0FF','#0958AE',1],VD:['Vacant Dirty','The guest has gone; nobody has made it up yet.','#FDE4E7','#B42335',0],OC:['Occupied Clean','Guest in place, room already serviced today.','#E2F5EA','#1E6B3C',0],OD:['Occupied Dirty','Stayover. Needs a make-up while the guest is out.','#FFF0D6','#8A5A12',0],OOO:['Out of Order','Broken. Not sellable, and left out of occupancy.','#EEF2F7','#334155',0],OOS:['Out of Service','Minor issue or deep clean. Sellable again soon.','#F3EAFE','#6B21A8',0]};
+function rbOcc(s){return s==='checked_in'||s==='staying'||s==='due_out'||s==='overdue_in';}
+function rbHk(r,state,day){if(r.ooo&&r.ooo.from<=day&&r.ooo.to>day)return 'OOO';var o=rbOcc(state),clean=r.hk==='clean'||r.hk==='inspected';if(o)return clean?'OC':'OD';return r.hk==='inspected'?'VR':r.hk==='clean'?'VC':'VD';}
+function rbUnit(r,day){var bs=S.bookings.filter(function(b){return b.room===r.id&&live(b);});
+var dep=bs.find(function(b){return b.out===day;}),arr=bs.find(function(b){return b.in===day;}),stay=bs.find(function(b){return b.in<day&&b.out>day;});
+var u={r:r,state:'vacant',b:null,other:null};
+if(dep&&dep.status!=='checked_out'){u.state='due_out';u.b=dep;if(arr)u.other={b:arr,role:'arriving'};}
+else if(arr){u.b=arr;u.state=arr.status==='checked_in'?'checked_in':'due_in';if(dep)u.other={b:dep,role:'departing'};}
+else if(stay){u.b=stay;u.state=stay.status==='checked_in'?'staying':stay.status==='checked_out'?'vacant':'overdue_in';if(u.state==='vacant')u.b=null;}
+else if(dep){u.other={b:dep,role:'departing'};}
+u.hk=rbHk(r,u.state,day);return u;}
+function sideLine(o){return '<button class="rb-side" data-act="openB" data-id="'+o.b.id+'">'+(o.role==='arriving'?'↳ Arrival: ':'↳ Departure: ')+'<b>'+esc(G(o.b.g).name)+'</b></button>';}
+P.board=function(){var t=UI.rbTab||'today';
+var h='<div class="ph"><div><div class="lb">'+esc(S.settings.name)+' · check in and out from here</div><h1>Room board</h1></div><div class="seg"><button class="'+(t==='today'?'on':'')+'" data-act="rbTab" data-v="today">Day view</button><button class="'+(t==='timeline'?'on':'')+'" data-act="rbTab" data-v="timeline">Timeline · 14 days</button></div></div>';
+if(t==='timeline')return h+boardTimeline();
+var day=UI.rbDate||TODAY,units=S.rooms.map(function(r){return rbUnit(r,day);});
+var cnt=function(s){return units.filter(function(u){return u.state===s;}).length;},inHouse=cnt('checked_in')+cnt('staying');
+h+='<div class="card" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px"><button class="btn sm sec" data-act="rbDay" data-d="-1">‹ Yesterday</button><button class="btn sm sec" data-act="rbDay" data-d="0">Today</button><button class="btn sm sec" data-act="rbDay" data-d="1">Tomorrow ›</button><label class="sr-only" for="rbDate">Date</label><input id="rbDate" type="date" class="input" style="width:auto;padding:7px 12px" value="'+day+'" data-change="rbDate"><span class="cap" style="font-weight:600;color:var(--blue)">'+(day===TODAY?'':'Not today · '+fdw(day))+'</span></div>';
+h+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+RB_ORDER.map(function(s){var n=cnt(s);return n?'<span class="pill '+RB_STATE[s].cls+'" style="font-weight:600;padding:6px 13px">'+RB_STATE[s].l+' '+n+'</span>':'';}).join('')+(inHouse?'<span class="pill" style="font-weight:600;padding:5px 13px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)" title="Actual Arrival + Stayover: everyone sleeping here tonight">In-house '+inHouse+'</span>':'')+'</div>';
+var toClean=units.filter(function(u){return u.hk==='VD'||u.hk==='OD';}).length,vac=units.filter(function(u){return u.state==='vacant'&&u.hk!=='OOO';}).length;
+h+='<section class="card" style="padding:0;gap:0"><div style="padding:14px 18px;border-bottom:1px solid var(--line2)"><b style="font-weight:600">'+esc(S.settings.name)+'</b> <span class="cap">'+units.filter(function(u){return u.hk!=='OOO'||u.state!=='vacant';}).length+' units · '+vac+' vacant · '+toClean+' to clean</span></div><div class="rb-grid">';
+units.forEach(function(u){var st=RB_STATE[u.state],b=u.b,hk=HKC[u.hk],r=u.r;
+h+='<div class="rb-card '+(u.state==='vacant'?'rb-c-vac':(u.state==='due_out'||u.state==='overdue_in')?'rb-c-alert':'')+'"><div class="rb-top"><span class="rb-num">'+r.name+'</span><span style="display:flex;gap:5px;align-items:center"><span class="rb-hk" style="background:'+hk[2]+';color:'+hk[3]+'" title="'+hk[0]+' · '+hk[1]+'">'+u.hk+(r.hk==='cleaning'?'…':'')+'</span><span class="pill '+st.cls+'" style="font-size:11px;font-weight:600">'+st.l+'</span></span></div>';
+if(b){var bl=b.total-b.paid,n=diff(b.in,b.out);
+h+='<button class="rb-guest" data-act="openB" data-id="'+b.id+'"><b>'+esc(G(b.g).name)+'</b><span class="rb-meta">'+chPill(b.ch).replace('class="pill','class="pill rb-mini')+' '+b.id+' '+(b.reqs||[]).map(function(k){var q=REQ.find(function(x){return x[0]===k;});return '<span class="rb-req" style="background:'+q[4]+';color:'+q[3]+'" title="'+q[1]+'">'+q[2]+'</span>';}).join('')+'</span><span class="rb-meta">'+fd(b.in)+' → '+fd(b.out)+' · '+b.guestsN+' guest'+(b.guestsN>1?'s':'')+'</span>'+
+(u.state==='overdue_in'?'<span class="rb-warn" style="color:#9D174D">Not checked in · '+diff(b.in,day)+' day'+(diff(b.in,day)>1?'s':'')+' overdue</span>':'')+
+(bl>0?'<span class="rb-warn" style="color:var(--bad)">Balance '+baht(bl)+'</span>':'')+'</button>';
+if(u.other)h+='<div class="dash"></div>'+sideLine(u.other);
+h+='<div class="rb-acts">';
+if(u.state==='due_in'||u.state==='overdue_in')h+='<button class="btn sm" data-act="checkin" data-id="'+b.id+'">✓ Check in</button>';
+if(u.state==='overdue_in'&&addDays(b.in,1)<b.out)h+='<button class="btn sm sec" data-act="rbNoShowFirst" data-id="'+b.id+'" title="Guest missed last night but is still coming. Release that night, keep the rest.">No show · 1st night</button>';
+if(u.state==='due_out'||u.state==='checked_in'||u.state==='staying')h+='<button class="btn sm sec" data-act="checkout" data-id="'+b.id+'">→ Check out</button>';
+h+='<button class="btn sm '+(bl>0?'blue':'sec')+'" style="flex:1 1 96px" data-act="rbCashier" data-id="'+b.id+'" title="'+(bl>0?'Outstanding '+baht(bl):'Folio / take payment')+'">Cashier'+(bl>0?' · '+baht(bl):'')+'</button></div>';}
+else{h+='<div class="rb-empty">'+(!hk[4]?hk[0]:day===TODAY?'Sellable tonight':'No reservation')+(u.other?'<div class="dash"></div>'+sideLine(u.other):'')+(hk[4]&&day>=TODAY?'<button class="btn sm sec" style="margin-top:8px" data-act="newBooking" data-room="'+r.id+'" data-day="'+day+'">+ Sell this room</button>':'')+'</div>';}
+h+='</div>';});
+h+='</div></section>';
+h+='<div class="grid g2"><section class="card"><h3 class="cap" style="letter-spacing:.07em;text-transform:uppercase;font-weight:600">Front office · the guest’s day</h3><dl class="rb-dl">'+
+[['Expect Arrival (EA)','Booked in today, not here yet.'],['Actual Arrival','Arrived today and checked in.'],['Stayover','Checked in earlier, staying another night.'],['Expect Departure (ED)','Due out today, not checked out yet.'],['Overdue Arrival','The arrival date has passed and nobody checked the booking in. Either the guest never came, or they did and nobody pressed the button.'],['Vacant','Nobody in it tonight. Read the housekeeping code beside it before selling.'],['In-house','Actual Arrival + Stayover: everyone sleeping here tonight. A headcount, not a room state.']].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>';}).join('')+'</dl></section>'+
+'<section class="card"><h3 class="cap" style="letter-spacing:.07em;text-transform:uppercase;font-weight:600">Housekeeping · can it be sold?</h3><dl class="rb-dl">'+Object.keys(HKC).map(function(k){return '<div><dt>'+k+' · '+HKC[k][0]+'</dt><dd>'+HKC[k][1]+'</dd></div>';}).join('')+'<div><dt>…</dt><dd>An ellipsis after the code means housekeeping is in the room right now.</dd></div></dl></section></div>';
+h+='<span class="cap">The Cashier button turns solid and shows the amount when a folio is outstanding. Check-out is blocked until that balance reaches 0.</span>';
+return h;};
 
 P.bookings=function(){
 var f=UI.bFilter,list=S.bookings.slice().sort(function(a,b){return a.in<b.in?1:-1;});
@@ -711,6 +786,10 @@ modal(mh('New booking','Direct or walk-in')+'<div class="form"><label class="f" 
 /* ---------- actions ---------- */
 var A={};
 A.reset=function(){S=seed();UI.drawer=null;UI.modal=null;UI.chat='MT-1043';paintLayer();render();toast('Demo data reset');};
+A.rbTab=function(el){UI.rbTab=el.dataset.v;render();};
+A.rbDay=function(el){var d=+el.dataset.d;UI.rbDate=d===0?TODAY:addDays(UI.rbDate||TODAY,d);render();};
+A.rbCashier=function(el){UI.bid=el.dataset.id;modal(cashierHTML(B(el.dataset.id)),'wide');};
+A.rbNoShowFirst=function(el){UI.bid=el.dataset.id;A.noShowFirst();};
 A.menu=function(){document.getElementById('side').classList.add('open');document.getElementById('sideScrim').classList.add('open');};
 A.newBooking=function(el){newBooking(el.dataset.room,el.dataset.day);};
 A.saveBooking=function(){var name=document.getElementById('nb_name').value.trim(),room=document.getElementById('nb_room').value,ch=document.getElementById('nb_ch').value,inD=document.getElementById('nb_in').value,n=Math.max(1,parseInt(document.getElementById('nb_n').value,10)||1),out=addDays(inD,n);var msg=document.getElementById('nb_msg');
@@ -857,7 +936,7 @@ if(el.tagName==='SELECT')return;
 if(el.dataset.go){go(el.dataset.go);return;}
 var f=A[el.dataset.act];if(f){e.preventDefault();f(el);}});
 document.addEventListener('change',function(e){var el=e.target;var k=el.dataset.change;if(!k)return;
-if(k==='bCh'){UI.bCh=el.value;render();}if(k==='hkBy'){R(el.dataset.id).hkBy=el.value;}if(k==='psrc'){S.payout.src=el.value;S.payout.rows=null;render();}});
+if(k==='bCh'){UI.bCh=el.value;render();}if(k==='rbDate'&&el.value){UI.rbDate=el.value;render();}if(k==='hkBy'){R(el.dataset.id).hkBy=el.value;}if(k==='psrc'){S.payout.src=el.value;S.payout.rows=null;render();}});
 document.addEventListener('change',function(e){var el=e.target;if(el.dataset.bf)A.bf(el);else if(el.dataset.gf)A.gf(el);else if(el.dataset.rate!==undefined)A.rate(el);});
 document.addEventListener('input',function(e){var el=e.target;if(el.id==='q'){UI.q=el.value;if(UI.route!=='bookings'&&UI.route!=='guests')UI.route='bookings';render();el.focus();}if(el.dataset.input==='counted'){S.audit.counted=el.value.replace(/[^0-9]/g,'');var v=S.audit.counted===''?null:Number(S.audit.counted)-6200;document.getElementById('variance').innerHTML=v===null?'Count the drawer and enter the amount.':v===0?'<span style="color:var(--ok)">Matches expected cash.</span>':'<span style="color:var(--bad)">Variance '+(v>0?'+':'−')+baht(Math.abs(v))+'</span>';}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(UI.modal)closeModal();else if(UI.drawer)A.closeDrawer();}if(e.key==='Enter'&&e.target.id==='msgIn')A.send();if(e.key==='Enter'&&e.target.id==='kq')A.kFind();});

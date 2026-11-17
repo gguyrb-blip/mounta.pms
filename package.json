@@ -1,0 +1,12 @@
+{
+  "name": "mounta-pms",
+  "private": true,
+  "type": "module",
+  "description": "Mounta website, demo and the Mek chat function",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.6.0"
+  }
+}
