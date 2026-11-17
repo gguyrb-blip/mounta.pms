@@ -54,10 +54,10 @@ header.top .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
 .brand img{height:34px;width:auto}
 .brand b{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:.14em}
-nav.links{display:flex;gap:26px;margin-left:auto;font-size:15px}
+nav.links{display:flex;gap:22px;margin-left:auto;font-size:15px;white-space:nowrap}
 nav.links a{color:var(--navy);text-decoration:none}
 nav.links a:hover{color:var(--blue)}
-@media (max-width:880px){nav.links{display:none}header.top .btn{margin-left:auto}}
+@media (max-width:1060px){nav.links{display:none}header.top .btn{margin-left:auto}}
 
 /* hero */
 .hero{padding-block:72px 40px;background:linear-gradient(180deg,var(--pale) 0%,var(--white) 100%)}
@@ -316,42 +316,42 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .sc-hl{color:var(--blue);font-weight:600}
 @media (prefers-reduced-motion:reduce){.sc-scene{transition:none}}
 
-/* Mek chat */
-.mek{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:var(--body)}
-.mek-fab{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--navy);color:var(--white);border-radius:999px;padding:6px 18px 6px 6px;font:600 15px var(--body);box-shadow:0 16px 34px -12px rgba(13,41,74,.6)}
-.mek-fab:hover{transform:translateY(-1px)}
-.mek-av{width:44px;height:44px;border-radius:50%;background:var(--white);display:grid;place-items:center;flex:none}
-.mek-av svg{width:38px;height:38px;animation:mekBob 3.2s ease-in-out infinite}
-@keyframes mekBob{50%{transform:translateY(-2px)}}
-.mek-teaser{position:relative;max-width:260px}
-.mek-teaser-b{border:1px solid var(--line);background:var(--white);border-radius:18px 18px 6px 18px;padding:10px 34px 10px 14px;text-align:left;font:14px/1.5 var(--body);color:var(--navy);cursor:pointer;box-shadow:0 18px 40px -18px rgba(13,41,74,.45)}
-.mek-teaser-x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer;width:26px;height:26px;z-index:1}
-.mek-panel{padding:0;width:min(390px,calc(100vw - 36px));height:min(600px,calc(100vh - 120px));background:var(--white);border:1px solid var(--line);border-radius:26px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px -24px rgba(13,41,74,.5)}
-.mek-panel[hidden]{display:none}
-.mek-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--navy);color:var(--white)}
-.mek-h b{display:block;font-size:15px}
-.mek-h small{display:block;font-size:12px;color:#C9D8EA}
-.mek-x{border:0;background:rgba(255,255,255,.12);color:var(--white);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
-.mek-msgs{flex:1;min-height:0;overflow:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;background:var(--ground)}
-.mek-b{max-width:86%;padding:10px 13px;border-radius:18px 18px 18px 6px;background:var(--white);font-size:14px;line-height:1.55;white-space:pre-line;color:var(--navy)}
-.mek-b.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--blue);color:var(--white)}
-.mek-b a{color:var(--blue);font-weight:600}
-.mek-typing{display:flex;gap:4px;padding:14px 16px}
-.mek-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:mekDot 1s infinite}
-.mek-typing i:nth-child(2){animation-delay:.15s}.mek-typing i:nth-child(3){animation-delay:.3s}
-@keyframes mekDot{50%{opacity:.25;transform:translateY(-2px)}}
-.mek-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line);scrollbar-width:none}
-.mek-chips button{flex:none;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:7px 12px;font:13px var(--body);color:var(--navy);cursor:pointer}
-.mek-f{display:flex;gap:8px;padding:8px 12px 4px}
-.mek-f input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:15px var(--body);color:var(--navy)}
-.mek-f input:focus{outline:2px solid var(--sky);border-color:transparent}
-.mek-f button{width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);display:grid;place-items:center;cursor:pointer;flex:none}
-.mek-f svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.mek-note{margin:0;padding:2px 14px 10px;font-size:11px;color:var(--muted);text-align:center}
-.mek-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.mek.open .mek-teaser,.mek.open .mek-fab{display:none}
-@media (max-width:520px){.mek-panel{width:calc(100vw - 24px);height:calc(100vh - 90px)}.mek{right:12px}}
-@media (prefers-reduced-motion:reduce){.mek-av svg,.mek-typing i{animation:none}}
+
+/* AI Chat add-on */
+.aic{background:linear-gradient(180deg,var(--white),var(--pale))}
+.aic .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+@media (max-width:900px){.aic .wrap{grid-template-columns:1fr}.aic-txt{order:-1}}
+.aic-txt h2{font-size:clamp(30px,3.6vw,44px);font-weight:600;line-height:1.2;margin-top:14px}
+.aic-txt .lead{margin-top:14px}
+.aic-soon{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--navy);color:var(--white);font-size:11px;letter-spacing:.04em}
+.aic-phone{justify-self:center;width:320px;max-width:100%;height:600px;background:var(--ground);border:10px solid #06162A;border-radius:46px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 80px -30px rgba(13,41,74,.55)}
+.aic-phone .notch{height:28px;display:flex;justify-content:center;align-items:center;flex:none}
+.aic-phone .notch i{width:88px;height:20px;border-radius:12px;background:#06162A}
+.aic-top{display:flex;align-items:center;gap:10px;padding:4px 14px 10px;border-bottom:1px solid var(--line);background:var(--white)}
+.aic-top b{display:block;font-size:14px}
+.aic-top small{display:block;font-size:11px;color:var(--muted)}
+.aic-av{width:36px;height:36px;border-radius:50%;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-size:18px;flex:none}
+.aic-body{flex:1;min-height:0;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.aic-m{max-width:86%;padding:9px 12px;border-radius:16px 16px 16px 5px;background:var(--white);font-size:12.5px;line-height:1.5;white-space:pre-line}
+.aic-m.g{align-self:flex-end;border-radius:16px 16px 5px 16px;background:var(--navy);color:var(--white)}
+.aic-room{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;padding:7px 9px;border-radius:10px;background:var(--ground);white-space:normal}
+.aic-room small{display:block;font-size:10.5px;color:var(--muted)}
+.aic-room b{font-weight:600}
+.aic-room span:last-child{text-align:right}
+.aic-room i{display:block;font-style:normal;margin-top:3px;padding:3px 9px;border-radius:999px;background:var(--blue);color:var(--white);font-size:10.5px}
+.aic-pay{display:block;margin-top:6px;padding:7px 10px;border-radius:10px;background:var(--blue);color:var(--white);text-align:center;font-weight:600;white-space:normal}
+.aic-sys{align-self:center;font-size:11px;color:var(--ok);background:var(--ok-bg);padding:4px 10px;border-radius:999px}
+.aic-body.play .aic-m,.aic-body.play .aic-sys{animation:aicIn .45s both}
+.aic-body.play .a1{animation-delay:.3s}.aic-body.play .a2{animation-delay:1.6s}.aic-body.play .a3{animation-delay:3.4s}.aic-body.play .a4{animation-delay:4.6s}.aic-body.play .a5{animation-delay:6s}.aic-body.play .a6{animation-delay:7.2s}.aic-body.play .a7{animation-delay:8.6s}
+@keyframes aicIn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.aic-body.play .aic-m,.aic-body.play .aic-sys{animation:none}}
+.addon{margin-top:20px;border-radius:28px;padding:26px 30px;background:var(--pale);display:grid;grid-template-columns:minmax(0,1.4fr) auto auto;gap:20px 28px;align-items:center;box-shadow:inset 0 0 0 1.5px #CFE3F7}
+.addon h3{font-size:22px;font-weight:600;margin-top:8px}
+.addon p{color:var(--muted);margin-top:4px}
+.addon .p{font-family:var(--display);font-size:40px;font-weight:600;line-height:1}
+.addon .p small{font-family:var(--body);font-size:14px;font-weight:400;color:var(--muted)}
+.addon .tag{background:var(--navy);color:var(--white)}
+@media (max-width:900px){.addon{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -360,10 +360,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <div class="wrap">
 <a class="brand" href="#top"><img src="emblem.png" alt=""><b>MOUNTA</b></a>
 <nav class="links" aria-label="หลัก">
-<a href="#selfcheckin">เช็คอินด้วยตนเอง</a>
-<a href="#journey">เส้นทางแขก</a>
-<a href="#law">ตม.30 &amp; ร.ร.3</a>
-<a href="#modules">ฟีเจอร์ทั้งหมด</a>
+<a href="#selfcheckin">เช็คอินเอง</a>
+<a href="#ai-chat">AI Chat</a>
+<a href="#modules">ฟีเจอร์</a>
 <a href="#pricing">ราคา</a>
 <a href="#faq">คำถาม</a>
 <a href="demo/">เดโม</a>
@@ -496,6 +495,42 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <div class="sc-prog"><i class="run"></i></div>
 </div>
+</div>
+</div>
+</section>
+
+
+<section class="aic" id="ai-chat" aria-labelledby="aic-h">
+<div class="wrap">
+<div class="aic-phone ui" role="img" aria-label="ตัวอย่างแขกคุยกับ AI Chat บนเว็บไซต์ของที่พักแล้วจองห้องได้ในแชท">
+<div class="notch"><i></i></div>
+<div class="aic-top"><span class="aic-av">☁︎</span><div><b>Mek · Baan Doi Loft</b><small>AI assistant · replies instantly</small></div></div>
+<div class="aic-body" id="aicBody">
+<div class="aic-m g a1">มีห้องว่างคืนวันศุกร์นี้ไหมคะ 2 คน</div>
+<div class="aic-m b a2">ศุกร์ 30 ต.ค. ว่าง 2 ห้องค่ะ
+<span class="aic-room"><span><b>Loft 2</b><small>Loft · 2 คน</small></span><span><b>฿1,900</b><i>จองห้องนี้</i></span></span>
+<span class="aic-room"><span><b>Garden 2</b><small>Garden · 3 คน</small></span><span><b>฿1,700</b><i>จองห้องนี้</i></span></span></div>
+<div class="aic-m g a3">เอา Loft ค่ะ มีที่จอดรถไหม</div>
+<div class="aic-m b a4">มีที่จอดฟรี 2 คันค่ะ ขอชื่อผู้จองด้วยนะคะ</div>
+<div class="aic-m g a5">Ploy ค่ะ</div>
+<div class="aic-m b a6">จองให้แล้วค่ะ คุณ Ploy · Loft 2 · ศ. 30 ต.ค. ฿1,900
+<span class="aic-pay">ชำระผ่าน Beam · PromptPay / บัตร</span></div>
+<div class="aic-sys a7">✓ การจองเข้า Room board แล้ว · ทีมงานได้รับแจ้ง</div>
+</div>
+</div>
+<div class="aic-txt">
+<p class="eyebrow">AI Chat · Add-on <span class="aic-soon">เร็ว ๆ นี้</span></p>
+<h2 id="aic-h">ผู้ช่วย AI ตอบแขกและรับจองแทนคุณ ตลอด 24 ชั่วโมง</h2>
+<p class="lead">ติดบนเว็บไซต์ของที่พักและ LINE OA แขกถามตอนตีสองก็ได้คำตอบทันที และจองห้องจบในแชท เงินเข้าผ่าน Beam การจองเข้าระบบเอง</p>
+<ul class="ticks">
+<li>ตอบจากข้อมูลที่พักของคุณเอง: เวลาเช็คอิน ที่จอดรถ กฎ การเดินทาง และคำตอบที่คุณเพิ่มได้</li>
+<li>เช็คห้องว่างและราคาจริงจากระบบ ห้องเต็มก็เสนอวันใกล้ที่สุดให้ ไม่ขายซ้อน</li>
+<li>รับจองและส่งลิงก์ชำระเงิน Beam ในแชท การจองเข้า Room board ทันที</li>
+<li>คุยได้ทุกภาษา ไทย อังกฤษ จีน เกาหลี ญี่ปุ่น</li>
+<li>ไม่แน่ใจหรือแขกขอคุยกับคน ส่งต่อให้ทีมงานพร้อมประวัติแชท</li>
+<li>ตั้งชื่อ บุคลิก และเปิด-ปิดแต่ละความสามารถได้เอง ทุกบทสนทนาย้อนดูได้</li>
+</ul>
+<div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn primary" href="demo/#gv-ai">ลองคุยกับ AI ในเดโม</a><a class="btn ghost" href="demo/#ai">ดูหน้าตั้งค่า</a></div>
 </div>
 </div>
 </section>
@@ -739,9 +774,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <li><b>OTA channels</b><small>เชื่อม Airbnb, Booking.com, Agoda, Trip.com</small></li>
 <li><b>Travel agents</b><small>พอร์ทัลให้เอเจนต์จองเองในราคาเอเจนต์</small></li>
 </ul></div>
-<div class="mod"><h3>แขก &amp; เข้าพัก <span>04</span></h3><ul>
+<div class="mod"><h3>แขก &amp; เข้าพัก <span>05</span></h3><ul>
 <li><b>Online check-in</b><small>ฟอร์มเช็คอิน สแกนพาสปอร์ต ยอมรับกฎ</small></li>
 <li><b>Smart lock</b><small>สร้างรหัส TTLock ให้อัตโนมัติตามช่วงเวลาที่จอง ไม่ต้องตั้งเองในแอป</small></li>
+<li><b>AI Chat · add-on</b><small>ตอบแขกและรับจองบนเว็บไซต์และ LINE OA ตลอด 24 ชม. (เร็ว ๆ นี้)</small></li>
 <li><b>Stay pass</b><small>รหัส Wi-Fi คู่มือ ขอทำความสะอาด แชท</small></li>
 <li><b>TM30 &amp; ร.ร.3</b><small>ส่งออกไฟล์ ตม.30 และพิมพ์บัตรทะเบียนผู้พัก</small></li>
 </ul></div>
@@ -844,6 +880,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <a class="btn ghost" href="#contact">ติดต่อทีมขาย</a>
 </div>
 </div>
+<div class="addon"><div><span class="tag">Add-on · เร็ว ๆ นี้</span><h3>AI Chat</h3><p>ผู้ช่วย AI ตอบแขกและรับจองบนเว็บไซต์ของที่พักและ LINE OA ตลอด 24 ชั่วโมง ใช้ได้กับทุกแพ็กเกจ</p></div><div><div class="p">฿490 <small>/เดือน ต่อที่พัก</small></div><p class="cap" style="margin-top:6px;font-size:13px;color:var(--muted)">รวม 500 บทสนทนาต่อเดือน</p></div><a class="btn primary" href="demo/#gv-ai">ลองคุยในเดโม</a></div>
 </div>
 </section>
 
@@ -855,6 +892,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <details><summary>แขกต้องโหลดแอปไหม</summary><p>ไม่ต้อง แขกได้รับลิงก์เช็คอินและ Stay pass ทางอีเมลหรือแชท เปิดในเบราว์เซอร์ของโทรศัพท์ได้เลย</p></details>
 <details><summary>ใช้กับกลอนประตูยี่ห้อไหนได้</summary><p>ตอนนี้รองรับกลอนดิจิทัล TTLock ระบบสร้างรหัสบนกลอนให้เองทุกการจอง ตั้งเวลาใช้ได้ตั้งแต่เช็คอินถึงเช็คเอาท์ แล้วส่งให้แขกอัตโนมัติ คุณไม่ต้องเปิดแอป TTLock ตั้งรหัสเอง ถ้าใช้กล่องกุญแจ ระบบจัดการรหัสกล่องและส่งให้แขกได้เหมือนกัน</p></details>
 <details><summary>เชื่อมกับ OTA ยังไง</summary><p>นำลิงก์ iCal จาก Airbnb, Booking.com, Agoda หรือ Trip.com มาใส่ในหน้า OTA channels และตั้งให้อีเมลยืนยันการจองส่งต่อเข้าระบบ เพื่อให้ได้ชื่อแขกและยอดเงินครบ</p></details>
+<details><summary>AI Chat ตอบผิดหรือขายห้องซ้อนได้ไหม</summary><p>AI Chat ดูห้องว่างและราคาจากระบบจริงทุกครั้งก่อนเสนอ จึงไม่ขายห้องที่ถูกจองแล้ว ตอบจากข้อมูลที่พักที่คุณตั้งไว้เท่านั้น ถ้าไม่แน่ใจหรือแขกขอคุยกับคน จะส่งต่อให้ทีมงานพร้อมประวัติแชท และคุณย้อนอ่านทุกบทสนทนาได้</p></details>
 <details><summary>มีพนักงานหลายคน กำหนดสิทธิ์ได้ไหม</summary><p>ได้ หน้า Staff &amp; access เลือกได้ว่าแต่ละคนเห็นเมนูไหน เช่น แม่บ้านเห็นเฉพาะงานแม่บ้าน และทุกการกระทำถูกบันทึกไว้ใน Activity log</p></details>
 </div>
 </div>
@@ -871,19 +909,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </section>
 </main>
 
-
-<!-- Mek: chat assistant -->
-<div class="mek" id="mek">
-<div class="mek-teaser" id="mekTeaser"><button type="button" class="mek-teaser-x" id="mekTeaserX" aria-label="ปิดข้อความ">×</button><button type="button" class="mek-teaser-b" id="mekTeaserOpen">สวัสดีค่ะ Mek เอง ☁︎<br>ถามเรื่องระบบหรือราคาได้เลยนะคะ</button></div>
-<button type="button" class="mek-fab" id="mekFab" aria-expanded="false" aria-controls="mekPanel"><span class="mek-av" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="mekg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ED9FF"/><stop offset="1" stop-color="#1774ED"/></linearGradient></defs><path d="M17 48h31a12 12 0 0 0 1.5-23.9A16 16 0 0 0 19.6 21 13.5 13.5 0 0 0 17 48z" fill="url(#mekg)"/><circle cx="26" cy="35" r="3" fill="#0D294A"/><circle cx="40" cy="35" r="3" fill="#0D294A"/><path d="M28.5 41.5q4.5 3.6 9 0" stroke="#0D294A" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="21.5" cy="40" r="2.6" fill="#FF9FB2" opacity=".75"/><circle cx="44.5" cy="40" r="2.6" fill="#FF9FB2" opacity=".75"/></svg></span><span>ถาม Mek</span></button>
-<section class="mek-panel" id="mekPanel" role="dialog" aria-label="แชทกับ Mek" hidden>
-<header class="mek-h"><span class="mek-av" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M17 48h31a12 12 0 0 0 1.5-23.9A16 16 0 0 0 19.6 21 13.5 13.5 0 0 0 17 48z" fill="url(#mekg)"/><circle cx="26" cy="35" r="3" fill="#0D294A"/><circle cx="40" cy="35" r="3" fill="#0D294A"/><path d="M28.5 41.5q4.5 3.6 9 0" stroke="#0D294A" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><div style="flex:1;min-width:0"><b>Mek · ผู้ช่วยของ Mounta</b><small>AI · ตอบเรื่องระบบ ราคา และวิธีใช้งาน</small></div><button type="button" class="mek-x" id="mekClose" aria-label="ปิดแชท">×</button></header>
-<div class="mek-msgs" id="mekMsgs" aria-live="polite"></div>
-<div class="mek-chips" id="mekChips"><button type="button">ราคาเท่าไหร่</button><button type="button">ระบบสร้างรหัส TTLock ยังไง</button><button type="button">ส่ง ตม.30 ได้ไหม</button><button type="button">เชื่อม Airbnb ยังไง</button><button type="button">ขอลองเดโม</button></div>
-<form class="mek-f" id="mekForm"><label for="mekIn" class="mek-sr">พิมพ์คำถาม</label><input id="mekIn" autocomplete="off" maxlength="600" placeholder="พิมพ์คำถามถึง Mek…"><button type="submit" aria-label="ส่ง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
-<p class="mek-note">Mek เป็น AI อาจตอบผิดได้ เรื่องสำคัญยืนยันกับทีมงานอีกครั้ง</p>
-</section>
-</div>
 
 <footer>
 <div class="wrap"><span>© 2569 Mounta · Cloud PMS &amp; Self Check-in · <a href="clinic/">Mounta Cloud Clinic</a></span><span>mounta.co</span></div>
@@ -935,70 +960,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </script>
 
 <script>
-(function(){
-  var root=document.getElementById('mek'); if(!root) return;
-  var panel=document.getElementById('mekPanel'),fab=document.getElementById('mekFab'),msgs=document.getElementById('mekMsgs'),form=document.getElementById('mekForm'),inp=document.getElementById('mekIn'),teaser=document.getElementById('mekTeaser');
-  var history=[],busy=false;
-  var HELLO='สวัสดีค่ะ Mek เป็นผู้ช่วยของ Mounta ค่ะ ☁︎\nถามได้ทั้งเรื่องฟีเจอร์ ราคา การเชื่อม OTA, TTLock, ตม.30 หรืออยากรู้ว่าแพ็กเกจไหนเหมาะกับที่พักของคุณ\n\nHi! I’m Mek. Ask me anything about Mounta in English too.';
-  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function linkify(s){return esc(s).replace(/(^|\s)(\/demo\/)/g,'$1<a href="demo/">ทดลองใช้เดโม</a>');}
-  function bubble(text,me){var d=document.createElement('div');d.className='mek-b'+(me?' me':'');d.innerHTML=me?esc(text):linkify(text);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
-  function open(){root.classList.add('open');panel.hidden=false;fab.setAttribute('aria-expanded','true');if(!msgs.childNodes.length)bubble(HELLO);setTimeout(function(){inp.focus();},50);}
-  function close(){root.classList.remove('open');panel.hidden=true;fab.setAttribute('aria-expanded','false');fab.focus();}
-  fab.addEventListener('click',open);
-  document.getElementById('mekTeaserOpen').addEventListener('click',open);
-  document.getElementById('mekTeaserX').addEventListener('click',function(){teaser.remove();});
-  document.getElementById('mekClose').addEventListener('click',close);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)close();});
-  document.getElementById('mekChips').addEventListener('click',function(e){var b=e.target.closest('button');if(b)send(b.textContent);});
-  form.addEventListener('submit',function(e){e.preventDefault();send(inp.value);});
-
-  // Answers used when the AI is not reachable (no API key yet, offline, or on a preview host).
-  var TH=/[฀-๿]/;
-  var FAQ=[
-    [/ราคา|แพ็ก|เท่าไ|ค่าบริการ|price|cost|plan|how much/i,
-     'แพ็กเกจรายเดือนค่ะ\n• Starter ฿490 รวม 2 ห้อง ห้องถัดไป +฿150\n• Pro ฿890 รวม 3 ห้อง ห้องถัดไป +฿200 (มีรหัสประตูอัตโนมัติ แปลภาษา แม่บ้าน ตม.30 และรายงาน)\n• Business สำหรับ 15 ห้องขึ้นไปหรือหลายสาขา คุยราคากับทีม\nจ่ายรายปีลด 2 เดือนค่ะ',
-     'Monthly plans:\n• Starter ฿490 including 2 rooms, +฿150 per extra room\n• Pro ฿890 including 3 rooms, +฿200 per extra room (automatic door codes, translation, housekeeping, TM30, reports)\n• Business for 15+ rooms or several branches, priced with the team\nPaying yearly gives 2 months free.'],
-    [/ttlock|รหัส|ประตู|กลอน|กุญแจ|lock|door|key/i,
-     'ถ้าใช้กลอน TTLock ระบบสร้างรหัสบนกลอนให้เองทุกการจองค่ะ ใช้ได้ตั้งแต่เวลาเช็คอินถึงเช็คเอาท์ แล้วส่งให้แขกอัตโนมัติ ไม่ต้องเปิดแอป TTLock ตั้งเอง ออกรหัสใหม่เมื่อไหร่ รหัสเดิมจะถูกลบ ใช้กับกล่องกุญแจได้ด้วยค่ะ (ตอนนี้รองรับกลอนยี่ห้อ TTLock ยี่ห้อเดียว)',
-     'With a TTLock smart lock, Mounta creates the code on the lock for every booking, valid from check-in to check-out, and sends it to the guest. No need to open the TTLock app. Key boxes work too. TTLock is the only lock brand supported today.'],
-    [/ตม|tm.?30|ร\.ร|immigration|ทะเบียนผู้พัก/i,
-     'ได้ค่ะ ข้อมูลที่แขกกรอกตอนเช็คอินออนไลน์จะพร้อมส่งออกเป็นไฟล์ ตม.30 (ต้องแจ้งภายใน 24 ชั่วโมง) และพิมพ์บัตร ร.ร.3 จากข้อมูลชุดเดียวกัน ระบบกันชื่อซ้ำด้วยค่ะ มีในแพ็กเกจ Pro ขึ้นไป',
-     'Yes. Guest data from online check-in is ready to export as a TM30 file (due within 24 hours), and ร.ร.3 registration cards print from the same data, with no duplicate names. Included from the Pro plan.'],
-    [/ota|airbnb|booking|agoda|trip|ซิงก์|sync|ical|ปฏิทิน|จองซ้อน/i,
-     'การจองจาก Airbnb, Booking.com, Agoda และ Trip.com เข้ามาทาง iCal ค่ะ และระบบอ่านอีเมลยืนยันการจองให้ด้วย จึงได้ชื่อแขกกับยอดเงินครบโดยไม่ต้องคีย์ ทุกการจองไปรวมในผังห้องเดียว ช่วยกันจองซ้อนค่ะ',
-     'Airbnb, Booking.com, Agoda and Trip.com bookings come in by iCal, and Mounta reads the confirmation emails too, so the guest name and amount arrive without typing. Everything lands on one room board.'],
-    [/เช็คอิน|check.?in|พาสปอร์ต|passport|บัตรประชาชน/i,
-     'แขกได้ลิงก์เช็คอินอัตโนมัติค่ะ แค่ถ่ายรูปพาสปอร์ตหรือบัตรประชาชน ระบบอ่านข้อมูลให้เอง กดยอมรับกฎที่พัก แล้วได้รหัสประตูทันที มี 3 ภาษา ไทย อังกฤษ จีน และแขกไม่ต้องโหลดแอปค่ะ',
-     'Guests get a check-in link. They just take a photo of their passport or ID, the system reads it, they accept the house rules and get their door code. Thai, English and Chinese, no app to install.'],
-    [/แชท|แปล|ภาษา|chat|translat/i,
-     'แชทกับแขกได้ในระบบ พิมพ์ภาษาไทยได้เลย ระบบแปลให้แขกเป็นภาษาของเขา และแปลข้อความแขกกลับเป็นไทยค่ะ มีคำตอบสำเร็จรูปและแจ้งเตือนเข้ามือถือทีมงาน',
-     'Chat with guests inside Mounta: type in Thai and it is translated to the guest’s language, and their messages come back in Thai. Quick replies and staff push notifications included.'],
-    [/แม่บ้าน|ทำความสะอาด|ซักรีด|housekeep|clean|laundry/i,
-     'มีบอร์ดสถานะห้องแบบโรงแรม (VR, VC, VD, OC, OD, OOO) ปฏิทินแม่บ้าน SOP แอปแม่บ้านผ่านลิงก์พร้อมส่งรูปห้อง และนับผ้าส่งร้านซักรีดค่ะ',
-     'There is a room status board (VR, VC, VD, OC, OD, OOO), a housekeeping calendar, SOPs, a housekeeper app by link with room photos, and laundry counts sent to the shop.'],
-    [/เงิน|ชำระ|beam|promptpay|payout|บัญชี|โอน|payment|account/i,
-     'รับเงินผ่านลิงก์ Beam ได้ทั้งบัตร PromptPay โมบายแบงก์กิ้ง และ e-wallet ค่ะ มี Cashier ต่อการจอง ปิดยอดรายวัน นำไฟล์ payout ของ OTA มาจับคู่กับการจอง และส่งออกให้นักบัญชีได้',
-     'Take payments by Beam link (card, PromptPay, mobile banking, e-wallet), with a cashier per booking, a daily night audit, OTA payout matching and an export for your accountant.'],
-    [/เดโม|demo|ทดลอง|ลองใช้|ดูระบบ|try/i,
-     'ลองกดใช้ได้ทุกเมนูเลยค่ะ ข้อมูลเป็นตัวอย่าง: /demo/',
-     'You can click through every screen with sample data: /demo/'],
-    [/ติดต่อ|โทร|line|ไลน์|อีเมล|contact|call|email|sales|ทีม/i,
-     'ติดต่อทีมงานได้ที่ส่วน "ติดต่อ" ท้ายหน้าเว็บค่ะ (LINE โทร หรืออีเมล) แชทนี้ยังไม่ได้ส่งข้อความถึงทีมงานโดยตรงนะคะ',
-     'Reach the team through the contact section at the bottom of this page (LINE, phone or email). This chat does not forward messages to the team.']
-  ];
-  function local(text){var th=TH.test(text)||!/[a-z]/i.test(text);for(var i=0;i<FAQ.length;i++){if(FAQ[i][0].test(text))return FAQ[i][th?1:2];}
-    return th?'Mek ตอบได้เรื่องราคา การเชื่อม OTA รหัสประตู TTLock เช็คอินออนไลน์ ตม.30 แชทแปลภาษา แม่บ้าน และการเงินค่ะ ลองถามเรื่องใดเรื่องหนึ่ง หรือลองใช้เดโม: /demo/':'I can help with prices, OTA connections, TTLock door codes, online check-in, TM30, chat translation, housekeeping and payments. Or try the demo: /demo/';}
-  function send(text){text=(text||'').trim();if(!text||busy)return;inp.value='';bubble(text,true);history.push({role:'user',content:text});busy=true;
-    var t=document.createElement('div');t.className='mek-b mek-typing';t.setAttribute('aria-label','Mek กำลังพิมพ์');t.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
-    var done=function(reply){t.remove();bubble(reply);history.push({role:'assistant',content:reply});busy=false;};
-    var ctrl=('AbortController' in window)?new AbortController():null;var timer=setTimeout(function(){if(ctrl)ctrl.abort();},30000);
-    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-16)}),signal:ctrl?ctrl.signal:undefined})
-      .then(function(r){return r.ok?r.json():Promise.reject(r.status);})
-      .then(function(j){clearTimeout(timer);done(j.reply||local(text));})
-      .catch(function(){clearTimeout(timer);setTimeout(function(){done(local(text));},500);});
-  }
-})();
+(function(){var b=document.getElementById('aicBody');if(!b)return;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function play(){b.classList.remove('play');void b.offsetWidth;b.classList.add('play');}
+var timer=null;function start(){if(timer)return;play();timer=setInterval(play,13000);}function stop(){clearInterval(timer);timer=null;}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){e[0].isIntersecting?start():stop();}).observe(b);}else start();})();
 </script>
 </body>
 </html>
