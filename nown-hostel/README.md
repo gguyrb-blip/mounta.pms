@@ -14,14 +14,14 @@ Stay • Live • Enjoy. A static site (no build step) for NowN Hostel, kept sep
 | Type | Units | Guests | Price / night |
 |---|---|---|---|
 | Bunk bed dorm | 12 beds | 1 per bed | 299 (confirmed) |
-| Standard room, shared bathroom, 5 ft bed | 2 rooms | 2 | 590 (sample, to confirm) |
-| Standard room, private bathroom, 5 ft bed | 1 room | 2 | 790 (sample, to confirm) |
+| Standard room, shared bathroom, 5 ft bed | 2 rooms | 2 | 490 (confirmed) |
+| Standard room, private bathroom, 5 ft bed | 1 room | 2 | 690 (confirmed) |
 
 All prices, inventory, address and contact details live in `assets/js/config.js`. Change them there only.
 
 ## Before launch
 
-- Confirm prices of the two standard room types, check in and out times, facilities, cancellation policy.
+- Confirm check in and out times, facilities, cancellation policy.
 - Fill address, phone, email, LINE in `config.js`, and add a Google Maps embed in the Location section.
 - Replace the mockup illustrations in `assets/img/*.svg` with real photos (keep the file names or update `config.js`).
 - Connect the booking engine to the PMS: replace `availability()` and the save step in `assets/js/book.js` with API calls. Today availability is simulated and bookings are saved only in the visitor's browser.

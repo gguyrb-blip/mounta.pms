@@ -34,8 +34,8 @@ window.NOWN = {
       units: 2,
       unitKind: 'room',
       maxGuests: 2,
-      price: 590,           // TODO: sample price, not confirmed
-      priceConfirmed: false,
+      price: 490,           // from owner
+      priceConfirmed: true,
       image: 'room-shared.svg',
       size: { en: '2 rooms', th: '2 ห้อง' },
       bed: { en: '5 ft double bed', th: 'เตียงคู่ 5 ฟุต' },
@@ -46,8 +46,8 @@ window.NOWN = {
       units: 1,
       unitKind: 'room',
       maxGuests: 2,
-      price: 790,           // TODO: sample price, not confirmed
-      priceConfirmed: false,
+      price: 690,           // from owner
+      priceConfirmed: true,
       image: 'room-private.svg',
       size: { en: '1 room', th: '1 ห้อง' },
       bed: { en: '5 ft double bed', th: 'เตียงคู่ 5 ฟุต' },
