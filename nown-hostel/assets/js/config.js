@@ -17,6 +17,8 @@ window.NOWN = {
   maxNights: 30,
   // The real booking engine (Mounta PMS), at NowN's short address on the Mounta app.
   bookingUrl: 'https://app.mounta.co/nownhostel',
+  // Live availability and prices for the calendar on the home page (public API of the same app).
+  apiBase: 'https://app.mounta.co/api/public/nown',
   // One rate plan for now. Add more (for example non refundable) here when the owner sets them.
   ratePlan: { en: 'Flexible rate', th: 'ราคายืดหยุ่น' },
 
@@ -24,6 +26,7 @@ window.NOWN = {
   rooms: [
     {
       id: 'bunk',
+      code: 'dorm',         // room type code in Mounta PMS
       units: 12,            // sold per bed
       unitKind: 'bed',
       maxGuests: 1,
@@ -39,6 +42,7 @@ window.NOWN = {
     },
     {
       id: 'shared',
+      code: 'standard-shared',
       units: 2,
       unitKind: 'room',
       maxGuests: 2,
@@ -54,6 +58,7 @@ window.NOWN = {
     },
     {
       id: 'private',
+      code: 'standard-private',
       units: 1,
       unitKind: 'room',
       maxGuests: 2,
@@ -67,5 +72,19 @@ window.NOWN = {
       bed: { en: '5 ft double bed', th: 'เตียงคู่ 5 ฟุต' },
       bath: { en: 'Private bathroom', th: 'ห้องน้ำในตัว' }
     }
-  ]
+  ],
+
+  // Around the hostel. TODO: confirm names and add walking or driving times with the owner.
+  nearby: {
+    eat: [
+      { en: 'Kim Yong Market', th: 'ตลาดกิมหยง', note: { en: 'Snacks, dried goods, local sweets', th: 'ของกิน ของแห้ง ขนมพื้นเมือง' } },
+      { en: 'Asean Night Bazaar', th: 'ตลาดนัดอาเซียนไนท์บาซาร์', note: { en: 'Evening street food and shopping', th: 'สตรีทฟู้ดและช้อปปิ้งตอนเย็น' } },
+      { en: 'Dim sum breakfast in the Niphat Uthit area', th: 'ติ่มซำมื้อเช้า ย่านถนนนิพัทธ์อุทิศ', note: { en: 'A Hat Yai morning classic', th: 'มื้อเช้าสไตล์หาดใหญ่' } }
+    ],
+    see: [
+      { en: 'Hat Yai Municipal Park', th: 'สวนสาธารณะเทศบาลนครหาดใหญ่', note: { en: 'Cable car and city views', th: 'กระเช้าลอยฟ้าและวิวเมือง' } },
+      { en: 'Hat Yai Junction railway station', th: 'สถานีรถไฟชุมทางหาดใหญ่', note: { en: 'Trains north to Bangkok and south to Malaysia', th: 'รถไฟขึ้นกรุงเทพฯ และลงมาเลเซีย' } },
+      { en: 'Songkhla old town and Samila Beach', th: 'เมืองเก่าสงขลาและหาดสมิหลา', note: { en: 'An easy half day trip', th: 'ไปเที่ยวครึ่งวันได้สบาย' } }
+    ]
+  }
 };

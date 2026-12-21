@@ -4,222 +4,232 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NowN Hostel Hat Yai | Dorm beds from 299 baht</title>
-<meta name="claude:search" content="Website mockup for NowN Hostel, a 15 unit hostel in Hat Yai with dorm beds and private rooms, in black, orange and green from its logo. Visitors browse rooms, facilities, location and FAQ in English or Thai, then check availability and book. Resembles a small hotel or hostel landing page with a booking engine.">
 <meta name="description" content="NowN Hostel, Hat Yai: a small hostel with 15 units in the Thai Arkarn area. Dorm beds from 299 baht a night and three private rooms with a 5 ft bed. Book direct with no booking fee.">
 <meta property="og:title" content="NowN Hostel | Stay, Live, Enjoy">
 <meta property="og:description" content="Dorm beds from 299 baht a night and three private rooms. Book direct.">
 <meta property="og:image" content="assets/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F7F4EE">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=Anuphan:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/home.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Hostel","name":"NowN Hostel","slogan":"Stay, Live, Enjoy","address":{"@type":"PostalAddress","addressLocality":"Hat Yai","addressRegion":"Songkhla","addressCountry":"TH"},"hasMap":"https://maps.app.goo.gl/qkKsiDAAfETHeKnNA","priceRange":"฿299+","image":"assets/img/og.jpg"}
 </script>
 </head>
 <body>
-<a class="skip button-sm" href="#main" data-i18n="skip">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-<header>
-  <nav class="nav" aria-label="Main">
-    <a class="nav-brand" href="index.html" aria-label="NowN Hostel home">
-      <img src="assets/img/emblem.png" alt="" width="36" height="28">
-      <span>Now<b>N</b> Hostel</span>
+<header class="top" id="top">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="NowN Hostel home">
+      <img src="assets/img/emblem.png" alt="" width="30" height="23">
+      <span>NOW<b>N</b> HOSTEL</span>
     </a>
-    <ul class="nav-links title-4">
-      <li><a href="#rooms" data-i18n="nav.rooms">Rooms</a></li>
-      <li><a href="#facilities" data-i18n="nav.facilities">Facilities</a></li>
-      <li><a href="#location" data-i18n="nav.location">Location</a></li>
-      <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+    <ul class="links">
+      <li><a href="#rooms" data-i18n="h.nav.rooms">Rooms</a></li>
+      <li><a href="#hostel" data-i18n="h.nav.hostel">The hostel</a></li>
+      <li><a href="#nearby" data-i18n="h.nav.nearby">Nearby</a></li>
+      <li><a href="#know" data-i18n="h.nav.know">Good to know</a></li>
     </ul>
     <div class="nav-end">
-      <div class="lang caption-3" role="group" aria-label="Language">
+      <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="th" aria-pressed="false">TH</button>
       </div>
-      <a class="btn btn-primary button-sm btn-nav" href="https://app.mounta.co/nownhostel" data-book data-i18n="nav.book">Book now</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="nav.menu" aria-label="Open menu"><i></i><i></i><i></i></button>
+      <a class="btn btn-orange btn-sm nav-cta" href="#availability" data-i18n="h.cta">Check availability</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="nav.menu" aria-label="Open menu"><i></i><i></i></button>
     </div>
   </nav>
   <div class="mobile-menu" id="mobile-menu">
-    <a class="heading-4" href="#rooms" data-i18n="nav.rooms">Rooms</a>
-    <a class="heading-4" href="#facilities" data-i18n="nav.facilities">Facilities</a>
-    <a class="heading-4" href="#location" data-i18n="nav.location">Location</a>
-    <a class="heading-4" href="#faq" data-i18n="nav.faq">FAQ</a>
-    <a class="btn btn-primary button-lg btn-tall" href="https://app.mounta.co/nownhostel" data-book data-i18n="nav.book">Book now</a>
+    <a href="#rooms" data-i18n="h.nav.rooms">Rooms</a>
+    <a href="#hostel" data-i18n="h.nav.hostel">The hostel</a>
+    <a href="#nearby" data-i18n="h.nav.nearby">Nearby</a>
+    <a href="#know" data-i18n="h.nav.know">Good to know</a>
+    <a class="btn btn-orange" href="#availability" data-i18n="h.cta">Check availability</a>
   </div>
 </header>
 
 <main id="main">
-  <!-- Hero -->
+  <!-- Hero: full-bleed photo, headline, two actions, highlight chips -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow-pill caption-4"><b class="caption-3">NEW</b><span data-i18n="hero.eyebrow">Small hostel, 15 units only</span></div>
-        <h1 id="hero-title" class="heading-1" data-i18n-html="hero.title">A quiet bed in town<br>from 299 baht</h1>
-        <p class="sub body-3" data-i18n="hero.sub">Dorm beds from 299 baht a night, plus three private rooms with a 5 ft bed. Book direct with no booking fee.</p>
-        <div>
-          <form class="search" novalidate>
-            <div class="field"><label class="caption-4" for="h-in" data-i18n="search.in">Check in</label><input id="h-in" name="checkin" type="date" required></div>
-            <div class="field"><label class="caption-4" for="h-out" data-i18n="search.out">Check out</label><input id="h-out" name="checkout" type="date" required></div>
-            <div class="field"><label class="caption-4" for="h-g" data-i18n="search.guests">Guests</label>
-              <select id="h-g" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-            <button class="btn btn-primary button-md" type="submit"><span data-i18n="search.cta">Check availability</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></button>
-          </form>
-          <p class="form-error caption-1" role="alert" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-warning-circle"/></svg><span></span></p>
+    <img class="hero-img" src="assets/img/hero.jpg" alt="" width="1365" height="1161" fetchpriority="high">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-body">
+      <p class="eyebrow" data-i18n="h.hero.eyebrow">Hat Yai · 15 units · Check in from 14:00 · Self check-in</p>
+      <h1 id="hero-title" data-i18n-html="h.hero.title">A quiet bed in Hat Yai, from 299 baht.</h1>
+      <p class="lead" data-i18n="h.hero.sub">A small hostel in the Thai Arkarn area with twelve dorm beds and three private rooms with a 5 ft bed. Air-con everywhere, hot showers, and no booking fee when you book with us.</p>
+      <div class="hero-actions">
+        <a class="btn btn-orange btn-lg" href="#availability" data-i18n="h.cta">Check availability</a>
+        <a class="btn btn-glass btn-lg" href="#rooms" data-i18n="h.hero.rooms">See the rooms</a>
+      </div>
+      <ul class="chips" aria-label="Highlights">
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-snowflake"/></svg><span data-i18n="h.chip.ac">Air-con in every room</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-wifi-high"/></svg><span data-i18n="h.chip.wifi">Fast Wi-Fi</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-lock-key"/></svg><span data-i18n="h.chip.locker">Lockers</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-shower"/></svg><span data-i18n="h.chip.shower">Hot showers</span></li>
+      </ul>
+    </div>
+  </section>
+  <div class="band" role="note">
+    <div class="wrap band-row">
+      <span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-clock"/></svg><span data-i18n="h.band.hours">Check in from 14:00, check out by 12:00</span></span>
+      <span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-door-open"/></svg><span data-i18n="h.band.self">Online check-in: your door code arrives on your phone</span></span>
+      <span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-tag"/></svg><span data-i18n="h.band.direct">Book direct and skip the booking fee</span></span>
+    </div>
+  </div>
+
+  <!-- Rooms: pick a type, see its calendar, book -->
+  <section id="rooms" class="section" aria-labelledby="rooms-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="kicker" data-i18n="h.rooms.kicker">Rooms</p>
+        <h2 id="rooms-title" data-i18n="h.rooms.title">Pick your kind of night</h2>
+        <p class="sub" data-i18n="h.rooms.sub">Three ways to stay, from a curtained bunk in the dorm to our only room with its own bathroom. Choose one and the calendar below follows it.</p>
+      </div>
+      <div class="types reveal" id="types" role="radiogroup" aria-labelledby="rooms-title"></div>
+      <article class="room reveal" id="room" aria-live="polite"></article>
+
+      <div class="avail reveal" id="availability">
+        <div class="cal-card">
+          <div class="cal-head">
+            <button class="cal-nav" type="button" data-cal="-1" data-i18n-aria="h.cal.prev" aria-label="Earlier dates"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-left"/></svg></button>
+            <h3 id="cal-title"></h3>
+            <button class="cal-nav" type="button" data-cal="1" data-i18n-aria="h.cal.next" aria-label="Later dates"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></button>
+          </div>
+          <div class="cal-week" id="cal-week" aria-hidden="true"></div>
+          <div class="cal-grid" id="cal-grid" role="grid" aria-labelledby="cal-title"></div>
+          <ul class="cal-key">
+            <li><i class="k-open"></i><span data-i18n="h.cal.open">Available</span></li>
+            <li><i class="k-few"></i><span data-i18n="h.cal.few">Last few</span></li>
+            <li><i class="k-full"></i><span data-i18n="h.cal.full">Full or closed</span></li>
+          </ul>
+          <p class="cal-note" id="cal-note" hidden></p>
         </div>
-        <p class="proof caption-2"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="hero.proof">12 dorm beds and 3 private rooms. Never a crowd of 40 in one room.</span></p>
+        <aside class="book-card" aria-labelledby="book-title">
+          <p class="kicker" data-i18n="h.book.kicker">Booking</p>
+          <h3 id="book-title" data-i18n="h.book.title">Book direct, pay no booking fee</h3>
+          <dl class="book-lines">
+            <div><dt data-i18n="h.book.type">Stay</dt><dd id="b-type">-</dd></div>
+            <div><dt data-i18n="h.book.dates">Dates</dt><dd id="b-dates" data-i18n="h.book.pick">Tap your check-in, then check-out</dd></div>
+            <div><dt data-i18n="h.book.guests">Guests</dt>
+              <dd><div class="stepper"><button type="button" data-g="-1" data-i18n-aria="h.book.less" aria-label="Fewer guests"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-minus"/></svg></button><output id="b-guests">1</output><button type="button" data-g="1" data-i18n-aria="h.book.more" aria-label="More guests"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg></button></div></dd></div>
+          </dl>
+          <div class="book-total">
+            <span data-i18n="h.book.total">Total, no booking fee</span>
+            <strong id="b-total">-</strong>
+          </div>
+          <a class="btn btn-orange btn-lg btn-block" id="b-go" href="#" data-book data-i18n="h.book.go">Continue to booking</a>
+          <p class="book-small" data-i18n="h.book.small">Pay at the hostel or online. Check in from 14:00, check out by 12:00. You confirm everything on the next page.</p>
+        </aside>
       </div>
-      <div class="hero-media">
-        <img src="assets/img/hero.jpg" alt="Bedroom with a wooden floor, white bed and tall windows onto a garden" width="1365" height="1161" fetchpriority="high">
-      </div>
-    </div>
-  </section>
-
-  <!-- Rooms -->
-  <section id="rooms" class="section section-sand" aria-labelledby="rooms-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow caption-3" data-i18n="rooms.eyebrow">Rooms</span>
-        <h2 id="rooms-title" class="heading-2" data-i18n="rooms.title">Three ways to stay</h2>
-        <p class="body-3" data-i18n="rooms.sub">Pick a bed in the dorm, or a room of your own with a 5 ft bed.</p>
-      </div>
-      <div class="rooms" id="room-list"></div>
-    </div>
-  </section>
-
-  <!-- Tagline reveal -->
-  <section class="tagline" aria-label="Stay, Live, Enjoy">
-    <div class="wrap">
-      <p id="tagline-text" class="heading-1">Stay close to the city. Live like a local. Enjoy every day of the trip.</p>
     </div>
   </section>
 
   <!-- Facilities -->
-  <section id="facilities" class="section section-sand" aria-labelledby="fac-title">
+  <section id="hostel" class="section section-alt" aria-labelledby="fac-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow caption-3" data-i18n="fac.eyebrow">Facilities</span>
-        <h2 id="fac-title" class="heading-2" data-i18n="fac.title">What every guest gets</h2>
-        <p class="caption-2"><span class="mock-note caption-4"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-info"/></svg><span data-i18n="fac.note">Facility list is a draft for the mockup.</span></span></p>
+      <div class="head reveal">
+        <p class="kicker" data-i18n="h.fac.kicker">The hostel</p>
+        <h2 id="fac-title" data-i18n="h.fac.title">What is at NowN</h2>
       </div>
-      <div class="facilities reveal">
-        <div class="fac"><span class="ic"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#i-moon-stars"/></svg></span><div><h3 class="title-2" data-i18n="fac.curtain">Privacy curtain</h3><p class="body-6" data-i18n="fac.curtain.d"></p></div></div>
-        <div class="fac"><span class="ic"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#i-lock-key"/></svg></span><div><h3 class="title-2" data-i18n="fac.locker">Personal locker</h3><p class="body-6" data-i18n="fac.locker.d"></p></div></div>
-        <div class="fac"><span class="ic"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#i-wifi-high"/></svg></span><div><h3 class="title-2" data-i18n="fac.wifi">Fast wifi</h3><p class="body-6" data-i18n="fac.wifi.d"></p></div></div>
-        <div class="fac"><span class="ic"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#i-snowflake"/></svg></span><div><h3 class="title-2" data-i18n="fac.ac">Air conditioning</h3><p class="body-6" data-i18n="fac.ac.d"></p></div></div>
-        <div class="fac"><span class="ic"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#i-shower"/></svg></span><div><h3 class="title-2" data-i18n="fac.shower">Hot showers</h3><p class="body-6" data-i18n="fac.shower.d"></p></div></div>
-        <div class="fac"><span class="ic"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#i-coffee"/></svg></span><div><h3 class="title-2" data-i18n="fac.lounge">Lounge and coffee</h3><p class="body-6" data-i18n="fac.lounge.d"></p></div></div>
+      <ul class="tiles reveal">
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-moon-stars"/></svg><span data-i18n="h.fac.curtain">A curtain, light and socket on every bunk</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-lockers"/></svg><span data-i18n="h.fac.locker">A locker for every dorm bed</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-snowflake"/></svg><span data-i18n="h.fac.ac">Air-con day and night, in every room</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-wifi-high"/></svg><span data-i18n="h.fac.wifi">Wi-Fi in every room and the lounge</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-shower"/></svg><span data-i18n="h.fac.shower">Hot showers, cleaned twice a day</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-coffee"/></svg><span data-i18n="h.fac.coffee">Free coffee and tea in the lounge</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-door-open"/></svg><span data-i18n="h.fac.self">Online check-in and a door code, no waiting at a desk</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-shield-check"/></svg><span data-i18n="h.fac.bags">Bag storage if you arrive early or leave late</span></li>
+      </ul>
+      <div class="photos reveal">
+        <figure class="p-wide"><img src="assets/img/room-dorm.jpg" alt="" loading="lazy" width="900" height="675"></figure>
+        <figure><img src="assets/img/bathroom.jpg" alt="" loading="lazy" width="1000" height="625"></figure>
+        <figure><img src="assets/img/room-private.jpg" alt="" loading="lazy" width="900" height="675"></figure>
       </div>
-      <div class="gallery reveal">
-        <figure><img src="assets/img/bathroom.jpg" alt="Walk in shower with stone walls and a rain shower head" loading="lazy" width="1000" height="625"></figure>
-        <figure><img src="assets/img/hatyai.jpg" alt="Street food cart and songthaew at a Hat Yai intersection" loading="lazy" width="1000" height="625"></figure>
-      </div>
+      <p class="mock-note" data-i18n="h.fac.note">Facility list and photos are a draft. Confirm with the hostel before launch.</p>
     </div>
   </section>
 
-  <!-- How it works -->
-  <section class="section" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow caption-3" data-i18n="how.eyebrow">How to book</span>
-        <h2 id="how-title" class="heading-2" data-i18n="how.title">Booked in three steps</h2>
+  <!-- Things to know (honest answers) -->
+  <section id="know" class="section" aria-labelledby="know-title">
+    <div class="wrap know">
+      <div class="head reveal">
+        <p class="kicker" data-i18n="h.know.kicker">Honest answers</p>
+        <h2 id="know-title" data-i18n="h.know.title">Things you would want to know before booking</h2>
+        <p class="sub" data-i18n="h.know.sub">Still unsure? Message us on LINE and a real person answers.</p>
       </div>
-      <ol class="steps reveal">
-        <li><h3 class="heading-6" data-i18n="how.1"></h3><p class="body-6" data-i18n="how.1.d"></p></li>
-        <li><h3 class="heading-6" data-i18n="how.2"></h3><p class="body-6" data-i18n="how.2.d"></p></li>
-        <li><h3 class="heading-6" data-i18n="how.3"></h3><p class="body-6" data-i18n="how.3.d"></p></li>
+      <ol class="qa reveal">
+        <li><h3 data-i18n="faq.q1"></h3><p data-i18n="faq.a1"></p></li>
+        <li><h3 data-i18n="faq.q4"></h3><p data-i18n="faq.a4"></p></li>
+        <li><h3 data-i18n="faq.q2"></h3><p data-i18n="faq.a2"></p></li>
+        <li><h3 data-i18n="faq.q3"></h3><p data-i18n="faq.a3"></p></li>
+        <li><h3 data-i18n="faq.q6"></h3><p data-i18n="faq.a6"></p></li>
+        <li><h3 data-i18n="faq.q7"></h3><p data-i18n="faq.a7"></p></li>
       </ol>
     </div>
   </section>
 
-  <!-- Location -->
-  <section id="location" class="section section-sand" aria-labelledby="loc-title">
+  <!-- Nearby -->
+  <section id="nearby" class="section section-alt" aria-labelledby="near-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow caption-3" data-i18n="loc.eyebrow">Location</span>
-        <h2 id="loc-title" class="heading-2" data-i18n="loc.title">In the Thai Arkarn area of Hat Yai</h2>
+      <div class="head reveal">
+        <p class="kicker" data-i18n="h.near.kicker">What is nearby</p>
+        <h2 id="near-title" data-i18n="h.near.title">Three places to eat, three to see</h2>
       </div>
-      <div class="loc-grid reveal">
-        <div class="loc-card">
-          <div class="loc-row"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-map-pin"/></svg><div><h3 class="title-3" data-i18n="loc.address">Address</h3><p class="body-6 muted" data-cfg="address"></p></div></div>
-          <div class="loc-row"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-clock"/></svg><div><p class="body-6" data-i18n="loc.hours"></p></div></div>
-          <div class="loc-row"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"/></svg><div><h3 class="title-3" data-i18n="loc.contact">Contact</h3>
-            <p class="body-6 muted"><span data-cfg="phone"></span><br><span data-cfg="email"></span><br>LINE: <span data-cfg="line"></span></p></div></div>
-        </div>
-        <a class="map" data-map href="#" target="_blank" rel="noopener">
-          <svg class="grid-bg" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="600" height="360" fill="#EAF1E4"/>
-            <path d="M0 120 H600 M0 250 H600 M140 0 V360 M380 0 V360" stroke="#FFFFFF" stroke-width="18"/>
-            <path d="M0 40 L600 330" stroke="#FFFFFF" stroke-width="10"/>
-            <rect x="420" y="20" width="150" height="80" fill="#D3E6C9" rx="8"/><rect x="30" y="270" width="90" height="70" fill="#D3E6C9" rx="8"/>
-          </svg>
-          <div class="pin"><span><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#i-bed"/></svg></span><span class="title-3" data-i18n="loc.area">Thai Arkarn, Hat Yai</span><span class="btn btn-dark button-sm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-map-pin"/></svg><span data-i18n="loc.open">Open in Google Maps</span></span></div>
-        </a>
+      <div class="near reveal">
+        <div class="near-card"><h3><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-cooking-pot"/></svg><span data-i18n="h.near.eat">Eat</span></h3><ul id="near-eat"></ul></div>
+        <div class="near-card"><h3><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-map-pin"/></svg><span data-i18n="h.near.see">See</span></h3><ul id="near-see"></ul></div>
       </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="section" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow caption-3" data-i18n="faq.eyebrow">FAQ</span>
-        <h2 id="faq-title" class="heading-2" data-i18n="faq.title">Before you book</h2>
-      </div>
-      <div class="faq reveal">
-        <details><summary class="title-2"><span data-i18n="faq.q1"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg></summary><p class="body-3" data-i18n="faq.a1"></p></details>
-        <details><summary class="title-2"><span data-i18n="faq.q2"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg></summary><p class="body-3" data-i18n="faq.a2"></p></details>
-        <details><summary class="title-2"><span data-i18n="faq.q3"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg></summary><p class="body-3" data-i18n="faq.a3"></p></details>
-        <details><summary class="title-2"><span data-i18n="faq.q4"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg></summary><p class="body-3" data-i18n="faq.a4"></p></details>
-        <details><summary class="title-2"><span data-i18n="faq.q5"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg></summary><p class="body-3" data-i18n="faq.a5"></p></details>
-        <details><summary class="title-2"><span data-i18n="faq.q6"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg></summary><p class="body-3" data-i18n="faq.a6"></p></details>
-        <details><summary class="title-2"><span data-i18n="faq.q7"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg></summary><p class="body-3" data-i18n="faq.a7"></p></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Final CTA -->
-  <section class="section" style="padding-top:0" aria-labelledby="cta-title">
-    <div class="wrap">
-      <div class="cta reveal">
-        <div>
-          <h2 id="cta-title" class="heading-3" data-i18n="cta.title">Your bed is waiting</h2>
-          <p class="body-3" data-i18n="cta.sub">Only 15 units, so weekends fill up early.</p>
-        </div>
-        <a class="btn btn-primary button-lg btn-tall" href="https://app.mounta.co/nownhostel" data-book><span data-i18n="search.cta">Check availability</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
-      </div>
+      <a class="map-link reveal" data-map href="#" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-map-pin"/></svg>
+        <span><b data-cfg="address"></b><span data-i18n="loc.open">Open in Google Maps</span></span>
+        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg>
+      </a>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <img src="assets/img/logo.png" alt="NowN Hostel, Stay, Live, Enjoy" width="120" height="129">
-      <nav aria-label="Footer" class="body-5">
-        <a href="#rooms" data-i18n="nav.rooms">Rooms</a>
-        <a href="https://app.mounta.co/nownhostel" data-book data-i18n="nav.book">Book now</a>
-        <a href="policies.html#terms" data-i18n="foot.terms">Booking terms</a>
-        <a href="policies.html#privacy" data-i18n="foot.privacy">Privacy</a>
-      </nav>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><img src="assets/img/emblem.png" alt="" width="30" height="23"><span>NOW<b>N</b> HOSTEL</span></a>
+      <p data-i18n="h.foot.line">A quiet bed in Hat Yai. Stay, live, enjoy.</p>
     </div>
-    <div class="bottom caption-5">
-      <span>© <span data-year></span> NowN Hostel. <span data-i18n="foot.rights">All rights reserved.</span></span>
-      <span class="brand-line caption-4">STAY <i></i> LIVE <i></i> ENJOY</span>
-      <span class="caption-5 powered"><span data-i18n="foot.powered">Powered by</span> <a href="https://mounta.co" target="_blank" rel="noopener">Mounta.co</a></span>
-      <span class="mock-note caption-4" data-i18n="mock">Mockup images and sample content. Replace before launch.</span>
+    <div>
+      <p class="foot-h" data-i18n="h.foot.find">Find us</p>
+      <p data-cfg="address"></p>
+      <a data-map href="#" target="_blank" rel="noopener" data-i18n="loc.open">Open in Google Maps</a>
     </div>
+    <div>
+      <p class="foot-h" data-i18n="h.foot.contact">Contact</p>
+      <p><span data-cfg="phone"></span><br><span data-cfg="email"></span><br>LINE: <span data-cfg="line"></span></p>
+    </div>
+    <div>
+      <p class="foot-h" data-i18n="h.foot.site">The site</p>
+      <ul class="foot-links">
+        <li><a href="#rooms" data-i18n="h.nav.rooms">Rooms</a></li>
+        <li><a href="#hostel" data-i18n="h.nav.hostel">The hostel</a></li>
+        <li><a href="#know" data-i18n="h.nav.know">Good to know</a></li>
+        <li><a href="policies.html#terms" data-i18n="foot.terms">Booking terms</a></li>
+        <li><a href="policies.html#privacy" data-i18n="foot.privacy">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span data-year></span> NowN Hostel. <span data-i18n="foot.rights">All rights reserved.</span></span>
+    <span><span data-i18n="foot.powered">Powered by</span> <a href="https://mounta.co" target="_blank" rel="noopener">Mounta.co</a></span>
   </div>
 </footer>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/i18n.js"></script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/home-i18n.js"></script>
+<script src="assets/js/home.js"></script>
 </body>
 </html>

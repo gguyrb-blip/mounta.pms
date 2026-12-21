@@ -4,7 +4,9 @@ Stay • Live • Enjoy. A static site (no build step) for NowN Hostel, kept sep
 
 ## Pages
 
-- `index.html`: website (rooms, facilities, location, FAQ). English and Thai, switch at the top right.
+- `index.html`: website (room types, live availability calendar, facilities, things to know, nearby). English and Thai, switch at the top right. Styles in `assets/css/home.css`, script in `assets/js/home.js`, page text in `assets/js/home-i18n.js`.
+- The calendar reads free beds and rooms and nightly prices from the Mounta PMS public API (`apiBase` in `assets/js/config.js`). If it cannot load, guests can still pick dates and the booking page shows what is free.
+- Places in the Nearby section are in `nearby` in `assets/js/config.js`.
 - Booking: every Book button opens the real booking engine of Mounta PMS (`bookingUrl` in `assets/js/config.js`, now https://app.mounta.co/nownhostel), with the dates, guests and language the visitor chose. `book/` only forwards old links there.
 - `policies.html`: booking terms, cancellation, house rules, privacy (draft).
 - `404.html`: branded not found page.
@@ -24,7 +26,7 @@ All prices, inventory, address and contact details live in `assets/js/config.js`
 - Confirm check in and out times, facilities, cancellation policy.
 - Fill the full street address (and its English spelling), phone, email, LINE in `config.js`. The map link already points to the owner's Google Maps pin.
 - Replace the stock photos with real NowN photos (same file names in `assets/img/`, or update `config.js`). The current photos are free Unsplash photos of other properties; the second dorm photo even shows a sea view. Do not launch with them.
-- To move the booking page to another address, change `bookingUrl` in `assets/js/config.js`, the four Book links in `index.html` and the fallback link in `book/index.html`.
+- To move the booking page to another address, change `bookingUrl` in `assets/js/config.js`, and the fallback link in `book/index.html`.
 - Connect online payment (PromptPay QR and card). The QR shown today is a drawing, not a real payment code.
 
 ## Design
