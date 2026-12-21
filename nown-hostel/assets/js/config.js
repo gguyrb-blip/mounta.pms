@@ -6,8 +6,9 @@ window.NOWN = {
   name: 'NowN Hostel',
   tagline: 'Stay • Live • Enjoy',
   currency: 'THB',
-  address: '{{Address}}',             // TODO: street address
-  mapUrl: '',                          // TODO: Google Maps link
+  address: { en: 'Thai Arkarn area, Hat Yai, Songkhla', th: 'ย่านไทยอาคาร อ.หาดใหญ่ จ.สงขลา' }, // TODO: full street address and English spelling
+  city: { en: 'Hat Yai', th: 'หาดใหญ่' },
+  mapUrl: 'https://maps.app.goo.gl/qkKsiDAAfETHeKnNA',
   phone: '{{Phone}}',                  // TODO
   email: '{{Email}}',                  // TODO
   line: '{{LINE ID}}',                 // TODO

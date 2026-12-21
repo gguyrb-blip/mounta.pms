@@ -19,12 +19,12 @@
 .dates-bar { display: grid; grid-template-columns: 1fr 1fr 0.8fr auto; gap: var(--s-75); padding: var(--s-75); border: 1px solid var(--line); border-radius: var(--r-2xl); background: var(--paper); margin-bottom: var(--s-300); }
 
 .bk-grid { display: grid; grid-template-columns: 1fr 360px; gap: var(--s-400); align-items: start; }
-.panel { border: 1px solid var(--line); border-radius: var(--r-2xl); background: var(--paper); padding: var(--s-300); }
+.panel { border: 1px solid var(--line); border-radius: var(--r-3xl); background: var(--paper); padding: var(--s-300); }
 .panel + .panel { margin-top: var(--s-200); }
 
 /* Room rows */
 .rlist { display: flex; flex-direction: column; gap: var(--s-200); }
-.rrow { display: grid; grid-template-columns: 200px 1fr; gap: var(--s-300); padding: var(--s-200); border: 1px solid var(--line); border-radius: var(--r-2xl); background: var(--paper); transition: border-color 300ms var(--ease); }
+.rrow { display: grid; grid-template-columns: 200px 1fr; gap: var(--s-300); padding: var(--s-200); border: 1px solid var(--line); border-radius: var(--r-3xl); background: var(--paper); transition: border-color 300ms var(--ease); }
 .rrow.picked { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
 .rrow.sold { opacity: .6; }
 .rrow .ph { position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; background: var(--sand); }

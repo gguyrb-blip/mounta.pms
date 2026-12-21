@@ -22,7 +22,7 @@ All prices, inventory, address and contact details live in `assets/js/config.js`
 ## Before launch
 
 - Confirm check in and out times, facilities, cancellation policy.
-- Fill address, phone, email, LINE in `config.js`, and add a Google Maps embed in the Location section.
+- Fill the full street address (and its English spelling), phone, email, LINE in `config.js`. The map link already points to the owner's Google Maps pin.
 - Replace the mockup illustrations in `assets/img/*.svg` with real photos (keep the file names or update `config.js`).
 - Connect the booking engine to the PMS: replace `availability()` and the save step in `assets/js/book.js` with API calls. Today availability is simulated and bookings are saved only in the visitor's browser.
 - Connect online payment (PromptPay QR and card). The QR shown today is a drawing, not a real payment code.

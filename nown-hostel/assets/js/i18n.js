@@ -8,8 +8,8 @@
       'nav.menu': 'Open menu', 'nav.close': 'Close menu', 'nav.home': 'Home',
       mock: 'Mockup images and sample content. Replace before launch.',
 
-      'hero.eyebrow': 'Small hostel, 15 units only',
-      'hero.title': 'A quiet bed in town<br>from 299 baht',
+      'hero.eyebrow': 'Small hostel in Hat Yai, 15 units only',
+      'hero.title': 'A quiet bed in Hat Yai<br>from 299 baht',
       'hero.sub': 'A small hostel with 12 dorm beds and three private rooms with a 5 ft bed. Book direct with no booking fee.',
       'hero.proof': '12 dorm beds and 3 private rooms. Never a crowd of 40 in one room.',
       'search.in': 'Check in', 'search.out': 'Check out', 'search.guests': 'Guests', 'search.cta': 'Check availability',
@@ -26,7 +26,7 @@
       'room.from': 'from', 'room.night': '/ night', 'room.perbed': '/ bed / night', 'room.sample': 'Sample price',
       'room.upto': 'Up to {n} guests', 'room.upto1': '1 guest per bed', 'room.book': 'Book this room',
 
-      'tag.text': 'Stay close to the city. Live like a local. Enjoy every day of the trip.',
+      'tag.text': 'Stay in the heart of Hat Yai. Live like a local. Enjoy every day of the trip.',
 
       'fac.eyebrow': 'Facilities', 'fac.title': 'What every guest gets',
       'fac.curtain': 'Privacy curtain', 'fac.curtain.d': 'Every bunk has its own curtain, light and socket.',
@@ -42,7 +42,7 @@
       'how.2': 'Choose a bed or room', 'how.2.d': 'Mix dorm beds and rooms in one booking.',
       'how.3': 'Get your confirmation', 'how.3.d': 'Pay at the hostel or by PromptPay. Your booking code arrives at once.',
 
-      'loc.eyebrow': 'Location', 'loc.title': 'Find us',
+      'loc.eyebrow': 'Location', 'loc.title': 'In the Thai Arkarn area of Hat Yai', 'loc.open': 'Open in Google Maps', 'loc.area': 'Thai Arkarn, Hat Yai',
       'loc.address': 'Address', 'loc.contact': 'Contact', 'loc.hours': 'Check in from {in}, check out by {out}',
       'loc.map': 'Map goes here once the address is confirmed',
 
@@ -94,8 +94,8 @@
       'nav.menu': 'เปิดเมนู', 'nav.close': 'ปิดเมนู', 'nav.home': 'หน้าแรก',
       mock: 'รูปภาพและเนื้อหาเป็นตัวอย่าง (Mockup) เปลี่ยนก่อนเปิดใช้งานจริง',
 
-      'hero.eyebrow': 'โฮสเทลเล็ก ๆ เพียง 15 ยูนิต',
-      'hero.title': 'นอนสบาย เงียบสงบ<br>เริ่มต้น 299 บาท',
+      'hero.eyebrow': 'โฮสเทลเล็ก ๆ ในหาดใหญ่ เพียง 15 ยูนิต',
+      'hero.title': 'นอนสบายกลางหาดใหญ่<br>เริ่มต้น 299 บาท',
       'hero.sub': 'โฮสเทลเล็ก ๆ มีเตียงดอร์ม 12 เตียง และห้องส่วนตัวเตียง 5 ฟุตอีก 3 ห้อง จองตรงกับเรา ไม่มีค่าธรรมเนียมการจอง',
       'hero.proof': 'ดอร์ม 12 เตียง และห้องส่วนตัว 3 ห้อง ไม่ต้องนอนรวมกับคนอีก 40 คน',
       'search.in': 'เช็คอิน', 'search.out': 'เช็คเอาท์', 'search.guests': 'ผู้เข้าพัก', 'search.cta': 'ดูห้องว่าง',
@@ -112,7 +112,7 @@
       'room.from': 'เริ่มต้น', 'room.night': '/ คืน', 'room.perbed': '/ เตียง / คืน', 'room.sample': 'ราคาตัวอย่าง',
       'room.upto': 'พักได้ {n} คน', 'room.upto1': '1 คนต่อเตียง', 'room.book': 'จองห้องนี้',
 
-      'tag.text': 'พักใกล้เมือง ใช้ชีวิตแบบคนท้องถิ่น และสนุกกับทุกวันของการเดินทาง',
+      'tag.text': 'พักใจกลางหาดใหญ่ ใช้ชีวิตแบบคนท้องถิ่น และสนุกกับทุกวันของการเดินทาง',
 
       'fac.eyebrow': 'สิ่งอำนวยความสะดวก', 'fac.title': 'ทุกการเข้าพักได้รับ',
       'fac.curtain': 'ม่านส่วนตัว', 'fac.curtain.d': 'ทุกเตียงมีม่าน ไฟ และปลั๊กไฟของตัวเอง',
@@ -128,7 +128,7 @@
       'how.2': 'เลือกเตียงหรือห้อง', 'how.2.d': 'จองเตียงดอร์มและห้องพักรวมในการจองเดียวได้',
       'how.3': 'รับการยืนยัน', 'how.3.d': 'ชำระที่โฮสเทลหรือผ่าน PromptPay ได้รับรหัสการจองทันที',
 
-      'loc.eyebrow': 'ที่ตั้ง', 'loc.title': 'เดินทางมาหาเรา',
+      'loc.eyebrow': 'ที่ตั้ง', 'loc.title': 'ย่านไทยอาคาร ใจกลางหาดใหญ่', 'loc.open': 'เปิดใน Google Maps', 'loc.area': 'ย่านไทยอาคาร หาดใหญ่',
       'loc.address': 'ที่อยู่', 'loc.contact': 'ติดต่อ', 'loc.hours': 'เช็คอินตั้งแต่ {in} เช็คเอาท์ก่อน {out}',
       'loc.map': 'แผนที่จะแสดงที่นี่เมื่อยืนยันที่อยู่แล้ว',
 

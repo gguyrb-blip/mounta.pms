@@ -109,7 +109,9 @@
   });
 
   /* Contact details from config */
-  document.querySelectorAll('[data-cfg]').forEach(el => { el.textContent = C[el.dataset.cfg]; });
+  const fillCfg = () => document.querySelectorAll('[data-cfg]').forEach(el => { const v = C[el.dataset.cfg]; el.textContent = typeof v === 'object' ? I.L(v) : v; });
+  fillCfg(); document.addEventListener('langchange', fillCfg);
+  document.querySelectorAll('[data-map]').forEach(a => { a.href = C.mapUrl; });
   document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
   function render() { I.apply(); renderRooms(); renderTagline(); }
