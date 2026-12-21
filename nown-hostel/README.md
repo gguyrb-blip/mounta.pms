@@ -23,7 +23,7 @@ All prices, inventory, address and contact details live in `assets/js/config.js`
 
 - Confirm check in and out times, facilities, cancellation policy.
 - Fill the full street address (and its English spelling), phone, email, LINE in `config.js`. The map link already points to the owner's Google Maps pin.
-- Replace the mockup illustrations in `assets/img/*.svg` with real photos (keep the file names or update `config.js`).
+- Replace the stock photos with real NowN photos (same file names in `assets/img/`, or update `config.js`). The current photos are free Unsplash photos of other properties; the dorm photo even shows a sea view. Do not launch with them.
 - Connect the booking engine to the PMS: replace `availability()` and the save step in `assets/js/book.js` with API calls. Today availability is simulated and bookings are saved only in the visitor's browser.
 - Connect online payment (PromptPay QR and card). The QR shown today is a drawing, not a real payment code.
 
@@ -38,3 +38,7 @@ Logo files: `assets/img/logo-transparent.png` (full size, background removed), `
 1. Vercel, Add New Project, import this repository.
 2. Set **Root Directory** to `nown-hostel`. No build command, no output directory.
 3. Settings, Domains, add the NowN domain once it is bought.
+
+## Photo credits
+
+Free photos from Unsplash (Unsplash License, no attribution required), picked by the owner: `hero.jpg` and `room-dorm.jpg` (hostel dorm, Pondicherry), `room-shared.jpg`, `room-private.jpg`, `bathroom.jpg`, `hatyai.jpg` (Hat Yai street, Kelvin Zyteng). The old drawings (`*.svg` other than `icons.svg`) are kept as fallbacks.

@@ -32,8 +32,7 @@
     roomsEl.innerHTML = C.rooms.map(r => `
       <article class="room reveal in">
         <div class="room-media">
-          <img src="assets/img/${r.image}" alt="${I.t('room.' + r.id)}" loading="lazy" width="800" height="600">
-          <span class="mock-tag caption-4">Mockup</span>
+          <img src="assets/img/${r.image}" alt="${I.t('room.' + r.id)}" loading="lazy" width="900" height="675">
         </div>
         <div class="room-body">
           <h3 class="heading-6">${I.t('room.' + r.id)}</h3>

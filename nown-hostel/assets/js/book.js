@@ -120,7 +120,7 @@
         : a === 1 ? `<span class="badge low caption-4">${icon('clock')}${I.t('bk.last')}</span>`
         : `<span class="badge ${a <= 2 ? 'low' : ''} caption-4">${icon('check')}${I.t('bk.avail', { n: a })} ${unitWord(r, a)}</span>`;
       return `<article class="rrow fade-in ${n ? 'picked' : ''} ${a === 0 ? 'sold' : ''}">
-        <div class="ph"><img src="../assets/img/${r.image}" alt="${roomName(r)}" width="800" height="600"><span class="mock-tag caption-4">Mockup</span></div>
+        <div class="ph"><img src="../assets/img/${r.image}" alt="${roomName(r)}" width="900" height="675"></div>
         <div class="info">
           <div style="display:flex;justify-content:space-between;gap:var(--s-100);flex-wrap:wrap;align-items:center"><h3 class="heading-6">${roomName(r)}</h3>${badge}</div>
           <ul class="room-meta caption-4">

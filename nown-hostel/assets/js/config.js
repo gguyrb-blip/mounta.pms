@@ -25,7 +25,7 @@ window.NOWN = {
       maxGuests: 1,
       price: 299,           // from owner
       priceConfirmed: true,
-      image: 'room-dorm.svg',
+      image: 'room-dorm.jpg',
       size: { en: '6 bunk beds, 12 beds', th: 'เตียงสองชั้น 6 ชุด รวม 12 เตียง' },
       bed: { en: 'Single bunk bed', th: 'เตียงเดี่ยวสองชั้น' },
       bath: { en: 'Shared bathroom', th: 'ห้องน้ำรวม' }
@@ -37,7 +37,7 @@ window.NOWN = {
       maxGuests: 2,
       price: 490,           // from owner
       priceConfirmed: true,
-      image: 'room-shared.svg',
+      image: 'room-shared.jpg',
       size: { en: '2 rooms', th: '2 ห้อง' },
       bed: { en: '5 ft double bed', th: 'เตียงคู่ 5 ฟุต' },
       bath: { en: 'Shared bathroom', th: 'ห้องน้ำรวม' }
@@ -49,7 +49,7 @@ window.NOWN = {
       maxGuests: 2,
       price: 690,           // from owner
       priceConfirmed: true,
-      image: 'room-private.svg',
+      image: 'room-private.jpg',
       size: { en: '1 room', th: '1 ห้อง' },
       bed: { en: '5 ft double bed', th: 'เตียงคู่ 5 ฟุต' },
       bath: { en: 'Private bathroom', th: 'ห้องน้ำในตัว' }
