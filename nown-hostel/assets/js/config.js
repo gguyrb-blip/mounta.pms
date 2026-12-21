@@ -6,12 +6,11 @@ window.NOWN = {
   name: 'NowN Hostel',
   tagline: 'Stay • Live • Enjoy',
   currency: 'THB',
-  address: { en: 'Thai Arkarn area, Hat Yai, Songkhla', th: 'ย่านไทยอาคาร อ.หาดใหญ่ จ.สงขลา' }, // TODO: full street address and English spelling
+  address: { en: '86 Thai Arkarn Road, Hat Yai, Songkhla 90110', th: '86 ถนนไทยอาคาร อ.หาดใหญ่ จ.สงขลา 90110' },
   city: { en: 'Hat Yai', th: 'หาดใหญ่' },
   mapUrl: 'https://maps.app.goo.gl/qkKsiDAAfETHeKnNA',
-  phone: '{{Phone}}',                  // TODO
-  email: '{{Email}}',                  // TODO
-  line: '{{LINE ID}}',                 // TODO
+  phone: '087 475 3844',
+  email: 'Nownhostel.hatyai@gmail.com',
   checkInFrom: '14:00',                // TODO: confirm
   checkOutBy: '12:00',                 // TODO: confirm
   maxNights: 30,

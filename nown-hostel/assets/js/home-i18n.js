@@ -41,7 +41,7 @@ window.I18N.add({
     'h.fac.note': 'Facility list and photos are a draft. Confirm with the hostel before launch.',
 
     'h.know.kicker': 'Honest answers', 'h.know.title': 'Things you would want to know before booking',
-    'h.know.sub': 'Still unsure? Message us on LINE and a real person answers.',
+    'h.know.sub': 'Still unsure? Call or email us and a real person answers.',
 
     'h.near.kicker': 'What is nearby', 'h.near.title': 'Three places to eat, three to see',
     'h.near.eat': 'Eat', 'h.near.see': 'See',
@@ -89,7 +89,7 @@ window.I18N.add({
     'h.fac.note': 'รายการสิ่งอำนวยความสะดวกและรูปภาพเป็นฉบับร่าง ยืนยันกับที่พักก่อนเปิดใช้จริง',
 
     'h.know.kicker': 'ตอบตรง ๆ', 'h.know.title': 'เรื่องที่ควรรู้ก่อนจอง',
-    'h.know.sub': 'ยังมีคำถาม? ทักไลน์มาได้เลย มีคนตอบจริง ๆ',
+    'h.know.sub': 'ยังมีคำถาม? โทรหรืออีเมลมาได้เลย มีคนตอบจริง ๆ',
 
     'h.near.kicker': 'รอบ ๆ ที่พัก', 'h.near.title': 'ที่กิน 3 ที่ ที่เที่ยว 3 ที่',
     'h.near.eat': 'กิน', 'h.near.see': 'เที่ยว',

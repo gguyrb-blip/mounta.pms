@@ -213,6 +213,8 @@
   }
   const fillCfg = () => $$('[data-cfg]').forEach((el) => { const v = C[el.dataset.cfg]; el.textContent = typeof v === 'object' ? I.L(v) : v; });
   $$('[data-map]').forEach((a) => { a.href = C.mapUrl; });
+  $$('[data-tel]').forEach((a) => { a.href = 'tel:+66' + C.phone.replace(/\D/g, '').replace(/^0/, ''); });
+  $$('[data-mail]').forEach((a) => { a.href = 'mailto:' + C.email; });
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   /* ---------- header, mobile menu, reveals ---------- */
