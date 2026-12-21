@@ -15,3 +15,7 @@ The Mounta program (admin, guest check-in, stay pass) will be added to this repo
 ## Deploy
 
 Vercel deploys `main` to production on every push. Pull requests get their own preview link.
+
+## Other projects in this repository
+
+- `nown-hostel/`: NowN Hostel website and booking engine. Its own Vercel project (Root Directory `nown-hostel`), its own domain. See `nown-hostel/README.md`.

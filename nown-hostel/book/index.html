@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book your stay | NowN Hostel Hat Yai</title>
+<meta name="claude:search" content="Demo booking engine for NowN Hostel in Hat Yai. Guests pick dates and guests in a large date header, browse a grid of room rate cards with photos, open a room to choose a quantity, see an availability chart, then fill in details and pick a payment method. Resembles a hotel internet booking engine with a cart bar.">
+<meta name="description" content="Check live availability and book a dorm bed or private room at NowN Hostel, Hat Yai.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Book your stay | NowN Hostel">
+<meta property="og:image" content="../assets/img/og.jpg">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body class="ibe">
+<a class="skip button-sm" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="ibe-head">
+  <div class="wrap ibe-top">
+    <a class="nav-brand" href="../index.html" aria-label="NowN Hostel home">
+      <img src="../assets/img/emblem.png" alt="" width="36" height="28">
+      <span>Now<b>N</b> Hostel</span>
+    </a>
+    <div class="ibe-actions">
+      <button class="chip-btn body-5" type="button" id="open-chart"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-calendar-blank"/></svg><span data-i18n="ibe.chart">Availability chart</span></button>
+      <span class="chip-btn static body-5" aria-label="Currency"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-money"/></svg>THB</span>
+      <div class="lang caption-3" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="th" aria-pressed="false">TH</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <button class="ibe-mobile-sum" type="button" id="edit-search" aria-expanded="false" aria-controls="search">
+      <span class="body-5" id="mobile-sum-text"></span>
+      <span class="chip-btn button-sm"><span data-i18n="bk.change">Change</span></span>
+    </button>
+    <form class="ibe-search" id="search" novalidate>
+      <label class="date-block" for="b-in">
+        <span class="caption-4 muted" data-i18n="search.in">Check in</span>
+        <span class="date-big"><b id="in-day">21</b><span class="date-rest"><span id="in-wd" class="caption-1">Mon,</span><span id="in-my" class="caption-2">Dec 2026</span></span></span>
+        <input id="b-in" name="checkin" type="date" required>
+      </label>
+      <span class="date-arrow" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-arrow-right"/></svg><span class="caption-4" id="nights-pill">1 night</span></span>
+      <label class="date-block" for="b-out">
+        <span class="caption-4 muted" data-i18n="search.out">Check out</span>
+        <span class="date-big"><b id="out-day">22</b><span class="date-rest"><span id="out-wd" class="caption-1">Tue,</span><span id="out-my" class="caption-2">Dec 2026</span></span></span>
+        <input id="b-out" name="checkout" type="date" required>
+      </label>
+      <div class="guest-block">
+        <span class="caption-4 muted" data-i18n="search.guests">Guests</span>
+        <div class="guest-step">
+          <button type="button" class="round" data-g="-1" aria-label="Fewer guests"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-minus"/></svg></button>
+          <output id="g-count" class="date-num" aria-live="polite">2</output>
+          <button type="button" class="round" data-g="1" aria-label="More guests"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="promo">
+        <label class="caption-4 muted" for="promo" data-i18n="ibe.promo">Promotion code</label>
+        <input id="promo" name="promo" autocomplete="off" data-i18n-ph="ibe.promo.ph" placeholder="Enter code">
+      </div>
+      <button class="btn btn-dark button-md search-btn" type="submit"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-magnifying-glass"/></svg><span data-i18n="ibe.search">Search</span></button>
+    </form>
+    <p class="form-error caption-1" id="dates-err" role="alert" hidden><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-warning-circle"/></svg><span></span></p>
+  </div>
+</header>
+
+<main id="main" class="ibe-main">
+  <div class="wrap">
+    <p class="demo-note"><span class="mock-note caption-4"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-info"/></svg><span data-i18n="bk.demo"></span></span></p>
+
+    <ol class="stepper caption-1" id="stepper" aria-label="Booking steps">
+      <li data-s="1"><b>1</b><span data-i18n="bk.step2">Rooms</span></li>
+      <li data-s="2"><b>2</b><span data-i18n="bk.step3">Details</span></li>
+      <li data-s="3"><b>3</b><span data-i18n="bk.step4">Payment</span></li>
+      <li data-s="4"><b>4</b><span data-i18n="bk.step5">Done</span></li>
+    </ol>
+
+    <!-- Step 1: room grid -->
+    <section class="step" data-step="1" aria-label="Rooms">
+      <div class="toolbar">
+        <div class="seg-wrap">
+          <span class="caption-2 muted" data-i18n="ibe.show">Show</span>
+          <div class="seg" role="group" aria-label="Filter rooms" id="filters">
+            <button type="button" class="button-sm" data-f="all" aria-pressed="true" data-i18n="ibe.f.all">All</button>
+            <button type="button" class="button-sm" data-f="bed" aria-pressed="false" data-i18n="ibe.f.bed">Dorm beds</button>
+            <button type="button" class="button-sm" data-f="room" aria-pressed="false" data-i18n="ibe.f.room">Private rooms</button>
+          </div>
+        </div>
+        <div class="seg-wrap">
+          <span class="caption-2 muted" data-i18n="ibe.view">View by</span>
+          <div class="seg" role="group" aria-label="Layout" id="views">
+            <button type="button" data-v="grid" aria-pressed="true" aria-label="Grid"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-squares-four"/></svg></button>
+            <button type="button" data-v="list" aria-pressed="false" aria-label="List"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-rows"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rate-bar"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-bed"/></svg><span class="button-md" data-i18n="ibe.roomrate">Room rate</span></div>
+
+      <div class="rgrid" id="rgrid" aria-live="polite"></div>
+    </section>
+
+    <!-- Step 2: guest details -->
+    <section class="step" data-step="2" hidden>
+      <div class="bk-grid">
+        <form class="panel" id="guest-form" novalidate>
+          <h2 class="heading-5" style="margin-bottom:var(--s-300)" data-i18n="bk.step3">Details</h2>
+          <div class="form-grid">
+            <div class="input"><label class="caption-1" for="g-first" data-i18n="bk.f.first">First name</label><input id="g-first" name="first" autocomplete="given-name" required><span class="err caption-2" id="e-first"></span></div>
+            <div class="input"><label class="caption-1" for="g-last" data-i18n="bk.f.last">Last name</label><input id="g-last" name="last" autocomplete="family-name" required><span class="err caption-2" id="e-last"></span></div>
+            <div class="input"><label class="caption-1" for="g-email" data-i18n="bk.f.email">Email</label><input id="g-email" name="email" type="email" autocomplete="email" required><span class="err caption-2" id="e-email"></span></div>
+            <div class="input"><label class="caption-1" for="g-phone" data-i18n="bk.f.phone">Phone</label><input id="g-phone" name="phone" type="tel" autocomplete="tel" required><span class="err caption-2" id="e-phone"></span></div>
+            <div class="input"><label class="caption-1" for="g-country" data-i18n="bk.f.country">Nationality</label>
+              <select id="g-country" name="country" required>
+                <option value="">—</option><option>Thailand</option><option>Malaysia</option><option>Singapore</option><option>China</option><option>Indonesia</option><option>Korea</option><option>Japan</option><option>India</option><option>United Kingdom</option><option>United States</option><option>Germany</option><option>France</option><option>Australia</option><option>Other</option>
+              </select><span class="err caption-2" id="e-country"></span></div>
+            <div class="input"><label class="caption-1" for="g-arrival" data-i18n="bk.f.arrival">Arrival time</label>
+              <select id="g-arrival" name="arrival"><option>14:00 to 16:00</option><option selected>16:00 to 18:00</option><option>18:00 to 20:00</option><option>20:00 to 22:00</option><option>22:00 to 00:00</option><option>After 00:00</option></select></div>
+            <div class="input full"><label class="caption-1" for="g-note" data-i18n="bk.f.note">Requests (optional)</label><textarea id="g-note" name="note" rows="3" data-i18n-ph="bk.f.note.ph"></textarea></div>
+            <div class="input full">
+              <label class="check body-6"><input type="checkbox" id="g-agree" name="agree" required><span><span data-i18n="bk.f.agree">I agree to the booking terms.</span> <a href="../policies.html#terms" target="_blank" rel="noopener" data-i18n="foot.terms">Booking terms</a></span></label>
+              <span class="err caption-2" id="e-agree"></span>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost button-md" data-go="1"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-arrow-left"/></svg><span data-i18n="bk.back2">Back</span></button>
+            <button type="submit" class="btn btn-primary button-md"><span data-i18n="bk.continue">Continue</span><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-arrow-right"/></svg></button>
+          </div>
+        </form>
+        <aside aria-label="Summary"><div class="panel summary" data-summary></div></aside>
+      </div>
+    </section>
+
+    <!-- Step 3: payment -->
+    <section class="step" data-step="3" hidden>
+      <div class="bk-grid">
+        <form class="panel" id="pay-form" novalidate>
+          <h2 class="heading-5" style="margin-bottom:var(--s-300)" data-i18n="bk.pay.title">How would you like to pay?</h2>
+          <div class="pay">
+            <label><input type="radio" name="pay" value="hostel" checked><span class="ic"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-money"/></svg></span><span><span class="title-3" data-i18n="bk.pay.hostel"></span><br><span class="body-6 muted" data-i18n="bk.pay.hostel.d"></span></span></label>
+            <label><input type="radio" name="pay" value="promptpay"><span class="ic"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-qr-code"/></svg></span><span><span class="title-3" data-i18n="bk.pay.pp"></span><br><span class="body-6 muted" data-i18n="bk.pay.pp.d"></span></span></label>
+            <label class="off"><input type="radio" name="pay" value="card" disabled><span class="ic"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-shield-check"/></svg></span><span><span class="title-3" data-i18n="bk.pay.card"></span><br><span class="body-6 muted" data-i18n="bk.pay.card.d"></span></span></label>
+          </div>
+          <div class="qr" id="qr" hidden>
+            <svg id="qr-svg" viewBox="0 0 29 29" aria-label="Demo PromptPay QR"></svg>
+            <div><p class="caption-3 muted">PromptPay</p><p class="heading-4" id="qr-amt"></p><p class="caption-2 muted" data-i18n="bk.pay.qr"></p></div>
+          </div>
+          <p class="form-error caption-1" id="pay-err" role="alert" hidden><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-warning-circle"/></svg><span></span></p>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost button-md" data-go="2"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-arrow-left"/></svg><span data-i18n="bk.back2">Back</span></button>
+            <button type="submit" class="btn btn-primary button-md" id="confirm-btn"><span data-i18n="bk.confirm">Confirm booking</span><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-check"/></svg></button>
+          </div>
+        </form>
+        <aside aria-label="Summary"><div class="panel summary" data-summary></div></aside>
+      </div>
+    </section>
+
+    <!-- Step 4: done -->
+    <section class="step" data-step="4" hidden>
+      <div class="panel done" id="done"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="ibe-foot">
+  <div class="wrap">
+    <p class="heading-6">Now<b>N</b> Hostel</p>
+    <p class="body-6 muted" data-cfg="address"></p>
+    <p class="body-6 ibe-foot-links">
+      <span><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-phone"/></svg><span data-cfg="phone"></span></span>
+      <a data-map href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-map-pin"/></svg><span data-i18n="ibe.viewmap">View map</span></a>
+      <a href="../policies.html"><span data-i18n="foot.terms">Booking terms</span></a>
+    </p>
+    <p class="caption-5 muted powered"><span data-i18n="foot.powered">Powered by</span> <a href="https://mounta.co" target="_blank" rel="noopener">Mounta.co</a></p>
+  </div>
+</footer>
+
+<!-- Cart bar -->
+<div class="cart" id="cart" hidden>
+  <div class="wrap cart-in">
+    <div class="cart-info">
+      <span class="cart-count" id="cart-count">0</span>
+      <div><p class="body-5" id="cart-lines"></p><p class="caption-2 muted" id="cart-meta"></p></div>
+    </div>
+    <div class="cart-end">
+      <p class="cart-total"><span class="caption-4 muted" data-i18n="bk.total">Total</span><b id="cart-total">฿0</b></p>
+      <button class="btn btn-primary button-md" type="button" id="cart-go"><span data-i18n="ibe.booknow">Book now</span><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-arrow-right"/></svg></button>
+    </div>
+    <p class="warn caption-2 cart-warn" id="cart-warn" hidden></p>
+  </div>
+</div>
+
+<!-- Room detail -->
+<dialog class="dlg room-dlg" id="room-dlg" aria-labelledby="rd-title">
+  <div class="dlg-in">
+    <button class="dlg-x" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-x"/></svg></button>
+    <div class="rd-gallery">
+      <img id="rd-main" src="" alt="" width="900" height="675">
+      <div class="rd-thumbs" id="rd-thumbs"></div>
+    </div>
+    <div class="rd-body">
+      <h2 class="heading-5" id="rd-title"></h2>
+      <ul class="room-meta caption-4" id="rd-meta"></ul>
+      <p class="body-6" id="rd-desc"></p>
+      <ul class="amen body-6" id="rd-amen"></ul>
+      <div class="rate" id="rd-rate"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Availability chart -->
+<dialog class="dlg chart-dlg" id="chart-dlg" aria-labelledby="ch-title">
+  <div class="dlg-in chart-in">
+    <button class="dlg-x" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-x"/></svg></button>
+    <h2 class="heading-5" id="ch-title" data-i18n="ibe.chart">Availability chart</h2>
+    <p class="caption-2 muted" data-i18n="ibe.chart.d">Units left each night. Tap a date to search from that night.</p>
+    <div class="chart-nav">
+      <button class="chip-btn button-sm" type="button" id="ch-prev"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-arrow-left"/></svg></button>
+      <span class="title-4" id="ch-range"></span>
+      <button class="chip-btn button-sm" type="button" id="ch-next"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-arrow-right"/></svg></button>
+    </div>
+    <div class="chart-scroll"><table class="chart" id="chart"></table></div>
+  </div>
+</dialog>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/book.js"></script>
+</body>
+</html>
