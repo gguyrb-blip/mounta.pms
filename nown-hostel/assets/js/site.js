@@ -49,7 +49,7 @@
               <b>${I.money(r.price)}</b> <span class="caption-2 muted">${r.unitKind === 'bed' ? I.t('room.perbed') : I.t('room.night')}</span>
               ${r.priceConfirmed ? '' : `<br><span class="sample caption-4">${I.t('room.sample')}</span>`}
             </div>
-            <a class="btn btn-dark button-sm" href="book/index.html?room=${r.id}">${I.t('room.book')}${icon('arrow-right')}</a>
+            <a class="btn btn-dark button-sm" href="${bookHref()}" data-book>${I.t('room.book')}${icon('arrow-right')}</a>
           </div>
         </div>
       </article>`).join('');
@@ -103,9 +103,19 @@
       else if ((new Date(co.value) - new Date(ci.value)) / 864e5 > C.maxNights) msg = 'search.err.long';
       if (msg) { err.querySelector('span').dataset.i18n = msg; err.querySelector('span').textContent = I.t(msg); err.hidden = false; return; }
       err.hidden = true;
-      location.href = `book/index.html?checkin=${ci.value}&checkout=${co.value}&guests=${f.querySelector('[name=guests]').value}`;
+      location.href = bookHref({ check_in: ci.value, check_out: co.value, guests: f.querySelector('[name=guests]').value });
     });
   });
+
+  /* Booking links go to the real booking engine (Mounta PMS), in the visitor's language */
+  function bookHref(q) {
+    const u = new URL(C.bookingUrl);
+    Object.entries(q || {}).forEach(([k, v]) => { if (v) u.searchParams.set(k, v); });
+    u.searchParams.set('lang', I.lang);
+    return u.toString();
+  }
+  const fillBook = () => document.querySelectorAll('[data-book]').forEach(a => { a.href = bookHref(); });
+  fillBook(); document.addEventListener('langchange', fillBook);
 
   /* Contact details from config */
   const fillCfg = () => document.querySelectorAll('[data-cfg]').forEach(el => { const v = C[el.dataset.cfg]; el.textContent = typeof v === 'object' ? I.L(v) : v; });

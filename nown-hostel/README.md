@@ -5,7 +5,7 @@ Stay • Live • Enjoy. A static site (no build step) for NowN Hostel, kept sep
 ## Pages
 
 - `index.html`: website (rooms, facilities, location, FAQ). English and Thai, switch at the top right.
-- `book/`: booking engine. Dates and rooms, guest details, payment, confirmation.
+- Booking: every Book button opens the real booking engine of Mounta PMS (`bookingUrl` in `assets/js/config.js`, now https://mounta-app.vercel.app/book/nown), with the dates, guests and language the visitor chose. `book/` only forwards old links there.
 - `policies.html`: booking terms, cancellation, house rules, privacy (draft).
 - `404.html`: branded not found page.
 
@@ -24,7 +24,7 @@ All prices, inventory, address and contact details live in `assets/js/config.js`
 - Confirm check in and out times, facilities, cancellation policy.
 - Fill the full street address (and its English spelling), phone, email, LINE in `config.js`. The map link already points to the owner's Google Maps pin.
 - Replace the stock photos with real NowN photos (same file names in `assets/img/`, or update `config.js`). The current photos are free Unsplash photos of other properties; the second dorm photo even shows a sea view. Do not launch with them.
-- Connect the booking engine to the PMS: replace `availability()` and the save step in `assets/js/book.js` with API calls. Today availability is simulated and bookings are saved only in the visitor's browser.
+- When book.nownhostel.com points to Mounta, change `bookingUrl` in `assets/js/config.js`, the four Book links in `index.html` and the fallback link in `book/index.html`.
 - Connect online payment (PromptPay QR and card). The QR shown today is a drawing, not a real payment code.
 
 ## Design

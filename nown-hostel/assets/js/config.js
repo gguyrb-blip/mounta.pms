@@ -15,6 +15,8 @@ window.NOWN = {
   checkInFrom: '14:00',                // TODO: confirm
   checkOutBy: '12:00',                 // TODO: confirm
   maxNights: 30,
+  // The real booking engine (Mounta PMS). Change to https://book.nownhostel.com/book/nown once that domain is set up.
+  bookingUrl: 'https://mounta-app.vercel.app/book/nown',
   // One rate plan for now. Add more (for example non refundable) here when the owner sets them.
   ratePlan: { en: 'Flexible rate', th: 'ราคายืดหยุ่น' },
 
