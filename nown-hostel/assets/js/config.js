@@ -1,0 +1,57 @@
+/*
+  NowN Hostel: one place for the facts the website and the booking engine use.
+  Values marked TODO are placeholders for the mockup. Confirm them with the owner before launch.
+*/
+window.NOWN = {
+  name: 'NowN Hostel',
+  tagline: 'Stay • Live • Enjoy',
+  currency: 'THB',
+  address: '{{Address}}',             // TODO: street address
+  mapUrl: '',                          // TODO: Google Maps link
+  phone: '{{Phone}}',                  // TODO
+  email: '{{Email}}',                  // TODO
+  line: '{{LINE ID}}',                 // TODO
+  checkInFrom: '14:00',                // TODO: confirm
+  checkOutBy: '12:00',                 // TODO: confirm
+  maxNights: 30,
+
+  // 15 units in total: 12 dorm beds + 2 shared bathroom rooms + 1 private bathroom room.
+  rooms: [
+    {
+      id: 'bunk',
+      units: 12,            // sold per bed
+      unitKind: 'bed',
+      maxGuests: 1,
+      price: 299,           // from owner
+      priceConfirmed: true,
+      image: 'room-dorm.svg',
+      size: { en: '6 bunk beds, 12 beds', th: 'เตียงสองชั้น 6 ชุด รวม 12 เตียง' },
+      bed: { en: 'Single bunk bed', th: 'เตียงเดี่ยวสองชั้น' },
+      bath: { en: 'Shared bathroom', th: 'ห้องน้ำรวม' }
+    },
+    {
+      id: 'shared',
+      units: 2,
+      unitKind: 'room',
+      maxGuests: 2,
+      price: 590,           // TODO: sample price, not confirmed
+      priceConfirmed: false,
+      image: 'room-shared.svg',
+      size: { en: '2 rooms', th: '2 ห้อง' },
+      bed: { en: '5 ft double bed', th: 'เตียงคู่ 5 ฟุต' },
+      bath: { en: 'Shared bathroom', th: 'ห้องน้ำรวม' }
+    },
+    {
+      id: 'private',
+      units: 1,
+      unitKind: 'room',
+      maxGuests: 2,
+      price: 790,           // TODO: sample price, not confirmed
+      priceConfirmed: false,
+      image: 'room-private.svg',
+      size: { en: '1 room', th: '1 ห้อง' },
+      bed: { en: '5 ft double bed', th: 'เตียงคู่ 5 ฟุต' },
+      bath: { en: 'Private bathroom', th: 'ห้องน้ำในตัว' }
+    }
+  ]
+};
