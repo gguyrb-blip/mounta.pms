@@ -117,7 +117,7 @@ export default function LockerPage() {
                     background: 'var(--mt-card)', border: '1px solid var(--mt-line)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontFamily: 'var(--ff-mono)', fontSize: 38, fontWeight: 500,
-                    boxShadow: 'inset 0 1px 0 #fff, 0 6px 18px -10px rgba(74,52,46,.3)',
+                    boxShadow: 'inset 0 1px 0 #fff, 0 6px 18px -10px rgba(13,41,74,.3)',
                     animation: 'mt-rise .3s ease both',
                     animationDelay: `${i * 80}ms`,
                   }}>{d}</div>
@@ -191,8 +191,8 @@ function LockerVisual({ no, phase }: { no: string; phase: Phase }) {
     <div style={{ position: 'relative', width: 220, height: 260, animation: pulsing ? 'mt-pulse 1.8s ease-in-out infinite' : 'none' }}>
       <div style={{
         position: 'absolute', inset: 0, borderRadius: 14,
-        background: 'linear-gradient(180deg, #4A342E 0%, #2A1C18 100%)',
-        boxShadow: '0 28px 60px -22px rgba(74,52,46,.5), inset 0 1px 0 rgba(255,255,255,.06)',
+        background: 'linear-gradient(180deg, #0D294A 0%, #2A1C18 100%)',
+        boxShadow: '0 28px 60px -22px rgba(13,41,74,.5), inset 0 1px 0 rgba(255,255,255,.06)',
         padding: 14, display: 'flex', flexDirection: 'column', gap: 10,
       }}>
         <div style={{ alignSelf: 'flex-start', padding: '6px 12px', borderRadius: 6, background: 'linear-gradient(135deg,#B89469,#8B6A47)', color: '#1f1410', fontWeight: 600, fontSize: 'var(--fs-body)', fontFamily: 'var(--ff-mono)', letterSpacing: '.12em', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.4)' }}>
@@ -201,8 +201,8 @@ function LockerVisual({ no, phase }: { no: string; phase: Phase }) {
         <div style={{ flex: 1, borderRadius: 10, background: '#1A1110', border: '1px solid rgba(255,255,255,.06)', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{
             height: 30, borderRadius: 5,
-            background: active ? 'rgba(127,158,108,.18)' : encoding ? 'rgba(178,61,29,.18)' : 'rgba(255,255,255,.04)',
-            border: '1px solid ' + (active ? 'rgba(127,158,108,.5)' : encoding ? 'rgba(178,61,29,.45)' : 'rgba(255,255,255,.08)'),
+            background: active ? 'rgba(127,158,108,.18)' : encoding ? 'rgba(23,116,237,.18)' : 'rgba(255,255,255,.04)',
+            border: '1px solid ' + (active ? 'rgba(127,158,108,.5)' : encoding ? 'rgba(23,116,237,.45)' : 'rgba(255,255,255,.08)'),
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             color: active ? '#A8C58F' : encoding ? '#E89976' : 'rgba(242,237,231,.4)',
             fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-body)', letterSpacing: '.3em',

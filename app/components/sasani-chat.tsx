@@ -297,12 +297,12 @@ export function SasaniCat({ size = 40 }: { size?: number }) {
         <path d="M46.5 21 L45.5 13 L40 18 Z" fill="#F6A9A0" />
         <ellipse cx="32" cy="37" rx="20" ry="18" fill="#F3DDC6" />
         <path d="M26 20 Q32 17 38 20" fill="none" stroke="#E0B994" strokeWidth="2" strokeLinecap="round" />
-        <ellipse className="s-eye" cx="25" cy="35" rx="2.5" ry="3.2" fill="#1B1714" />
-        <ellipse className="s-eye" cx="39" cy="35" rx="2.5" ry="3.2" fill="#1B1714" />
+        <ellipse className="s-eye" cx="25" cy="35" rx="2.5" ry="3.2" fill="#0D294A" />
+        <ellipse className="s-eye" cx="39" cy="35" rx="2.5" ry="3.2" fill="#0D294A" />
         <path d="M30.5 40 L33.5 40 L32 42 Z" fill="#E0857A" />
-        <path d="M32 42 Q29.5 45 27.5 43.5 M32 42 Q34.5 45 36.5 43.5" fill="none" stroke="#1B1714" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M32 42 Q29.5 45 27.5 43.5 M32 42 Q34.5 45 36.5 43.5" fill="none" stroke="#0D294A" strokeWidth="1.5" strokeLinecap="round" />
         <path d="M15 38 H22 M15 42 L22 40.5 M49 38 H42 M49 42 L42 40.5" stroke="#C9A584" strokeWidth="1.1" strokeLinecap="round" />
-        <path d="M18 50 Q32 57 46 50" fill="none" stroke="#B23D1D" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M18 50 Q32 57 46 50" fill="none" stroke="#1774ED" strokeWidth="3.5" strokeLinecap="round" />
         <g className="s-key">
           <circle cx="32" cy="57" r="3.4" fill="none" stroke="#E2A93B" strokeWidth="2" />
           <path d="M32 60.2 V64 M32 62.5 H34.2" stroke="#E2A93B" strokeWidth="2" strokeLinecap="round" />
@@ -471,7 +471,7 @@ export function SasaniChat({ s, lang, help, bottom = 24, fab = true }: {
       <style>{SASANI_CSS}</style>
       {fab && !s.open && (
         <button type="button" onClick={() => s.setOpen(true)} aria-haspopup="dialog" aria-label={COPY.fab[l]}
-          style={{ position: 'fixed', right, bottom: `calc(${bottom}px + env(safe-area-inset-bottom, 0px))`, zIndex: 30, width: 56, height: 56, borderRadius: '50%', border: '3px solid #fff', background: '#FDF1EA', display: 'grid', placeItems: 'center', cursor: 'pointer', padding: 0, boxShadow: '0 14px 30px -12px rgba(178,61,29,.7)' }}>
+          style={{ position: 'fixed', right, bottom: `calc(${bottom}px + env(safe-area-inset-bottom, 0px))`, zIndex: 30, width: 56, height: 56, borderRadius: '50%', border: '3px solid #fff', background: '#FDF1EA', display: 'grid', placeItems: 'center', cursor: 'pointer', padding: 0, boxShadow: '0 14px 30px -12px rgba(23,116,237,.7)' }}>
           <SasaniCat size={46} />
         </button>
       )}

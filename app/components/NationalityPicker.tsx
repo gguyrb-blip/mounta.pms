@@ -156,7 +156,7 @@ export default function NationalityPicker({
           }}
         >
           {results.length === 0 && (
-            <li style={{ padding: '8px 10px', color: 'var(--mt-muted, #8B8178)' }}>ไม่พบ / no match</li>
+            <li style={{ padding: '8px 10px', color: 'var(--mt-muted, #8497B0)' }}>ไม่พบ / no match</li>
           )}
           {results.map((n, i) => (
             <li
@@ -176,9 +176,9 @@ export default function NationalityPicker({
                 alignItems: 'baseline',
               }}
             >
-              <span style={{ fontWeight: 700, minWidth: 34, color: 'var(--mt-red, #B23D1D)' }}>{n.code}</span>
+              <span style={{ fontWeight: 700, minWidth: 34, color: 'var(--mt-red, #1774ED)' }}>{n.code}</span>
               <span style={{ flex: 1 }}>{n.en}</span>
-              <span style={{ color: 'var(--mt-muted, #8B8178)', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}>{n.th}</span>
+              <span style={{ color: 'var(--mt-muted, #8497B0)', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}>{n.th}</span>
             </li>
           ))}
         </ul>

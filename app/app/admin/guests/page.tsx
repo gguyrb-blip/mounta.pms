@@ -43,7 +43,7 @@ const fmt = (s: string | null | undefined) => s
 const GENDER: Record<string, string> = { M: 'ชาย', F: 'หญิง' }
 const retry: React.CSSProperties = {
   padding: '6px 14px', borderRadius: 8, fontSize: 'var(--fs-caption)', cursor: 'pointer',
-  fontFamily: 'inherit', background: '#fff', border: '1px solid #E8C4BA', color: '#8C3A28',
+  fontFamily: 'inherit', background: '#fff', border: '1px solid #E8C4BA', color: '#0958AE',
 }
 /** Thirteen digits is a Thai ID card; anything else is a passport. */
 const docKind = (n: string | null) => !n ? null : /^\d{13}$/.test(n.trim()) ? 'บัตร ปชช.' : 'Passport'
@@ -137,7 +137,7 @@ function GuestsPageBody() {
         {loading ? (
           <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)' }}>กำลังโหลด…</div>
         ) : error ? (
-          <div className="mt-card" style={{ padding: 24, background: '#FEF3F0', border: '1px solid #F5D5CB', color: '#8C3A28' }}>
+          <div className="mt-card" style={{ padding: 24, background: '#EEF5FF', border: '1px solid #C9DDF5', color: '#0958AE' }}>
             <div style={{ fontWeight: 600, marginBottom: 4 }}>โหลดรายชื่อลูกค้าไม่สำเร็จ</div>
             <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.6 }}>{error}</div>
             <button onClick={load} style={{ ...retry, marginTop: 10 }}>ลองใหม่</button>

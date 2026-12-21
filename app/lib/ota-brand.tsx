@@ -115,7 +115,7 @@ export const OTA_BRAND: Record<string, OtaBrand> = {
   agoda:         { label: 'Agoda',         mark: 'ag', color: '#B01E8D', tint: '#FAE9F5', ink: '#8C176F', segment: 'ota', ota: true },
   trip_com:      { label: 'Trip.com',      mark: 'T',  color: '#287DFA', tint: '#E8F1FE', ink: '#1A5BC4', segment: 'ota', ota: true, art: TripMark },
   airbnb:        { label: 'Airbnb',        mark: 'A',  color: '#FF5A5F', tint: '#FFE9EA', ink: '#C8333A', segment: 'ota', ota: true, art: Belo },
-  direct:        { label: 'Direct',        mark: 'D',  color: '#B23D1D', tint: '#FBEDE6', ink: '#B23D1D', segment: 'direct', ota: false },
+  direct:        { label: 'Direct',        mark: 'D',  color: '#1774ED', tint: '#FBEDE6', ink: '#1774ED', segment: 'direct', ota: false },
   walk_in:       { label: 'Walk-in',       mark: 'W',  color: '#7F1D1D', tint: '#F6E8E8', ink: '#7F1D1D', segment: 'direct', ota: false },
   line_oa:       { label: 'LINE OA',       mark: 'L',  color: '#06C755', tint: '#E6F8ED', ink: '#047A35', segment: 'direct', ota: false },
   travel_agent:  { label: 'Travel agent',  mark: 'TA', color: '#B45309', tint: '#FDF1E3', ink: '#92400E', segment: 'partner', ota: true },
@@ -132,7 +132,7 @@ export function otaBrand(source: string | null | undefined): OtaBrand {
   return OTA_BRAND[k] ?? {
     label: k ? k.replace(/_/g, ' ') : 'ไม่ระบุ',
     mark: (k[0] || '?').toUpperCase(),
-    color: '#8A7A6D', tint: '#F2EDE7', ink: '#5F534A', segment: 'direct', ota: false,
+    color: '#5B6B82', tint: '#F2EDE7', ink: '#5F534A', segment: 'direct', ota: false,
   }
 }
 

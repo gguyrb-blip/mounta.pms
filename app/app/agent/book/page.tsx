@@ -172,7 +172,7 @@ export default function AgentBookPage() {
     finally { setSubmitting(false) }
   }
 
-  if (!agent) return <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', color: '#8B8178', fontFamily: 'sans-serif' }}>…</div>
+  if (!agent) return <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', color: '#8497B0', fontFamily: 'sans-serif' }}>…</div>
 
   if (done) {
     return (
@@ -200,9 +200,9 @@ export default function AgentBookPage() {
             <div style={{ fontSize: 'var(--fs-small)', color: '#6B5346' }}>👤 {agent.name}</div>
           </div>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-            <div style={{ display: 'flex', border: '1px solid #ECDFCF', borderRadius: 8, overflow: 'hidden' }}>
+            <div style={{ display: 'flex', border: '1px solid #E2E9F2', borderRadius: 8, overflow: 'hidden' }}>
               {(['th', 'en'] as Lang[]).map(l => (
-                <button key={l} onClick={() => setLanguage(l)} style={{ padding: '6px 10px', border: 0, fontSize: 'var(--fs-caption)', fontWeight: 700, cursor: 'pointer', background: lang === l ? '#B23D1D' : '#fff', color: lang === l ? '#fff' : '#6B5346' }}>{l.toUpperCase()}</button>
+                <button key={l} onClick={() => setLanguage(l)} style={{ padding: '6px 10px', border: 0, fontSize: 'var(--fs-caption)', fontWeight: 700, cursor: 'pointer', background: lang === l ? '#1774ED' : '#fff', color: lang === l ? '#fff' : '#6B5346' }}>{l.toUpperCase()}</button>
               ))}
             </div>
             <button onClick={logout} style={ghost}>{tr.logout}</button>
@@ -211,7 +211,7 @@ export default function AgentBookPage() {
 
         <form onSubmit={openReview} style={card}>
           <h2 style={{ fontFamily: 'serif', fontSize: 'var(--fs-title)', margin: '0 0 4px' }}>{tr.book}</h2>
-          <div style={{ fontSize: 'var(--fs-caption)', color: '#8B8178', marginBottom: 12 }}>{tr.selectDates}</div>
+          <div style={{ fontSize: 'var(--fs-caption)', color: '#8497B0', marginBottom: 12 }}>{tr.selectDates}</div>
 
           {/* Calendar */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
@@ -220,7 +220,7 @@ export default function AgentBookPage() {
             <button type="button" onClick={() => shiftMonth(1)} style={navBtn}>›</button>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 3 }}>
-            {DOW[lang].map((d, i) => <div key={i} style={{ textAlign: 'center', fontSize: 'var(--fs-micro)', fontWeight: 700, color: i === 0 || i === 6 ? '#B23D1D' : '#8B8178', padding: '2px 0' }}>{d}</div>)}
+            {DOW[lang].map((d, i) => <div key={i} style={{ textAlign: 'center', fontSize: 'var(--fs-micro)', fontWeight: 700, color: i === 0 || i === 6 ? '#1774ED' : '#8497B0', padding: '2px 0' }}>{d}</div>)}
             {cells.map((d, i) => {
               if (!d) return <div key={i} />
               const isPast = d < todayISO()
@@ -235,14 +235,14 @@ export default function AgentBookPage() {
               return (
                 <button key={d} type="button" disabled={disabled} onClick={() => clickDay(d)}
                   style={{
-                    minHeight: 46, border: isCI || isCO ? '2px solid #B23D1D' : '1px solid #ECDFCF',
+                    minHeight: 46, border: isCI || isCO ? '2px solid #1774ED' : '1px solid #E2E9F2',
                     background: isPast ? '#F4EFE8' : (isBlocked && !canCheckout) ? '#FBEAEA' : (isCI || isCO || ranged) ? '#FDEBE2' : '#fff',
                     borderRadius: 8, padding: '3px 1px', cursor: disabled ? 'default' : 'pointer',
                     opacity: isPast ? .45 : 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 1,
                   }}>
                   <span style={{ fontSize: 'var(--fs-caption)', fontWeight: isCI || isCO ? 800 : 500, color: '#3F2B22' }}>{dom}</span>
                   {(isBlocked && !canCheckout) ? <span style={{ fontSize: 'var(--fs-micro)', color: '#B91C1C', fontWeight: 700 }}>{tr.booked}</span>
-                    : (!isBlocked && price != null) ? <span style={{ fontSize: 'var(--fs-micro)', fontFamily: 'monospace', color: '#B23D1D' }}>{(price / 1000).toFixed(price % 1000 === 0 ? 0 : 1)}k</span>
+                    : (!isBlocked && price != null) ? <span style={{ fontSize: 'var(--fs-micro)', fontFamily: 'monospace', color: '#1774ED' }}>{(price / 1000).toFixed(price % 1000 === 0 ? 0 : 1)}k</span>
                     : null}
                 </button>
               )
@@ -251,7 +251,7 @@ export default function AgentBookPage() {
 
           {/* Cleaning fee note */}
           {cleaningFee > 0 && (
-            <div style={{ fontSize: 'var(--fs-caption)', color: '#8B8178', marginTop: 8, textAlign: 'center' }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: '#8497B0', marginTop: 8, textAlign: 'center' }}>
               * {tr.feeNote} {fmt(cleaningFee)}{lang === 'th' ? '/ครั้ง' : '/stay'}
             </div>
           )}
@@ -269,8 +269,8 @@ export default function AgentBookPage() {
                       <span>{tr.cleaning}</span><span>{fmt(quote.cleaning_fee)}</span>
                     </div>
                   )}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8, paddingTop: 8, borderTop: '1px solid #ECDFCF' }}>
-                    <b>{tr.total}</b><b style={{ fontSize: 'var(--fs-title)', color: '#B23D1D' }}>{fmt(quote.total)}</b>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8, paddingTop: 8, borderTop: '1px solid #E2E9F2' }}>
+                    <b>{tr.total}</b><b style={{ fontSize: 'var(--fs-title)', color: '#1774ED' }}>{fmt(quote.total)}</b>
                   </div>
                 </>
               ) : <span>⚠️ {quote.reason}</span>}
@@ -292,10 +292,10 @@ export default function AgentBookPage() {
           {availFailed && (
             <div style={{
               marginTop: 10, padding: '11px 13px', borderRadius: 12, fontSize: 'var(--fs-small)', lineHeight: 1.55,
-              background: '#FBEFEA', border: '1px solid #E3BBAA', color: '#8E2F12',
+              background: '#FBEFEA', border: '1px solid #E3BBAA', color: '#0958AE',
             }}>{tr.availFailed}</div>
           )}
-          {error && <div style={{ color: '#B23D1D', fontSize: 'var(--fs-small)', marginTop: 8 }}>{error}</div>}
+          {error && <div style={{ color: '#1774ED', fontSize: 'var(--fs-small)', marginTop: 8 }}>{error}</div>}
           <button type="submit" disabled={availFailed || submitting || !!(quote && !quote.available) || !checkIn || !checkOut} style={{ ...btn, marginTop: 14, opacity: (availFailed || submitting || (quote && !quote.available) || !checkIn || !checkOut) ? .6 : 1 }}>
             {submitting ? tr.booking : tr.confirm}
           </button>
@@ -317,16 +317,16 @@ export default function AgentBookPage() {
                 {form.voucher_number && <R label={tr.voucher} value={form.voucher_number} />}
                 {form.note && <R label={tr.note} value={form.note} />}
                 {quote && (
-                  <div style={{ background: '#FAF6EE', borderRadius: 10, padding: 12, marginTop: 14, fontSize: 'var(--fs-body)' }}>
+                  <div style={{ background: '#F4F7FB', borderRadius: 10, padding: 12, marginTop: 14, fontSize: 'var(--fs-body)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{quote.nights} {tr.nights}</span><span>{fmt(quote.rooms_total)}</span></div>
                     {quote.cleaning_fee > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}><span>{tr.cleaning}</span><span>{fmt(quote.cleaning_fee)}</span></div>}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #ECDFCF', marginTop: 8, paddingTop: 8, fontWeight: 700, color: '#B23D1D' }}><span>{tr.total}</span><span>{fmt(quote.total)}</span></div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #E2E9F2', marginTop: 8, paddingTop: 8, fontWeight: 700, color: '#1774ED' }}><span>{tr.total}</span><span>{fmt(quote.total)}</span></div>
                   </div>
                 )}
-                {error && <div style={{ color: '#B23D1D', fontSize: 'var(--fs-small)', marginTop: 10 }}>{error}</div>}
+                {error && <div style={{ color: '#1774ED', fontSize: 'var(--fs-small)', marginTop: 10 }}>{error}</div>}
                 <div style={{ display: 'flex', gap: 10, marginTop: 18 }}>
-                  <button type="button" onClick={() => setReview(false)} disabled={submitting} style={{ flex: 1, padding: 13, border: '1px solid #ECDFCF', borderRadius: 12, background: '#fff', color: '#3F2B22', fontSize: 'var(--fs-body)', fontWeight: 600, cursor: 'pointer', opacity: submitting ? .6 : 1 }}>{tr.edit}</button>
-                  <button type="button" onClick={doSubmit} disabled={submitting} style={{ flex: 1, padding: 13, border: 0, borderRadius: 12, background: '#B23D1D', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 700, cursor: 'pointer', opacity: submitting ? .6 : 1 }}>{submitting ? tr.booking : tr.confirmBooking}</button>
+                  <button type="button" onClick={() => setReview(false)} disabled={submitting} style={{ flex: 1, padding: 13, border: '1px solid #E2E9F2', borderRadius: 12, background: '#fff', color: '#3F2B22', fontSize: 'var(--fs-body)', fontWeight: 600, cursor: 'pointer', opacity: submitting ? .6 : 1 }}>{tr.edit}</button>
+                  <button type="button" onClick={doSubmit} disabled={submitting} style={{ flex: 1, padding: 13, border: 0, borderRadius: 12, background: '#1774ED', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 700, cursor: 'pointer', opacity: submitting ? .6 : 1 }}>{submitting ? tr.booking : tr.confirmBooking}</button>
                 </div>
               </div>
             </div>
@@ -347,10 +347,10 @@ function R({ label, value }: { label: string; value: string }) {
     <span style={{ color: '#8B7B6B', flexShrink: 0 }}>{label}</span><span style={{ fontWeight: 600, textAlign: 'right' }}>{value}</span>
   </div>
 }
-const pageBg: React.CSSProperties = { minHeight: '100vh', background: 'linear-gradient(180deg,#F8F6F2,#FAEEE1)', display: 'grid', placeItems: 'center', padding: 16, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif', color: '#3F2B22' }
-const card: React.CSSProperties = { background: '#fff', borderRadius: 18, padding: 22, border: '1px solid #ECDFCF', boxShadow: '0 12px 36px -12px rgba(74,52,46,.18)' }
-const inp: React.CSSProperties = { width: '100%', padding: '10px 12px', border: '1px solid #ECDFCF', borderRadius: 9, fontSize: 'var(--fs-body)', boxSizing: 'border-box', outline: 'none' }
-const priceBox: React.CSSProperties = { background: '#FBF5EC', border: '1px solid #ECDFCF', borderRadius: 11, padding: '12px 14px', marginTop: 12 }
-const btn: React.CSSProperties = { width: '100%', padding: 14, border: 0, borderRadius: 12, background: '#B23D1D', color: '#fff', fontSize: 'var(--fs-heading)', fontWeight: 700, cursor: 'pointer' }
-const ghost: React.CSSProperties = { padding: '7px 12px', border: '1px solid #ECDFCF', background: '#fff', borderRadius: 8, fontSize: 'var(--fs-caption)', color: '#6B5346', cursor: 'pointer' }
-const navBtn: React.CSSProperties = { width: 34, height: 34, border: '1px solid #ECDFCF', background: '#fff', borderRadius: 8, cursor: 'pointer', fontSize: 16 }
+const pageBg: React.CSSProperties = { minHeight: '100vh', background: 'linear-gradient(180deg,#F1F5FA,#EEF2F7)', display: 'grid', placeItems: 'center', padding: 16, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif', color: '#3F2B22' }
+const card: React.CSSProperties = { background: '#fff', borderRadius: 18, padding: 22, border: '1px solid #E2E9F2', boxShadow: '0 12px 36px -12px rgba(13,41,74,.18)' }
+const inp: React.CSSProperties = { width: '100%', padding: '10px 12px', border: '1px solid #E2E9F2', borderRadius: 9, fontSize: 'var(--fs-body)', boxSizing: 'border-box', outline: 'none' }
+const priceBox: React.CSSProperties = { background: '#FBF5EC', border: '1px solid #E2E9F2', borderRadius: 11, padding: '12px 14px', marginTop: 12 }
+const btn: React.CSSProperties = { width: '100%', padding: 14, border: 0, borderRadius: 12, background: '#1774ED', color: '#fff', fontSize: 'var(--fs-heading)', fontWeight: 700, cursor: 'pointer' }
+const ghost: React.CSSProperties = { padding: '7px 12px', border: '1px solid #E2E9F2', background: '#fff', borderRadius: 8, fontSize: 'var(--fs-caption)', color: '#6B5346', cursor: 'pointer' }
+const navBtn: React.CSSProperties = { width: 34, height: 34, border: '1px solid #E2E9F2', background: '#fff', borderRadius: 8, cursor: 'pointer', fontSize: 16 }

@@ -85,7 +85,7 @@ const doneToday = (u: Unit) =>
   u.group === 'arrival' ? u.cleanStatus === 'clean' : u.servicedToday
 
 const TONE = {
-  urgent: { border: '#D9A59A', bg: '#FDF3F1', chipBg: '#F6E0DA', chipFg: '#8C3A28' },
+  urgent: { border: '#D9A59A', bg: '#FDF3F1', chipBg: '#F6E0DA', chipFg: '#0958AE' },
   plain: { border: 'var(--mt-line)', bg: '#fff', chipBg: '#F1EEE9', chipFg: '#6B635C' },
   keep: { border: '#BBD3BE', bg: '#F4F8F4', chipBg: '#DFEBE0', chipFg: '#3B6B45' },
 } as const
@@ -178,10 +178,10 @@ export default function CleanTodayPage() {
   }
 
   if (error && !data) return (
-    <Shell><div style={{ padding: 40, textAlign: 'center', color: '#8B8178' }}>{error}</div></Shell>
+    <Shell><div style={{ padding: 40, textAlign: 'center', color: '#8497B0' }}>{error}</div></Shell>
   )
   if (!data) return (
-    <Shell><div style={{ padding: 40, textAlign: 'center', color: '#8B8178' }}>กำลังโหลด…</div></Shell>
+    <Shell><div style={{ padding: 40, textAlign: 'center', color: '#8497B0' }}>กำลังโหลด…</div></Shell>
   )
 
   const multiProperty = data.properties.length > 1
@@ -194,14 +194,14 @@ export default function CleanTodayPage() {
     <Shell>
       <div style={{ padding: '18px 16px 8px' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-          <div style={{ fontSize: 'var(--fs-title)', fontWeight: 600, color: '#3A322C' }}>งานแม่บ้านวันนี้</div>
+          <div style={{ fontSize: 'var(--fs-title)', fontWeight: 600, color: '#0D294A' }}>งานแม่บ้านวันนี้</div>
           <button onClick={load} style={{
             background: 'none', border: '1px solid var(--mt-line)', borderRadius: 8,
-            padding: '5px 11px', fontSize: 'var(--fs-caption)', color: '#8B8178', fontFamily: 'inherit', cursor: 'pointer',
+            padding: '5px 11px', fontSize: 'var(--fs-caption)', color: '#8497B0', fontFamily: 'inherit', cursor: 'pointer',
           }}>↻ รีเฟรช</button>
           <button onClick={() => setPushOpen(true)} style={{
             background: 'none', border: '1px solid var(--mt-line)', borderRadius: 8,
-            padding: '5px 11px', fontSize: 'var(--fs-caption)', color: '#8B8178', fontFamily: 'inherit', cursor: 'pointer',
+            padding: '5px 11px', fontSize: 'var(--fs-caption)', color: '#8497B0', fontFamily: 'inherit', cursor: 'pointer',
           }}>การแจ้งเตือน</button>
         </div>
         {pushOpen && <PushSetupSheet api="/api/clean/push" onClose={() => setPushOpen(false)} />}
@@ -210,7 +210,7 @@ export default function CleanTodayPage() {
             grey as the small print under them. */}
         <div style={{ fontSize: 'var(--fs-body)', color: '#5F564F', marginTop: 6 }}>{thDate(data.date)}</div>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginTop: 2 }}>
-          <div style={{ fontSize: 'var(--fs-title)', fontWeight: 800, color: '#3A322C', lineHeight: 1.25 }}>
+          <div style={{ fontSize: 'var(--fs-title)', fontWeight: 800, color: '#0D294A', lineHeight: 1.25 }}>
             {data.housekeeper.name}
           </div>
           <button onClick={logout} style={{
@@ -237,7 +237,7 @@ export default function CleanTodayPage() {
         </div>
 
         {jobs.length > 0 && (
-          <div style={{ fontSize: 'var(--fs-caption)', color: '#8B8178', marginTop: 10 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: '#8497B0', marginTop: 10 }}>
             ทำความสะอาดแล้ว {done} จาก {jobs.length} จุด
           </div>
         )}
@@ -246,7 +246,7 @@ export default function CleanTodayPage() {
             quiet day: if the calendar put this person on one building, the
             other building's rooms are missing on purpose. */}
         {data.scopedBy === 'account' && (data.roster ?? []).length === 0 && data.properties.length > 1 && (
-          <div style={{ fontSize: 'var(--fs-caption)', color: '#8B8178', marginTop: 8, lineHeight: 1.5 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: '#8497B0', marginTop: 8, lineHeight: 1.5 }}>
             วันนี้ยังไม่ได้ลงตารางเวร — แสดงงานของทุกสาขาไว้ก่อน
           </div>
         )}
@@ -256,7 +256,7 @@ export default function CleanTodayPage() {
             both buildings, so the roster is what says which half is yours. */}
         {(data.roster ?? []).length > 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 12 }}>
-            <div style={{ fontSize: 'var(--fs-caption)', letterSpacing: '.1em', color: '#8B8178', fontWeight: 700 }}>แม่บ้านวันนี้</div>
+            <div style={{ fontSize: 'var(--fs-caption)', letterSpacing: '.1em', color: '#8497B0', fontWeight: 700 }}>แม่บ้านวันนี้</div>
             {data.roster.map(r => (
               // A property assigned to someone else still shows, greyed: two
               // housekeepers on the same day need to know who has the other
@@ -268,8 +268,8 @@ export default function CleanTodayPage() {
                 fontSize: 'var(--fs-caption)', lineHeight: 1.55, opacity: r.isMine ? 1 : .6,
               }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 }}>
-                  <span style={{ color: '#8B8178' }}>{r.property}</span>
-                  {r.housekeeper && <span style={{ fontWeight: r.isMine ? 700 : 400, color: r.isMine ? '#3A322C' : '#8B8178' }}>{r.housekeeper}</span>}
+                  <span style={{ color: '#8497B0' }}>{r.property}</span>
+                  {r.housekeeper && <span style={{ fontWeight: r.isMine ? 700 : 400, color: r.isMine ? '#0D294A' : '#8497B0' }}>{r.housekeeper}</span>}
                 </div>
                 {(r.linen || r.note) && (
                   <div style={{ color: '#5F564F', marginTop: 4 }}>
@@ -289,7 +289,7 @@ export default function CleanTodayPage() {
       )}
 
       {data.units.length === 0 && (
-        <div style={{ margin: '8px 16px 24px', padding: '28px 18px', background: '#fff', border: '1px solid var(--mt-line)', borderRadius: 14, textAlign: 'center', color: '#8B8178', fontSize: 'var(--fs-body)', lineHeight: 1.6 }}>
+        <div style={{ margin: '8px 16px 24px', padding: '28px 18px', background: '#fff', border: '1px solid var(--mt-line)', borderRadius: 14, textAlign: 'center', color: '#8497B0', fontSize: 'var(--fs-body)', lineHeight: 1.6 }}>
           วันนี้ไม่มีห้องหรือเตียงที่ต้องจัดการ<br />ไม่มีเช็คอิน เช็คเอาต์ หรือแขกค้างคืน
         </div>
       )}
@@ -300,8 +300,8 @@ export default function CleanTodayPage() {
         const tone = TONE[sec.tone]
         return (
           <section key={sec.group} style={{ padding: '6px 16px 18px' }}>
-            <div style={{ fontSize: 'var(--fs-body)', fontWeight: 600, color: sec.tone === 'urgent' ? '#8C3A28' : '#3A322C' }}>
-              {sec.title} <span style={{ fontWeight: 400, color: '#8B8178' }}>· {list.length}</span>
+            <div style={{ fontSize: 'var(--fs-body)', fontWeight: 600, color: sec.tone === 'urgent' ? '#0958AE' : '#0D294A' }}>
+              {sec.title} <span style={{ fontWeight: 400, color: '#8497B0' }}>· {list.length}</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 9, marginTop: 9 }}>
               {list.map(u => (
@@ -349,17 +349,17 @@ function UnitCard({ u, tone, multiProperty, saving, onMark, onServiced }: {
               three lines and swallowed the card. */}
           {isNumbered ? (
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 7, flexWrap: 'wrap' }}>
-              <span style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, letterSpacing: '.1em', color: '#8B8178' }}>
+              <span style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, letterSpacing: '.1em', color: '#8497B0' }}>
                 {u.kind === 'bed' ? 'เตียง' : 'ห้อง'}
               </span>
-              <span style={{ fontSize: 'var(--fs-display-sm)', fontWeight: 800, lineHeight: 1, color: '#3A322C' }}>{u.label}</span>
+              <span style={{ fontSize: 'var(--fs-display-sm)', fontWeight: 800, lineHeight: 1, color: '#0D294A' }}>{u.label}</span>
             </div>
           ) : (
-            <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, lineHeight: 1.3, color: '#3A322C' }}>
+            <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, lineHeight: 1.3, color: '#0D294A' }}>
               {u.label === 'WHOLE' ? '🏠 ทั้งหลัง' : u.label}
             </div>
           )}
-          <div style={{ fontSize: 'var(--fs-caption)', color: '#8B8178', marginTop: 4, lineHeight: 1.45 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: '#8497B0', marginTop: 4, lineHeight: 1.45 }}>
             {[multiProperty ? u.property : null, u.sub, u.floor ? `ชั้น ${u.floor}` : null].filter(Boolean).join(' · ')}
           </div>
         </div>
@@ -378,10 +378,10 @@ function UnitCard({ u, tone, multiProperty, saving, onMark, onServiced }: {
       <div style={{ fontSize: 'var(--fs-caption)', color: '#5F564F', lineHeight: 1.7, marginTop: 9 }}>
         {u.leaving && (
           <div>
-            <b style={{ color: '#8C3A28' }}>ออก</b> · {u.leaving.guest ?? '—'} · {u.leaving.ref}
+            <b style={{ color: '#0958AE' }}>ออก</b> · {u.leaving.guest ?? '—'} · {u.leaving.ref}
             <GroupTag m={u.leaving} />
             <StayDates m={u.leaving} />
-            {u.leaving.status === 'checked_out' && <span style={{ color: '#8B8178' }}> · ออกไปแล้ว</span>}
+            {u.leaving.status === 'checked_out' && <span style={{ color: '#8497B0' }}> · ออกไปแล้ว</span>}
             <GuestNotes m={u.leaving} />
           </div>
         )}
@@ -390,7 +390,7 @@ function UnitCard({ u, tone, multiProperty, saving, onMark, onServiced }: {
             <b style={{ color: '#3B6B45' }}>เข้า</b> · {u.arriving.guest ?? '—'} · {u.arriving.ref} · {u.arriving.guests} ท่าน
             <GroupTag m={u.arriving} />
             <StayDates m={u.arriving} />
-            {u.arriving.status === 'checked_in' && <span style={{ color: '#8B8178' }}> · เข้ามาแล้ว</span>}
+            {u.arriving.status === 'checked_in' && <span style={{ color: '#8497B0' }}> · เข้ามาแล้ว</span>}
             <GuestNotes m={u.arriving} />
           </div>
         )}
@@ -414,7 +414,7 @@ function UnitCard({ u, tone, multiProperty, saving, onMark, onServiced }: {
               fontFamily: 'inherit', cursor: saving ? 'progress' : 'pointer',
               border: isClean ? '1px solid var(--mt-line)' : 0,
               background: isClean ? '#fff' : '#3B6B45',
-              color: isClean ? '#8B8178' : '#fff',
+              color: isClean ? '#8497B0' : '#fff',
             }}>
             {saving ? 'กำลังบันทึก…' : isClean ? 'ยกเลิก' : '✓ ทำความสะอาดแล้ว'}
           </button>
@@ -425,7 +425,7 @@ function UnitCard({ u, tone, multiProperty, saving, onMark, onServiced }: {
               style={{
                 padding: '11px 13px', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 600,
                 fontFamily: 'inherit', cursor: saving ? 'progress' : 'pointer',
-                border: '1px solid var(--mt-line)', background: '#fff', color: '#8C3A28',
+                border: '1px solid var(--mt-line)', background: '#fff', color: '#0958AE',
               }}>
               แจ้งซ่อม
             </button>
@@ -452,7 +452,7 @@ function UnitCard({ u, tone, multiProperty, saving, onMark, onServiced }: {
       )}
 
       {(u.cleanStatus === 'out_of_order' || u.cleanStatus === 'maintenance') && (
-        <div style={{ marginTop: 9, padding: '7px 10px', background: '#FDF3F1', border: '1px solid #D9A59A', borderRadius: 8, fontSize: 'var(--fs-caption)', color: '#8C3A28' }}>
+        <div style={{ marginTop: 9, padding: '7px 10px', background: '#FDF3F1', border: '1px solid #D9A59A', borderRadius: 8, fontSize: 'var(--fs-caption)', color: '#0958AE' }}>
           🔧 แจ้งซ่อมไว้ — รอทีมงานตรวจสอบ
         </div>
       )}
@@ -463,15 +463,15 @@ function UnitCard({ u, tone, multiProperty, saving, onMark, onServiced }: {
 function Stat({ label, value, accent }: { label: string; value: number; accent?: boolean }) {
   return (
     <div style={{ background: accent ? '#FDF3F1' : '#fff', border: `1px solid ${accent ? '#D9A59A' : 'var(--mt-line)'}`, borderRadius: 11, padding: '9px 8px', textAlign: 'center' }}>
-      <div style={{ fontSize: 'var(--fs-title)', fontWeight: 800, lineHeight: 1.1, color: accent && value > 0 ? '#8C3A28' : '#3A322C' }}>{value}</div>
-      <div style={{ fontSize: 'var(--fs-micro)', color: '#8B8178', marginTop: 3 }}>{label}</div>
+      <div style={{ fontSize: 'var(--fs-title)', fontWeight: 800, lineHeight: 1.1, color: accent && value > 0 ? '#0958AE' : '#0D294A' }}>{value}</div>
+      <div style={{ fontSize: 'var(--fs-micro)', color: '#8497B0', marginTop: 3 }}>{label}</div>
     </div>
   )
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ minHeight: '100dvh', background: '#F8F6F2', fontFamily: 'var(--ff-sans, system-ui)' }}>
+    <div style={{ minHeight: '100dvh', background: '#F1F5FA', fontFamily: 'var(--ff-sans, system-ui)' }}>
       <div style={{ maxWidth: 520, margin: '0 auto' }}>{children}</div>
     </div>
   )
@@ -489,8 +489,8 @@ const REQUEST_TH: Record<string, string> = {
 }
 
 const ASK_TH: Record<Ask['kind'], { label: string; color: string; bg: string }> = {
-  cleaning: { label: '🧹 ลูกค้าขอทำความสะอาดห้อง', color: '#8C3A28', bg: '#FBE9E3' },
-  towels:   { label: '🛁 ลูกค้าขอเปลี่ยนผ้าเช็ดตัว', color: '#8C3A28', bg: '#FBE9E3' },
+  cleaning: { label: '🧹 ลูกค้าขอทำความสะอาดห้อง', color: '#0958AE', bg: '#FBE9E3' },
+  towels:   { label: '🛁 ลูกค้าขอเปลี่ยนผ้าเช็ดตัว', color: '#0958AE', bg: '#FBE9E3' },
   checkout: { label: '🔔 ลูกค้าแจ้งว่าออกแล้ว', color: '#1E4E79', bg: '#E4EEF8' },
 }
 
@@ -607,7 +607,7 @@ function GroupTag({ m }: { m: Movement }) {
 function StayDates({ m }: { m: Movement }) {
   const nights = Math.round((Date.parse(m.checkOut) - Date.parse(m.checkIn)) / 86_400_000)
   return (
-    <div style={{ color: '#8B8178' }}>
+    <div style={{ color: '#8497B0' }}>
       เช็คอิน {dayMonth(m.checkIn)} → เช็คเอาต์ {dayMonth(m.checkOut)}
       {nights > 0 ? ` · ${nights} คืน` : ''}
     </div>

@@ -8,7 +8,7 @@ export default function CleanRoomsRedirect() {
   const router = useRouter()
   useEffect(() => { router.replace('/clean/sop') }, [router])
   return (
-    <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#F8F6F2', fontFamily: 'system-ui', color: '#8B8178' }}>
+    <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#F1F5FA', fontFamily: 'system-ui', color: '#8497B0' }}>
       กำลังเปิดคู่มือ…
     </div>
   )

@@ -191,7 +191,7 @@ export default function ActivityLogPage() {
                 style={{
                   padding: '6px 11px', borderRadius: 8, fontSize: 'var(--fs-caption)', cursor: 'pointer', fontFamily: 'inherit',
                   border: period === p.days ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
-                  background: period === p.days ? '#FEF3F0' : 'var(--mt-bg)',
+                  background: period === p.days ? '#EEF5FF' : 'var(--mt-bg)',
                   color: 'var(--mt-ink)',
                 }}>{p.label}</button>
             ))}

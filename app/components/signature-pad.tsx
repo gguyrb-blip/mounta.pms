@@ -83,12 +83,12 @@ export default function SignaturePad({ value, onChange, label }: {
     <div>
       {label && (
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 6 }}>
-          <span style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted, #8B8178)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
+          <span style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted, #8497B0)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
             {label}
           </span>
           {!empty && (
             <button type="button" onClick={clear}
-              style={{ border: 0, background: 'none', color: 'var(--mt-terracotta, #B23D1D)', fontSize: 'var(--fs-caption)', cursor: 'pointer', padding: 0 }}>
+              style={{ border: 0, background: 'none', color: 'var(--mt-terracotta, #1774ED)', fontSize: 'var(--fs-caption)', cursor: 'pointer', padding: 0 }}>
               ล้างลายเซ็น
             </button>
           )}

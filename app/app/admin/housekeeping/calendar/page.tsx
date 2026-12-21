@@ -201,9 +201,9 @@ export default function HousekeepingCalendarPage() {
                       }}>
                         {pi === 0 && (
                           <td rowSpan={d.properties.length} style={{ ...td, textAlign: 'center', verticalAlign: 'middle', borderRight: '1px solid #E5E7EB', fontWeight: 600 }}>
-                            <div style={{ color: isToday ? '#B23D1D' : '#1F2937' }}>{fmtDay(d.day)}</div>
+                            <div style={{ color: isToday ? '#1774ED' : '#1F2937' }}>{fmtDay(d.day)}</div>
                             <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 400 }}>{d.day.slice(0, 4)}</div>
-                            {isToday && <div style={{ fontSize: 'var(--fs-micro)', color: '#B23D1D', fontWeight: 700 }}>วันนี้</div>}
+                            {isToday && <div style={{ fontSize: 'var(--fs-micro)', color: '#1774ED', fontWeight: 700 }}>วันนี้</div>}
                             <button type="button" onClick={() => void copy(d.day, dayMessage(d, props))}
                               style={{
                                 marginTop: 6, fontSize: 'var(--fs-micro)', fontWeight: 600, padding: '3px 8px', borderRadius: 999,

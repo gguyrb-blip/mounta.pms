@@ -52,7 +52,7 @@ const PropertyContext = createContext<PropertyContextValue>({
   setActiveId: () => {},
   me: null,
   openMobileNav: () => {},
-  ui: 'v1',
+  ui: 'v2',
   setUi: () => {},
   chatUnread: 0,
   refreshChatUnread: () => {},
@@ -195,7 +195,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [propMenuOpen, setPropMenuOpen] = useState(false)
   const [me, setMe] = useState<StaffSession | null>(null)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
-  const [ui, setUiState] = useState<AdminUi>('v1')
+  const [ui, setUiState] = useState<AdminUi>('v2')
 
   // Read after mount (the server render cannot know). ?ui=v2 / ?ui=v1 in any
   // admin URL sets it too, so the new look can be handed over as a link.
@@ -205,8 +205,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       v = new URLSearchParams(window.location.search).get('ui')
       if (v === 'v1' || v === 'v2') localStorage.setItem(UI_KEY, v)
       else v = localStorage.getItem(UI_KEY)
-    } catch { /* storage blocked — stay on v1 */ }
-    if (v === 'v2') setUiState('v2')
+    } catch { /* storage blocked — stay on v2 */ }
+    if (v === 'v1') setUiState('v1')
   }, [])
 
   // On <html>, not the shell, so portalled modals get the v2 tokens too.
@@ -320,7 +320,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="admin-sidebar-logo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/logo.png" alt={BRAND_NAME} style={{ height: 22, width: 'auto', display: 'block' }} />
-            <div className="tagline">Hostel OS · admin</div>
+            <div className="tagline">Cloud PMS · admin</div>
           </div>
 
           <div style={{ position: 'relative' }}>

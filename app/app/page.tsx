@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BRAND_NAME, PRODUCT_NAME } from '@/lib/brand'
+import { BRAND_NAME, HOTEL_WA_LINK, PRODUCT_NAME } from '@/lib/brand'
 
 /**
  * What the bare domain shows.
@@ -53,7 +53,7 @@ export default function Root() {
         </div>
 
         <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 24, lineHeight: 1.7 }}>
-          ต้องการความช่วยเหลือ · <a href="https://wa.me/66656346834" style={{ color: 'var(--mt-terracotta)' }}>ทักเราทาง WhatsApp</a>
+          ต้องการความช่วยเหลือ · <a href={HOTEL_WA_LINK || undefined} style={{ color: 'var(--mt-terracotta)' }}>ทักเราทาง WhatsApp</a>
           {' · '}
           <a href="/privacy" style={{ color: 'var(--mt-terracotta)' }}>ความเป็นส่วนตัว</a>
         </p>

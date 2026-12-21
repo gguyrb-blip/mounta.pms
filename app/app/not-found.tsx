@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BRAND_NAME, HOTEL_PHONE } from '@/lib/brand'
+import { BRAND_NAME, HOTEL_PHONE, HOTEL_WA_LINK } from '@/lib/brand'
 
 /**
  * Shown for any URL that does not exist.
@@ -12,7 +12,7 @@ import { BRAND_NAME, HOTEL_PHONE } from '@/lib/brand'
  */
 export const metadata = { title: 'ไม่พบหน้านี้' }
 
-const WA = 'https://wa.me/66656346834'
+const WA = HOTEL_WA_LINK || undefined
 
 export default function NotFound() {
   return (

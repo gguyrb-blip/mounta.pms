@@ -114,7 +114,7 @@ export function IdScanCard({ height = 132 }: { height?: number }) {
 }
 
 const TONE: Record<IdScanState, { bg: string; border: string; fg: string }> = {
-  scanning: { bg: 'var(--mt-bg-2, #FAF7F3)', border: 'var(--mt-terracotta, #B5452A)', fg: 'var(--mt-ink, #3A2A22)' },
+  scanning: { bg: 'var(--mt-bg-2, #F4F7FB)', border: 'var(--mt-terracotta, #B5452A)', fg: 'var(--mt-ink, #0D294A)' },
   filled:   { bg: '#F0FDF4', border: '#86EFAC', fg: '#166534' },
   failed:   { bg: '#FFFBEB', border: '#FCD34D', fg: '#92400E' },
 }

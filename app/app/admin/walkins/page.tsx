@@ -186,7 +186,7 @@ export default function WalkInsPage() {
                       style={{
                         padding: '14px 16px', borderRadius: 10, cursor: 'pointer',
                         border: selectedRoom?.id === r.id ? '2px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
-                        background: selectedRoom?.id === r.id ? '#FEF3F0' : 'var(--mt-bg)',
+                        background: selectedRoom?.id === r.id ? '#EEF5FF' : 'var(--mt-bg)',
                         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                       }}>
                       <div>
@@ -199,7 +199,7 @@ export default function WalkInsPage() {
                 </div>
               )}
               {selectedRoom && (
-                <div style={{ padding: '10px 14px', background: '#FEF3F0', borderRadius: 8, fontSize: 'var(--fs-small)' }}>
+                <div style={{ padding: '10px 14px', background: '#EEF5FF', borderRadius: 8, fontSize: 'var(--fs-small)' }}>
                   Total: <strong>฿{total.toLocaleString()}</strong> ({nights} nights)
                 </div>
               )}
@@ -258,7 +258,7 @@ export default function WalkInsPage() {
                   </button>
                 ))}
               </div>
-              <div style={{ padding: '14px 16px', background: '#FEF3F0', borderRadius: 10, fontSize: 'var(--fs-body)' }}>
+              <div style={{ padding: '14px 16px', background: '#EEF5FF', borderRadius: 10, fontSize: 'var(--fs-body)' }}>
                 Total due: <strong style={{ color: 'var(--mt-terracotta)', fontSize: 'var(--fs-title)' }}>฿{total.toLocaleString()}</strong>
               </div>
               <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>

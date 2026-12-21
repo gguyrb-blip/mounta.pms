@@ -23,8 +23,8 @@ export function GET(req: NextRequest) {
     start_url: `/stay/pass/${token}?app=1`,
     scope: `/stay/pass/${token}`,
     display: 'standalone',
-    theme_color: '#B23D1D',
-    background_color: '#F6F1EA',
+    theme_color: '#1774ED',
+    background_color: '#F1F5FA',
     icons: [
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

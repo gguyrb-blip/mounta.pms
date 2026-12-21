@@ -257,7 +257,7 @@ export function Composer({ value, onChange, onSend, onEmpty, placeholder, sendLa
       style={{
         position: 'relative', display: 'flex', alignItems: 'center', gap: 8,
         background: '#fff', border: '1px solid var(--mt-line)', borderRadius: 26, padding: '5px 5px 5px 14px',
-        boxShadow: hero ? '0 18px 40px -22px rgba(178,61,29,.45)' : 'none', transition: 'border-color .15s',
+        boxShadow: hero ? '0 18px 40px -22px rgba(23,116,237,.45)' : 'none', transition: 'border-color .15s',
       }}>
       {hero && <style>{CSS}</style>}
       {hero && (

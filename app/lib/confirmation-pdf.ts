@@ -28,7 +28,7 @@ export type ConfirmLang = 'th' | 'en'
 export const FONT_DIR = path.join(process.cwd(), 'lib', 'fonts')
 export const LOGO = path.join(process.cwd(), 'public', 'images', 'logo.png')
 
-export const INK = '#1B1714', MUTED = '#5F5953', LINE = '#D9D4CC', SOFT = '#F4F1EC', ACCENT = '#B23D1D'
+export const INK = '#0D294A', MUTED = '#5F5953', LINE = '#D9D4CC', SOFT = '#F4F1EC', ACCENT = '#1774ED'
 const SETTLED = new Set(['paid', 'paid_online', 'refunded'])
 const OTA = new Set(['airbnb', 'booking_com', 'agoda', 'trip_com', 'expedia'])
 export const SOURCE: Record<string, string> = {

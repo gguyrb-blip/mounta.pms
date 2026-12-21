@@ -186,7 +186,7 @@ function RoomAmenities({ value, onChange }: { value: string[]; onChange: (v: str
               display: 'flex', alignItems: 'center', gap: 7, textAlign: 'left',
               padding: '7px 9px', borderRadius: 8, fontSize: 'var(--fs-caption)', cursor: 'pointer',
               border: has(a.key) ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
-              background: has(a.key) ? '#FEF3F0' : '#fff',
+              background: has(a.key) ? '#EEF5FF' : '#fff',
               color: 'var(--mt-ink)',
             }}>
             <span>{a.icon}</span>

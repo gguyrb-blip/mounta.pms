@@ -347,9 +347,9 @@ function RevenueChart({ data }: { data: OverviewData }) {
         {/* Stacked areas */}
         <polygon points={walkin.area} fill="rgba(198,143,62,.22)" />
         <path d={walkin.line} stroke="var(--mt-warning)" strokeWidth="1.5" fill="none" />
-        <polygon points={ota.area} fill="rgba(74,52,46,.14)" />
+        <polygon points={ota.area} fill="rgba(13,41,74,.14)" />
         <path d={ota.line} stroke="var(--mt-ink-2)" strokeWidth="1.5" fill="none" />
-        <polygon points={direct.area} fill="rgba(178,61,29,.26)" />
+        <polygon points={direct.area} fill="rgba(23,116,237,.26)" />
         <path d={direct.line} stroke="var(--mt-terracotta)" strokeWidth="2" fill="none" />
         {/* Today marker */}
         <line x1={lastX} x2={lastX} y1={lastY} y2={H - P} stroke="var(--mt-terracotta)" strokeDasharray="2 3" />

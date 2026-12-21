@@ -159,10 +159,10 @@ function LockerVisual({ no, phase }: { no: string; phase: Phase }) {
   const active = phase === 'ready', encoding = phase === 'generating'
   return (
     <div style={{ position: 'relative', width: 180, height: 210, animation: phase === 'assigning' ? 'mt-pulse 1.8s ease-in-out infinite' : 'none' }}>
-      <div style={{ position: 'absolute', inset: 0, borderRadius: 12, background: 'linear-gradient(180deg, #4A342E 0%, #2A1C18 100%)', padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div style={{ position: 'absolute', inset: 0, borderRadius: 12, background: 'linear-gradient(180deg, #0D294A 0%, #2A1C18 100%)', padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
         <div style={{ padding: '5px 10px', borderRadius: 5, background: 'linear-gradient(135deg,#B89469,#8B6A47)', color: '#1f1410', fontWeight: 600, fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)', alignSelf: 'flex-start' }}>No. {no}</div>
         <div style={{ flex: 1, borderRadius: 8, background: '#1A1110', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <div style={{ height: 24, borderRadius: 4, background: active ? 'rgba(127,158,108,.18)' : encoding ? 'rgba(178,61,29,.18)' : 'rgba(255,255,255,.04)', border: '1px solid ' + (active ? 'rgba(127,158,108,.5)' : encoding ? 'rgba(178,61,29,.45)' : 'rgba(255,255,255,.08)'), display: 'flex', alignItems: 'center', justifyContent: 'center', color: active ? '#A8C58F' : encoding ? '#E89976' : 'rgba(242,237,231,.4)', fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', letterSpacing: '.3em' }}>
+          <div style={{ height: 24, borderRadius: 4, background: active ? 'rgba(127,158,108,.18)' : encoding ? 'rgba(23,116,237,.18)' : 'rgba(255,255,255,.04)', border: '1px solid ' + (active ? 'rgba(127,158,108,.5)' : encoding ? 'rgba(23,116,237,.45)' : 'rgba(255,255,255,.08)'), display: 'flex', alignItems: 'center', justifyContent: 'center', color: active ? '#A8C58F' : encoding ? '#E89976' : 'rgba(242,237,231,.4)', fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', letterSpacing: '.3em' }}>
             {active ? '● ● ● ●' : encoding ? '· · · ·' : '— — — —'}
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 4, flex: 1 }}>

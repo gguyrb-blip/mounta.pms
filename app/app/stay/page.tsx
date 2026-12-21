@@ -19,7 +19,7 @@ import { markFresh } from '@/lib/typing'
 import { ChatFrame, Bot, Me, Typing, Replies, Composer, PhotoButton, ActionButton, Welcome, DatePickCard, Ticket, IdCard, PassCard, type Reply } from '@/components/stay-chat-ui'
 import { RoomCards, cardsFromSasani, type RoomCardData } from '@/components/room-cards'
 import type { SasaniRooms } from '@/lib/sasani'
-import { BOOKING_REF_PREFIX, BRAND_NAME, HOTEL_PHONE, SITE_HOST } from '@/lib/brand'
+import { BOOKING_REF_PREFIX, BRAND_NAME, HOTEL_PHONE, HOTEL_WA_LINK, SITE_HOST } from '@/lib/brand'
 
 // ── Icons (stroke set from the design's brand.jsx) ─────────────────────
 function makeIcon(d: React.ReactNode) {
@@ -51,7 +51,7 @@ const Ico = {
   Spark: makeIcon('M12 3v4m0 10v4M3 12h4m10 0h4M6.5 6.5l2.5 2.5m6 6 2.5 2.5m0-11-2.5 2.5m-6 6-2.5 2.5'),
   Download: makeIcon('M12 3.5v11m0 0 4-4m-4 4-4-4M5 19.5h14'),
 }
-const WA = 'https://wa.me/66656346834'
+const WA = HOTEL_WA_LINK
 
 // ── Shared frame primitives (mobile-kit) ───────────────────────────────
 const serif: React.CSSProperties = { fontFamily: 'var(--ff-serif)' }
@@ -153,7 +153,7 @@ function Body({ children, style }: { children: React.ReactNode; style?: React.CS
 
 function CTA({ children, note }: { children: React.ReactNode; note?: string }) {
   return (
-    <div style={{ flexShrink: 0, padding: '14px 20px 22px', background: 'var(--mt-card)', borderTop: '1px solid var(--mt-line)', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 -8px 24px -16px rgba(74,52,46,.2)', position: 'sticky', bottom: 0, zIndex: 20 }}>
+    <div style={{ flexShrink: 0, padding: '14px 20px 22px', background: 'var(--mt-card)', borderTop: '1px solid var(--mt-line)', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 -8px 24px -16px rgba(13,41,74,.2)', position: 'sticky', bottom: 0, zIndex: 20 }}>
       {note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'center' }}>{note}</div>}
       <div style={{ display: 'flex', gap: 10 }}>{children}</div>
       <div style={{ height: 4, width: 120, borderRadius: 2, background: 'var(--mt-line)', alignSelf: 'center', marginTop: 2 }} />
@@ -171,7 +171,7 @@ function Btn({ children, primary, dark, ghost, flex = 1, small, disabled, onClic
     cursor: disabled ? 'default' : 'pointer', border: '1px solid transparent', opacity: disabled ? 0.55 : 1,
     whiteSpace: 'nowrap',
   }
-  if (primary) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-terracotta)', color: '#fff', boxShadow: '0 8px 20px -8px rgba(178,61,29,.6)' }}>{children}</button>
+  if (primary) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-terracotta)', color: '#fff', boxShadow: '0 8px 20px -8px rgba(23,116,237,.6)' }}>{children}</button>
   if (dark) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-ink)', color: '#fff' }}>{children}</button>
   if (ghost) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'transparent', color: 'var(--mt-muted)' }}>{children}</button>
   return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-card)', color: 'var(--mt-ink)', border: '1px solid var(--mt-line)' }}>{children}</button>
@@ -514,7 +514,7 @@ function NationalitySelect({ label, value, onChange, lang }: { label: string; va
     <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }} ref={wrapRef}>
       <Eyebrow>{label}</Eyebrow>
       <div style={{ position: 'relative' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--mt-card)', border: `1px solid ${open ? 'var(--mt-red, #B23D1D)' : 'var(--mt-line)'}` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--mt-card)', border: `1px solid ${open ? 'var(--mt-red, #1774ED)' : 'var(--mt-line)'}` }}>
           <Ico.Globe size={18} color="var(--mt-muted)" />
           <input
             ref={inputRef}
@@ -561,7 +561,7 @@ function NationalitySelect({ label, value, onChange, lang }: { label: string; va
                   padding: '12px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 'var(--fs-body)',
                   background: n.code === value ? 'var(--mt-cream, #F4EFE8)' : 'transparent',
                 }}>
-                <span style={{ fontWeight: 700, minWidth: 36, fontSize: 'var(--fs-caption)', color: 'var(--mt-red, #B23D1D)' }}>{n.code}</span>
+                <span style={{ fontWeight: 700, minWidth: 36, fontSize: 'var(--fs-caption)', color: 'var(--mt-red, #1774ED)' }}>{n.code}</span>
                 <span style={{ flex: 1, color: 'var(--mt-ink)' }}>{natLabel(n, lang)}</span>
               </li>
             ))}
@@ -846,7 +846,7 @@ function SignPad({ lang, name, onChange }: { lang: Lang; name: string; onChange:
     c.width = rect.width * dpr; c.height = rect.height * dpr
     const ctx = c.getContext('2d')!
     ctx.scale(dpr, dpr)
-    ctx.strokeStyle = '#4A342E'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'
+    ctx.strokeStyle = '#0D294A'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'
   }, [])
 
   function pos(e: React.PointerEvent) {
@@ -915,7 +915,7 @@ function CodeDigits({ code }: { code: string }) {
           background: 'var(--mt-card)', border: '1px solid var(--mt-line)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: fs, fontWeight: 600,
-          boxShadow: 'inset 0 1px 0 #fff, 0 6px 16px -10px rgba(74,52,46,.3)',
+          boxShadow: 'inset 0 1px 0 #fff, 0 6px 16px -10px rgba(13,41,74,.3)',
         }}>{d}</div>
       ))}
     </div>
@@ -935,39 +935,39 @@ function drawSlip(opts: {
   c.width = W; c.height = H
   const x = c.getContext('2d')!
   x.fillStyle = '#FBF8F3'; x.fillRect(0, 0, W, H)
-  x.strokeStyle = '#ECDFCF'; x.lineWidth = 3; x.strokeRect(10, 10, W - 20, H - 20)
+  x.strokeStyle = '#E2E9F2'; x.lineWidth = 3; x.strokeRect(10, 10, W - 20, H - 20)
   const cx = W / 2
   x.textAlign = 'center'
-  x.fillStyle = '#B23D1D'; x.font = 'italic 54px Georgia, serif'
+  x.fillStyle = '#1774ED'; x.font = 'italic 54px Georgia, serif'
   x.fillText('sann', cx, 92)
-  x.fillStyle = '#8B8178'; x.font = '600 17px ui-monospace, monospace'
+  x.fillStyle = '#8497B0'; x.font = '600 17px ui-monospace, monospace'
   x.fillText('THUNGSAO HOSTEL', cx, 126)
   x.font = '15px ui-monospace, monospace'
   x.fillText(opts.ref, cx, 156)
   // divider
   x.strokeStyle = '#C9BFB1'; x.setLineDash([8, 7]); x.beginPath(); x.moveTo(48, 182); x.lineTo(W - 48, 182); x.stroke(); x.setLineDash([])
   // unit
-  x.fillStyle = '#4A342E'; x.font = '600 24px -apple-system, sans-serif'
+  x.fillStyle = '#0D294A'; x.font = '600 24px -apple-system, sans-serif'
   x.fillText(opts.unitLabel, cx, 226)
   // PIN
-  x.fillStyle = '#8B8178'; x.font = '600 15px ui-monospace, monospace'
+  x.fillStyle = '#8497B0'; x.font = '600 15px ui-monospace, monospace'
   x.fillText(t('MAIN DOOR PIN', 'รหัสประตูหลัก'), cx, 282)
-  x.fillStyle = '#B23D1D'; x.font = '700 84px ui-monospace, monospace'
+  x.fillStyle = '#1774ED'; x.font = '700 84px ui-monospace, monospace'
   x.fillText(opts.pin.split('').join(' '), cx, 366)
-  x.fillStyle = '#8B8178'; x.font = '15px -apple-system, sans-serif'
+  x.fillStyle = '#8497B0'; x.font = '15px -apple-system, sans-serif'
   x.fillText(t(`valid until ${opts.validUntil}`, `ใช้ได้ถึง ${opts.validUntil}`, `有效期至 ${opts.validUntil}`), cx, 398)
   // boxes
   x.strokeStyle = '#C9BFB1'; x.setLineDash([8, 7]); x.beginPath(); x.moveTo(48, 428); x.lineTo(W - 48, 428); x.stroke(); x.setLineDash([])
   let y = 476
   for (const b of opts.boxes) {
-    x.fillStyle = '#4A342E'; x.font = '500 22px -apple-system, sans-serif'; x.textAlign = 'left'
+    x.fillStyle = '#0D294A'; x.font = '500 22px -apple-system, sans-serif'; x.textAlign = 'left'
     x.fillText(t(`Key box no. ${b.number}`, `กล่องกุญแจหมายเลข ${b.number}`, `钥匙箱编号 ${b.number}`), 60, y)
-    x.fillStyle = '#B23D1D'; x.font = '700 26px ui-monospace, monospace'; x.textAlign = 'right'
+    x.fillStyle = '#1774ED'; x.font = '700 26px ui-monospace, monospace'; x.textAlign = 'right'
     x.fillText(b.code ?? '—', W - 60, y)
     y += 64
     x.textAlign = 'center'
   }
-  x.fillStyle = '#8B8178'; x.font = '14px -apple-system, sans-serif'; x.textAlign = 'center'
+  x.fillStyle = '#8497B0'; x.font = '14px -apple-system, sans-serif'; x.textAlign = 'center'
   x.fillText([HOTEL_PHONE, SITE_HOST].filter(Boolean).join(' · '), cx, H - 44)
   return c.toDataURL('image/png')
 }
@@ -3208,7 +3208,7 @@ export default function StayPage() {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 12 }}>
             <button onClick={() => { setLang('TH'); setLangPicked(true); setScreen('landing'); setIdType('thai'); setG(prev => ({ ...prev, nationality: 'THA' })) }}
-              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 'var(--r-lg)', background: 'var(--mt-terracotta)', border: 0, cursor: 'pointer', textAlign: 'left', color: '#fff', boxShadow: '0 10px 24px -10px rgba(178,61,29,.6)' }}>
+              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 'var(--r-lg)', background: 'var(--mt-terracotta)', border: 0, cursor: 'pointer', textAlign: 'left', color: '#fff', boxShadow: '0 10px 24px -10px rgba(23,116,237,.6)' }}>
               <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(255,255,255,.18)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🇹🇭</div>
               <div style={{ flex: 1 }}><div style={{ fontSize: 'var(--fs-heading)', fontWeight: 500 }}>ภาษาไทย</div><div style={{ fontSize: 'var(--fs-caption)', opacity: .85 }}>ดำเนินการต่อเป็นภาษาไทย</div></div>
               <Ico.ArrowR size={20} color="#fff" />
@@ -3243,8 +3243,8 @@ export default function StayPage() {
       <button onClick={onClick} style={{ position: 'relative', padding: 0, border: 0, borderRadius: 'var(--r-lg)', overflow: 'hidden', cursor: 'pointer', textAlign: 'left', boxShadow: 'var(--shadow-md)', width: '100%' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt="" style={{ width: '100%', height: 150, objectFit: 'cover', display: 'block' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,12,8,0) 30%, rgba(20,12,8,.72) 100%)' }} />
-        <div style={{ position: 'absolute', left: 18, right: 18, bottom: 16, color: '#F8F6F2' }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(6,22,42,0) 30%, rgba(6,22,42,.72) 100%)' }} />
+        <div style={{ position: 'absolute', left: 18, right: 18, bottom: 16, color: '#F1F5FA' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>{icon}<span style={{ fontSize: 'var(--fs-caption)', opacity: .85 }}>{tag}</span></div>
           <div style={{ ...serif, fontSize: 'var(--fs-display-sm)', lineHeight: 1.05 }}>{label}</div>
         </div>
@@ -3798,7 +3798,7 @@ export default function StayPage() {
               <div key={gr.key} role="button" tabIndex={soldOut ? -1 : 0}
                 onClick={() => !soldOut && pickRoom(gr)}
                 onKeyDown={e => { if (!soldOut && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickRoom(gr) } }}
-                style={{ ...cardS, padding: 16, width: '100%', textAlign: 'left', cursor: soldOut ? 'default' : 'pointer', opacity: soldOut ? .55 : 1, border: sel ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)', background: sel ? '#FDF3EE' : 'var(--mt-card)' }}>
+                style={{ ...cardS, padding: 16, width: '100%', textAlign: 'left', cursor: soldOut ? 'default' : 'pointer', opacity: soldOut ? .55 : 1, border: sel ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)', background: sel ? '#EEF5FF' : 'var(--mt-card)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: 12 }}>
                   <div style={{ minWidth: 0 }}>
                     <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500, display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -4274,7 +4274,7 @@ export default function StayPage() {
         </Body>
         <CTA>
           <Btn onClick={saveSlip}><Ico.Download size={17} /> {t('Save image', 'บันทึกรูป')}</Btn>
-          <a href={WA} style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 20px', borderRadius: 'var(--r-md)', background: 'var(--mt-terracotta)', color: '#fff', fontSize: 'var(--fs-heading)', fontWeight: 500, textDecoration: 'none', boxShadow: '0 8px 20px -8px rgba(178,61,29,.6)' }}>
+          <a href={WA} style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 20px', borderRadius: 'var(--r-md)', background: 'var(--mt-terracotta)', color: '#fff', fontSize: 'var(--fs-heading)', fontWeight: 500, textDecoration: 'none', boxShadow: '0 8px 20px -8px rgba(23,116,237,.6)' }}>
             💬 WhatsApp
           </a>
         </CTA>

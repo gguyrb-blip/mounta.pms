@@ -65,7 +65,7 @@ export default function WalkStayPage() {
                   padding: '18px 0', borderRadius: 14, cursor: 'pointer', border: 0,
                   background: n === nights ? 'var(--mt-terracotta)' : 'var(--mt-bg-2)',
                   color: n === nights ? '#fff' : 'var(--mt-ink)',
-                  boxShadow: n === nights ? '0 8px 20px -8px rgba(178,61,29,.5)' : 'none',
+                  boxShadow: n === nights ? '0 8px 20px -8px rgba(23,116,237,.5)' : 'none',
                   transition: 'all .15s',
                 }}>
                   <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-display-md)', fontWeight: 500 }}>{n}</div>
@@ -100,8 +100,8 @@ export default function WalkStayPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ flex: 1, minHeight: 220, borderRadius: 'var(--r-md)', overflow: 'hidden', position: 'relative', boxShadow: 'var(--shadow-md)' }}>
             <Image src="/assets/hero-bedroom.png" alt="" fill style={{ objectFit: 'cover' }} />
-            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,12,8,0) 55%, rgba(20,12,8,.5) 100%)' }} />
-            <div style={{ position: 'absolute', left: 14, bottom: 12, color: '#F8F6F2' }}>
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(6,22,42,0) 55%, rgba(6,22,42,.5) 100%)' }} />
+            <div style={{ position: 'absolute', left: 14, bottom: 12, color: '#F1F5FA' }}>
               <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-micro)', letterSpacing: '.16em', opacity: .7 }}>OUR ROOMS</div>
               <div style={{ fontFamily: 'var(--ff-serif)', fontStyle: 'italic', fontSize: 'var(--fs-heading)' }}>Warm light, kind beds.</div>
             </div>

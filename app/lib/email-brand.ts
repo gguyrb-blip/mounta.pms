@@ -14,15 +14,15 @@ import { ADMIN_URL, BRAND_NAME, LOGO_URL as BRAND_LOGO_URL, SITE_URL } from '@/l
 // imports sendEmail from email, and a shared module that reached back into
 // those would close the circle.
 
-export const RED = '#c53112'
-export const TEXT = '#2a1f18'
-export const MUTED = '#6b4f3a'
-export const LINE = '#ecdfcf'
-export const CREAM = '#faf6ee'
+export const RED = '#1774ED'
+export const TEXT = '#0D294A'
+export const MUTED = '#5B6B82'
+export const LINE = '#E2E9F2'
+export const CREAM = '#F4F7FB'
 /** The paper the card sits on. */
-export const PAGE = '#f3ebdf'
+export const PAGE = '#F1F5FA'
 /** Quieter than MUTED, for captions. */
-export const SOFT = '#8a7461'
+export const SOFT = '#8497B0'
 
 export const SITE = SITE_URL
 export const ADMIN = ADMIN_URL

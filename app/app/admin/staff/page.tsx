@@ -354,5 +354,5 @@ const th: React.CSSProperties = { padding: '12px 14px', fontSize: 'var(--fs-capt
 const td: React.CSSProperties = { padding: '12px 14px', verticalAlign: 'middle' }
 const input: React.CSSProperties = { padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)', width: '100%' }
 const btnSmall: React.CSSProperties = { padding: '5px 10px', fontSize: 'var(--fs-caption)', background: 'none', border: '1px solid var(--mt-line)', borderRadius: 6, marginLeft: 6, cursor: 'pointer', color: 'var(--mt-ink)' }
-const btnPrimary: React.CSSProperties = { padding: '11px 22px', background: 'var(--mt-terracotta)', color: '#fff', border: 'none', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 700, cursor: 'pointer', boxShadow: '0 2px 6px rgba(178,61,29,.22)' }
+const btnPrimary: React.CSSProperties = { padding: '11px 22px', background: 'var(--mt-terracotta)', color: '#fff', border: 'none', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 700, cursor: 'pointer', boxShadow: '0 2px 6px rgba(23,116,237,.22)' }
 const btnGhost: React.CSSProperties = { padding: '11px 20px', background: '#fff', border: '1.5px solid var(--mt-line)', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', color: 'var(--mt-ink)' }

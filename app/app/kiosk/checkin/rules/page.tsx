@@ -33,7 +33,7 @@ export default function RulesPage() {
   function startDraw(e: React.MouseEvent<HTMLCanvasElement>) {
     const c = canvasRef.current!
     const ctx = c.getContext('2d')!
-    ctx.strokeStyle = '#4A342E'; ctx.lineWidth = 2.5
+    ctx.strokeStyle = '#0D294A'; ctx.lineWidth = 2.5
     ctx.lineCap = 'round'; ctx.lineJoin = 'round'
     const rect = c.getBoundingClientRect()
     ctx.beginPath(); ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top)

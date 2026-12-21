@@ -96,7 +96,7 @@ export default function Tm30Page() {
   }
 
   const inp: React.CSSProperties = { width: '100%', border: '1px solid var(--mt-line)', borderRadius: 6, padding: '6px 8px', fontSize: 'var(--fs-small)', background: '#fff' }
-  const th: React.CSSProperties = { textAlign: 'left', fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', padding: '8px 6px', whiteSpace: 'nowrap', position: 'sticky', top: 0, background: 'var(--mt-cream, #FAF7F3)', borderBottom: '1px solid var(--mt-line)' }
+  const th: React.CSSProperties = { textAlign: 'left', fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', padding: '8px 6px', whiteSpace: 'nowrap', position: 'sticky', top: 0, background: 'var(--mt-cream, #F4F7FB)', borderBottom: '1px solid var(--mt-line)' }
   const td: React.CSSProperties = { padding: '4px 6px', verticalAlign: 'middle' }
 
   return (
@@ -167,8 +167,8 @@ export default function Tm30Page() {
             row here to notice. */}
         {loaded && missing.length > 0 && (
           <div style={{
-            background: '#FEF3F0', border: '1px solid #F5D5CB', borderRadius: 14,
-            padding: '14px 16px', marginBottom: 14, color: '#8C3A28',
+            background: '#EEF5FF', border: '1px solid #C9DDF5', borderRadius: 14,
+            padding: '14px 16px', marginBottom: 14, color: '#0958AE',
           }}>
             <div style={{ fontWeight: 700, marginBottom: 6 }}>
               ⚠ มีผู้เข้าพัก {missing.reduce((n, m) => n + (m.expected - m.registered), 0)} คน จาก {missing.length} การจอง ที่เช็คอินแล้วแต่ยังไม่มีทะเบียนผู้พัก
@@ -183,7 +183,7 @@ export default function Tm30Page() {
                   style={{
                     fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)', textDecoration: 'none',
                     background: '#fff', border: '1px solid #E8C4BA', borderRadius: 8,
-                    padding: '5px 9px', color: '#8C3A28',
+                    padding: '5px 9px', color: '#0958AE',
                   }}>
                   {m.booking_ref} · {m.check_in_date} · {m.registered}/{m.expected}
                 </a>
@@ -221,7 +221,7 @@ export default function Tm30Page() {
                 {rows.map((r, i) => {
                   const bad = r.include && !rowReady(r)
                   return (
-                    <tr key={`${r.booking_ref}-${r.guest_index}`} style={{ background: !r.include ? '#F7F5F2' : bad ? '#FEF3F0' : '#fff', borderBottom: '1px solid var(--mt-line)' }}>
+                    <tr key={`${r.booking_ref}-${r.guest_index}`} style={{ background: !r.include ? '#F7F5F2' : bad ? '#EEF5FF' : '#fff', borderBottom: '1px solid var(--mt-line)' }}>
                       <td style={{ ...td, textAlign: 'center' }}>
                         <input type="checkbox" checked={r.include} onChange={(e) => patch(i, { include: e.target.checked })} />
                       </td>

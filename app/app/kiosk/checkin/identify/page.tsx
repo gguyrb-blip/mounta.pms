@@ -169,12 +169,12 @@ function QrVisual({ size }: { size: number }) {
   }
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-      {rows.flatMap((row, y) => row.map((v, x) => v ? <rect key={`${x}-${y}`} x={x * cell} y={y * cell} width={cell} height={cell} fill="#4A342E" /> : null))}
+      {rows.flatMap((row, y) => row.map((v, x) => v ? <rect key={`${x}-${y}`} x={x * cell} y={y * cell} width={cell} height={cell} fill="#0D294A" /> : null))}
       {([[0, 0], [14, 0], [0, 14]] as const).map(([x, y], i) => (
         <g key={i}>
           <rect x={x * cell} y={y * cell} width={cell * 7} height={cell * 7} fill="#fff" />
-          <rect x={x * cell} y={y * cell} width={cell * 7} height={cell * 7} fill="none" stroke="#4A342E" strokeWidth={cell} />
-          <rect x={(x + 2) * cell} y={(y + 2) * cell} width={cell * 3} height={cell * 3} fill="#4A342E" />
+          <rect x={x * cell} y={y * cell} width={cell * 7} height={cell * 7} fill="none" stroke="#0D294A" strokeWidth={cell} />
+          <rect x={(x + 2) * cell} y={(y + 2) * cell} width={cell * 3} height={cell * 3} fill="#0D294A" />
         </g>
       ))}
     </svg>

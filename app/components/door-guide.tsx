@@ -250,12 +250,12 @@ export type Tone = 'card' | 'onDark'
 
 const TONES: Record<Tone, { onBadge: string; onBadgeText: string; offBadge: string; offBadgeText: string; typed: string; untyped: string }> = {
   card: {
-    onBadge: 'var(--mt-terracotta, #B23D1D)', onBadgeText: '#fff',
-    offBadge: 'var(--mt-line, #E7DDD3)', offBadgeText: 'var(--mt-muted, #8A7A6D)',
-    typed: 'var(--mt-terracotta, #B23D1D)', untyped: 'var(--mt-line, #E7DDD3)',
+    onBadge: 'var(--mt-terracotta, #1774ED)', onBadgeText: '#fff',
+    offBadge: 'var(--mt-line, #E2E9F2)', offBadgeText: 'var(--mt-muted, #5B6B82)',
+    typed: 'var(--mt-terracotta, #1774ED)', untyped: 'var(--mt-line, #E2E9F2)',
   },
   onDark: {
-    onBadge: '#fff', onBadgeText: 'var(--mt-terracotta, #B23D1D)',
+    onBadge: '#fff', onBadgeText: 'var(--mt-terracotta, #1774ED)',
     offBadge: 'rgba(255,255,255,.26)', offBadgeText: 'rgba(255,255,255,.8)',
     typed: '#fff', untyped: 'rgba(255,255,255,.4)',
   },

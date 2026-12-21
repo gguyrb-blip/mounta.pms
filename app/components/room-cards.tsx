@@ -144,7 +144,7 @@ function RoomCard({ r, l, onPhotos }: { r: RoomCardData; l: L; onPhotos: () => v
           <span style={{ position: 'absolute', top: 9, left: 9, fontSize: 'var(--fs-caption)', fontWeight: 600, padding: '3px 9px', borderRadius: 999, background: 'rgba(255,255,255,.94)', color: 'var(--mt-ink)' }}>{r.tag}</span>
         )}
         {r.photos.length > 1 && (
-          <span style={{ position: 'absolute', top: 9, right: 9, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 'var(--fs-caption)', padding: '3px 8px', borderRadius: 999, background: 'rgba(27,23,20,.6)', color: '#fff' }}>
+          <span style={{ position: 'absolute', top: 9, right: 9, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 'var(--fs-caption)', padding: '3px 8px', borderRadius: 999, background: 'rgba(13,41,74,.6)', color: '#fff' }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 15l4-4 4 4 3-3 5 5" /></svg>
             1/{r.photos.length}
           </span>

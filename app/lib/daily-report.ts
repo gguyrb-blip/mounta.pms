@@ -217,7 +217,7 @@ export async function buildDailyReport(slug = 'hatyai'): Promise<DailyReportData
 }
 
 // ── HTML email ──
-const RED = '#b23d1d', TEXT = '#2a1f18', MUTED = '#8b8178', LINE = '#ecdfcf', SOFT = '#f4e5d3', CREAM = '#faf6ee'
+const RED = '#1774ED', TEXT = '#0D294A', MUTED = '#8497B0', LINE = '#E2E9F2', SOFT = '#EBF0F6', CREAM = '#F4F7FB'
 
 function peopleLine(rows: BRow[], detail: (b: BRow) => string): string {
   if (rows.length === 0) return '<span style="color:' + MUTED + '">— none</span>'
@@ -359,7 +359,7 @@ function renderEmail(reports: DailyReportData[], recipient: string): { subject: 
     </div>
 
     <div style="padding:22px 26px 0;">
-      <p style="font-size:14px;line-height:1.6;margin:0;color:#6b4f3a;">Hi ${recipient} — tonight's snapshot for <b>${reports.map(r => r.propertyName).join('</b> and <b>')}</b>, month-to-date, and everything on the books ahead.</p>
+      <p style="font-size:14px;line-height:1.6;margin:0;color:#5B6B82;">Hi ${recipient} — tonight's snapshot for <b>${reports.map(r => r.propertyName).join('</b> and <b>')}</b>, month-to-date, and everything on the books ahead.</p>
     </div>
 
     ${reports.map(section).join(`<div style="height:1px;background:${LINE};margin:0 26px;"></div>`)}

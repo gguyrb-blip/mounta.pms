@@ -156,16 +156,16 @@ export function StayAppCard({ token, lang, t, suppressAuto = false }: {
   if (mode === 'hidden') return null
 
   const wrap: React.CSSProperties = {
-    position: 'relative', background: 'var(--mt-card, #fff)', border: '1px solid var(--mt-terracotta, #B23D1D)',
+    position: 'relative', background: 'var(--mt-card, #fff)', border: '1px solid var(--mt-terracotta, #1774ED)',
     borderRadius: 16, padding: '18px 18px 16px', display: 'flex', flexDirection: 'column', gap: 10,
   }
   const title: React.CSSProperties = { fontSize: 'var(--fs-body)', fontWeight: 700, paddingRight: 36, lineHeight: 1.4 }
-  const note: React.CSSProperties = { fontSize: 'var(--fs-small)', color: 'var(--mt-muted, #8A7A6D)', lineHeight: 1.6 }
+  const note: React.CSSProperties = { fontSize: 'var(--fs-small)', color: 'var(--mt-muted, #5B6B82)', lineHeight: 1.6 }
   const btn = (primary = true): React.CSSProperties => ({
     minHeight: 46, padding: '0 18px', borderRadius: 12, fontFamily: 'inherit', fontSize: 'var(--fs-body)', fontWeight: 600,
     cursor: busy ? 'default' : 'pointer', opacity: busy ? 0.6 : 1,
-    border: primary ? 0 : '1px solid var(--mt-line, #E7DDD3)',
-    background: primary ? 'var(--mt-terracotta, #B23D1D)' : 'transparent', color: primary ? '#fff' : 'var(--mt-ink, #3A2A22)',
+    border: primary ? 0 : '1px solid var(--mt-line, #E2E9F2)',
+    background: primary ? 'var(--mt-terracotta, #1774ED)' : 'transparent', color: primary ? '#fff' : 'var(--mt-ink, #0D294A)',
   })
   const why = t('รับข้อความจากเจ้าหน้าที่ทันที แม้ปิดหน้านี้ไปแล้ว',
     'Get replies from our team straight away, even with this page closed.',
@@ -175,7 +175,7 @@ export function StayAppCard({ token, lang, t, suppressAuto = false }: {
   return (
     <div style={wrap}>
       <button type="button" onClick={hide} aria-label={t('ปิด', 'Close', '关闭')}
-        style={{ position: 'absolute', top: 8, right: 8, width: 40, height: 40, borderRadius: 999, border: 0, background: 'transparent', cursor: 'pointer', fontSize: 16, color: 'var(--mt-muted, #8A7A6D)' }}>✕</button>
+        style={{ position: 'absolute', top: 8, right: 8, width: 40, height: 40, borderRadius: 999, border: 0, background: 'transparent', cursor: 'pointer', fontSize: 16, color: 'var(--mt-muted, #5B6B82)' }}>✕</button>
 
       {mode === 'ask' && (<>
         <div style={title}>{done
@@ -275,15 +275,15 @@ function InstallSheet({ kind, lang, onClose, onCopy, copied }: {
       <style>{'@keyframes mtFade{from{opacity:0}to{opacity:1}}@keyframes mtUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}'}</style>
       <div onClick={e => e.stopPropagation()}
         style={{
-          width: '100%', maxWidth: 520, boxSizing: 'border-box', background: 'var(--mt-card, #fff)', color: 'var(--mt-ink, #3A2A22)',
+          width: '100%', maxWidth: 520, boxSizing: 'border-box', background: 'var(--mt-card, #fff)', color: 'var(--mt-ink, #0D294A)',
           borderRadius: '28px 28px 0 0', padding: '10px 20px calc(20px + env(safe-area-inset-bottom))',
           boxShadow: '0 -10px 40px rgba(30,22,18,.18)', animation: 'mtUp .26s cubic-bezier(.2,.8,.2,1)',
         }}>
-        <div style={{ width: 44, height: 5, borderRadius: 999, background: 'var(--mt-line, #E7DDD3)', margin: '0 auto 14px' }} />
+        <div style={{ width: 44, height: 5, borderRadius: 999, background: 'var(--mt-line, #E2E9F2)', margin: '0 auto 14px' }} />
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 18 }}>
           <div style={{ flex: 1, fontSize: 22, fontWeight: 700, lineHeight: 1.3 }}>
             {c.title}
-            <span style={{ display: 'block', fontSize: 'var(--fs-body)', fontWeight: 500, color: 'var(--mt-muted, #6E6862)', marginTop: 2 }}>{c2.title}</span>
+            <span style={{ display: 'block', fontSize: 'var(--fs-body)', fontWeight: 500, color: 'var(--mt-muted, #5B6B82)', marginTop: 2 }}>{c2.title}</span>
           </div>
           <button type="button" onClick={onClose} aria-label={both(t('ปิด', 'Close', '关闭'), t2('ปิด', 'Close', '关闭'))}
             style={{ width: 44, height: 44, borderRadius: 999, border: 0, background: 'var(--mt-bg-2, #F3EDE4)', cursor: 'pointer', fontSize: 17, color: 'inherit', flexShrink: 0 }}>✕</button>
@@ -293,14 +293,14 @@ function InstallSheet({ kind, lang, onClose, onCopy, copied }: {
           {c.steps.map(([icon, text], i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <span style={{
-                flexShrink: 0, width: 34, height: 34, borderRadius: 999, background: 'var(--mt-terracotta, #B23D1D)', color: '#fff',
+                flexShrink: 0, width: 34, height: 34, borderRadius: 999, background: 'var(--mt-terracotta, #1774ED)', color: '#fff',
                 fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               }}>{i + 1}</span>
               <span style={{
-                flexShrink: 0, width: 46, height: 46, borderRadius: 999, background: '#FDF3EE', border: '1px solid #F1D9CF',
-                color: 'var(--mt-terracotta, #B23D1D)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                flexShrink: 0, width: 46, height: 46, borderRadius: 999, background: '#EEF5FF', border: '1px solid #F1D9CF',
+                color: 'var(--mt-terracotta, #1774ED)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               }}>{icon}</span>
-              <span style={{ fontSize: 'var(--fs-body)', lineHeight: 1.5, color: 'var(--mt-muted, #6E6862)' }}>
+              <span style={{ fontSize: 'var(--fs-body)', lineHeight: 1.5, color: 'var(--mt-muted, #5B6B82)' }}>
                 {text}
                 <span style={second}>{c2.steps[i][1]}</span>
               </span>
@@ -315,14 +315,14 @@ function InstallSheet({ kind, lang, onClose, onCopy, copied }: {
 
         {kind === 'in-app' && (
           <button type="button" onClick={onCopy}
-            style={{ width: '100%', marginTop: 12, minHeight: 48, borderRadius: 14, border: '1px solid var(--mt-line, #E7DDD3)', background: 'transparent', fontFamily: 'inherit', fontSize: 'var(--fs-body)', fontWeight: 600, color: 'inherit', cursor: 'pointer' }}>
+            style={{ width: '100%', marginTop: 12, minHeight: 48, borderRadius: 14, border: '1px solid var(--mt-line, #E2E9F2)', background: 'transparent', fontFamily: 'inherit', fontSize: 'var(--fs-body)', fontWeight: 600, color: 'inherit', cursor: 'pointer' }}>
             {copied
               ? both(t('คัดลอกแล้ว ✓', 'Copied ✓', '已复制 ✓'), t2('คัดลอกแล้ว ✓', 'Copied ✓', '已复制 ✓'))
               : both(t('คัดลอกลิงก์', 'Copy link', '复制链接'), t2('คัดลอกลิงก์', 'Copy link', '复制链接'))}
           </button>
         )}
         <button type="button" onClick={onClose}
-          style={{ width: '100%', marginTop: 12, minHeight: 52, borderRadius: 14, border: 0, background: 'var(--mt-terracotta, #B23D1D)', color: '#fff', fontFamily: 'inherit', fontSize: 17, fontWeight: 700, cursor: 'pointer' }}>
+          style={{ width: '100%', marginTop: 12, minHeight: 52, borderRadius: 14, border: 0, background: 'var(--mt-terracotta, #1774ED)', color: '#fff', fontFamily: 'inherit', fontSize: 17, fontWeight: 700, cursor: 'pointer' }}>
           {both(t('เข้าใจแล้ว', 'Got it', '知道了'), t2('เข้าใจแล้ว', 'Got it', '知道了'))}
         </button>
       </div>
@@ -331,7 +331,7 @@ function InstallSheet({ kind, lang, onClose, onCopy, copied }: {
   )
 }
 
-const B = ({ children }: { children: React.ReactNode }) => <b style={{ color: 'var(--mt-ink, #3A2A22)' }}>{children}</b>
+const B = ({ children }: { children: React.ReactNode }) => <b style={{ color: 'var(--mt-ink, #0D294A)' }}>{children}</b>
 
 /** The sheet's words in one language; rendered twice, once per language. */
 function build(kind: Sheet, t: T): { title: string; steps: [React.ReactNode, React.ReactNode][]; note: React.ReactNode } {

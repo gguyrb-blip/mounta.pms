@@ -241,7 +241,7 @@ export function PushSetupSheet({ api, onClose }: { api: '/api/admin/push' | '/ap
   if (!mounted) return null
   return createPortal(
     <div role="dialog" aria-modal="true" aria-labelledby="push-title" onClick={onClose}
-      style={{ position: 'fixed', inset: 0, zIndex: 90, background: 'rgba(27,23,20,.5)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+      style={{ position: 'fixed', inset: 0, zIndex: 90, background: 'rgba(13,41,74,.5)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
       <div onClick={e => e.stopPropagation()}
         style={{ width: '100%', maxWidth: 460, maxHeight: '88dvh', overflowY: 'auto', background: 'var(--mt-card)', color: 'var(--mt-ink)', borderRadius: '24px 24px 0 0', padding: '20px 20px calc(24px + env(safe-area-inset-bottom, 0px))', boxShadow: '0 -20px 50px -20px rgba(0,0,0,.35)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>

@@ -66,7 +66,7 @@ const TYPE_LABEL: Record<string, string> = {
 const BOOKING_STATUS_COLOR: Record<BookingStatus, string> = {
   checkout_today: '#D97706',
   checkin_today:  '#0EA5E9',
-  occupied:       '#B23D1D',
+  occupied:       '#1774ED',
   turnover:       '#7C3AED',
   available:      '#16A34A',
 }
@@ -672,7 +672,7 @@ function CheckoutAssignments({ activeId }: { activeId: string | null }) {
                         {r.unit_sub && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>{r.unit_sub}</div>}
                       </td>
                       <td style={{ padding: '7px 8px', fontFamily: 'var(--ff-mono)', whiteSpace: 'nowrap' }}>
-                        <Link href={`/admin/bookings/${r.id}`} style={{ color: '#B23D1D', textDecoration: 'none' }}>{r.booking_ref}</Link>
+                        <Link href={`/admin/bookings/${r.id}`} style={{ color: '#1774ED', textDecoration: 'none' }}>{r.booking_ref}</Link>
                       </td>
                       <td style={{ padding: '7px 8px' }}>{r.guest}</td>
                       <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>{HK_SRC[r.source] ?? r.source}</td>

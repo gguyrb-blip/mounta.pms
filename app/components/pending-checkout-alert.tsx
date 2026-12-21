@@ -113,7 +113,7 @@ export default function PendingCheckoutAlert() {
           <div style={{ fontSize: 'var(--fs-body)', fontWeight: 700, color: '#B45309', display: 'flex', alignItems: 'center', gap: 8 }}>
             ⏰ ยังมีห้องค้าง Check out
           </div>
-          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted, #8B8178)', marginTop: 6, lineHeight: 1.6 }}>
+          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted, #8497B0)', marginTop: 6, lineHeight: 1.6 }}>
             ตอนนี้เลย 15:00 น. แล้ว — เวลาที่แขกใหม่เข้าพักได้
             <br />
             ยังมี <b style={{ color: 'var(--mt-ink, #2B2118)' }}>{rows.length} ห้อง</b> ที่ยังไม่ได้กดเช็คเอาต์
@@ -139,7 +139,7 @@ export default function PendingCheckoutAlert() {
                   <span style={{ display: 'block', fontSize: 'var(--fs-small)', color: 'var(--mt-ink, #2B2118)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {r.guest}
                   </span>
-                  <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted, #8B8178)', marginTop: 2 }}>
+                  <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted, #8497B0)', marginTop: 2 }}>
                     {r.ref} · ออก {r.check_out}
                     {r.days_late > 0 && <span style={{ color: '#B91C1C', fontWeight: 700 }}> · เลย {r.days_late} วัน</span>}
                   </span>

@@ -1105,7 +1105,7 @@ export default function AccountingPage() {
 
             {/* Settle bar — appears when rows selected */}
             {sel.size > 0 && (
-              <div style={{ ...card, marginTop: 16, borderColor: 'var(--mt-terracotta)', background: 'var(--mt-bg-2, #FAEEE1)' }}>
+              <div style={{ ...card, marginTop: 16, borderColor: 'var(--mt-terracotta)', background: 'var(--mt-bg-2, #EEF2F7)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
                   <div style={{ fontWeight: 700 }}>รับเงินเข้าบัญชี {sel.size} รายการ{selectedSrc ? ` · ${src(selectedSrc).l}` : ''}</div>
                   <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>รวมค้างรับ <span style={{ fontFamily: 'var(--ff-mono)', fontWeight: 700, color: 'var(--mt-ink)' }}>{THB2(selectedSum)}</span></div>
@@ -1389,7 +1389,7 @@ export default function AccountingPage() {
                 firm can archive it as-is, no links to click and nothing that
                 stops working if our server is down. */}
             <a href={`/api/admin/accounting/package?month=${month}${branchQS}`} target="_blank" rel="noreferrer"
-              style={{ display: 'block', border: '1px solid var(--mt-terracotta)', background: '#FDF3EE', borderRadius: 12, padding: 16, marginBottom: 18, textDecoration: 'none', color: 'var(--mt-ink)' }}>
+              style={{ display: 'block', border: '1px solid var(--mt-terracotta)', background: '#EEF5FF', borderRadius: 12, padding: 16, marginBottom: 18, textDecoration: 'none', color: 'var(--mt-ink)' }}>
               <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)', color: 'var(--mt-terracotta)' }}>📦 โหลดทั้งเดือนเป็นไฟล์เดียว (.zip) — แนบบิลตัวจริงมาด้วย</div>
               <div style={{ fontSize: 'var(--fs-caption)', marginTop: 6, lineHeight: 1.6 }}>
                 ได้ CSV ครบทั้ง 6 รายงาน + โฟลเดอร์ <code>bills/</code> ที่มีไฟล์บิล/ใบเสร็จตัวจริง ·

@@ -1024,7 +1024,7 @@ function CreateBookingModal({
             {availLoading && <span style={{ fontWeight: 400, textTransform: 'none' }}> · กำลังเช็คว่าง…</span>}
           </div>
           {units.length > 0 && (
-            <div style={{ background: '#FEF3F0', border: '1px solid var(--mt-terracotta)', borderRadius: 8, padding: '9px 12px', marginBottom: 8, fontSize: 'var(--fs-caption)', lineHeight: 1.6 }}>
+            <div style={{ background: '#EEF5FF', border: '1px solid var(--mt-terracotta)', borderRadius: 8, padding: '9px 12px', marginBottom: 8, fontSize: 'var(--fs-caption)', lineHeight: 1.6 }}>
               <b>เลือกไว้ {units.length} ห้อง/เตียง:</b> {units.map(u => u.label).join(' · ')}
               {units.length > 1 && (
                 <><br />ระบบจะสร้าง <b>{units.length} การจอง</b> (เลขการจองคนละเลข) ·
@@ -1055,7 +1055,7 @@ function CreateBookingModal({
                                 minWidth: 40, padding: '6px 10px', borderRadius: 8, fontSize: 'var(--fs-caption)',
                                 cursor: bed.free ? 'pointer' : 'not-allowed',
                                 border: sel ? '2px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
-                                background: sel ? '#FEF3F0' : bed.free ? '#fff' : '#F3F4F6',
+                                background: sel ? '#EEF5FF' : bed.free ? '#fff' : '#F3F4F6',
                                 color: bed.free ? 'var(--mt-ink)' : '#9CA3AF',
                                 textDecoration: bed.free ? 'none' : 'line-through',
                               }}>
@@ -1076,7 +1076,7 @@ function CreateBookingModal({
                       display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', width: '100%',
                       padding: '10px 12px', borderRadius: 8, cursor: room.free ? 'pointer' : 'not-allowed',
                       border: sel ? '2px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
-                      background: sel ? '#FEF3F0' : room.free ? '#fff' : '#F9FAFB',
+                      background: sel ? '#EEF5FF' : room.free ? '#fff' : '#F9FAFB',
                     }}>
                     <span style={{ fontSize: 'var(--fs-small)', flex: 1 }}>
                       <b>ห้อง {room.room_number}</b> · {ROOM_TYPE_LABEL[room.type] ?? room.type} · {room.capacity} คน
@@ -1117,10 +1117,10 @@ function CreateBookingModal({
                       cursor: 'pointer', font: 'inherit',
                     }}>
                     <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-ink)' }}>
-                      {g.is_vip && <span title="ลูกค้าคนสำคัญ" style={{ color: '#B23D1D', marginRight: 5 }}>★</span>}
+                      {g.is_vip && <span title="ลูกค้าคนสำคัญ" style={{ color: '#1774ED', marginRight: 5 }}>★</span>}
                       {g.full_name}
                       {g.stays > 0 && (
-                        <span style={{ marginLeft: 8, fontSize: 'var(--fs-caption)', fontWeight: 700, color: '#B23D1D' }}>
+                        <span style={{ marginLeft: 8, fontSize: 'var(--fs-caption)', fontWeight: 700, color: '#1774ED' }}>
                           เคยพัก {g.stays} ครั้ง
                         </span>
                       )}
@@ -1149,7 +1149,7 @@ function CreateBookingModal({
             borderRadius: 10, background: '#FDF6F3', border: '1px solid #E8D3C4', fontSize: 'var(--fs-caption)',
           }}>
             <span style={{ flex: 1 }}>
-              ผูกกับผู้เข้าพักเดิม {pickedGuest.is_vip && <span style={{ color: '#B23D1D' }}>★ </span>}
+              ผูกกับผู้เข้าพักเดิม {pickedGuest.is_vip && <span style={{ color: '#1774ED' }}>★ </span>}
               <b>{pickedGuest.full_name}</b>
               {pickedGuest.stays > 0 && <> · เคยพัก {pickedGuest.stays} ครั้ง
                 {pickedGuest.recent.length > 0 && ` (${pickedGuest.recent.map(r => r.ref).join(', ')})`}</>}

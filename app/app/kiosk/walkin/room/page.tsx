@@ -96,7 +96,7 @@ export default function WalkRoomPage() {
               <button key={room.id} onClick={() => setSelected(room)} style={{
                 background: 'var(--mt-card)', borderRadius: 'var(--r-lg)', padding: 0,
                 border: '1px solid ' + (isSelected ? 'var(--mt-terracotta)' : 'var(--mt-line)'),
-                boxShadow: isSelected ? '0 0 0 3px rgba(178,61,29,.08), var(--shadow-sm)' : 'var(--shadow-sm)',
+                boxShadow: isSelected ? '0 0 0 3px rgba(23,116,237,.08), var(--shadow-sm)' : 'var(--shadow-sm)',
                 display: 'grid', gridTemplateColumns: '140px 1fr', overflow: 'hidden', cursor: 'pointer',
                 textAlign: 'left', transition: 'all .15s',
               }}>

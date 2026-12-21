@@ -79,8 +79,8 @@ export function AttachButton({ onPick, disabled, label, bare }: { onPick: (f: Fi
         onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onPick(f) }} />
       <button type="button" onClick={() => ref.current?.click()} disabled={disabled} aria-label={label} title={label}
         style={{
-          flexShrink: 0, width: 44, height: 44, borderRadius: 999, border: bare ? 0 : '1px solid var(--mt-line, #E7DDD3)',
-          background: 'transparent', color: 'var(--mt-ink, #3A2A22)', cursor: disabled ? 'default' : 'pointer',
+          flexShrink: 0, width: 44, height: 44, borderRadius: 999, border: bare ? 0 : '1px solid var(--mt-line, #E2E9F2)',
+          background: 'transparent', color: 'var(--mt-ink, #0D294A)', cursor: disabled ? 'default' : 'pointer',
           opacity: disabled ? 0.5 : 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
         }}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -96,10 +96,10 @@ export function AttachButton({ onPick, disabled, label, bare }: { onPick: (f: Fi
 /** Where the file will appear, while it is still on its way. */
 export function UploadingBubble({ pct, kind, label }: { pct: number; kind: 'image' | 'video'; label: string }) {
   return (
-    <div style={{ alignSelf: 'flex-end', width: 200, padding: '12px 14px', borderRadius: 16, borderBottomRightRadius: 4, background: 'var(--mt-card, #fff)', border: '1px dashed var(--mt-line, #E7DDD3)' }}>
+    <div style={{ alignSelf: 'flex-end', width: 200, padding: '12px 14px', borderRadius: 16, borderBottomRightRadius: 4, background: 'var(--mt-card, #fff)', border: '1px dashed var(--mt-line, #E2E9F2)' }}>
       <div style={{ fontSize: 'var(--fs-small)', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}><LineIcon name={kind === 'video' ? 'video' : 'photo'} size={16} /> {label} {pct}%</div>
       <div style={{ height: 6, borderRadius: 999, background: 'var(--mt-bg-2, #F3EDE4)', overflow: 'hidden' }}>
-        <div style={{ height: '100%', width: `${pct}%`, background: 'var(--mt-terracotta, #B23D1D)', transition: 'width .2s' }} />
+        <div style={{ height: '100%', width: `${pct}%`, background: 'var(--mt-terracotta, #1774ED)', transition: 'width .2s' }} />
       </div>
     </div>
   )

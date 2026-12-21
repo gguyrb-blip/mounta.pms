@@ -47,7 +47,7 @@ const BY_KEY = Object.fromEntries(SPECIAL_REQUESTS.map(r => [r.key, r]))
 
 /** Unknown keys survive as themselves rather than vanishing from a booking. */
 export const specialRequest = (key: string): SpecialRequest =>
-  BY_KEY[key] ?? { key, label: key.replace(/_/g, ' '), short: '?', color: '#8A7A6D', tint: '#F2EDE7', who: '' }
+  BY_KEY[key] ?? { key, label: key.replace(/_/g, ' '), short: '?', color: '#5B6B82', tint: '#F2EDE7', who: '' }
 
 /** Only keys we know, no duplicates, in the order this file lists them. */
 export function cleanRequests(raw: unknown): string[] {

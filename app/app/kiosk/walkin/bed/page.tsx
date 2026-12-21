@@ -100,7 +100,7 @@ export default function WalkBedPage() {
                     onClick={() => setSelected(isPicked ? null : bed)}
                     style={{
                       width: 110, height: 90, borderRadius: 14, cursor: isAvail ? 'pointer' : 'not-allowed',
-                      background: isPicked ? 'var(--mt-ink)' : isAvail ? 'rgba(92,122,79,.08)' : 'rgba(178,61,29,.08)',
+                      background: isPicked ? 'var(--mt-ink)' : isAvail ? 'rgba(92,122,79,.08)' : 'rgba(23,116,237,.08)',
                       border: '2px solid ' + (isPicked ? 'var(--mt-ink)' : isAvail ? 'var(--mt-success)' : 'var(--mt-terracotta)'),
                       color: isPicked ? '#fff' : 'var(--mt-ink)',
                       display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 10,

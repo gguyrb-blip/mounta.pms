@@ -19,7 +19,7 @@ export default function StayLayout({ children }: { children: React.ReactNode }) 
         width: '100%', maxWidth: 430, minHeight: '100dvh', background: 'var(--mt-bg)',
         color: 'var(--mt-ink)', fontFamily: 'var(--ff-sans)',
         display: 'flex', flexDirection: 'column', position: 'relative',
-        boxShadow: '0 0 40px rgba(74,52,46,.08)',
+        boxShadow: '0 0 40px rgba(13,41,74,.08)',
       }}>
         {/* Also puts the face on <body>, for the popups that render there. */}
         <GuestFont>{children}</GuestFont>

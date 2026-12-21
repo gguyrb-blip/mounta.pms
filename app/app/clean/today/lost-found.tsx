@@ -44,7 +44,7 @@ export function LostFoundCard({ properties, defaultProperty }: {
         background: '#fff', marginTop: 14,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: 'var(--fs-body)', fontWeight: 700, color: '#3A322C' }}>🧳 Lost &amp; Found</span>
+          <span style={{ fontSize: 'var(--fs-body)', fontWeight: 700, color: '#0D294A' }}>🧳 Lost &amp; Found</span>
           {stored > 0 && (
             <span style={{
               fontSize: 'var(--fs-micro)', fontWeight: 700, padding: '1px 7px', borderRadius: 5,
@@ -63,7 +63,7 @@ export function LostFoundCard({ properties, defaultProperty }: {
           <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
             {items.slice(0, 6).map(r => <Row key={r.id} r={r} onChanged={load} />)}
             {items.length > 6 && (
-              <div style={{ fontSize: 'var(--fs-caption)', color: '#8B8178' }}>และอีก {items.length - 6} ชิ้น</div>
+              <div style={{ fontSize: 'var(--fs-caption)', color: '#8497B0' }}>และอีก {items.length - 6} ชิ้น</div>
             )}
           </div>
         )}
@@ -108,8 +108,8 @@ function Row({ r, onChanged }: { r: any; onChanged: () => void }) {
         }}>🧳</span>
       )}
       <span style={{ flex: 1, minWidth: 0 }}>
-        <span style={{ display: 'block', fontSize: 'var(--fs-small)', fontWeight: 600, color: '#3A322C' }}>{r.item}</span>
-        <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: '#8B8178' }}>
+        <span style={{ display: 'block', fontSize: 'var(--fs-small)', fontWeight: 600, color: '#0D294A' }}>{r.item}</span>
+        <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: '#8497B0' }}>
           {[r.found_place, r.stored_at ? `เก็บที่ ${r.stored_at}` : null, thDate(r.found_on)].filter(Boolean).join(' · ')}
           {r.days_held >= STALE_DAYS && <b style={{ color: '#845D1E' }}> · ค้าง {r.days_held} วัน</b>}
         </span>
@@ -117,7 +117,7 @@ function Row({ r, onChanged }: { r: any; onChanged: () => void }) {
       <button type="button" disabled={busy} onClick={() => void claim()} style={{
         minHeight: 36, padding: '0 12px', borderRadius: 999, flexShrink: 0, cursor: 'pointer',
         border: '1px solid var(--mt-line)', background: '#fff', font: 'inherit',
-        fontSize: 'var(--fs-caption)', fontWeight: 600, color: '#3A322C', opacity: busy ? .5 : 1,
+        fontSize: 'var(--fs-caption)', fontWeight: 600, color: '#0D294A', opacity: busy ? .5 : 1,
       }}>มารับแล้ว</button>
     </div>
   )
@@ -174,23 +174,23 @@ function AddSheet({ properties, defaultProperty, onClose, onDone }: {
 
   const field: React.CSSProperties = {
     width: '100%', minHeight: 48, padding: '0 14px', borderRadius: 12, boxSizing: 'border-box',
-    border: '1px solid var(--mt-line)', background: '#fff', color: '#3A322C',
+    border: '1px solid var(--mt-line)', background: '#fff', color: '#0D294A',
     font: 'inherit', fontSize: 'var(--fs-body)',
   }
   const label: React.CSSProperties = {
-    display: 'block', fontSize: 'var(--fs-caption)', color: '#8B8178', marginBottom: 4,
+    display: 'block', fontSize: 'var(--fs-caption)', color: '#8497B0', marginBottom: 4,
   }
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label="บันทึกของที่พบ" onClick={onClose}
-      style={{ position: 'fixed', inset: 0, zIndex: 120, background: 'rgba(27,23,20,.5)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+      style={{ position: 'fixed', inset: 0, zIndex: 120, background: 'rgba(13,41,74,.5)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
       <div onClick={e => e.stopPropagation()} style={{
-        width: '100%', maxWidth: 460, maxHeight: '90dvh', overflowY: 'auto', background: 'var(--mt-bg, #FAF7F3)',
+        width: '100%', maxWidth: 460, maxHeight: '90dvh', overflowY: 'auto', background: 'var(--mt-bg, #F4F7FB)',
         borderRadius: '24px 24px 0 0', padding: '20px 18px calc(24px + env(safe-area-inset-bottom, 0px))',
         display: 'grid', gap: 12,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ fontSize: 'var(--fs-title)', fontWeight: 800, color: '#3A322C' }}>บันทึกของที่พบ</div>
+          <div style={{ fontSize: 'var(--fs-title)', fontWeight: 800, color: '#0D294A' }}>บันทึกของที่พบ</div>
           <button type="button" onClick={onClose} aria-label="ปิด" style={{
             width: 44, height: 44, borderRadius: 22, border: 0, background: '#fff', cursor: 'pointer', fontSize: 18,
           }}>✕</button>

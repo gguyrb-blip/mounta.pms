@@ -220,7 +220,7 @@ export default function PropertiesPage() {
 
                 {/* Sync results */}
                 {results.length > 0 && (
-                  <div style={{ marginTop: 16, padding: 14, background: '#FAF7F3', borderRadius: 10, border: '1px solid var(--mt-line)' }}>
+                  <div style={{ marginTop: 16, padding: 14, background: '#F4F7FB', borderRadius: 10, border: '1px solid var(--mt-line)' }}>
                     <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 500, marginBottom: 8 }}>Last sync results:</div>
                     {results.map((r, i) => (
                       <div key={i} style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 4 }}>

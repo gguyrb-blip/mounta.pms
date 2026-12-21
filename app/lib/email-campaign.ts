@@ -130,7 +130,7 @@ export function campaignEmail(d: CampaignEmailData): { subject: string; html: st
       </div>
 
       <div style="margin-top:12px;">
-        <span style="display:inline-block;background:#f8d9c8;color:#8e2f12;font-size:12.5px;font-weight:700;
+        <span style="display:inline-block;background:#DCEBFA;color:#0958AE;font-size:12.5px;font-weight:700;
           padding:6px 14px;border-radius:999px;">
           ประหยัด ${baht(save)} ต่อเตียง · ${pct}% · save ${baht(save)} a bed
         </span>

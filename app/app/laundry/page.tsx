@@ -105,7 +105,7 @@ const Body = ({ children, style }: { children: React.ReactNode; style?: React.CS
 
 function CTA({ children, note }: { children: React.ReactNode; note?: string }) {
   return (
-    <div style={{ flexShrink: 0, padding: '14px 20px 22px', background: 'var(--mt-card)', borderTop: '1px solid var(--mt-line)', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 -8px 24px -16px rgba(74,52,46,.2)', position: 'sticky', bottom: 0, zIndex: 20 }}>
+    <div style={{ flexShrink: 0, padding: '14px 20px 22px', background: 'var(--mt-card)', borderTop: '1px solid var(--mt-line)', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 -8px 24px -16px rgba(13,41,74,.2)', position: 'sticky', bottom: 0, zIndex: 20 }}>
       {note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'center' }}>{note}</div>}
       <div style={{ display: 'flex', gap: 10 }}>{children}</div>
       <div style={{ height: 4, width: 120, borderRadius: 2, background: 'var(--mt-line)', alignSelf: 'center', marginTop: 2 }} />
@@ -123,7 +123,7 @@ function Btn({ children, primary, ghost, flex = 1, small, disabled, onClick }: {
     cursor: disabled ? 'default' : 'pointer', border: '1px solid transparent',
     opacity: disabled ? 0.55 : 1, whiteSpace: 'nowrap',
   }
-  if (primary) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-terracotta)', color: '#fff', boxShadow: '0 8px 20px -8px rgba(178,61,29,.6)' }}>{children}</button>
+  if (primary) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-terracotta)', color: '#fff', boxShadow: '0 8px 20px -8px rgba(23,116,237,.6)' }}>{children}</button>
   // Outlined rather than bare: a secondary action still has to look like an
   // action. Next to a filled primary, borderless text reads as a caption.
   if (ghost) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-card)', color: 'var(--mt-muted)', border: '1px solid var(--mt-line)' }}>{children}</button>
@@ -183,7 +183,7 @@ function SignPad({ name, onChange }: { name: string; onChange: (d: string | null
     const ctx = el.getContext('2d'); if (!ctx) return
     ctx.scale(dpr, dpr)
     ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'
-    ctx.strokeStyle = '#4A342E'
+    ctx.strokeStyle = '#0D294A'
   }, [ref])
 
   const at = (e: React.PointerEvent) => {
@@ -704,7 +704,7 @@ function BillTile({ batchId, path, onPath }: {
           <span style={{ flex: 1, fontSize: 'var(--fs-small)', color: '#3F5A34', fontWeight: 600 }}>แนบบิลแล้ว</span>
           <button onClick={() => { setPreview(null); onPath(null) }}
             style={{ border: 0, background: 'none', cursor: 'pointer', padding: 6, display: 'flex' }} aria-label="เอาออก">
-            <Ico.X size={17} color="#8A7A6D" />
+            <Ico.X size={17} color="#5B6B82" />
           </button>
         </div>
       ) : (

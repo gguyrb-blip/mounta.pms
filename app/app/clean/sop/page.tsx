@@ -386,7 +386,7 @@ export default function SOPWorkPage() {
   }
 
   if (!hk) {
-    return <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#F8F6F2', fontFamily: 'system-ui', color: '#8B8178' }}>กำลังโหลด…</div>
+    return <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#F1F5FA', fontFamily: 'system-ui', color: '#8497B0' }}>กำลังโหลด…</div>
   }
 
   const todayTH = new Date().toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long' })
@@ -695,16 +695,16 @@ function Steps({ items, ordered }: { items: string[]; ordered?: boolean }) {
 const STYLES = `
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Noto+Serif+Thai:wght@600;700&display=swap');
 .sop{
-  --bg:#F8F6F2; --bg2:#FAEEE1; --card:#FFFFFF; --ink:#4A342E; --muted:#8B8178;
-  --line:#ECDFCF; --terra:#B23D1D; --terra2:#8E2F12; --terra-soft:#F8D9C8;
+  --bg:#F1F5FA; --bg2:#EEF2F7; --card:#FFFFFF; --ink:#0D294A; --muted:#8497B0;
+  --line:#E2E9F2; --terra:#1774ED; --terra2:#0958AE; --terra-soft:#DCEBFA;
   --ok:#5C7A4F; --warn:#C68F3E; --danger:#A8453B;
-  --shadow-sm:0 1px 2px rgba(74,52,46,.06),0 1px 1px rgba(74,52,46,.04);
-  --shadow-md:0 8px 24px -8px rgba(74,52,46,.12),0 2px 6px rgba(74,52,46,.05);
-  --shadow-lg:0 24px 60px -20px rgba(74,52,46,.22);
+  --shadow-sm:0 1px 2px rgba(13,41,74,.06),0 1px 1px rgba(13,41,74,.04);
+  --shadow-md:0 8px 24px -8px rgba(13,41,74,.12),0 2px 6px rgba(13,41,74,.05);
+  --shadow-lg:0 24px 60px -20px rgba(13,41,74,.22);
   --serif:"Noto Serif Thai",serif; --sans:"Noto Sans Thai",-apple-system,sans-serif;
   min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);
   font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(60% 50% at 90% -5%,rgba(178,61,29,.06),transparent 55%),radial-gradient(50% 45% at -5% 100%,rgba(250,238,225,.7),transparent 60%);
+  background-image:radial-gradient(60% 50% at 90% -5%,rgba(23,116,237,.06),transparent 55%),radial-gradient(50% 45% at -5% 100%,rgba(250,238,225,.7),transparent 60%);
 }
 .sop *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 .hd{position:sticky;top:0;z-index:50;background:rgba(248,246,242,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line);}
@@ -727,7 +727,7 @@ const STYLES = `
 .chip{flex:0 0 auto;text-decoration:none;background:var(--card);color:var(--muted);border:1px solid var(--line);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;transition:.15s;}
 .chip:active{transform:scale(.95);}
 .chip-on{background:var(--ink);color:#fff;border-color:var(--ink);}
-.chip-accent{color:var(--terra);border-color:var(--terra-soft);background:#fdf3ee;}
+.chip-accent{color:var(--terra);border-color:var(--terra-soft);background:#EEF5FF;}
 .chip-accent.chip-on{background:var(--terra);color:#fff;border-color:var(--terra);}
 .wrap{max-width:780px;margin:0 auto;padding:20px 16px 90px;}
 .greet{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:18px;box-shadow:var(--shadow-sm);}
@@ -800,7 +800,7 @@ const STYLES = `
 .info-v{font-size:15px;line-height:1.5;}
 .steps{margin:4px 0 0;padding:0;list-style:none;}
 .steps li{display:flex;gap:11px;align-items:flex-start;padding:7px 0;font-size:15px;line-height:1.5;}
-.step-n{flex:0 0 auto;width:25px;height:25px;border-radius:50%;background:#fdf3ee;color:var(--terra);font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px;}
+.step-n{flex:0 0 auto;width:25px;height:25px;border-radius:50%;background:#EEF5FF;color:var(--terra);font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px;}
 .step-d{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--warn);margin-top:9px;}
 .tl{margin-top:6px;}
 .tl-row{display:flex;gap:12px;}

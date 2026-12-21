@@ -100,7 +100,7 @@ export default function WalkPaymentPage() {
                 background: method === key ? 'var(--mt-card)' : 'transparent',
                 border: '1.5px solid ' + (method === key ? 'var(--mt-ink)' : 'var(--mt-line)'),
                 display: 'flex', flexDirection: 'column', gap: 8,
-                boxShadow: method === key ? '0 0 0 3px rgba(74,52,46,.06)' : 'none',
+                boxShadow: method === key ? '0 0 0 3px rgba(13,41,74,.06)' : 'none',
                 transition: 'all .15s',
               }}>
                 <Icon size={20} color="var(--mt-ink)" />

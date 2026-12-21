@@ -73,7 +73,7 @@ function LoginPageBody() {
             textTransform: 'uppercase',
             marginTop: 2,
           }}>
-            Hostel OS · admin
+            Cloud PMS · admin
           </div>
           <div style={{ fontSize: 'var(--fs-body)', marginTop: 18, color: 'var(--mt-ink)' }}>Sign in to continue</div>
         </div>

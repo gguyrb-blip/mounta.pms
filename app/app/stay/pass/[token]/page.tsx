@@ -251,7 +251,7 @@ export default function StayPassPage() {
   if (error && thanks) return (
     <Shell lang={lang} onLang={setLang}>
       <div style={{ ...card, padding: '30px 24px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--mt-terracotta, #B23D1D)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--mt-terracotta, #1774ED)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
         </svg>
         <div style={{ fontSize: 'var(--fs-heading, 20px)', fontWeight: 700 }}>{thanks.title}</div>
@@ -362,7 +362,7 @@ export default function StayPassPage() {
               <div key={u.ref} style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
                 padding: '11px 13px', borderRadius: 10,
-                background: u.isMine ? 'var(--mt-terracotta-soft, #FDF3EE)' : 'var(--mt-bg-2)',
+                background: u.isMine ? 'var(--mt-terracotta-soft, #EEF5FF)' : 'var(--mt-bg-2)',
                 border: u.isMine ? '1px solid var(--mt-terracotta)' : '1px solid transparent',
               }}>
                 {/* Which box, then the code that opens it — the order the
@@ -690,9 +690,9 @@ function ValuablesNotice({ lang, onLang, t, notice, onAck, onClose }: {
             <button key={l} onClick={() => onLang(l)} aria-pressed={lang === l}
               style={{
                 padding: '5px 12px', borderRadius: 999, fontSize: 'var(--fs-caption)', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
-                border: '1px solid var(--mt-line, #E7DDD3)',
-                background: lang === l ? 'var(--mt-ink, #3A2A22)' : 'transparent',
-                color: lang === l ? '#fff' : 'var(--mt-muted, #8A7A6D)',
+                border: '1px solid var(--mt-line, #E2E9F2)',
+                background: lang === l ? 'var(--mt-ink, #0D294A)' : 'transparent',
+                color: lang === l ? '#fff' : 'var(--mt-muted, #5B6B82)',
               }}>{l === 'th' ? 'ไทย' : l === 'zh' ? '中文' : 'EN'}</button>
           ))}
         </div>
@@ -728,7 +728,7 @@ function ValuablesNotice({ lang, onLang, t, notice, onAck, onClose }: {
         <button onClick={onAck} autoFocus
           style={{
             width: '100%', marginTop: 18, minHeight: 50, borderRadius: 12, border: 0, cursor: 'pointer',
-            background: 'var(--mt-terracotta, #B23D1D)', color: '#fff', fontFamily: 'inherit',
+            background: 'var(--mt-terracotta, #1774ED)', color: '#fff', fontFamily: 'inherit',
             fontSize: 'var(--fs-body)', fontWeight: 600,
           }}>
           {t('รับทราบ เข้าใจแล้ว', 'Got it, I understand', '我已了解')}
@@ -741,16 +741,16 @@ function ValuablesNotice({ lang, onLang, t, notice, onAck, onClose }: {
 // ── chrome ──────────────────────────────────────────────────────────────
 function Shell({ children, lang, onLang }: { children: React.ReactNode; lang: Lang; onLang: (l: Lang) => void }) {
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--mt-bg, #FAF7F3)', color: 'var(--mt-ink, #3A2A22)' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--mt-bg, #F4F7FB)', color: 'var(--mt-ink, #0D294A)' }}>
       <div style={{ maxWidth: 520, margin: '0 auto', padding: '16px 14px 96px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
           {(['th', 'en', 'zh'] as Lang[]).map(l => (
             <button key={l} onClick={() => onLang(l)}
               style={{
                 padding: '5px 12px', borderRadius: 999, fontSize: 'var(--fs-caption)', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
-                border: '1px solid var(--mt-line, #E7DDD3)',
-                background: lang === l ? 'var(--mt-ink, #3A2A22)' : 'transparent',
-                color: lang === l ? '#fff' : 'var(--mt-muted, #8A7A6D)',
+                border: '1px solid var(--mt-line, #E2E9F2)',
+                background: lang === l ? 'var(--mt-ink, #0D294A)' : 'transparent',
+                color: lang === l ? '#fff' : 'var(--mt-muted, #5B6B82)',
               }}>{l === 'th' ? 'ไทย' : l === 'zh' ? '中文' : 'EN'}</button>
           ))}
         </div>
@@ -773,15 +773,15 @@ function Row({ k, v, last }: { k: string; v: React.ReactNode; last?: boolean }) 
 const mono: React.CSSProperties = { fontFamily: 'var(--ff-mono, ui-monospace, monospace)' }
 const serif: React.CSSProperties = { fontFamily: 'var(--ff-serif, Georgia, serif)' }
 const card: React.CSSProperties = {
-  background: 'var(--mt-card, #fff)', border: '1px solid var(--mt-line, #E7DDD3)',
+  background: 'var(--mt-card, #fff)', border: '1px solid var(--mt-line, #E2E9F2)',
   borderRadius: 16, boxShadow: '0 1px 2px rgba(58,42,34,.04)',
 }
 const btnGhost: React.CSSProperties = {
-  padding: '9px 16px', borderRadius: 10, border: '1px solid var(--mt-line, #E7DDD3)',
-  background: 'transparent', color: 'var(--mt-ink, #3A2A22)', fontSize: 'var(--fs-small)', fontWeight: 500,
+  padding: '9px 16px', borderRadius: 10, border: '1px solid var(--mt-line, #E2E9F2)',
+  background: 'transparent', color: 'var(--mt-ink, #0D294A)', fontSize: 'var(--fs-small)', fontWeight: 500,
   cursor: 'pointer', fontFamily: 'inherit',
 }
 const btnPrimary: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 24px', borderRadius: 12,
-  background: 'var(--mt-terracotta, #B23D1D)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 500, textDecoration: 'none',
+  background: 'var(--mt-terracotta, #1774ED)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 500, textDecoration: 'none',
 }

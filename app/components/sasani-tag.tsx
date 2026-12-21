@@ -34,7 +34,7 @@ export function SasaniTag({ full = false, size }: { full?: boolean; size?: numbe
       style={{
         display: 'inline-flex', alignItems: 'center', gap: small ? 2 : 3,
         padding: small ? '0 6px 0 1px' : '1px 8px 1px 2px', borderRadius: 999,
-        background: '#FBEDE6', color: '#B23D1D', fontSize: small ? 'var(--fs-micro)' : 'var(--fs-caption)',
+        background: '#FBEDE6', color: '#1774ED', fontSize: small ? 'var(--fs-micro)' : 'var(--fs-caption)',
         fontWeight: 700, lineHeight: 1.3, whiteSpace: 'nowrap', verticalAlign: 'middle', flexShrink: 0,
       }}>
       <SasaniCat size={cat} />Sasani

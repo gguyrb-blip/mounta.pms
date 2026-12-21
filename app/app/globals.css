@@ -5,26 +5,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600&display=swap');
 
 :root {
-  --mt-bg: #F8F6F2;
-  --mt-bg-2: #FAEEE1;
+  --mt-bg: #F1F5FA;
+  --mt-bg-2: #EEF2F7;
   --mt-card: #FFFFFF;
-  --mt-ink: #4A342E;
-  --mt-ink-2: #4A342E;
-  /* Darkened from #8B8178 on 2026-10-05. The old value measured 3.53:1 on
+  --mt-ink: #0D294A;
+  --mt-ink-2: #0D294A;
+  /* Darkened from #8497B0 on 2026-10-05. The old value measured 3.53:1 on
      --mt-bg and 3.81:1 on white — below the 4.5:1 WCAG AA needs for normal
      text — and it is the colour of every caption, field label and Thai gloss
      in the app, 762 of them. This value clears 4.5:1 on all three surfaces
      (--mt-bg, --mt-card, --mt-bg-2). */
-  --mt-muted: #696057;
+  --mt-muted: #5B6B82;
   /* The old muted, kept for genuinely decorative marks that carry no
      information: hairline separators, a disabled chevron, a watermark. */
-  --mt-muted-soft: #8B8178;
-  --mt-line: #ECDFCF;
-  --mt-line-2: #F4E5D3;
-  --mt-beige: #ECDFCF;
-  --mt-terracotta: #B23D1D;
-  --mt-terracotta-2: #8E2F12;
-  --mt-terracotta-soft: #F8D9C8;
+  --mt-muted-soft: #8497B0;
+  --mt-line: #E2E9F2;
+  --mt-line-2: #EBF0F6;
+  --mt-beige: #E2E9F2;
+  /* The accent keeps its old token name (used in ~1,500 places); it now holds
+     the Mounta blue. */
+  --mt-terracotta: #1774ED;
+  --mt-terracotta-2: #0958AE;
+  --mt-terracotta-soft: #DCEBFA;
   --mt-success: #5C7A4F;
   /* #C68F3E measures 2.84:1 against white in BOTH directions — it fails as
      text and it fails as a background behind white text, so there was no
@@ -74,16 +76,16 @@
   --r-xl: 28px;
   --r-2xl: 36px;
 
-  --shadow-sm: 0 1px 2px rgba(74,52,46,.06), 0 1px 1px rgba(74,52,46,.04);
-  --shadow-md: 0 8px 24px -8px rgba(74,52,46,.12), 0 2px 6px rgba(74,52,46,.05);
-  --shadow-lg: 0 24px 60px -20px rgba(74,52,46,.22), 0 4px 12px rgba(74,52,46,.06);
+  --shadow-sm: 0 1px 2px rgba(13,41,74,.06), 0 1px 1px rgba(13,41,74,.04);
+  --shadow-md: 0 8px 24px -8px rgba(13,41,74,.12), 0 2px 6px rgba(13,41,74,.05);
+  --shadow-lg: 0 24px 60px -20px rgba(13,41,74,.22), 0 4px 12px rgba(13,41,74,.06);
 
   /* Latin face first, Thai face second: the browser takes each glyph from the
      first family that has it, so Latin stays Geist and Thai gets a face drawn
      for it instead of an OS fallback. */
   --ff-sans: "Geist", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --ff-mono: "Geist Mono", "Noto Sans Thai", "SF Mono", ui-monospace, monospace;
-  --ff-serif: "Instrument Serif", "Noto Serif Thai", "Times New Roman", serif;
+  --ff-serif: var(--ff-sans);  /* Mounta: headings in the sans, as in the demo */
 }
 
 /* ── LINE Seed Sans TH on the guest pages ───────────────────────────────────
@@ -103,7 +105,7 @@
 .guest-font {
   --ff-sans: "Geist", "LINE Seed Sans TH", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --ff-mono: "Geist Mono", "LINE Seed Sans TH", "SF Mono", ui-monospace, monospace;
-  --ff-serif: "Instrument Serif", "LINE Seed Sans TH", "Times New Roman", serif;
+  --ff-serif: var(--ff-sans);
   /* Text that only inherits its face (no var of its own) must change too. */
   font-family: var(--ff-sans);
 }
@@ -166,9 +168,9 @@ body { overflow-wrap: anywhere; word-break: normal; line-break: normal; }
 }
 .mt-welcome-bg {
   background:
-    radial-gradient(60% 50% at 80% 20%, rgba(178,61,29,.18), transparent 60%),
+    radial-gradient(60% 50% at 80% 20%, rgba(23,116,237,.18), transparent 60%),
     radial-gradient(50% 50% at 10% 90%, rgba(250,238,225,.6), transparent 60%),
-    linear-gradient(180deg, #F8F6F2 0%, #FAEEE1 100%);
+    linear-gradient(180deg, #F1F5FA 0%, #EEF2F7 100%);
   background-size: 200% 200%;
   animation: mt-bg-shift 18s ease-in-out infinite;
 }
@@ -284,7 +286,7 @@ body { overflow-wrap: anywhere; word-break: normal; line-break: normal; }
 
 .mt-field:focus-within {
   border-color: var(--mt-terracotta);
-  box-shadow: 0 0 0 3px rgba(178, 61, 29, .18);
+  box-shadow: 0 0 0 3px rgba(23,116,237, .18);
 }
 
 .mt-field input {
@@ -319,7 +321,7 @@ body { overflow-wrap: anywhere; word-break: normal; line-break: normal; }
 .mt-btn.primary {
   background: var(--mt-terracotta);
   color: #fff;
-  box-shadow: 0 6px 18px -6px rgba(178,61,29,.6);
+  box-shadow: 0 6px 18px -6px rgba(23,116,237,.6);
 }
 .mt-btn.primary:hover { background: var(--mt-terracotta-2); }
 .mt-btn.secondary {

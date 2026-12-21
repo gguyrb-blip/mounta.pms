@@ -204,7 +204,7 @@ export async function sendHotelNotification(
 
   const html = shell({
     heading: esc(subject),
-    eyebrow: 'HOSTEL OS',
+    eyebrow: 'MOUNTA PMS',
     logoUrl: logoFor(opts.property),
     body: `${banner}<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;">${rows}</table>${table}${footnote}`,
     footer: `${cta}<p style="font-size:12.5px;color:${SOFT};margin:0;line-height:1.7;">
@@ -262,7 +262,7 @@ export async function sendBookingCancelled(params: {
   const fmtEN = (d?: string | null) =>
     d ? new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : '—'
 
-  const RED = '#c53112', TEXT = '#2a1f18', MUTED = '#6b4f3a', LINE = '#ecdfcf', CREAM = '#faf6ee'
+  const RED = '#1774ED', TEXT = '#0D294A', MUTED = '#5B6B82', LINE = '#E2E9F2', CREAM = '#F4F7FB'
   const byHotel = params.reason === 'CXL' // CXL = cancelled by hotel; CXU = by guest
 
   const intro = byHotel

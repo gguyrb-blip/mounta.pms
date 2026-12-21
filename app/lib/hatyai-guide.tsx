@@ -282,7 +282,7 @@ export function HatyaiGuideSection({ lockboxCode, lang, title }: { lockboxCode: 
         {hatyaiGuide(lockboxCode, lang).map((s, i) => (
           <details key={i} style={{ background: 'var(--mt-card, #fff)', borderRadius: 12, border: '1px solid var(--mt-line)', overflow: 'hidden' }}>
             <summary style={{ padding: '12px 14px', fontSize: 14, fontWeight: 500, cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ display: 'grid', placeItems: 'center', width: 30, height: 30, borderRadius: 9, background: '#FEF3F0', color: 'var(--mt-terracotta)', fontSize: 17, flexShrink: 0 }}>{s.icon}</span>
+              <span style={{ display: 'grid', placeItems: 'center', width: 30, height: 30, borderRadius: 9, background: '#EEF5FF', color: 'var(--mt-terracotta)', fontSize: 17, flexShrink: 0 }}>{s.icon}</span>
               <span style={{ flex: 1 }}>{s.title}</span>
               <span className="mt-guide-chev" style={{ display: 'inline-block', color: 'var(--mt-terracotta)', fontSize: 18, fontWeight: 700 }}>+</span>
             </summary>

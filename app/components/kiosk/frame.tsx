@@ -49,7 +49,7 @@ export default function KioskFrame({ children, className = '' }: KioskFrameProps
           onClick={toggleFullscreen}
           style={{
             position: 'fixed', bottom: 16, right: 16, zIndex: 9999,
-            background: 'rgba(74,52,46,.7)', color: '#F8F6F2',
+            background: 'rgba(13,41,74,.7)', color: '#F1F5FA',
             border: 'none', borderRadius: 10, padding: '8px 14px',
             fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)', cursor: 'pointer',
             backdropFilter: 'blur(6px)', letterSpacing: '.06em',

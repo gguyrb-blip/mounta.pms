@@ -23,7 +23,7 @@ import { HatyaiGuideSection, EXTRA_PARKING_THB } from '@/lib/hatyai-guide'
 import { DoorGuide } from '@/components/door-guide'
 import { StayChat } from '@/components/stay-chat'
 import { IdScanCard, IdScanOverlay, IdScanStatus, idScanGotSomething } from '@/components/id-scan'
-import { BRAND_NAME, HOTEL_CONTACT_LINE, HOTEL_INSTAGRAM, HOTEL_LINE, PAYMENT_QR_URL } from '@/lib/brand'
+import { BRAND_NAME, HOTEL_CONTACT_LINE, HOTEL_INSTAGRAM, HOTEL_LINE, HOTEL_PHONE, HOTEL_WA_LINK, PAYMENT_QR_URL } from '@/lib/brand'
 import {
   AlertIcon, CameraIcon, CarIcon, ChatIcon, CheckCircleIcon, CheckIcon, ClockIcon, FamilyIcon, HomeIcon,
   InfoIcon, KeyIcon, KeypadIcon, LockIcon, NoSmokingIcon, PaperclipIcon, ParkingIcon, PawIcon, PhoneIcon,
@@ -439,7 +439,7 @@ export default function CheckinFormPage() {
     const p = getCanvasPos(e); if (!p) return
     const ctx = canvasRef.current?.getContext('2d'); if (!ctx) return
     ctx.lineTo(p.x, p.y)
-    ctx.strokeStyle = '#4A342E'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'
+    ctx.strokeStyle = '#0D294A'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'
     ctx.stroke()
   }
   function endDraw() { setDrawing(false) }
@@ -644,7 +644,7 @@ export default function CheckinFormPage() {
 
   // AI found children on a Border Pass → offer to add them all at once.
   const depsBanner = pendingDeps ? (
-        <section style={{ background: '#FEF3F0', borderRadius: 16, padding: 18, margin: '0 16px 16px', border: '1px solid #F5D5CB' }}>
+        <section style={{ background: '#EEF5FF', borderRadius: 16, padding: 18, margin: '0 16px 16px', border: '1px solid #C9DDF5' }}>
           <div style={{ fontSize: 'var(--fs-body)', fontWeight: 600, marginBottom: 4, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
             <FamilyIcon style={{ color: 'var(--mt-terracotta)', marginTop: 1 }} />{t(`We found ${pendingDeps.items.length} more ${pendingDeps.items.length === 1 ? 'person' : 'people'} on this Border Pass`, `พบผู้เดินทางเพิ่มอีก ${pendingDeps.items.length} ท่านในบอร์เดอร์พาสใบนี้`)}
           </div>
@@ -812,7 +812,7 @@ export default function CheckinFormPage() {
           {tx(<>Your stay includes <b>one reserved parking space</b>, free of charge. Its location and how to collect the key are on your stay pass, which you receive once check-in is complete.</>,
               <>การเข้าพักของท่านมี<b>ที่จอดรถ 1 คัน ฟรี</b> ตำแหน่งที่จอดและวิธีรับกุญแจจะแจ้งในบัตรเข้าพัก ซึ่งจะได้รับหลังเช็คอินเรียบร้อยแล้ว</>)}
         </div>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', lineHeight: 1.6, marginTop: 12, padding: 12, background: '#FAF7F3', borderRadius: 10 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', lineHeight: 1.6, marginTop: 12, padding: 12, background: '#F4F7FB', borderRadius: 10 }}>
           {tx(<>Bringing <b>more than one car</b>? Additional reserved parking is <b>THB {EXTRA_PARKING_THB} per car per night</b>. Tick below to book and pay in advance. <SmileIcon style={{ color: 'var(--mt-terracotta)' }} /></>,
               <>มารถ<b>มากกว่า 1 คัน</b>ไหมครับ? ที่จอดสำรองเพิ่ม <b>คันละ {EXTRA_PARKING_THB} บาทต่อคืน</b> เลือกด้านล่างเพื่อจองและชำระล่วงหน้า <SmileIcon style={{ color: 'var(--mt-terracotta)' }} /></>)}
         </div>
@@ -827,8 +827,8 @@ export default function CheckinFormPage() {
           ] as const).map(([val, label]) => (
             <label key={val} style={{
               display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', padding: 12, borderRadius: 10,
-              background: parkingChoice === val ? '#FEF3F0' : 'transparent',
-              border: `1px solid ${parkingChoice === val ? '#F5D5CB' : 'var(--mt-line)'}`,
+              background: parkingChoice === val ? '#EEF5FF' : 'transparent',
+              border: `1px solid ${parkingChoice === val ? '#C9DDF5' : 'var(--mt-line)'}`,
             }}>
               <input type="radio" name="parking-choice" checked={parkingChoice === val}
                 onChange={() => setParkingChoice(val)}
@@ -900,7 +900,7 @@ export default function CheckinFormPage() {
             <div style={{ marginTop: 14 }}>
               <input ref={parkingSlipRef} type="file" accept="image/*" onChange={e => uploadParkingSlip(e.target.files?.[0] ?? null)} style={{ display: 'none' }} />
               <button type="button" onClick={() => parkingSlipRef.current?.click()} disabled={parkingUploading}
-                style={{ width: '100%', padding: '14px 12px', borderRadius: 12, border: `2px dashed ${parkingSlipPath ? 'var(--mt-success, #16A34A)' : 'var(--mt-line)'}`, background: parkingSlipPath ? '#F0FDF4' : '#FAF7F3', cursor: parkingUploading ? 'progress' : 'pointer', color: parkingSlipPath ? '#15803D' : 'var(--mt-ink)', fontSize: 'var(--fs-body)', fontWeight: 500 }}>
+                style={{ width: '100%', padding: '14px 12px', borderRadius: 12, border: `2px dashed ${parkingSlipPath ? 'var(--mt-success, #16A34A)' : 'var(--mt-line)'}`, background: parkingSlipPath ? '#F0FDF4' : '#F4F7FB', cursor: parkingUploading ? 'progress' : 'pointer', color: parkingSlipPath ? '#15803D' : 'var(--mt-ink)', fontSize: 'var(--fs-body)', fontWeight: 500 }}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                   {parkingUploading ? <SpinnerIcon /> : parkingSlipPath ? <CheckCircleIcon /> : <PaperclipIcon />}
                   {parkingUploading ? t('Uploading…', 'กำลังอัปโหลด…') : parkingSlipPath ? t('Slip attached · tap to replace', 'แนบสลิปแล้ว · แตะเพื่อเปลี่ยน') : t('Attach transfer slip', 'แนบสลิปโอนเงิน')}
@@ -1050,7 +1050,7 @@ export default function CheckinFormPage() {
           </>)}
         </Rule>
 
-        <div style={{ marginTop: 16, padding: 14, background: '#FAF7F3', borderRadius: 10, textAlign: 'center' }}>
+        <div style={{ marginTop: 16, padding: 14, background: '#F4F7FB', borderRadius: 10, textAlign: 'center' }}>
           <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--mt-terracotta)', marginBottom: 6, display: 'flex', gap: 6, alignItems: 'center', justifyContent: 'center' }}>
             <ChatIcon />{t("NEED ANYTHING? WE'RE HERE 24/7", 'ต้องการอะไร บอกได้ตลอด 24 ชม.')}
           </div>
@@ -1059,7 +1059,7 @@ export default function CheckinFormPage() {
           </div>
         </div>
 
-        <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: 14, marginTop: 18, background: '#FEF3F0', borderRadius: 10, cursor: 'pointer', border: '1px solid #F5D5CB' }}>
+        <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: 14, marginTop: 18, background: '#EEF5FF', borderRadius: 10, cursor: 'pointer', border: '1px solid #C9DDF5' }}>
           <input
             id="field-tm30"
             type="checkbox"
@@ -1081,7 +1081,7 @@ export default function CheckinFormPage() {
         <canvas
           ref={canvasRef}
           width={600} height={180}
-          style={{ width: '100%', height: 180, border: '1px dashed var(--mt-line)', borderRadius: 10, background: '#FAF7F3', touchAction: 'none', display: 'block' }}
+          style={{ width: '100%', height: 180, border: '1px dashed var(--mt-line)', borderRadius: 10, background: '#F4F7FB', touchAction: 'none', display: 'block' }}
           onMouseDown={startDraw} onMouseMove={moveDraw} onMouseUp={endDraw} onMouseLeave={endDraw}
           onTouchStart={startDraw} onTouchMove={moveDraw} onTouchEnd={endDraw}
         />
@@ -1108,7 +1108,7 @@ export default function CheckinFormPage() {
             background: submitting ? '#999' : 'var(--mt-terracotta)',
             color: '#fff', border: 'none', fontSize: 'var(--fs-heading)', fontWeight: 500,
             cursor: submitting ? 'not-allowed' : 'pointer',
-            boxShadow: '0 10px 24px -10px rgba(178,61,29,.6)',
+            boxShadow: '0 10px 24px -10px rgba(23,116,237,.6)',
           }}
         >
           {submitting ? t('Submitting…', 'กำลังส่ง…') : t(`Submit check-in for ${numGuests} guest${numGuests !== 1 ? 's' : ''}`, `ส่งข้อมูลเช็คอิน ${numGuests} ท่าน`)}
@@ -1191,7 +1191,7 @@ function GuestSection({
           {isPrimary ? t('Primary guest', 'ผู้เข้าพักหลัก') : t(`Guest #${index + 1}`, `ผู้เข้าพักคนที่ ${index + 1}`)}
         </div>
         {isPrimary && (
-          <span style={{ marginLeft: 'auto', fontSize: 'var(--fs-micro)', padding: '3px 8px', background: '#FEF3F0', color: 'var(--mt-terracotta)', borderRadius: 20, fontWeight: 600 }}>
+          <span style={{ marginLeft: 'auto', fontSize: 'var(--fs-micro)', padding: '3px 8px', background: '#EEF5FF', color: 'var(--mt-terracotta)', borderRadius: 20, fontWeight: 600 }}>
             {t('CONTACT', 'ผู้ติดต่อ')}
           </span>
         )}
@@ -1202,7 +1202,7 @@ function GuestSection({
           : t('Required for TM-30. Photo will be deleted after immigration submission.', 'จำเป็นสำหรับ ตม.30 · รูปจะถูกลบหลังส่งข้อมูลให้ตรวจคนเข้าเมือง')}
       </div>
       {!isPrimary && (
-        <div style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.5, color: 'var(--mt-ink)', marginBottom: 16, padding: '10px 12px', background: '#FAF7F3', borderRadius: 10, border: '1px solid var(--mt-line)', display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+        <div style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.5, color: 'var(--mt-ink)', marginBottom: 16, padding: '10px 12px', background: '#F4F7FB', borderRadius: 10, border: '1px solid var(--mt-line)', display: 'flex', gap: 8, alignItems: 'flex-start' }}>
           <FamilyIcon style={{ color: 'var(--mt-terracotta)', marginTop: 1 }} /><span>{tx(<><strong>Child on a family Border Pass?</strong> Add each person here, upload the Border Pass page that lists them (the same photo is fine), and fill in their name, date of birth and IC / BC number.</>, <><strong>เด็กที่อยู่ในบอร์เดอร์พาสของครอบครัว?</strong> เพิ่มทีละคนตรงนี้ อัปโหลดหน้าบอร์เดอร์พาสที่มีชื่อเขา (ใช้รูปเดิมได้) แล้วกรอกชื่อ วันเกิด และเลข IC / BC</>)}</span>
         </div>
       )}
@@ -1218,7 +1218,7 @@ function GuestSection({
           {t('Passport / Border Pass photo *', 'รูปพาสปอร์ต / บอร์เดอร์พาส *')}
         </label>
         {ocrEnabled && !guest.passport_path && !guest.scanning && !guest.uploading && (
-          <div style={{ display: 'flex', gap: 9, alignItems: 'flex-start', padding: '10px 12px', background: '#FEF3F0', border: '1px solid #F5D5CB', borderRadius: 10, marginBottom: 10 }}>
+          <div style={{ display: 'flex', gap: 9, alignItems: 'flex-start', padding: '10px 12px', background: '#EEF5FF', border: '1px solid #C9DDF5', borderRadius: 10, marginBottom: 10 }}>
             <SparkleIcon style={{ color: 'var(--mt-terracotta)', marginTop: 1 }} />
             <div style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.5, color: 'var(--mt-ink)' }}>
               {tx(<><strong>Upload a photo of your passport or Border Pass and we&apos;ll fill in your details automatically.</strong> Just check they&apos;re correct before submitting.</>, <><strong>อัปโหลดรูปพาสปอร์ตหรือบอร์เดอร์พาส แล้วเราจะกรอกข้อมูลให้อัตโนมัติ</strong> ตรวจสอบความถูกต้องก่อนกดส่งนะครับ</>)}
@@ -1252,7 +1252,7 @@ function GuestSection({
             padding: showPhoto && (guest.uploading || guest.scanning || guest.passport_path) ? 8 : '18px 12px',
             borderRadius: 12,
             border: `2px dashed ${guest.passport_path && !guest.scanning ? 'var(--mt-success, #16A34A)' : 'var(--mt-line)'}`,
-            background: guest.passport_path && !guest.scanning ? '#F0FDF4' : '#FAF7F3',
+            background: guest.passport_path && !guest.scanning ? '#F0FDF4' : '#F4F7FB',
             cursor: guest.uploading || guest.scanning ? 'progress' : 'pointer',
             color: guest.passport_path && !guest.scanning ? '#15803D' : 'var(--mt-ink)',
             fontSize: 'var(--fs-body)',
@@ -1382,7 +1382,7 @@ const WARN: React.CSSProperties = { color: '#B45309' }
 function Rule({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
     <div style={{ display: 'flex', gap: 12, padding: '12px 0', borderBottom: '1px solid var(--mt-line)' }}>
-      <div style={{ flexShrink: 0, width: 34, height: 34, borderRadius: 10, background: '#FEF3F0', color: 'var(--mt-terracotta)', display: 'grid', placeItems: 'center', fontSize: 20 }}>{icon}</div>
+      <div style={{ flexShrink: 0, width: 34, height: 34, borderRadius: 10, background: '#EEF5FF', color: 'var(--mt-terracotta)', display: 'grid', placeItems: 'center', fontSize: 20 }}>{icon}</div>
       <div style={{ flex: 1 }}>
         <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-terracotta)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>{title}</div>
         <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', lineHeight: 1.55 }}>{children}</div>
@@ -1445,7 +1445,7 @@ function StepNav({ err, onBack, onNext, nextLabel }: { err: string | null; onBac
           </button>
         )}
         <button type="button" onClick={onNext}
-          style={{ flex: 1, padding: 16, borderRadius: 12, background: 'var(--mt-terracotta)', color: '#fff', border: 'none', fontSize: 'var(--fs-body)', fontWeight: 600, cursor: 'pointer', boxShadow: '0 10px 24px -10px rgba(178,61,29,.6)' }}>
+          style={{ flex: 1, padding: 16, borderRadius: 12, background: 'var(--mt-terracotta)', color: '#fff', border: 'none', fontSize: 'var(--fs-body)', fontWeight: 600, cursor: 'pointer', boxShadow: '0 10px 24px -10px rgba(23,116,237,.6)' }}>
           {nextLabel}
         </button>
       </div>
@@ -1570,7 +1570,7 @@ function ThankYou({ booking, doorCode, token }: { booking: BookingForGuest; door
           <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600, marginBottom: 4, borderTop: '1px solid var(--mt-line)', paddingTop: 12, display: 'flex', gap: 7, alignItems: 'center' }}><PhoneIcon style={{ color: 'var(--mt-terracotta)' }} />{t('Host contact', 'ติดต่อเจ้าของที่พัก')}</div>
           <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
             {t('Need any assistance? Message Robin on WhatsApp (fastest response):', 'ต้องการความช่วยเหลือ? ทักหา Robin ทาง WhatsApp (ตอบเร็วที่สุด)')}<br />
-            <a href="https://wa.me/66656346834" style={{ color: 'var(--mt-terracotta)', fontWeight: 600 }}>+66 65 634 6834</a>
+            <a href={HOTEL_WA_LINK || undefined} style={{ color: 'var(--mt-terracotta)', fontWeight: 600 }}>{HOTEL_PHONE}</a>
           </div>
         </div>
       ) : (

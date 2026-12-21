@@ -141,7 +141,7 @@ export default function CheckinFinder() {
               codes. Asking everybody up front would stop the guest who has not
               checked in yet and has no registered ID to quote. */}
           {needsPhone && (
-            <div style={{ padding: '12px 13px', background: '#FEF3F0', border: '1px solid #F5D5CB', borderRadius: 10, marginBottom: 14 }}>
+            <div style={{ padding: '12px 13px', background: '#EEF5FF', border: '1px solid #C9DDF5', borderRadius: 10, marginBottom: 14 }}>
               <div style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.55, marginBottom: 10 }}>
                 🔒 {t('You have already checked in, so this opens your stay pass with your door code on it. Please confirm the phone number on the booking.',
                       'ท่านเช็คอินเรียบร้อยแล้ว ระบบจะพาไปที่บัตรเข้าพักซึ่งมีรหัสประตูของท่าน กรุณายืนยันเบอร์โทรที่ใช้จอง')}

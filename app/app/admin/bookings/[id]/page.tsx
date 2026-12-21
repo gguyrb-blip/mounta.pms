@@ -1204,7 +1204,7 @@ export default function BookingDetailPage() {
         {/* Housekeeping the guest asked for, which the desk may also be chasing. */}
         {notices.filter(n => n.kind !== 'checkout').length > 0 && (
           <div style={{
-            background: 'var(--mt-bg-2, #FAEEE1)', border: '1px solid var(--mt-line)', borderRadius: 10,
+            background: 'var(--mt-bg-2, #EEF2F7)', border: '1px solid var(--mt-line)', borderRadius: 10,
             padding: '9px 13px', marginBottom: 16, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6,
           }}>
             {notices.filter(n => n.kind !== 'checkout').map(n => (
@@ -3400,7 +3400,7 @@ interface MoveUnit {
 
 const MOVE_BADGE: Record<string, { text: string; bg: string; fg: string }> = {
   free:    { text: 'ว่าง',      bg: '#DCFCE7', fg: '#166534' },
-  current: { text: 'ห้องปัจจุบัน', bg: '#FEF3F0', fg: '#9A3412' },
+  current: { text: 'ห้องปัจจุบัน', bg: '#EEF5FF', fg: '#9A3412' },
   booked:  { text: 'ถูกจองแล้ว',  bg: '#FEE2E2', fg: '#B91C1C' },
   closed:  { text: 'ปิดห้อง',    bg: '#FEF9C3', fg: '#854D0E' },
 }
@@ -3524,7 +3524,7 @@ function MoveRoomModal({ bookingId, onClose, onMoved }: {
                               minWidth: 46, padding: '6px 9px', borderRadius: 8, fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)',
                               cursor: disabled ? 'not-allowed' : 'pointer',
                               border: on ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
-                              background: on ? '#FEF3F0' : b.status === 'booked' ? '#FEE2E2' : b.status === 'closed' ? '#FEF9C3' : '#fff',
+                              background: on ? '#EEF5FF' : b.status === 'booked' ? '#FEE2E2' : b.status === 'closed' ? '#FEF9C3' : '#fff',
                               color: b.status === 'booked' ? '#B91C1C' : b.status === 'closed' ? '#854D0E' : 'var(--mt-ink)',
                               opacity: disabled ? .65 : 1,
                             }}>
@@ -3546,7 +3546,7 @@ function MoveRoomModal({ bookingId, onClose, onMoved }: {
                     textAlign: 'left', padding: '11px 13px', borderRadius: 10, fontFamily: 'inherit',
                     cursor: disabled ? 'not-allowed' : 'pointer',
                     border: on ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
-                    background: on ? '#FEF3F0' : '#fff', opacity: disabled ? .7 : 1,
+                    background: on ? '#EEF5FF' : '#fff', opacity: disabled ? .7 : 1,
                   }}>
                   <span>
                     <span style={{ fontWeight: 600, fontSize: 'var(--fs-small)', color: 'var(--mt-ink)' }}>{u.room_number}</span>

@@ -93,7 +93,7 @@ export default function Rr3Page() {
       {!data.signature && (
         <div className="rr3-toolbar" style={{
           margin: '0 16px 12px', padding: '10px 13px', borderRadius: 10, fontSize: 'var(--fs-caption)', lineHeight: 1.6,
-          background: '#FEF3F0', border: '1px solid #F5D5CB', color: '#8C3A28',
+          background: '#EEF5FF', border: '1px solid #C9DDF5', color: '#0958AE',
         }}>
           การจองนี้ไม่มีลายเซ็นในระบบ (เช็คอินหน้าเคาน์เตอร์ ไม่ได้กรอกฟอร์มออนไลน์) — บัตรจะพิมพ์ช่องลายเซ็นว่างไว้ให้ผู้เข้าพักเซ็นด้วยปากกา
         </div>

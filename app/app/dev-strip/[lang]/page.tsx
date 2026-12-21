@@ -43,11 +43,11 @@ const CODE_LABEL: Record<Lang, string> = {
   zh: '您的密码',
 }
 
-const INK = '#3A2A22'
-const MUTED = '#8A7A6D'
-const LINE = '#E7DDD3'
-const TERRA = '#B23D1D'
-const BG = '#FAF7F3'
+const INK = '#0D294A'
+const MUTED = '#5B6B82'
+const LINE = '#E2E9F2'
+const TERRA = '#1774ED'
+const BG = '#F4F7FB'
 
 function Poster({ lang, t }: { lang: Lang; t: number }) {
   const f = frameAt(t, DEMO)

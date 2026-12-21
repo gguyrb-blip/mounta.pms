@@ -136,7 +136,7 @@ export default function RevenuePage() {
                   {sources.map(([src, v]) => {
                     const pct = Math.round((v / totalBySource) * 100)
                     return (
-                      <div key={src} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', background: '#FAF7F3', borderRadius: 8 }}>
+                      <div key={src} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', background: '#F4F7FB', borderRadius: 8 }}>
                         <div style={{ width: 10, height: 10, borderRadius: 2, background: sourceColor(src) }} />
                         <div style={{ flex: 1 }}>
                           <div style={{ fontSize: 'var(--fs-small)', fontWeight: 500, textTransform: 'capitalize' }}>{src.replace('_',' ')}</div>

@@ -21,7 +21,7 @@ function ActionTile({ icon: Icon, title, sub, primary, onClick }: {
       border: '1px solid ' + (primary ? 'transparent' : 'var(--mt-line)'),
       borderRadius: 'var(--r-lg)', padding: '22px 22px', minHeight: 120,
       display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14,
-      boxShadow: primary ? '0 10px 30px -10px rgba(178,61,29,.5)' : 'var(--shadow-sm)',
+      boxShadow: primary ? '0 10px 30px -10px rgba(23,116,237,.5)' : 'var(--shadow-sm)',
       cursor: 'pointer', textAlign: 'left', width: '100%',
       transition: 'transform .1s ease',
     }}
@@ -91,7 +91,7 @@ export default function WelcomePage() {
               padding: '14px 28px', borderRadius: 12,
               background: 'var(--mt-terracotta)', color: '#fff',
               fontSize: 'var(--fs-body)', fontWeight: 500, textDecoration: 'none',
-              boxShadow: '0 10px 30px -10px rgba(178,61,29,.5)',
+              boxShadow: '0 10px 30px -10px rgba(23,116,237,.5)',
             }}>
               Go to Admin dashboard →
             </a>
@@ -112,8 +112,8 @@ export default function WelcomePage() {
         borderRadius: 'var(--r-2xl)', overflow: 'hidden', boxShadow: 'var(--shadow-lg)',
       }}>
         <Image src="/assets/hero-bedroom.png" alt={BRAND_NAME} fill style={{ objectFit: 'cover' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,12,8,0) 50%, rgba(20,12,8,.45) 100%)', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', left: 20, bottom: 18, color: '#F8F6F2' }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(6,22,42,0) 50%, rgba(6,22,42,.45) 100%)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', left: 20, bottom: 18, color: '#F1F5FA' }}>
           <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', letterSpacing: '.18em', opacity: .7, marginBottom: 4 }}>{BRAND_NAME.toUpperCase()}</div>
           <div style={{ fontFamily: 'var(--ff-serif)', fontStyle: 'italic', fontSize: 'var(--fs-title)', lineHeight: 1.1 }}>Soft afternoons, quiet floors.</div>
         </div>

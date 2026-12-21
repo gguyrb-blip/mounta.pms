@@ -590,7 +590,7 @@ export default function RatesPage() {
                       aspectRatio: '1 / 1',
                       minHeight: 54,
                       border: sel || editing ? '2px solid var(--mt-terracotta)' : booked ? `1px solid ${src!.color}33` : '1px solid var(--mt-line)',
-                      background: isPast ? 'var(--mt-bg-2)' : booked ? src!.bg : isBcom ? '#EFF6FF' : isClosed ? '#FEF2F2' : isOtaOnly ? '#FFFBEB' : sel ? '#FDF3EE' : 'var(--mt-card)',
+                      background: isPast ? 'var(--mt-bg-2)' : booked ? src!.bg : isBcom ? '#EFF6FF' : isClosed ? '#FEF2F2' : isOtaOnly ? '#FFFBEB' : sel ? '#EEF5FF' : 'var(--mt-card)',
                       borderRadius: 10,
                       opacity: isPast ? 0.5 : 1,
                     }}
@@ -667,7 +667,7 @@ export default function RatesPage() {
                         const dow = new Date(d + 'T00:00:00Z').getUTCDay()
                         const weekend = dow === 0 || dow === 6
                         return (
-                          <th key={d} style={{ ...listCell, background: d === todayStr ? '#FDF3EE' : undefined, color: weekend ? 'var(--mt-terracotta)' : 'var(--mt-muted)' }}>
+                          <th key={d} style={{ ...listCell, background: d === todayStr ? '#EEF5FF' : undefined, color: weekend ? 'var(--mt-terracotta)' : 'var(--mt-muted)' }}>
                             <div style={{ fontSize: 'var(--fs-micro)' }}>{DOW[dow]}</div>
                             <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--mt-ink)' }}>{Number(d.slice(8, 10))}</div>
                           </th>
@@ -725,7 +725,7 @@ export default function RatesPage() {
                           return (
                             <td key={d} onClick={() => !booked && !editing && clickDay(d)}
                               title={editable ? 'คลิกที่ราคาเพื่อแก้วันนี้' : undefined}
-                              style={{ ...listCell, fontFamily: 'var(--ff-mono)', cursor: booked ? 'default' : 'pointer', color: custom ? 'var(--mt-terracotta)' : 'var(--mt-ink)', fontWeight: custom ? 700 : 400, background: sel ? '#FDF3EE' : undefined }}>
+                              style={{ ...listCell, fontFamily: 'var(--ff-mono)', cursor: booked ? 'default' : 'pointer', color: custom ? 'var(--mt-terracotta)' : 'var(--mt-ink)', fontWeight: custom ? 700 : 400, background: sel ? '#EEF5FF' : undefined }}>
                               {editing
                                 ? <InlinePrice
                                     initial={r?.price != null ? String(r.price) : ''}

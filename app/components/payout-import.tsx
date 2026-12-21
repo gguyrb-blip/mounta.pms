@@ -410,7 +410,7 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
           {/* ── Confirm ────────────────────────────────────────────── */}
           <div style={{
             ...box, position: 'sticky', bottom: 12, marginBottom: 0,
-            borderColor: 'var(--mt-terracotta)', background: 'var(--mt-bg-2, #FAEEE1)',
+            borderColor: 'var(--mt-terracotta)', background: 'var(--mt-bg-2, #EEF2F7)',
           }}>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
               <div>

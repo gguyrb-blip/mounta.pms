@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { BRAND_NAME } from '@/lib/brand'
+import { BRAND_NAME, HOTEL_WA_LINK } from '@/lib/brand'
 
 /**
  * Shown when a render throws and nothing below caught it.
@@ -134,11 +134,11 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
   if (phase !== 'show') {
     return (
       <html lang="th">
-        <body style={{ margin: 0, background: '#F8F6F2', color: '#4A342E', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+        <body style={{ margin: 0, background: '#F1F5FA', color: '#0D294A', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
           <main style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', padding: '32px 20px' }}>
             <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 28, color: '#B23D1D', letterSpacing: '.02em' }}>{BRAND_NAME}</div>
-              <p style={{ fontSize: 14, color: '#696057', marginTop: 18 }}>
+              <div style={{ fontSize: 28, color: '#1774ED', letterSpacing: '.02em' }}>{BRAND_NAME}</div>
+              <p style={{ fontSize: 14, color: '#5B6B82', marginTop: 18 }}>
                 กำลังโหลดหน้าใหม่…<br />
                 <span lang="en">Refreshing…</span>
               </p>
@@ -151,37 +151,37 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
 
   return (
     <html lang="th">
-      <body style={{ margin: 0, background: '#F8F6F2', color: '#4A342E', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+      <body style={{ margin: 0, background: '#F1F5FA', color: '#0D294A', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
         <main style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', padding: '32px 20px' }}>
           <div style={{ textAlign: 'center', maxWidth: 420 }}>
-            <div style={{ fontSize: 28, color: '#B23D1D', letterSpacing: '.02em' }}>{BRAND_NAME}</div>
+            <div style={{ fontSize: 28, color: '#1774ED', letterSpacing: '.02em' }}>{BRAND_NAME}</div>
 
             <h1 style={{ fontSize: 21, fontWeight: 600, margin: '22px 0 0' }}>ระบบขัดข้องชั่วคราว</h1>
-            <p style={{ fontSize: 14, color: '#696057', margin: '8px 0 0', lineHeight: 1.65 }}>
+            <p style={{ fontSize: 14, color: '#5B6B82', margin: '8px 0 0', lineHeight: 1.65 }}>
               ขออภัย หน้านี้โหลดไม่สำเร็จ กรุณาลองใหม่อีกครั้ง<br />
               ถ้ายังไม่ได้ กรุณาติดต่อเรา เราช่วยท่านได้ทันที
             </p>
-            <p lang="en" style={{ fontSize: 13, color: '#696057', margin: '14px 0 0', lineHeight: 1.6 }}>
+            <p lang="en" style={{ fontSize: 13, color: '#5B6B82', margin: '14px 0 0', lineHeight: 1.6 }}>
               Something went wrong loading this page. Try again, and if it still fails, message us.
             </p>
 
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginTop: 26 }}>
               <button onClick={reset} style={{
                 font: 'inherit', fontSize: 14, fontWeight: 700, padding: '12px 22px', borderRadius: 10,
-                border: 'none', background: '#B23D1D', color: '#fff', cursor: 'pointer',
+                border: 'none', background: '#1774ED', color: '#fff', cursor: 'pointer',
               }}>ลองใหม่ · Try again</button>
-              <a href="https://wa.me/66656346834" style={{
+              <a href={HOTEL_WA_LINK || undefined} style={{
                 font: 'inherit', fontSize: 14, fontWeight: 600, padding: '12px 22px', borderRadius: 10,
-                border: '1px solid #ECDFCF', background: '#fff', color: '#4A342E', textDecoration: 'none',
+                border: '1px solid #E2E9F2', background: '#fff', color: '#0D294A', textDecoration: 'none',
               }}>ทักแผนกต้อนรับ · Message us</a>
             </div>
 
             {/* Always shown now, not only when the server handed us a digest.
                 It is what ties the guest in front of you to the report that
                 reached the inbox, so staff can say "read me the code". */}
-            <p style={{ fontSize: 11, color: '#8B8178', marginTop: 22, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 11, color: '#8497B0', marginTop: 22, lineHeight: 1.7 }}>
               รหัสอ้างอิง · Reference<br />
-              <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: '.14em', color: '#4A342E', fontFamily: 'ui-monospace, monospace' }}>{ref}</span>
+              <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: '.14em', color: '#0D294A', fontFamily: 'ui-monospace, monospace' }}>{ref}</span>
             </p>
           </div>
         </main>

@@ -65,7 +65,7 @@ export const metadata: Metadata = {
 
 /** Next 15 moved themeColor out of `metadata`; set there it is dropped. */
 export const viewport: Viewport = {
-  themeColor: '#B23D1D',
+  themeColor: '#1774ED',
 }
 
 // NOT force-dynamic. This line used to read `export const dynamic =

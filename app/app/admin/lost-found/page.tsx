@@ -196,7 +196,7 @@ export default function LostFoundPage() {
 
       {viewer && (
         <div role="dialog" aria-modal="true" aria-label="รูปของที่พบ" onClick={() => setViewer(null)}
-          style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(27,23,20,.85)', display: 'grid', placeItems: 'center', padding: 20, cursor: 'zoom-out' }}>
+          style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(13,41,74,.85)', display: 'grid', placeItems: 'center', padding: 20, cursor: 'zoom-out' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={viewer} alt="" style={{ maxWidth: '100%', maxHeight: '100%', borderRadius: 12 }} />
         </div>

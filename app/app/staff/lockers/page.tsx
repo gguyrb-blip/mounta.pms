@@ -22,12 +22,12 @@ interface Locker {
 
 const STATUS_COLOR: Record<LockerStatus, string> = {
   available:   '#5C7A4F',
-  assigned:    '#B23D1D',
+  assigned:    '#1774ED',
   maintenance: '#C68F3E',
 }
 const STATUS_BG: Record<LockerStatus, string> = {
   available:   'rgba(92,122,79,.10)',
-  assigned:    'rgba(178,61,29,.10)',
+  assigned:    'rgba(23,116,237,.10)',
   maintenance: 'rgba(198,143,62,.12)',
 }
 
@@ -83,17 +83,17 @@ export default function StaffLockersPage() {
   const maintenance = lockers.filter(l => l.status === 'maintenance').length
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F8F6F2', fontFamily: 'system-ui, sans-serif', color: '#4A342E' }}>
+    <div style={{ minHeight: '100vh', background: '#F1F5FA', fontFamily: 'system-ui, sans-serif', color: '#0D294A' }}>
 
       {/* Header */}
-      <div style={{ background: '#fff', borderBottom: '1px solid #ECDFCF', padding: '18px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: '#fff', borderBottom: '1px solid #E2E9F2', padding: '18px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <div style={{ fontWeight: 700, fontSize: 'var(--fs-heading)', letterSpacing: '-.02em' }}>{BRAND_NAME} · Staff</div>
-          <div style={{ width: 1, height: 20, background: '#ECDFCF' }} />
-          <div style={{ fontSize: 'var(--fs-body)', color: '#8B8178' }}>Locker Management</div>
+          <div style={{ width: 1, height: 20, background: '#E2E9F2' }} />
+          <div style={{ fontSize: 'var(--fs-body)', color: '#8497B0' }}>Locker Management</div>
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-          <button onClick={load} style={{ padding: '8px 16px', borderRadius: 10, border: '1px solid #ECDFCF', background: '#fff', fontSize: 'var(--fs-small)', cursor: 'pointer', color: '#4A342E' }}>
+          <button onClick={load} style={{ padding: '8px 16px', borderRadius: 10, border: '1px solid #E2E9F2', background: '#fff', fontSize: 'var(--fs-small)', cursor: 'pointer', color: '#0D294A' }}>
             ↻ Refresh
           </button>
           <button
@@ -101,7 +101,7 @@ export default function StaffLockersPage() {
             disabled={resetting === 'all' || available === 0}
             style={{
               padding: '8px 20px', borderRadius: 10, border: 'none',
-              background: resetting === 'all' ? '#ccc' : '#B23D1D',
+              background: resetting === 'all' ? '#ccc' : '#1774ED',
               color: '#fff', fontSize: 'var(--fs-small)', fontWeight: 500, cursor: resetting === 'all' || available === 0 ? 'not-allowed' : 'pointer',
               display: 'flex', alignItems: 'center', gap: 6,
             }}
@@ -123,7 +123,7 @@ export default function StaffLockersPage() {
             <span style={{ fontSize: 'var(--fs-small)', color, fontWeight: 500 }}>{count} {label}</span>
           </div>
         ))}
-        <div style={{ marginLeft: 'auto', fontSize: 'var(--fs-caption)', color: '#8B8178', alignSelf: 'center' }}>
+        <div style={{ marginLeft: 'auto', fontSize: 'var(--fs-caption)', color: '#8497B0', alignSelf: 'center' }}>
           Last refreshed: {new Date().toLocaleTimeString('th-TH')}
         </div>
       </div>
@@ -132,7 +132,7 @@ export default function StaffLockersPage() {
       <div style={{ padding: '0 32px 40px', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 14 }}>
         {loading
           ? Array.from({ length: 14 }).map((_, i) => (
-              <div key={i} style={{ height: 160, borderRadius: 16, background: '#ECDFCF', animation: 'pulse 1.5s ease-in-out infinite' }} />
+              <div key={i} style={{ height: 160, borderRadius: 16, background: '#E2E9F2', animation: 'pulse 1.5s ease-in-out infinite' }} />
             ))
           : lockers.map(locker => {
               const color = STATUS_COLOR[locker.status]
@@ -144,13 +144,13 @@ export default function StaffLockersPage() {
                 <div key={locker.id} style={{
                   background: '#fff', borderRadius: 16, border: `1px solid ${color}30`,
                   padding: 20, display: 'flex', flexDirection: 'column', gap: 12,
-                  boxShadow: '0 2px 8px rgba(74,52,46,.06)',
+                  boxShadow: '0 2px 8px rgba(13,41,74,.06)',
                 }}>
                   {/* Top row */}
                   <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                     <div>
                       <div style={{ fontSize: 'var(--fs-title)', fontWeight: 700, fontFamily: 'monospace' }}>#{locker.locker_number}</div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: '#8B8178', marginTop: 2 }}>Floor {locker.floor} · {locker.location ?? 'Hallway'}</div>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: '#8497B0', marginTop: 2 }}>Floor {locker.floor} · {locker.location ?? 'Hallway'}</div>
                     </div>
                     <div style={{ padding: '4px 10px', borderRadius: 20, background: bg, fontSize: 'var(--fs-caption)', fontWeight: 500, color, textTransform: 'capitalize' }}>
                       {locker.status}
@@ -172,8 +172,8 @@ export default function StaffLockersPage() {
 
                   {/* Guest info (if assigned) */}
                   {locker.bookings && (
-                    <div style={{ fontSize: 'var(--fs-caption)', color: '#8B8178', padding: '8px 10px', background: '#FAF7F3', borderRadius: 8, border: '1px solid #ECDFCF' }}>
-                      <div style={{ fontWeight: 500, color: '#4A342E' }}>{locker.bookings.guests?.full_name ?? '—'}</div>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: '#8497B0', padding: '8px 10px', background: '#F4F7FB', borderRadius: 8, border: '1px solid #E2E9F2' }}>
+                      <div style={{ fontWeight: 500, color: '#0D294A' }}>{locker.bookings.guests?.full_name ?? '—'}</div>
                       <div>{locker.bookings.booking_ref} · CO {new Date(locker.bookings.check_out_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</div>
                     </div>
                   )}
@@ -183,10 +183,10 @@ export default function StaffLockersPage() {
                     onClick={() => resetOne(locker.id)}
                     disabled={isResetting || !canReset}
                     style={{
-                      padding: '8px', borderRadius: 8, border: `1px solid ${canReset ? '#ECDFCF' : 'transparent'}`,
-                      background: canReset ? '#FAF7F3' : 'transparent',
+                      padding: '8px', borderRadius: 8, border: `1px solid ${canReset ? '#E2E9F2' : 'transparent'}`,
+                      background: canReset ? '#F4F7FB' : 'transparent',
                       fontSize: 'var(--fs-caption)', cursor: canReset ? 'pointer' : 'not-allowed',
-                      color: canReset ? '#4A342E' : '#ccc',
+                      color: canReset ? '#0D294A' : '#ccc',
                       transition: 'all .15s',
                     }}
                   >

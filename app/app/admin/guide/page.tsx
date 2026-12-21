@@ -467,7 +467,7 @@ const STAGES: Stage[] = [
 
 const ACTOR_META: Record<Actor, { label: string; bg: string; fg: string }> = {
   auto: { label: 'ระบบทำให้เอง', bg: '#ECFDF5', fg: '#047857' },
-  manual: { label: 'ต้องกดเอง', bg: '#FFF7ED', fg: '#B23D1D' },
+  manual: { label: 'ต้องกดเอง', bg: '#FFF7ED', fg: '#1774ED' },
 }
 
 export default function GuidePage() {
