@@ -28,7 +28,7 @@ window.NOWN = {
       price: 299,           // from owner
       priceConfirmed: true,
       image: 'room-dorm.jpg',
-      gallery: ['room-dorm.jpg', 'hero.jpg', 'bathroom.jpg'],
+      gallery: ['room-dorm.jpg', 'room-dorm-2.jpg', 'bathroom.jpg'],
       desc: { en: 'Your own bed in a 12 bed mixed dorm. Each bunk has a privacy curtain, reading light, power socket and a personal locker.', th: 'เตียงของคุณเองในดอร์มรวม 12 เตียง ทุกเตียงมีม่านส่วนตัว ไฟอ่านหนังสือ ปลั๊กไฟ และล็อกเกอร์ส่วนตัว' },
       amenities: ['curtain', 'locker', 'wifi', 'ac', 'shower'],
       size: { en: '6 bunk beds, 12 beds', th: 'เตียงสองชั้น 6 ชุด รวม 12 เตียง' },
@@ -43,7 +43,7 @@ window.NOWN = {
       price: 490,           // from owner
       priceConfirmed: true,
       image: 'room-shared.jpg',
-      gallery: ['room-shared.jpg', 'bathroom.jpg'],
+      gallery: ['room-shared.jpg', 'room-shared-2.jpg', 'bathroom.jpg'],
       desc: { en: 'A private room with a 5 ft bed for one or two guests. Clean shared bathrooms are a few steps away.', th: 'ห้องส่วนตัวเตียง 5 ฟุต พักได้ 1 ถึง 2 คน ห้องน้ำรวมสะอาดอยู่ใกล้ห้อง' },
       amenities: ['wifi', 'ac', 'shower'],
       size: { en: '2 rooms', th: '2 ห้อง' },
