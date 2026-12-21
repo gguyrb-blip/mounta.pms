@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { BRAND_NAME } from '@/lib/brand'
 
 interface Housekeeper { id: string; name: string }
 interface SOPTask { id: string; label: string; steps?: string[] }
@@ -199,7 +200,7 @@ function buildOwnerMsg(supplies: Record<string, string>, otteri: string, notes: 
   const v = (k: string) => (supplies[k] && supplies[k].trim() !== '' ? supplies[k] : '—')
   const otteriTxt = otteri && otteri.trim() !== '' ? otteri : '—'
   const notesTxt = notes && notes.trim() !== '' ? notes : '— ไม่มี —'
-  return `ทำความสะอาด SANN Stay Hatyai เรียบร้อยแล้วค่ะ
+  return `ทำความสะอาด ${BRAND_NAME} เรียบร้อยแล้วค่ะ
 บ้านพร้อมก่อนเวลา 14:45 น.
 ปูผ้าสะอาดครบทั้ง 4 ห้อง · หมอนอิงเคาะฝุ่น ตากแดด จัดวางเรียบร้อย
 ห้องน้ำ 2 จุดสะอาด · เติมสบู่ล้างมือ เจลอาบน้ำ ยาสระผมครบ
@@ -403,7 +404,7 @@ export default function SOPWorkPage() {
             <div className="hd-brand">
               <span className="hd-mark">S</span>
               <span className="hd-titles">
-                <span className="hd-name">SANN Stay</span>
+                <span className="hd-name">{BRAND_NAME}</span>
                 <span className="hd-sub">Hatyai · คู่มือแม่บ้าน</span>
               </span>
             </div>
@@ -438,7 +439,7 @@ export default function SOPWorkPage() {
           {/* hero */}
           <section className="hero">
             <div className="hero-glow" />
-            <div className="hero-kicker">คู่มือทำความสะอาด · SANN STAY HATYAI</div>
+            <div className="hero-kicker">คู่มือทำความสะอาด · {BRAND_NAME.toUpperCase()}</div>
             <h1 className="hero-h1">ทำตามขั้นตอน 1 → 2 → 3</h1>
             <p className="hero-p">ติ๊กแต่ละข้อเมื่อทำเสร็จ · กดดู “ขั้นตอนละเอียด” ได้ในแต่ละห้อง</p>
             <div className="clocks">
@@ -632,7 +633,7 @@ export default function SOPWorkPage() {
             </button>
           </RefCard>
 
-          <div className="foot">SANN Stay Hatyai · คู่มือแม่บ้าน</div>
+          <div className="foot">{BRAND_NAME} · คู่มือแม่บ้าน</div>
         </main>
 
         <div className="fab">

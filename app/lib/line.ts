@@ -307,6 +307,7 @@ export function lineTextFromNotice(
 // checking them against the laundry's paper slip.
 
 import { TONE, RED, TEXT, MUTED, LINE as LINE_RULE, CREAM, type Tone } from './email-brand'
+import { BRAND_NAME } from '@/lib/brand'
 
 type Row = { label: string; value: string }
 
@@ -318,7 +319,7 @@ type Row = { label: string; value: string }
  * account posting it already shows its own name directly above the bubble, so
  * anything longer only says the same thing twice.
  */
-const CARD_HEADER = 'SANN'
+const CARD_HEADER = `${BRAND_NAME}`
 
 const txt = (text: string, o: Record<string, unknown> = {}) => ({ type: 'text', text, wrap: true, ...o })
 

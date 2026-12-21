@@ -8,6 +8,7 @@ import {
 import { useAdminProperty, AdminTopbar, Segmented, Stat } from '../admin-shell'
 import { guestDisplayName } from '@/lib/guest-name'
 import { otaBrand, OTA_SEGMENTS } from '@/lib/ota-brand'
+import { BRAND_PREFIX, SITE_HOST } from '@/lib/brand'
 
 interface PropertyDetail {
   id: string
@@ -160,7 +161,7 @@ export default function ChannelsPage() {
   const conflicts = (calendar?.bookings ?? []).filter(b => b.conflict).length / 2 // pairs
   const avgDelay = active?.ical_last_sync_at ? timeAgo(active.ical_last_sync_at) : '—'
 
-  const propName = activeProperty?.name.replace('SANN ', '').split(' - ')[0] ?? 'Property'
+  const propName = activeProperty?.name.replace(BRAND_PREFIX, '').split(' - ')[0] ?? 'Property'
 
   return (
     <>
@@ -276,7 +277,7 @@ export default function ChannelsPage() {
 
 function buildChannelRows(active: PropertyDetail | undefined, status: ChannelStatus | null): ChannelRowData[] {
   if (!active) return []
-  const propName = active.name.replace('SANN ', '').split(' - ')[0]
+  const propName = active.name.replace(BRAND_PREFIX, '').split(' - ')[0]
   const ch = (src: string) => status?.channels.find(c => c.source === src)
 
   const OTA: { brand: ChannelRowData['brand']; source: string; name: string }[] = [
@@ -320,7 +321,7 @@ function buildChannelRows(active: PropertyDetail | undefined, status: ChannelSta
       today: status?.line_oa.bookings_today ?? 0,
     },
     {
-      brand: 'direct', name: 'sannstay.com · direct', propName: 'All properties',
+      brand: 'direct', name: `${SITE_HOST} · direct`, propName: 'All properties',
       status: 'live',
       sync: 'Internal · realtime',
       last: 'realtime',

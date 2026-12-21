@@ -4,6 +4,7 @@ import { AdminTopbar, useAdminProperty } from '../admin-shell'
 import BookingTimeline from '@/components/booking-timeline'
 import { roomLabel } from '@/lib/room-label'
 import { OTA_BRAND } from '@/lib/ota-brand'
+import { BRAND_PREFIX } from '@/lib/brand'
 
 // Three ways a date can be open: to everyone, to nobody, or to everyone except
 // the OTAs — the last one for days when there is no time to key an incoming
@@ -378,7 +379,7 @@ export default function RatesPage() {
     setMonth(m); setYear(y); setSelStart(null); setSelEnd(null); setEditDate(null)
   }
 
-  const propName = activeProperty?.name?.replace('SANN ', '') ?? '—'
+  const propName = activeProperty?.name?.replace(BRAND_PREFIX, '') ?? '—'
   const todayStr = ymd(new Date())
 
   return (

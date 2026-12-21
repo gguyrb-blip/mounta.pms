@@ -14,6 +14,7 @@
 //   · Permission refused earlier — only the phone's settings can undo that.
 import React, { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { BRAND_NAME } from '@/lib/brand'
 
 type Topic = 'booking' | 'checkin' | 'cleaning' | 'housekeeping' | 'checkout' | 'urgent'
 
@@ -151,9 +152,9 @@ export function PushSetup({ api }: { api: '/api/admin/push' | '/api/clean/push' 
       <Steps items={[
         <>กดปุ่ม <b>แชร์</b> ที่แถบของ Safari</>,
         <>เลื่อนลงแล้วเลือก <b>“เพิ่มไปยังหน้าจอโฮม”</b></>,
-        <>กด <b>“เพิ่ม”</b> แล้วเปิดจากไอคอน SANN บนหน้าจอโฮม แล้วกลับมาที่เมนูนี้</>,
+        <>กด <b>“เพิ่ม”</b> แล้วเปิดจากไอคอน {BRAND_NAME} บนหน้าจอโฮม แล้วกลับมาที่เมนูนี้</>,
       ]} />
-      <Callout tone="warn">ต้องใช้ iOS 16.4 ขึ้นไป และต้อง<b>เปิดจากไอคอนบนหน้าจอโฮม</b>เท่านั้น ถ้าเคยเพิ่มไอคอน SANN ไว้ก่อนหน้านี้ ให้ลบไอคอนเดิมแล้วเพิ่มใหม่ครั้งหนึ่ง</Callout>
+      <Callout tone="warn">ต้องใช้ iOS 16.4 ขึ้นไป และต้อง<b>เปิดจากไอคอนบนหน้าจอโฮม</b>เท่านั้น ถ้าเคยเพิ่มไอคอน {BRAND_NAME} ไว้ก่อนหน้านี้ ให้ลบไอคอนเดิมแล้วเพิ่มใหม่ครั้งหนึ่ง</Callout>
     </div>
   )
 
@@ -169,7 +170,7 @@ export function PushSetup({ api }: { api: '/api/admin/push' | '/api/clean/push' 
       </div>
 
       {perm === 'denied' && (
-        <Callout tone="bad">เครื่องนี้เคยปฏิเสธการแจ้งเตือนไว้ เปิดได้ที่ <b>ตั้งค่า → การแจ้งเตือน → SANN</b> (iPhone) หรือไอคอนแม่กุญแจข้างที่อยู่เว็บ (Chrome) แล้วกลับมาที่นี่</Callout>
+        <Callout tone="bad">เครื่องนี้เคยปฏิเสธการแจ้งเตือนไว้ เปิดได้ที่ <b>ตั้งค่า → การแจ้งเตือน → {BRAND_NAME}</b> (iPhone) หรือไอคอนแม่กุญแจข้างที่อยู่เว็บ (Chrome) แล้วกลับมาที่นี่</Callout>
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>

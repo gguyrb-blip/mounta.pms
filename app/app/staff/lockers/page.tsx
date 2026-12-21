@@ -1,5 +1,6 @@
 'use client'
 import React, { useEffect, useState, useCallback } from 'react'
+import { BRAND_NAME } from '@/lib/brand'
 
 type LockerStatus = 'available' | 'assigned' | 'maintenance'
 
@@ -87,7 +88,7 @@ export default function StaffLockersPage() {
       {/* Header */}
       <div style={{ background: '#fff', borderBottom: '1px solid #ECDFCF', padding: '18px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div style={{ fontWeight: 700, fontSize: 'var(--fs-heading)', letterSpacing: '-.02em' }}>SANN · Staff</div>
+          <div style={{ fontWeight: 700, fontSize: 'var(--fs-heading)', letterSpacing: '-.02em' }}>{BRAND_NAME} · Staff</div>
           <div style={{ width: 1, height: 20, background: '#ECDFCF' }} />
           <div style={{ fontSize: 'var(--fs-body)', color: '#8B8178' }}>Locker Management</div>
         </div>

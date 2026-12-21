@@ -5,6 +5,7 @@
 // and the scope arithmetic live here rather than being written twice.
 import React, { useEffect, useMemo, useState } from 'react'
 import type { InsightsData, MonthRow, PropertyInsights } from '@/lib/insights'
+import { BRAND_NAME } from '@/lib/brand'
 
 export type { InsightsData, MonthRow, PropertyInsights }
 
@@ -288,7 +289,7 @@ export const ErrorBox = ({ message, onRetry }: { message: string; onRetry: () =>
 export function ScopePills({ data, scope, setScope }: {
   data: InsightsData; scope: string; setScope: (s: string) => void
 }) {
-  const items = useMemo(() => [{ id: 'all', name: 'SANN Groups' },
+  const items = useMemo(() => [{ id: 'all', name: `${BRAND_NAME} Groups` },
     ...data.properties.map(p => ({ id: p.id, name: p.name }))], [data])
   return (
     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

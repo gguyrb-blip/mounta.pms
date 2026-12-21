@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
+import { BRAND_NAME, COMPANY_ADDRESS_EN, COMPANY_ADDRESS_TH, COMPANY_NAME_EN, COMPANY_NAME_TH, HOTEL_EMAIL, HOTEL_PHONE, SITE_HOST } from '@/lib/brand'
 
 export const metadata: Metadata = {
-  title: { absolute: 'ประกาศความเป็นส่วนตัว · Privacy Notice — SANN' },
-  description: 'ประกาศความเป็นส่วนตัวของ SANN Stay Hatyai และ SANN Thungsao Hostel (PDPA · ตม.30 · ร.ร.4) / Privacy Notice for SANN properties.',
+  title: { absolute: `ประกาศความเป็นส่วนตัว · Privacy Notice — ${BRAND_NAME}` },
+  description: `ประกาศความเป็นส่วนตัวของ ${BRAND_NAME} (PDPA · ตม.30 · ร.ร.4) / Privacy Notice for ${BRAND_NAME} properties.`,
   // The root layout hides the whole app from search. This page is the
   // exception: a privacy notice people are told to go and read.
   robots: { index: true, follow: true },
@@ -26,9 +27,9 @@ export default function PrivacyPage() {
       <div style={{ maxWidth: 720, margin: '0 auto', padding: '40px 22px 80px' }}>
         <div style={{ textAlign: 'center', marginBottom: 8 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo.png" alt="SANN" style={{ height: 26, width: 'auto', display: 'block', margin: '0 auto' }} />
+          <img src="/images/logo.png" alt={BRAND_NAME} style={{ height: 26, width: 'auto', display: 'block', margin: '0 auto' }} />
           <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-micro)', letterSpacing: '.22em', color: 'var(--mt-muted)', marginTop: 8 }}>
-            SANN STAY HATYAI · SANN THUNGSAO HOSTEL
+            {BRAND_NAME.toUpperCase()}
           </div>
         </div>
 
@@ -41,7 +42,7 @@ export default function PrivacyPage() {
 
         {/* ════════ THAI ════════ */}
         <p style={{ ...S.p, marginTop: 28 }}>
-          <b>บริษัท ซานน์ แอสเซนต์ จำกัด</b> ("เรา") ผู้ให้บริการที่พัก SANN Stay Hatyai และ SANN Thungsao Hostel
+          <b>{COMPANY_NAME_TH}</b> ("เรา") ผู้ให้บริการที่พัก {BRAND_NAME}
           เคารพความเป็นส่วนตัวของท่าน ประกาศฉบับนี้อธิบายว่าเราเก็บ ใช้ และเปิดเผยข้อมูลส่วนบุคคลของท่านอย่างไร
           ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) · ปรับปรุงล่าสุด: กรกฎาคม 2569
         </p>
@@ -52,7 +53,7 @@ export default function PrivacyPage() {
           <li style={S.li}><b>ข้อมูลติดต่อ:</b> หมายเลขโทรศัพท์ อีเมล</li>
           <li style={S.li}><b>ข้อมูลการเข้าพัก:</b> วันเข้า–ออก ห้อง/เตียงที่พัก จำนวนผู้เข้าพัก ลายมือชื่อดิจิทัล</li>
           <li style={S.li}><b>ข้อมูลการชำระเงิน:</b> ยอดชำระและช่องทางชำระ (เราไม่จัดเก็บเลขบัตรเครดิตหรือข้อมูลบัญชีธนาคารของท่าน)</li>
-          <li style={S.li}><b>ภาพจากกล้องวงจรปิด (CCTV):</b> บริเวณทางเข้าและพื้นที่ส่วนกลางของ SANN Thungsao Hostel เพื่อความปลอดภัย (ไม่มีกล้องในห้องพักและห้องน้ำ)</li>
+          <li style={S.li}><b>ภาพจากกล้องวงจรปิด (CCTV):</b> บริเวณทางเข้าและพื้นที่ส่วนกลางของ {BRAND_NAME} เพื่อความปลอดภัย (ไม่มีกล้องในห้องพักและห้องน้ำ)</li>
         </ul>
 
         <h2 style={S.h2}>2. วัตถุประสงค์และฐานทางกฎหมาย</h2>
@@ -91,9 +92,9 @@ export default function PrivacyPage() {
 
         <h2 style={S.h2}>6. ติดต่อเรา</h2>
         <p style={S.p}>
-          บริษัท ซานน์ แอสเซนต์ จำกัด<br />
-          1034/141 หมู่ที่ 3 ถนนเลี่ยงเมือง (สายเอเชีย) ตำบลควนลัง อำเภอหาดใหญ่ จังหวัดสงขลา 90110<br />
-          อีเมล: sannascent.co@gmail.com · WhatsApp: +66 65 634 6834
+          {COMPANY_NAME_TH}<br />
+          {COMPANY_ADDRESS_TH && <>{COMPANY_ADDRESS_TH}<br /></>}
+          {[HOTEL_EMAIL && `อีเมล: ${HOTEL_EMAIL}`, HOTEL_PHONE && `โทร: ${HOTEL_PHONE}`].filter(Boolean).join(' · ')}
         </p>
 
         {/* ════════ ENGLISH ════════ */}
@@ -101,10 +102,10 @@ export default function PrivacyPage() {
           <h1 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', textAlign: 'center', margin: '0 0 4px' }}>
             Privacy Notice
           </h1>
-          <div style={{ textAlign: 'center', ...S.small }}>SANN Stay Hatyai · SANN Thungsao Hostel</div>
+          <div style={{ textAlign: 'center', ...S.small }}>{BRAND_NAME}</div>
 
           <p style={{ ...S.p, marginTop: 24 }}>
-            <b>Sann Ascent Co., Ltd.</b> ("we"), the operator of SANN Stay Hatyai and SANN Thungsao Hostel, respects your privacy.
+            <b>{COMPANY_NAME_EN}</b> ("we"), the operator of {BRAND_NAME}, respects your privacy.
             This notice explains how we collect, use and disclose your personal data under Thailand&rsquo;s Personal Data
             Protection Act B.E. 2562 (PDPA). Last updated: July 2026.
           </p>
@@ -115,7 +116,7 @@ export default function PrivacyPage() {
             <li style={S.li}><b>Contact data:</b> phone number, email</li>
             <li style={S.li}><b>Stay data:</b> check-in/out dates, room or bed, number of guests, digital signature</li>
             <li style={S.li}><b>Payment data:</b> amounts and payment method (we never store your card or bank details)</li>
-            <li style={S.li}><b>CCTV footage:</b> at the entrance and common areas of SANN Thungsao Hostel for security (no cameras in rooms or bathrooms)</li>
+            <li style={S.li}><b>CCTV footage:</b> at the entrance and common areas of {BRAND_NAME} for security (no cameras in rooms or bathrooms)</li>
           </ul>
 
           <h2 style={S.h2}>2. Why we collect it (legal bases)</h2>
@@ -153,14 +154,14 @@ export default function PrivacyPage() {
 
           <h2 style={S.h2}>6. Contact us</h2>
           <p style={S.p}>
-            Sann Ascent Co., Ltd.<br />
-            1034/141 Moo 3, Liang Mueang Road (Asia Highway), Khuan Lang, Hat Yai District, Songkhla 90110, Thailand<br />
-            Email: sannascent.co@gmail.com · WhatsApp: +66 65 634 6834
+            {COMPANY_NAME_EN}<br />
+            {COMPANY_ADDRESS_EN && <>{COMPANY_ADDRESS_EN}<br /></>}
+            {[HOTEL_EMAIL && `Email: ${HOTEL_EMAIL}`, HOTEL_PHONE && `Tel: ${HOTEL_PHONE}`].filter(Boolean).join(' · ')}
           </p>
         </div>
 
         <div style={{ ...S.small, textAlign: 'center', marginTop: 44 }}>
-          © {new Date().getFullYear()} Sann Ascent Co., Ltd. · sannstay.com
+          © {new Date().getFullYear()} {COMPANY_NAME_EN} · {SITE_HOST}
         </div>
       </div>
     </div>

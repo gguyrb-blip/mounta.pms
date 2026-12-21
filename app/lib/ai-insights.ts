@@ -36,6 +36,7 @@
 // day — see app/api/admin/insights/ai.
 import type { InsightsData, PropertyInsights } from '@/lib/insights'
 import { claude, claudeEnabled, textOf, describeError } from '@/lib/anthropic'
+import { BRAND_NAME } from '@/lib/brand'
 
 const MODEL = process.env.ANTHROPIC_INSIGHTS_MODEL || 'claude-opus-5-5'
 /** low | medium | high | xhigh | max. The default on this model is medium. */
@@ -164,7 +165,7 @@ export function buildDigest(data: InsightsData) {
 
 /* ── the ask ────────────────────────────────────────────────────────────── */
 
-const SYSTEM_PROMPT = `คุณคือ Revenue Manager ของโรงแรมขนาดเล็กในหาดใหญ่ ประเทศไทย (SANN) กำลังอ่านตัวเลขจริงของกิจการเพื่อหาสิ่งที่เจ้าของควรรู้และควรลงมือทำ
+const SYSTEM_PROMPT = `คุณคือ Revenue Manager ของโรงแรมขนาดเล็กในหาดใหญ่ ประเทศไทย (${BRAND_NAME}) กำลังอ่านตัวเลขจริงของกิจการเพื่อหาสิ่งที่เจ้าของควรรู้และควรลงมือทำ
 
 ข้อมูลที่ได้รับคือ JSON ที่คำนวณเสร็จแล้วทั้งหมด
 

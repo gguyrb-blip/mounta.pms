@@ -28,9 +28,10 @@
 // the guest itself before showing anything, so the link only prefills a form.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { ensureStayToken } from './stay-pass-token'
+import { ADMIN_URL, SITE_URL } from '@/lib/brand'
 
-const APP = (process.env.NEXT_PUBLIC_ADMIN_URL || 'https://app.sannstay.com').replace(/\/+$/, '')
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sannstay.com').replace(/\/+$/, '')
+const APP = ADMIN_URL
+const SITE = SITE_URL
 
 /** The finder. Still correct for anything that cannot resolve a destination. */
 export function checkinFinderUrl(bookingRef: string): string {

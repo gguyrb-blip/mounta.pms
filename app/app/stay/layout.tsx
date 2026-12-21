@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { GuestFont } from '@/components/guest-font'
+import { BRAND_NAME } from '@/lib/brand'
 
 export const metadata: Metadata = {
-  title: { absolute: 'เข้าพัก · SANN Thungsao Hostel' },
-  description: 'เช็คอินด้วยตัวเอง หรือจองห้องเลย (Walk-in) ที่ SANN Thungsao Hostel',
+  title: { absolute: `เข้าพัก · ${BRAND_NAME}` },
+  description: `เช็คอินด้วยตัวเอง หรือจองห้องเลย (Walk-in) ที่ ${BRAND_NAME}`,
   robots: { index: false, follow: false },
 }
 

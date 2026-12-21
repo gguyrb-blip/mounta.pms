@@ -20,6 +20,7 @@
 // cannot be worked out from a booking reference.
 import { createHmac } from 'crypto'
 import { CHAT_HOURS, chatHoursText } from '@/lib/chat-hours'
+import { HOTEL_PHONE } from '@/lib/brand'
 
 export { CHAT_HOURS }
 
@@ -97,9 +98,9 @@ export async function ping(topic: string, payload: Record<string, unknown> = {},
 /** The out-of-hours reply, in the language the guest is reading the pass in. */
 export function autoReplyText(lang: string): string {
   const hours = chatHoursText()
-  if (lang === 'th') return `ขอบคุณที่ติดต่อมาครับ ขณะนี้อยู่นอกเวลาทำการของเจ้าหน้าที่ (${hours} น.) เราจะตอบกลับโดยเร็วที่สุด หากเป็นเรื่องฉุกเฉิน กรุณาโทรหรือ WhatsApp +66 65 634 6834`
-  if (lang === 'zh') return `感谢您的留言。现在是工作时间以外（${hours}），我们会尽快回复您。如有紧急情况，请致电或 WhatsApp +66 65 634 6834。`
-  return `Thanks for your message. Our team is offline right now (desk hours ${hours}) and will reply as soon as possible. For an emergency, call or WhatsApp +66 65 634 6834.`
+  if (lang === 'th') return `ขอบคุณที่ติดต่อมาครับ ขณะนี้อยู่นอกเวลาทำการของเจ้าหน้าที่ (${hours} น.) เราจะตอบกลับโดยเร็วที่สุด หากเป็นเรื่องฉุกเฉิน กรุณาโทรหรือ WhatsApp ${HOTEL_PHONE}`
+  if (lang === 'zh') return `感谢您的留言。现在是工作时间以外（${hours}），我们会尽快回复您。如有紧急情况，请致电或 WhatsApp ${HOTEL_PHONE}。`
+  return `Thanks for your message. Our team is offline right now (desk hours ${hours}) and will reply as soon as possible. For an emergency, call or WhatsApp ${HOTEL_PHONE}.`
 }
 
 /** The booking a pass token opens, with what the chat needs to know about it. */

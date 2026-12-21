@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireStaff } from '@/lib/require-staff'
 import { createClient } from '@/lib/supabase/server'
 import { parseICal, detectSource, isReservation, nightsBetween } from '@/lib/ical'
-import { nextSannRef } from '@/lib/booking-ref'
+import { nextBookingRef } from '@/lib/booking-ref'
 import { audit } from '@/lib/audit'
 import { sendHotelNotification, autoCreatedNote } from '@/lib/email'
 
@@ -178,7 +178,7 @@ async function upsertReservationFromEvent(
   }
 
   const price = Number(opts.room?.price_per_night ?? 0) || opts.fallbackPrice
-  const ref = await nextSannRef(supabase)
+  const ref = await nextBookingRef(supabase)
   const { error } = await supabase.from('bookings').insert({
     booking_ref: ref,
     property_id: opts.property_id,

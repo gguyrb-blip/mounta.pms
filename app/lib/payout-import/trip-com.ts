@@ -43,6 +43,7 @@
 import * as XLSX from 'xlsx'
 import type { ParseResult, ParsedPayout, PayoutLine } from './types'
 import { round2 } from './types'
+import { OWN_REF } from '@/lib/booking-ref'
 
 const MONTHS: Record<string, number> = {
   jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
@@ -113,7 +114,7 @@ export function parseTripCom(buf: ArrayBuffer | Uint8Array): ParseResult {
       otaReservationNo: String(r?.[C.res] ?? '').trim() || null,
       // Never a key here — see the header.
       bookingRef: null,
-      statedRef: /^SANN\d{5}$/.test(conf) ? conf : null,
+      statedRef: OWN_REF.test(conf) ? conf : null,
       // The statement gives one figure only: what Trip.com will pay. The gross
       // and the commission are not in this file, so they are not invented.
       gross: null,

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { BRAND_NAME, PRODUCT_NAME } from '@/lib/brand'
 
 /**
  * What the bare domain shows.
@@ -11,7 +12,7 @@ import Link from 'next/link'
  *
  * Two doors, because there are exactly two kinds of person who arrive here.
  */
-export const metadata = { title: { absolute: 'SANN Hostel OS' } }
+export const metadata = { title: { absolute: 'Mounta PMS' } }
 
 const CARD: React.CSSProperties = {
   display: 'block', textDecoration: 'none', color: 'inherit',
@@ -27,10 +28,10 @@ export default function Root() {
       fontFamily: 'var(--ff-sans)',
     }}>
       <div style={{ width: '100%', maxWidth: 440 }}>
-        <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 38, color: 'var(--mt-terracotta)', lineHeight: 1 }}>SANN</div>
+        <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 38, color: 'var(--mt-terracotta)', lineHeight: 1 }}>{BRAND_NAME}</div>
         <p style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', margin: '10px 0 26px', lineHeight: 1.6 }}>
-          ระบบจัดการที่พัก SANN Stay Hatyai และ SANN Thungsao Hostel
-          <span lang="en" style={{ display: 'block' }}>Stay management for both SANN properties</span>
+          ระบบจัดการที่พัก {BRAND_NAME}
+          <span lang="en" style={{ display: 'block' }}>Stay management by {PRODUCT_NAME}</span>
         </p>
 
         <div style={{ display: 'grid', gap: 12 }}>

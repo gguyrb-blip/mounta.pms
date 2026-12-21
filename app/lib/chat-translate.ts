@@ -16,6 +16,7 @@
 // error, the chat simply stays untranslated.
 
 import { claude, claudeEnabled, textOf, describeError } from '@/lib/anthropic'
+import { BRAND_NAME } from '@/lib/brand'
 
 const MODEL = process.env.ANTHROPIC_TRANSLATE_MODEL || 'claude-haiku-5-5'
 
@@ -39,7 +40,7 @@ const LANG_NAME: Record<string, string> = { th: 'Thai', en: 'English', zh: 'Simp
 // to the guest is the hotel speaking, so it is rendered in a warm, polite,
 // semi-formal hospitality register (owner's request) — politer than a quick
 // Thai reply typed on a phone, but never adding facts the desk did not write.
-const COMMON = `You translate chat messages between guests and front-desk staff at SANN, a hostel and guesthouse brand in Thailand.
+const COMMON = `You translate chat messages between guests and front-desk staff at ${BRAND_NAME}, a hostel and guesthouse brand in Thailand.
 
 For the message inside <message>, report its language and translate it into the target language you are given.
 - Keep emojis, numbers, times, dates, door codes, Wi-Fi names and passwords, booking references, room or bed numbers and names exactly as written.

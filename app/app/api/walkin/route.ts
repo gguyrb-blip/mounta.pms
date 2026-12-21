@@ -13,7 +13,7 @@ import { syncBedStatus } from '@/lib/bed-status'
 import { createClient } from '@/lib/supabase/server'
 import { requirePermission } from '@/lib/require-permission'
 import type { WalkInState } from '@/lib/types'
-import { nextSannRef } from '@/lib/booking-ref'
+import { nextBookingRef } from '@/lib/booking-ref'
 
 export async function POST(req: NextRequest) {
   // 'bookings' rather than 'walkins': this creates a booking, and the people
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
   if (guestErr) return NextResponse.json({ error: guestErr.message }, { status: 500 })
 
   // Generate booking ref — global SANN#####
-  const ref = await nextSannRef(supabase)
+  const ref = await nextBookingRef(supabase)
 
   const { data: booking, error: bookingErr } = await supabase
     .from('bookings')

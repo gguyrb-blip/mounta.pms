@@ -10,6 +10,7 @@ import { EXPENSE_CATEGORIES, EXPENSE_LABEL, EXPENSE_PER_BOOKING } from '@/lib/ex
 import BankReconcile from '@/components/bank-reconcile'
 import PayoutImport from '@/components/payout-import'
 import { otaBrand } from '@/lib/ota-brand'
+import { BRAND_NAME, BRAND_PREFIX } from '@/lib/brand'
 
 const CATS = EXPENSE_CATEGORIES
 /** Not enterable — computed from each booking's gross-to-net gap. */
@@ -106,7 +107,7 @@ export default function AccountingPage() {
   const branchQS = branch !== 'all' ? `&property_id=${branch}` : ''
   const shortName = (id?: string | null) => {
     const p = properties.find(x => x.id === id)
-    return p ? p.name.replace('SANN ', '').split(' - ')[0] : null
+    return p ? p.name.replace(BRAND_PREFIX, '').split(' - ')[0] : null
   }
   const [finView, setFinView] = useState<'pnl' | 'bs' | 'tb'>('pnl')
   const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7))
@@ -487,7 +488,7 @@ export default function AccountingPage() {
             </div>
             {/* Branch filter */}
             <div style={{ display: 'inline-flex', border: '1px solid var(--mt-line)', borderRadius: 9, overflow: 'hidden', marginTop: 10 }}>
-              {[{ id: 'all', label: 'รวมทุกสาขา' }, ...properties.map(p => ({ id: p.id, label: p.name.replace('SANN ', '').split(' - ')[0] }))].map(o => (
+              {[{ id: 'all', label: 'รวมทุกสาขา' }, ...properties.map(p => ({ id: p.id, label: p.name.replace(BRAND_PREFIX, '').split(' - ')[0] }))].map(o => (
                 <button key={o.id} onClick={() => setBranch(o.id)} style={{
                   padding: '6px 14px', fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', border: 'none',
                   background: branch === o.id ? 'var(--mt-ink)' : 'transparent',
@@ -708,7 +709,7 @@ export default function AccountingPage() {
                   onChange={e => { setExProp(e.target.value); if (!canLinkBooking(e.target.value)) setExBooking('') }}
                   style={{ ...inp, width: 150 }} title="รายจ่ายนี้เป็นของสาขาไหน">
                   {properties.map(p => (
-                    <option key={p.id} value={p.id}>{p.name.replace('SANN ', '').split(' - ')[0]}</option>
+                    <option key={p.id} value={p.id}>{p.name.replace(BRAND_PREFIX, '').split(' - ')[0]}</option>
                   ))}
                 </select>
                 <input type="date" value={exDate} onChange={e => setExDate(e.target.value)} style={{ ...inp, width: 150 }} />
@@ -838,7 +839,7 @@ export default function AccountingPage() {
                                 booking_id: canLinkHere(ev.target.value, editDraft.category) ? editDraft.booking_id : '',
                               })}
                               style={{ ...inp, width: 150, padding: '5px 7px', marginTop: 4 }} title="สาขา">
-                              {properties.map(p => <option key={p.id} value={p.id}>{p.name.replace('SANN ', '').split(' - ')[0]}</option>)}
+                              {properties.map(p => <option key={p.id} value={p.id}>{p.name.replace(BRAND_PREFIX, '').split(' - ')[0]}</option>)}
                             </select>
                           )}
                         </td>
@@ -1380,7 +1381,7 @@ export default function AccountingPage() {
                 เชื่อม Google Sheet ให้ดึงข้อมูลทุกรายงานเข้าแท็บอัตโนมัติทุกเดือน · <b>ในแท็บ “ค่าใช้จ่าย” มีลิงก์บิล/ใบเสร็จให้กดเปิดดูได้เลย</b> (ลิงก์ถาวร ไม่หมดอายุ) · แชร์ชีตให้สำนักงานบัญชีได้ทันที
               </div>
               <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 10, lineHeight: 1.7 }}>
-                <b>ตั้งครั้งเดียว:</b> 1) สร้าง Google Sheet ใหม่ 2) เมนู Extensions → Apps Script วางสคริปต์จากไฟล์ <code>docs/accounting-google-sheet.gs</code> 3) ตั้ง <code>BACKUP_TOKEN</code> ใน Vercel ให้ตรงกับในสคริปต์ 4) กดเมนู “📊 SANN บัญชี → ดึงข้อมูล” หรือ “ตั้งดึงอัตโนมัติทุกต้นเดือน”
+                <b>ตั้งครั้งเดียว:</b> 1) สร้าง Google Sheet ใหม่ 2) เมนู Extensions → Apps Script วางสคริปต์จากไฟล์ <code>docs/accounting-google-sheet.gs</code> 3) ตั้ง <code>BACKUP_TOKEN</code> ใน Vercel ให้ตรงกับในสคริปต์ 4) กดเมนู “📊 {BRAND_NAME} บัญชี → ดึงข้อมูล” หรือ “ตั้งดึงอัตโนมัติทุกต้นเดือน”
               </div>
             </div>
 
@@ -1395,7 +1396,7 @@ export default function AccountingPage() {
                 ในไฟล์ค่าใช้จ่ายมีคอลัมน์บอกว่าแต่ละรายการคือบิลไฟล์ไหน · ส่งต่อสำนักงานบัญชีได้เลย
               </div>
               <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)', marginTop: 8, fontWeight: 600 }}>
-                ⬇ ดาวน์โหลด SANN-accounting-{month}.zip
+                ⬇ ดาวน์โหลด {BRAND_NAME}-accounting-{month}.zip
               </div>
             </a>
 

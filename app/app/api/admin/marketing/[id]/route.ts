@@ -19,11 +19,12 @@ import { DAILY_CAP, RECENT_DAYS } from '@/lib/marketing'
 import { campaignEmail } from '@/lib/email-campaign'
 import { loadCampaign, bkkDate } from '@/lib/vouchers'
 import { sendEmail } from '@/lib/email'
+import { ADMIN_URL, SITE_URL } from '@/lib/brand'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sannstay.com').replace(/\/+$/, '')
-const ADMIN = (process.env.NEXT_PUBLIC_ADMIN_URL || 'https://app.sannstay.com').replace(/\/+$/, '')
+const SITE = SITE_URL
+const ADMIN = ADMIN_URL
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const guard = await requirePermission('bookings'); if (guard) return guard

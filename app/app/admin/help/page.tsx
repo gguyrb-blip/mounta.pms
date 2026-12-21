@@ -2,6 +2,7 @@
 import React, { useState } from 'react'
 import { AdminTopbar } from '../admin-shell'
 import { ArrowRIcon } from '@/components/kiosk/icons'
+import { BRAND_NAME, HOTEL_CONTACT_LINE, HOTEL_INSTAGRAM, PRODUCT_NAME, SUPPORT_EMAIL, SUPPORT_PHONE } from '@/lib/brand'
 
 const FAQS = [
   {
@@ -83,7 +84,7 @@ const HOUSE_RULES = [
   {
     icon: '📸',
     title: 'Photography',
-    body: 'Feel free to take photos around the house. Tag us @sannstayhatyai on Instagram — we\'d love to see your stay!',
+    body: 'Feel free to take photos around the house. Tag us on Instagram — we\'d love to see your stay!',
   },
 ]
 
@@ -153,7 +154,7 @@ export default function HelpPage() {
                 <div>
                   <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)' }}>Need more help?</div>
                   <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
-                    Contact SANN Stay support via LINE OA <strong>@245qdfzu</strong> or email <strong>sannascent.co@gmail.com</strong>.
+                    Contact {PRODUCT_NAME} support at <strong>{SUPPORT_PHONE}</strong> or <strong>{SUPPORT_EMAIL}</strong>.
                   </div>
                 </div>
               </div>
@@ -196,8 +197,7 @@ export default function HelpPage() {
                   💬 NEED ANYTHING? WE&apos;RE HERE 24/7
                 </div>
                 <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', textAlign: 'center', lineHeight: 1.7 }}>
-                  LINE <strong>@245qdfzu</strong> · sannascent.co@gmail.com · sannstay.com<br />
-                  Instagram <strong>@sannstayhatyai</strong>
+                  {HOTEL_CONTACT_LINE}{HOTEL_INSTAGRAM && <><br />Instagram <strong>{HOTEL_INSTAGRAM}</strong></>}
                 </div>
               </div>
 

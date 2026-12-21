@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { WifiIcon } from './icons'
+import { BRAND_NAME } from '@/lib/brand'
 
 interface TopBarProps {
   lang?: 'EN' | 'TH'
@@ -31,7 +32,7 @@ export default function KioskTopBar({ lang = 'EN', onLangChange }: TopBarProps) 
       backdropFilter: 'blur(8px)',
       zIndex: 10,
     }}>
-      <Image src="/assets/sann-logo.png" alt="SANN" height={24} width={107} style={{ objectFit: 'contain' }} />
+      <Image src="/images/logo.png" alt={BRAND_NAME} height={24} width={117} style={{ objectFit: 'contain' }} />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>

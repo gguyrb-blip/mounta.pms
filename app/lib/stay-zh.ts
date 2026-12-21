@@ -1,3 +1,4 @@
+import { BOOKING_REF_PREFIX } from '@/lib/brand'
 // lib/stay-zh — the guest check-in flow in Simplified Chinese.
 //
 // Keyed on the ENGLISH string rather than on an invented id, so the 242 call
@@ -54,14 +55,14 @@ export const STAY_ZH: Record<string, string> = {
   'Enter your booking number, or find it with your name and arrival date.':
     '请输入预订编号，或使用姓名和入住日期查找。',
   'Booking number': '预订编号',
-  'Our SANN number, or the confirmation code from Booking.com / Airbnb. Booked on Trip.com or Agoda? Use your name and arrival date below — their number is different from ours.':
-    '可填写我们的 SANN 编号，或 Booking.com / Airbnb 的确认码。通过 Trip.com 或 Agoda 预订的客人请使用下方的姓名和入住日期查找 —— 他们提供的编号与我们的不同。',
+  'Our booking number, or the confirmation code from Booking.com / Airbnb. Booked on Trip.com or Agoda? Use your name and arrival date below — their number is different from ours.':
+    '可填写我们的预订号，或 Booking.com / Airbnb 的确认码。通过 Trip.com 或 Agoda 预订的客人请使用下方的姓名和入住日期查找 —— 他们提供的编号与我们的不同。',
   'Name used for the booking': '预订时使用的姓名',
   'Arrival date': '入住日期',
   'The name exactly as it appears on your booking.': '请填写与预订完全一致的姓名。',
   'Use booking number': '改用预订编号',
   'Find by name + arrival date': '用姓名 + 入住日期查找',
-  'e.g. SANN00021': '例如 SANN00021',
+  [`e.g. ${BOOKING_REF_PREFIX}00021`]: `例如 ${BOOKING_REF_PREFIX}00021`,
   'For Trip.com / Agoda bookings': '适用于 Trip.com / Agoda 的预订',
   'Please enter your booking number': '请输入预订编号',
   'Please enter your name and arrival date': '请输入姓名和入住日期',

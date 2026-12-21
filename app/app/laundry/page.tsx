@@ -29,6 +29,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { propertyTh } from '@/lib/property-th'
 import { shrinkForUpload, MAX_UPLOAD } from '@/lib/photo-shrink'
+import { ADMIN_HOST } from '@/lib/brand'
 import {
   LAUNDRY_ITEMS, LAUNDRY_VENDORS, LAUNDRY_STATUS,
   totalsOf, shortLines, daysOut, vendorLabel, ONE_VENDOR,
@@ -257,7 +258,7 @@ const SHELL: React.CSSProperties = {
 
 export default function LaundryPage() {
   return (
-    <Suspense fallback={<div style={SHELL}><TopBar url="app.sannstay.com/laundry" /><Body><Sub>กำลังโหลด…</Sub></Body></div>}>
+    <Suspense fallback={<div style={SHELL}><TopBar url={`${ADMIN_HOST}/laundry`} /><Body><Sub>กำลังโหลด…</Sub></Body></div>}>
       <Inner />
     </Suspense>
   )
@@ -292,7 +293,7 @@ function Inner() {
   if (!slug) {
     return (
       <div style={SHELL}>
-        <TopBar url="app.sannstay.com/laundry" />
+        <TopBar url={`${ADMIN_HOST}/laundry`} />
         <Body>
           <div>
             <Title>บันทึกส่งผ้าซัก</Title>
@@ -345,7 +346,7 @@ function Inner() {
 
   return (
     <div style={SHELL}>
-      <TopBar url="app.sannstay.com/laundry" />
+      <TopBar url={`${ADMIN_HOST}/laundry`} />
       <Body>
         <div>
           {/* A bordered pill, not a coloured word. This is the only way back
@@ -502,7 +503,7 @@ function SendFlow({ property, today, onDone, onCancel }: {
 
   return (
     <div style={SHELL}>
-      <TopBar url="app.sannstay.com/laundry" busy={busy} />
+      <TopBar url={`${ADMIN_HOST}/laundry`} busy={busy} />
       <Progress flow={`ส่งผ้าซัก · ${propertyTh(property)}`} step={step} total={4} />
 
       {step === 1 && (
@@ -770,7 +771,7 @@ function ReturnFlow({ batch, today, onDone, onCancel }: {
 
   return (
     <div style={SHELL}>
-      <TopBar url="app.sannstay.com/laundry" busy={busy} />
+      <TopBar url={`${ADMIN_HOST}/laundry`} busy={busy} />
       <Progress flow="นับผ้ากลับ" step={step} total={4} />
 
       {step === 1 && (

@@ -1,14 +1,14 @@
 // lib/cors.ts — CORS helper for public endpoints called by the marketing website
 import { NextRequest, NextResponse } from 'next/server'
+import { SITE_URL } from '@/lib/brand'
 
 // Origins allowed to call /api/public/*
 const ALLOWED_ORIGINS = [
-  'https://sannstay.com',
-  'https://www.sannstay.com',
-  'https://sannproject-seven.vercel.app',
+  SITE_URL,
+  SITE_URL.replace('://', '://www.'),
+  ...(process.env.CORS_EXTRA_ORIGINS ?? '').split(',').map(o => o.trim()).filter(Boolean),
   'http://localhost:3000',
   'http://localhost:3001',
-  'http://localhost:3100', // local sannproject dev preview
 ]
 
 export function corsHeaders(req: NextRequest): Record<string, string> {

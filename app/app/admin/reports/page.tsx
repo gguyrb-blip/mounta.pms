@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { AdminTopbar, useAdminProperty } from '../admin-shell'
 import ForecastView from './ForecastView'
 import { otaBrand } from '@/lib/ota-brand'
+import { BRAND_PREFIX } from '@/lib/brand'
 
 interface ReportData {
   period:  { from: string; to: string; nights: number; room_count: number }
@@ -105,8 +106,8 @@ export default function ReportsPage() {
             <h1>{view === 'forecast' ? 'Forecast report' : 'Performance reports'}</h1>
             <div className="sub">
               {view === 'forecast'
-                ? `On-the-books occupancy & revenue · ${activeProperty?.name?.replace('SANN ', '') ?? '—'}`
-                : `Occupancy, ADR, RevPAR, revenue · ${activeProperty?.name?.replace('SANN ', '') ?? '—'}`}
+                ? `On-the-books occupancy & revenue · ${activeProperty?.name?.replace(BRAND_PREFIX, '') ?? '—'}`
+                : `Occupancy, ADR, RevPAR, revenue · ${activeProperty?.name?.replace(BRAND_PREFIX, '') ?? '—'}`}
             </div>
           </div>
           {view === 'performance' && <button className="mt-btn" onClick={exportCSV} disabled={!data}>Export CSV</button>}

@@ -16,6 +16,7 @@ import {
   FONT_STACK, shell, esc,
 } from '@/lib/email-brand'
 import { CAMPAIGN, dowLabel, thDate, thb, type Voucher } from '@/lib/vouchers'
+import { SITE_HOST } from '@/lib/brand'
 
 /**
  * The wordmark, at 34px rather than the shell's 56px.
@@ -154,7 +155,7 @@ export async function sendVoucherPurchasedEmail(p: VoucherEmailParams) {
     <div style="font-size:12px;color:${MUTED};line-height:1.6;">
       ทุ่งเสา หาดใหญ่ สงขลา · ใกล้สถานีขนส่งหาดใหญ่</div>
     <div style="font-size:12px;color:${MUTED};margin-top:7px;">
-      <a href="${esc(SITE)}" style="color:${RED};text-decoration:none;">sannstay.com</a>${
+      <a href="${esc(SITE)}" style="color:${RED};text-decoration:none;">${SITE_HOST}</a>${
         p.phone ? ` · ${esc(p.phone)}` : ''}</div>`
 
   // shell() renders its logo at 56px, which reads as the loudest thing in the

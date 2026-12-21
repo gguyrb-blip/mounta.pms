@@ -1,3 +1,4 @@
+import { BRAND_PREFIX } from '@/lib/brand'
 // lib/property-th — the properties' names in Thai, for the screens Thai staff use.
 //
 // The names in the database are the trading names the OTAs list: "SANN Stay
@@ -9,13 +10,10 @@
 // Keyed by slug, which is stable and already the thing the URL carries. An
 // unmapped property falls back to its own name rather than to a blank — a new
 // building should read awkwardly for one deploy, not disappear.
-const TH_BY_SLUG: Record<string, string> = {
-  hatyai:   'ซานน์ สเตย์ หาดใหญ่',
-  thungsao: 'ซานน์ ทุ่งเสา โฮสเทล',
-}
+const TH_BY_SLUG: Record<string, string> = {}
 
 /** Strips the brand and the room-count suffix: the English fallback. */
-const trimEn = (name: string) => String(name ?? '').split(' - ')[0].replace(/^SANN /, '')
+const trimEn = (name: string) => String(name ?? '').split(' - ')[0].replace(BRAND_PREFIX, '')
 
 export function propertyTh(p: { slug?: string | null; name?: string | null } | null | undefined): string {
   if (!p) return '—'

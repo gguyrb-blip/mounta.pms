@@ -1,6 +1,7 @@
 'use client'
 import React, { Suspense, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { BRAND_NAME } from '@/lib/brand'
 
 // Reads the query string, so it sits inside a Suspense boundary: without one
 // this page cannot be built once and served static (see app/layout.tsx).
@@ -63,7 +64,7 @@ function LoginPageBody() {
       }}>
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo.png" alt="SANN" style={{ height: 32, width: 'auto', margin: '0 auto', display: 'block' }} />
+          <img src="/images/logo.png" alt={BRAND_NAME} style={{ height: 32, width: 'auto', margin: '0 auto', display: 'block' }} />
           <div style={{
             fontFamily: 'var(--ff-mono)',
             fontSize: 'var(--fs-caption)',

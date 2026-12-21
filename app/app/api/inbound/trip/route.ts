@@ -24,7 +24,7 @@ import { closedUnitIds } from '@/lib/unit-closures'
 import { createClient } from '@/lib/supabase/server'
 import { parseTripEmail, matchRoom } from '@/lib/inbound/trip-com'
 import { matchProperty, type PropertyLike } from '@/lib/inbound/property-match'
-import { nextSannRef } from '@/lib/booking-ref'
+import { nextBookingRef } from '@/lib/booking-ref'
 import { sendHotelNotification, autoCreatedNote } from '@/lib/email'
 import { audit } from '@/lib/audit'
 import { cancelFromOta, cancelledByOta, notifyOtaCancelled } from '@/lib/inbound/ota-cancel'
@@ -362,7 +362,7 @@ export async function POST(req: NextRequest) {
   let createErr: string | null = null
   let createdId: string | null = null
   for (const bedId of bedIds) {
-    const ref = await nextSannRef(supabase)
+    const ref = await nextBookingRef(supabase)
     const { data: row, error: e } = await supabase.from('bookings').insert({
     booking_ref: ref,
     property_id: prop.id,

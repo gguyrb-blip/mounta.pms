@@ -8,6 +8,7 @@ import { createClient } from '@/lib/supabase/server'
 import { corsJson, preflight } from '@/lib/cors'
 import { createBookingPaymentLink } from '@/lib/payments/booking-link'
 import { beamEnabled, checkCredentials, offeredMethods } from '@/lib/payments/beam'
+import { SITE_URL } from '@/lib/brand'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -35,7 +36,7 @@ export async function POST(req: NextRequest) {
   const ids = refs.map(r => rows.find(b => b.booking_ref === r)?.id).filter(Boolean) as string[]
 
   // Back to the booking engine, which polls for the result on arrival.
-  const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sannstay.com').replace(/\/+$/, '')
+  const site = SITE_URL
   const r = await createBookingPaymentLink(supabase, ids, {
     purpose: 'booking',
     redirectUrl: `${site}/book?paid=${encodeURIComponent(refs[0])}`,

@@ -18,8 +18,8 @@ import { beamEnabled } from '@/lib/payments/beam'
 import { audit } from '@/lib/audit'
 import { guestCheckinUrl } from '@/lib/checkin-link'
 import { loadConfirmation, renderConfirmationPdf, confirmationFilename } from '@/lib/confirmation-pdf'
+import { SITE_URL } from '@/lib/brand'
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sannstay.com').replace(/\/+$/, '')
 const SETTLED = new Set(['paid', 'paid_online', 'refunded'])
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {

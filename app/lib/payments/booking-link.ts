@@ -8,6 +8,7 @@ import type { createClient } from '@/lib/supabase/server'
 import { amountDue, balanceOf, unpaidRows } from '@/lib/payments/amount-due'
 import { APP_URL } from '@/lib/app-url'
 import { beamEnabled, createPaymentLink, disablePaymentLink, getPaymentLink, linkIdFromUrl, offeredMethods } from '@/lib/payments/beam'
+import { BRAND_NAME } from '@/lib/brand'
 
 type Supa = Awaited<ReturnType<typeof createClient>>
 
@@ -108,7 +109,7 @@ export async function createBookingPaymentLink(
   // second bed was visible nowhere but a "· 2 units" aside in the note.
   const refs = unpaid.map(b => b.booking_ref).sort()
   const refList = refs.length <= 3 ? refs.join(' + ') : `${refs.slice(0, 2).join(' + ')} +${refs.length - 2} more`
-  const propName = prop?.name ?? 'SANN'
+  const propName = prop?.name ?? `${BRAND_NAME}`
 
   const link = await createPaymentLink({
     amountBaht: due,

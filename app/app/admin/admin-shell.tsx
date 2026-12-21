@@ -15,6 +15,7 @@ import './admin-v2.css'
 import { AdminSearch } from '@/components/admin-search'
 import { PushSetupSheet } from '@/components/push-setup'
 import { useChatPing } from '@/lib/use-chat-ping'
+import { BRAND_NAME, BRAND_PREFIX, BRAND_WORD_RE } from '@/lib/brand'
 
 interface PropertyLite {
   id: string
@@ -154,7 +155,7 @@ const NAV_FOOTER: NavItem[] = [
 ]
 
 function initials(name: string) {
-  const parts = name.replace('SANN ', '').replace('Stay ', '').split(/[\s-]+/).filter(Boolean)
+  const parts = name.replace(BRAND_PREFIX, '').replace('Stay ', '').split(/[\s-]+/).filter(Boolean)
   return (parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? '')
 }
 
@@ -275,7 +276,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       const hit = item.href === '/admin' ? pathname === '/admin' : pathname.startsWith(item.href)
       if (hit && item.href.length > best) { label = item.label; best = item.href.length }
     }
-    document.title = label ? `${label} · SANN` : 'SANN Hostel OS'
+    document.title = label ? `${label} · ${BRAND_NAME}` : 'Mounta PMS'
   }, [pathname])
 
   function isActive(href: string) {
@@ -318,7 +319,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <aside className="admin-sidebar">
           <div className="admin-sidebar-logo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo.png" alt="SANN" style={{ height: 22, width: 'auto', display: 'block' }} />
+            <img src="/images/logo.png" alt={BRAND_NAME} style={{ height: 22, width: 'auto', display: 'block' }} />
             <div className="tagline">Hostel OS · admin</div>
           </div>
 
@@ -327,7 +328,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               onClick={() => properties.length > 1 && setPropMenuOpen(o => !o)}>
               <div className="badge">{propBadge}</div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div className="name">{activeProperty?.name.replace('SANN ', '').split(' - ')[0] ?? 'No property'}</div>
+                <div className="name">{activeProperty?.name.replace(BRAND_PREFIX, '').split(' - ')[0] ?? 'No property'}</div>
                 <div className="meta">{propMeta}</div>
               </div>
               <span style={{ transition: 'transform .15s', transform: propMenuOpen ? 'rotate(180deg)' : 'none', display: 'inline-flex' }}>
@@ -346,7 +347,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '10px 12px', border: 'none', borderBottom: '1px solid var(--mt-line)', background: on ? 'var(--mt-bg-2)' : 'transparent', cursor: 'pointer', textAlign: 'left' }}>
                         <div className="badge" style={{ width: 30, height: 30, fontSize: 11, flexShrink: 0 }}>{initials(p.name).toUpperCase()}</div>
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--mt-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name.replace('SANN ', '').split(' - ')[0]}</div>
+                          <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--mt-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name.replace(BRAND_PREFIX, '').split(' - ')[0]}</div>
                           <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{p.property_type === 'house' ? '4BR · House' : 'Hostel'}</div>
                         </div>
                         {on && <span style={{ color: 'var(--mt-terracotta)', fontSize: 14, fontWeight: 700 }}>✓</span>}
@@ -454,11 +455,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 function shortPropertyName(name: string): string {
   const core = String(name ?? '')
     .split(' - ')[0]
-    .replace(/\bSANN\b/gi, '')
+    .replace(BRAND_WORD_RE, '')
     .replace(/\b(Stay|Hostel|Hotel|House)\b/gi, '')
     .replace(/\s+/g, ' ')
     .trim()
-  return core ? `SANN ${core}` : String(name ?? '')
+  return core ? `${BRAND_NAME} ${core}` : String(name ?? '')
 }
 
 export function AdminTopbar({ breadcrumb, title, right, search = true }: {
@@ -647,7 +648,7 @@ export function PropertySwitcher() {
           className={p.id === activeId ? 'active' : ''}
           onClick={() => setActiveId(p.id)}
         >
-          {p.name.replace('SANN ', '').split(' - ')[0]}
+          {p.name.replace(BRAND_PREFIX, '').split(' - ')[0]}
         </button>
       ))}
     </div>

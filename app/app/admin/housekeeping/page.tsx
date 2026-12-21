@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useAdminProperty, AdminTopbar } from '../admin-shell'
 import { roomLabel } from '@/lib/room-label'
 import { hkMeta, type CleanStatus } from '@/lib/housekeeping-status'
+import { BRAND_PREFIX } from '@/lib/brand'
 type BookingStatus = 'checkout_today' | 'checkin_today' | 'occupied' | 'available' | 'turnover'
 
 interface SupplyReport {
@@ -206,7 +207,7 @@ export default function HousekeepingPage() {
   }, {} as Record<CleanStatus, number>)
 
   const filteredRooms = filter === 'all' ? rooms : rooms.filter(r => r.clean_status === filter)
-  const propName = activeProperty?.name?.replace('SANN ', '') ?? '—'
+  const propName = activeProperty?.name?.replace(BRAND_PREFIX, '') ?? '—'
 
   return (
     <>

@@ -3,6 +3,7 @@ import { useModal } from '@/lib/use-modal'
 import React, { useEffect, useState } from 'react'
 import { AdminTopbar } from '../admin-shell'
 import { BrandLoader } from '@/components/brand-loader'
+import { ADMIN_HOST } from '@/lib/brand'
 
 interface Agent {
   id: string
@@ -338,7 +339,7 @@ function AgentModal({ agent, onClose, onSaved }: { agent?: Agent; onClose: () =>
           </label>
           {form.access_code.trim() && form.net_rate.trim() && (
             <div style={{ marginTop: 10, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
-              🔗 ลิงก์สำหรับ agent: <b style={{ color: 'var(--mt-ink)' }}>app.sannstay.com/agent</b> · รหัส <b style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-terracotta)' }}>{form.access_code.trim().toUpperCase()}</b>
+              🔗 ลิงก์สำหรับ agent: <b style={{ color: 'var(--mt-ink)' }}>{ADMIN_HOST}/agent</b> · รหัส <b style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-terracotta)' }}>{form.access_code.trim().toUpperCase()}</b>
             </div>
           )}
           {(!form.access_code.trim() || !form.net_rate.trim()) && (

@@ -12,6 +12,7 @@ import { BedIcon } from '@/components/kiosk/icons'
 import { roomLabel } from '@/lib/room-label'
 import { BrandLoader } from '@/components/brand-loader'
 import { ROOM_AMENITIES } from '@/lib/room-amenities'
+import { SITE_HOST } from '@/lib/brand'
 
 interface BedRow { id: string; bed_code: string; position: string; key_box_code: string | null }
 interface RoomData {
@@ -525,7 +526,7 @@ function RoomModal({ propertyId, room, onClose, onSaved }: {
             Shown on the booking website
           </div>
           <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10 }}>
-            sannstay.com/book shows the <b>room name/number</b> plus these two fields · both may be left blank
+            {SITE_HOST}/book shows the <b>room name/number</b> plus these two fields · both may be left blank
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <Field label="Bed details">

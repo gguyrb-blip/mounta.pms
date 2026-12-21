@@ -22,7 +22,7 @@ import { createClient } from '@/lib/supabase/server'
 import { pdfToText } from '@/lib/inbound/pdf-text'
 import { parseOtaPdf, CHANNEL_NAME } from '@/lib/inbound/ota-pdf'
 import { matchRoom } from '@/lib/inbound/trip-com'
-import { nextSannRef } from '@/lib/booking-ref'
+import { nextBookingRef } from '@/lib/booking-ref'
 import { audit } from '@/lib/audit'
 import { sendHotelNotification, autoCreatedNote } from '@/lib/email'
 import { NOT_A_STAY } from '@/lib/booking-status'
@@ -253,7 +253,7 @@ export async function POST(req: NextRequest) {
   const created: string[] = []
   let firstId: string | null = null
   for (const a of assignments) {
-    const ref = await nextSannRef(supabase)
+    const ref = await nextBookingRef(supabase)
     const net = commissionRate ? Math.round(a.amount * (1 - commissionRate) * 100) / 100 : null
     const { data: row, error } = await supabase.from('bookings').insert({
       booking_ref: ref,

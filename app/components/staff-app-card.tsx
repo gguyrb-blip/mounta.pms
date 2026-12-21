@@ -21,6 +21,7 @@
 // away for a week rather than for good.
 import React, { useCallback, useEffect, useState } from 'react'
 import { PushSetupSheet } from '@/components/push-setup'
+import { BRAND_NAME } from '@/lib/brand'
 
 interface InstallEvent extends Event { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }
 
@@ -155,7 +156,7 @@ export function StaffAppCard({ api }: { api: '/api/admin/push' | '/api/clean/pus
             the prompt (already dismissed, or not eligible yet) leaves only the
             browser's own menu, which is a sentence, not a button. Offering a
             button that opens the wrong screen is worse than offering none. */}
-        <Step n={1} done={stepOneDone} label="เพิ่ม SANN ลงหน้าจอโฮม"
+        <Step n={1} done={stepOneDone} label={`เพิ่ม ${BRAND_NAME} ลงหน้าจอโฮม`}
           note={stepOneDone ? 'เพิ่มแล้ว'
             : ios ? 'จำเป็นบน iPhone ถ้าไม่เพิ่ม จะไม่มีเสียงแจ้งเตือนเลย'
             : canPrompt ? 'เปิดงานได้เร็วขึ้น ไม่ต้องพิมพ์ที่อยู่เว็บ'
@@ -169,7 +170,7 @@ export function StaffAppCard({ api }: { api: '/api/admin/push' | '/api/clean/pus
         </Step>
 
         <Step n={2} done={subscribed} label="เปิดการแจ้งเตือน"
-          note={subscribed ? 'เปิดแล้วบนเครื่องนี้' : stepTwoLocked ? 'ทำขั้นที่ 1 ก่อน แล้วเปิดจากไอคอน SANN บนหน้าจอโฮม' : 'เลือกได้ว่าจะรับเรื่องอะไรบ้าง'}>
+          note={subscribed ? 'เปิดแล้วบนเครื่องนี้' : stepTwoLocked ? `ทำขั้นที่ 1 ก่อน แล้วเปิดจากไอคอน ${BRAND_NAME} บนหน้าจอโฮม` : 'เลือกได้ว่าจะรับเรื่องอะไรบ้าง'}>
           {!subscribed && (
             <button type="button" style={btn(!stepTwoLocked, stepTwoLocked)} disabled={stepTwoLocked}
               onClick={() => setSheet(true)}>เปิดเลย</button>

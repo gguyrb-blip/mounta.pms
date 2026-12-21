@@ -14,6 +14,7 @@ import { createClient } from '@/lib/supabase/server'
 import { getCurrentStaff } from '@/lib/auth'
 import { mediaLabel } from '@/lib/chat-media'
 import { BOOKING_COLS, bangkokToday, chatClosedReason, chatScope, guestNameOf, staffChannel, unitOf } from '@/lib/guest-chat'
+import { BRAND_WORD_RE } from '@/lib/brand'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -66,7 +67,7 @@ export async function GET(req: NextRequest) {
   ])
   // "SANN Stay Hatyai - 4BR House" → "Hatyai", to tell the two apart on a row.
   const propName = new Map(((props ?? []) as any[]).map(p => [p.id, String(p.name ?? '')
-    .split(' - ')[0].replace(/\bSANN\b/gi, '').replace(/\b(Stay|Hostel|Hotel|House)\b/gi, '').replace(/\s+/g, ' ').trim()]))
+    .split(' - ')[0].replace(BRAND_WORD_RE, '').replace(/\b(Stay|Hostel|Hotel|House)\b/gi, '').replace(/\s+/g, ' ').trim()]))
 
   const seen = new Set<string>()
   const row = (b: any) => {

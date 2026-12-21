@@ -13,6 +13,7 @@ import { HatyaiGuideSection } from '@/lib/hatyai-guide'
 import { DoorGuide } from '@/components/door-guide'
 import { StayChat } from '@/components/stay-chat'
 import { StayAppCard } from '@/components/stay-app-card'
+import { BRAND_NAME, HOTEL_PHONE, HOTEL_WA_LINK } from '@/lib/brand'
 
 type Lang = 'th' | 'en' | 'zh'
 
@@ -81,7 +82,7 @@ interface Pass {
 }
 interface Notice { id: string; version: string; tone: 'info' | 'warning' | 'lock'; title: string; body: string }
 
-const WA = 'https://wa.me/66656346834'
+const WA = HOTEL_WA_LINK || undefined
 
 export default function StayPassPage() {
   const { token } = useParams<{ token: string }>()
@@ -329,7 +330,7 @@ export default function StayPassPage() {
       )}
       {/* Stay */}
       <div style={{ ...card, padding: 20 }}>
-        <Eyebrow>{data.property ?? 'SANN'}</Eyebrow>
+        <Eyebrow>{data.property ?? `${BRAND_NAME}`}</Eyebrow>
         <div style={{ ...serif, fontSize: 'var(--fs-display-sm)', lineHeight: 1.15, margin: '6px 0 12px' }}>
           {t('บัตรเข้าพักของท่าน', 'Your stay pass')}
         </div>
@@ -640,7 +641,7 @@ export default function StayPassPage() {
       </div>
 
       <div style={{ textAlign: 'center', padding: '4px 0 8px' }}>
-        <a href={WA} style={btnPrimary}>💬 WhatsApp · +66 65 634 6834</a>
+        <a href={WA} style={btnPrimary}>💬 WhatsApp · {HOTEL_PHONE}</a>
         <div style={{ ...serif, fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', marginTop: 16 }}>{ruleText(RULES_FOOTER, lang)}</div>
       </div>
     </Shell>

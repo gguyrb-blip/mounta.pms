@@ -4,6 +4,7 @@
 // The property UUID acts as the secret token. No guest names are exposed.
 import { NextRequest } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { ADMIN_HOST, BRAND_NAME } from '@/lib/brand'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -51,17 +52,17 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ pro
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//SANN Hostel OS//Calendar//EN',
+    'PRODID:-//Mounta PMS//Calendar//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    `X-WR-CALNAME:${escapeText(prop.name ?? 'SANN Stay')}`,
+    `X-WR-CALNAME:${escapeText(prop.name ?? `${BRAND_NAME}`)}`,
   ]
   const dtstamp = stamp()
 
   for (const b of bookings ?? []) {
     lines.push(
       'BEGIN:VEVENT',
-      `UID:booking-${b.id}@sannstay.com`,
+      `UID:booking-${b.id}@${ADMIN_HOST}`,
       `DTSTAMP:${dtstamp}`,
       `DTSTART;VALUE=DATE:${ymd(b.check_in_date)}`,
       `DTEND;VALUE=DATE:${ymd(b.check_out_date)}`,
@@ -73,7 +74,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ pro
     const end = new Date(Date.parse(c.date + 'T00:00:00Z') + 86_400_000).toISOString().slice(0, 10)
     lines.push(
       'BEGIN:VEVENT',
-      `UID:closed-${c.date}@sannstay.com`,
+      `UID:closed-${c.date}@${ADMIN_HOST}`,
       `DTSTAMP:${dtstamp}`,
       `DTSTART;VALUE=DATE:${ymd(c.date)}`,
       `DTEND;VALUE=DATE:${ymd(end)}`,

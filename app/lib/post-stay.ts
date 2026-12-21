@@ -17,21 +17,16 @@ import { sendPostStayEmail } from '@/lib/email-guest'
 import { guestLangOf } from '@/lib/guest-chat'
 import { sendGuestPush } from '@/lib/push'
 import { guestDisplayName } from '@/lib/guest-name'
+import { ADMIN_URL, BRAND_NAME } from '@/lib/brand'
 
 export type PostStayLang = 'th' | 'en'
 
-/** Each property's Google Business review link, as the owner gave them. */
-export const REVIEW_URL: Record<string, string> = {
-  thungsao: 'https://maps.app.goo.gl/RyoitdiJ2nBxXVqg8',
-  hatyai: 'https://maps.app.goo.gl/kYXXqNAgyhnRnLrs9',
-}
-const PROPERTY_NAME: Record<string, Record<PostStayLang, string>> = {
-  thungsao: { th: 'ซานน์ ทุ่งเสา โฮสเท็ล', en: 'SANN Thungsao Hostel' },
-  hatyai: { th: 'ซานน์ สเตย์ หาดใหญ่', en: 'SANN Stay Hatyai' },
-}
+/** Each property's Google Business review link, keyed by property slug. Fill in per hotel. */
+export const REVIEW_URL: Record<string, string> = {}
+const PROPERTY_NAME: Record<string, Record<PostStayLang, string>> = {}
 
 export function propertyLabel(slug: string | null | undefined, fallback: string | null | undefined, lang: PostStayLang): string {
-  return PROPERTY_NAME[String(slug ?? '')]?.[lang] ?? fallback ?? 'SANN'
+  return PROPERTY_NAME[String(slug ?? '')]?.[lang] ?? fallback ?? `${BRAND_NAME}`
 }
 
 /** The words, shared by the pass's thank-you screen and the email. */
@@ -46,7 +41,7 @@ export function postStayText(lang: PostStayLang, name: string, property: string,
         : '',
       button: 'รีวิวให้เราบน Google',
       close: 'หวังว่าจะได้ต้อนรับท่านอีกครั้งที่หาดใหญ่',
-      sign: 'ทีมงาน SANN',
+      sign: `ทีมงาน ${BRAND_NAME}`,
       push: 'ขอบคุณที่เข้าพักกับเรา · รีวิวให้เราบน Google ได้ไหม',
     }
   }
@@ -59,12 +54,12 @@ export function postStayText(lang: PostStayLang, name: string, property: string,
       : '',
     button: 'Review us on Google',
     close: 'We hope to welcome you back to Hat Yai soon.',
-    sign: 'The SANN team',
+    sign: `The ${BRAND_NAME} team`,
     push: 'Thank you for staying with us · Would you leave us a Google review?',
   }
 }
 
-const APP = (process.env.NEXT_PUBLIC_ADMIN_URL || 'https://app.sannstay.com').replace(/\/+$/, '')
+const APP = ADMIN_URL
 
 /**
  * Thank the guest for this booking's stay, once. Never throws: it runs after a

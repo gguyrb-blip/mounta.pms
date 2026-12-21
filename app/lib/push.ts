@@ -18,6 +18,7 @@
 // if set, win — for anyone who prefers keys in env.
 import webpush from 'web-push'
 import { createClient } from '@/lib/supabase/server'
+import { BRAND_NAME, SUPPORT_EMAIL } from '@/lib/brand'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -67,7 +68,7 @@ const covers = (ids: string[] | null | undefined, propertyId?: string | null) =>
 export async function sendPush(msg: PushMessage): Promise<{ sent: number; removed: number }> {
   try {
     const k = await vapidKeys()
-    webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:hello@sannstay.com', k.publicKey, k.privateKey)
+    webpush.setVapidDetails(process.env.VAPID_SUBJECT || `mailto:${SUPPORT_EMAIL}`, k.publicKey, k.privateKey)
     const supabase = await createClient()
     const base = supabase.from('push_subscriptions')
       .select('id, endpoint, p256dh, auth, staff_id, housekeeper_id')
@@ -182,9 +183,9 @@ export async function sendTest(o: PushOwner, endpoint: string): Promise<boolean>
   const row = await findSubscription(o, endpoint)
   if (!row) return false
   const k = await vapidKeys()
-  webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:hello@sannstay.com', k.publicKey, k.privateKey)
+  webpush.setVapidDetails(process.env.VAPID_SUBJECT || `mailto:${SUPPORT_EMAIL}`, k.publicKey, k.privateKey)
   await webpush.sendNotification({ endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } },
-    JSON.stringify({ title: 'SANN · ทดสอบการแจ้งเตือน', body: 'เครื่องนี้รับการแจ้งเตือนได้แล้ว', url: 'staffId' in o ? '/admin' : '/clean/today', tag: 'test' }),
+    JSON.stringify({ title: `${BRAND_NAME} · ทดสอบการแจ้งเตือน`, body: 'เครื่องนี้รับการแจ้งเตือนได้แล้ว', url: 'staffId' in o ? '/admin' : '/clean/today', tag: 'test' }),
     { TTL: 300, urgency: 'high' })
   return true
 }
@@ -197,7 +198,7 @@ export async function sendTest(o: PushOwner, endpoint: string): Promise<boolean>
 export async function sendGuestPush(bookingId: string, msg: { title: string; body: string; url: string; tag?: string }): Promise<number> {
   try {
     const k = await vapidKeys()
-    webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:hello@sannstay.com', k.publicKey, k.privateKey)
+    webpush.setVapidDetails(process.env.VAPID_SUBJECT || `mailto:${SUPPORT_EMAIL}`, k.publicKey, k.privateKey)
     const supabase = await createClient()
     const { data: subs } = await supabase.from('push_subscriptions')
       .select('id, endpoint, p256dh, auth').eq('booking_id', bookingId).is('staff_id', null).is('housekeeper_id', null)

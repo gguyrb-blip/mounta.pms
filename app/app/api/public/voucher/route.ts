@@ -23,11 +23,12 @@ import {
   loadCampaign, newOrderRef, uniqueCode, bkkDate, thb, thDate,
 } from '@/lib/vouchers'
 import { audit } from '@/lib/audit'
+import { SITE_URL } from '@/lib/brand'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sannstay.com').replace(/\/+$/, '')
+const SITE = SITE_URL
 
 const mailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
 /** Ten digits beginning 0, however it was typed or pasted. */

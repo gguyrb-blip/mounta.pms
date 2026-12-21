@@ -29,7 +29,7 @@ import { matchProperty, type PropertyLike } from '@/lib/inbound/property-match'
 import { createClient } from '@/lib/supabase/server'
 import { parseAirbnbEmail } from '@/lib/inbound/airbnb-email'
 import { matchRoom } from '@/lib/inbound/trip-com'
-import { nextSannRef } from '@/lib/booking-ref'
+import { nextBookingRef } from '@/lib/booking-ref'
 import { audit } from '@/lib/audit'
 import { cancelFromOta, cancelledByOta, notifyOtaCancelled } from '@/lib/inbound/ota-cancel'
 import { sendHotelNotification, autoCreatedNote } from '@/lib/email'
@@ -325,7 +325,7 @@ export async function POST(req: NextRequest) {
   const { data: guest } = await supabase.from('guests')
     .insert({ full_name: r.guestName ?? 'Airbnb guest' }).select('id').single()
 
-  const ref = await nextSannRef(supabase)
+  const ref = await nextBookingRef(supabase)
   const { data: row, error } = await supabase.from('bookings').insert({
     booking_ref: ref,
     property_id: room.property_id,

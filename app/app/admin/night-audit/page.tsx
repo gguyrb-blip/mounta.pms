@@ -2,6 +2,7 @@
 import React, { Suspense, useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { AdminTopbar, useAdminProperty } from '../admin-shell'
+import { BRAND_PREFIX } from '@/lib/brand'
 
 interface Row { id: string; booking_ref: string; guest: string; source: string; is_ota: boolean; rate: number; room_posted: boolean; fees_unposted: number; fee_labels: string[] }
 interface Preview { date: string; bookings: Row[]; to_post: number; total: number }
@@ -61,7 +62,7 @@ function NightAuditPageBody() {
         <div className="admin-page-header">
           <div>
             <h1>ปิดรอบวัน (Night audit)</h1>
-            <div className="sub">โพสต์ค่าห้องของคืนนั้นเข้า folio ให้ทุกห้องที่เข้าพัก · {activeProperty?.name?.replace('SANN ', '') ?? 'ทุกสาขา'}</div>
+            <div className="sub">โพสต์ค่าห้องของคืนนั้นเข้า folio ให้ทุกห้องที่เข้าพัก · {activeProperty?.name?.replace(BRAND_PREFIX, '') ?? 'ทุกสาขา'}</div>
           </div>
         </div>
 

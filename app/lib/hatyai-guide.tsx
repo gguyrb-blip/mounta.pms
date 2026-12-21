@@ -30,6 +30,7 @@ export type GuideLang = 'th' | 'en'
 // They live in lib/hatyai-parking because the check-in POST route needs them
 // too, and a route cannot pull in a 'use client' module.
 import { PARKING_MAP, EXTRA_PARKING_THB } from './hatyai-parking'
+import { BRAND_NAME } from '@/lib/brand'
 export { PARKING_MAP, EXTRA_PARKING_THB }
 // Drawn icons, not emoji — see components/line-icons for why.
 import {
@@ -62,7 +63,7 @@ const PARKING_PHOTOS: { src: string; th: string; en: string }[] = [
   { src: '/parking-hatyai/key.jpg', th: 'กุญแจที่จอดรถ · อยู่หลังตู้เย็นในบ้าน', en: 'The parking key · behind the refrigerator in the house' },
   { src: '/parking-hatyai/route.jpg', th: 'เส้นทางจากบ้าน · ขับราว 2 นาที', en: 'The route from the house · about a 2-minute drive' },
   { src: '/parking-hatyai/gate.jpg', th: 'ประตูทางเข้าลานจอด', en: 'The entrance gate' },
-  { src: '/parking-hatyai/bay.jpg', th: 'ช่องจอดของเรา · มองหาป้าย SANN', en: 'Our bay · look for the SANN sign' },
+  { src: '/parking-hatyai/bay.jpg', th: `ช่องจอดของเรา · มองหาป้าย ${BRAND_NAME}`, en: `Our bay · look for the ${BRAND_NAME} sign` },
   { src: '/parking-hatyai/notice.jpg', th: 'ป้ายแจ้งของลานจอด', en: 'The notice posted at the lot' },
 ]
 

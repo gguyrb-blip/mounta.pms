@@ -23,6 +23,7 @@ import { HatyaiGuideSection, EXTRA_PARKING_THB } from '@/lib/hatyai-guide'
 import { DoorGuide } from '@/components/door-guide'
 import { StayChat } from '@/components/stay-chat'
 import { IdScanCard, IdScanOverlay, IdScanStatus, idScanGotSomething } from '@/components/id-scan'
+import { BRAND_NAME, HOTEL_CONTACT_LINE, HOTEL_INSTAGRAM, HOTEL_LINE, PAYMENT_QR_URL } from '@/lib/brand'
 import {
   AlertIcon, CameraIcon, CarIcon, ChatIcon, CheckCircleIcon, CheckIcon, ClockIcon, FamilyIcon, HomeIcon,
   InfoIcon, KeyIcon, KeypadIcon, LockIcon, NoSmokingIcon, PaperclipIcon, ParkingIcon, PawIcon, PhoneIcon,
@@ -35,10 +36,7 @@ import {
  * from here, so the form does not hang on another domain for its first image.
  * A property without one keeps the typed SANN.
  */
-const PROPERTY_LOGO: { match: RegExp; src: string; w: number; h: number }[] = [
-  { match: /hatyai|hat yai/i, src: '/images/logo-hatyai.png', w: 632, h: 218 },
-  { match: /thungsao|thung sao/i, src: '/images/logo-thungsao.png', w: 581, h: 179 },
-]
+const PROPERTY_LOGO: { match: RegExp; src: string; w: number; h: number }[] = []
 function propertyLogo(name?: string | null) {
   return PROPERTY_LOGO.find(l => l.match.test(name ?? '')) ?? null
 }
@@ -633,7 +631,7 @@ export default function CheckinFormPage() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: shellLogo ? 'space-between' : 'flex-end', gap: 12, padding: shellLogo ? '18px 16px 0' : '16px 16px 0' }}>
           {shellLogo && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={shellLogo.src} width={shellLogo.w} height={shellLogo.h} alt={booking?.properties?.name || 'SANN'}
+            <img src={shellLogo.src} width={shellLogo.w} height={shellLogo.h} alt={booking?.properties?.name || `${BRAND_NAME}`}
               style={{ display: 'block', width: 104, height: 'auto' }} />
           )}
           <LangToggle lang={lang} onChange={pickLang} />
@@ -690,7 +688,7 @@ export default function CheckinFormPage() {
         // there is no name line under it.
         <header style={{ padding: '18px 16px 10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logo.src} width={logo.w} height={logo.h} alt={booking.properties?.name || 'SANN'}
+          <img src={logo.src} width={logo.w} height={logo.h} alt={booking.properties?.name || `${BRAND_NAME}`}
             style={{ display: 'block', width: 104, height: 'auto' }} />
           <LangToggle lang={lang} onChange={pickLang} />
         </header>
@@ -700,7 +698,7 @@ export default function CheckinFormPage() {
             <LangToggle lang={lang} onChange={pickLang} />
           </div>
           <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', fontStyle: 'italic', color: 'var(--mt-terracotta)' }}>
-            SANN
+            {BRAND_NAME}
           </div>
           <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginTop: 2 }}>{booking.properties?.name}</div>
         </header>
@@ -895,7 +893,7 @@ export default function CheckinFormPage() {
             <div style={{ textAlign: 'center', marginTop: 16 }}>
               <div style={{ fontSize: 'var(--fs-small)', fontWeight: 500, marginBottom: 8 }}>{t('Scan to pay via PromptPay, then attach your slip below', 'สแกนจ่ายผ่านพร้อมเพย์ แล้วแนบสลิปด้านล่าง')}</div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/payment-qr.jpg" alt="PromptPay QR" style={{ width: 220, maxWidth: '80%', borderRadius: 12, border: '1px solid var(--mt-line)', display: 'block', margin: '0 auto' }} />
+              {PAYMENT_QR_URL && <img src={PAYMENT_QR_URL} alt="PromptPay QR" style={{ width: 220, maxWidth: '80%', borderRadius: 12, border: '1px solid var(--mt-line)', display: 'block', margin: '0 auto' }} />}
             </div>
 
             {/* Slip upload */}
@@ -1046,9 +1044,9 @@ export default function CheckinFormPage() {
 
         <Rule icon={<CameraIcon />} title={t('Photography', 'ถ่ายรูป')}>
           {tx(<>
-            Feel free to take photos around the house. Tag us <strong>@sannstayhatyai</strong> on Instagram — we&apos;d love to see your stay!
+            Feel free to take photos around the house. Tag us{HOTEL_INSTAGRAM && <> <strong>{HOTEL_INSTAGRAM}</strong></>} on Instagram — we&apos;d love to see your stay!
           </>, <>
-            ถ่ายรูปในบ้านได้ตามสบายครับ แท็ก <strong>@sannstayhatyai</strong> บนอินสตาแกรมได้เลย เราอยากเห็นภาพการพักของคุณ!
+            ถ่ายรูปในบ้านได้ตามสบายครับ แท็ก{HOTEL_INSTAGRAM && <> <strong>{HOTEL_INSTAGRAM}</strong></>} บนอินสตาแกรมได้เลย เราอยากเห็นภาพการพักของคุณ!
           </>)}
         </Rule>
 
@@ -1057,7 +1055,7 @@ export default function CheckinFormPage() {
             <ChatIcon />{t("NEED ANYTHING? WE'RE HERE 24/7", 'ต้องการอะไร บอกได้ตลอด 24 ชม.')}
           </div>
           <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
-            LINE <strong>@245qdfzu</strong> · sannascent.co@gmail.com · sannstay.com
+            {HOTEL_CONTACT_LINE}
           </div>
         </div>
 
@@ -1120,7 +1118,7 @@ export default function CheckinFormPage() {
           {t('Back', 'ย้อนกลับ')}
         </button>
         <div style={{ textAlign: 'center', marginTop: 14, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
-          {tx(<>Your smart-lock code will be sent <strong>1 day before check-in</strong>.<br />Need help? LINE <strong>@245qdfzu</strong> · we&apos;re here 24/7.</>, <>รหัสประตูจะส่งให้<strong>ก่อนวันเช็คอิน 1 วัน</strong><br />ต้องการความช่วยเหลือ? LINE <strong>@245qdfzu</strong> · เราอยู่ตลอด 24 ชม.</>)}
+          {tx(<>Your smart-lock code will be sent <strong>1 day before check-in</strong>.<br />Need help?{HOTEL_LINE && <> LINE <strong>{HOTEL_LINE}</strong> ·</>} we&apos;re here 24/7.</>, <>รหัสประตูจะส่งให้<strong>ก่อนวันเช็คอิน 1 วัน</strong><br />ต้องการความช่วยเหลือ? LINE <strong>@245qdfzu</strong> · เราอยู่ตลอด 24 ชม.</>)}
         </div>
       </div>
       </>}

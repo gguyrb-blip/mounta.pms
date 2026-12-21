@@ -18,6 +18,7 @@
 import React from 'react'
 import { useParams, notFound } from 'next/navigation'
 import { LockFace, STEPS, frameAt, loopMs, LOCK_VIEWBOX, type Lang } from '@/components/door-guide'
+import { BRAND_NAME, SITE_HOST } from '@/lib/brand'
 
 const W = 600
 // Tall enough for English, which wraps to two lines where Thai and Chinese take
@@ -90,7 +91,7 @@ function Poster({ lang, t }: { lang: Lang; t: number }) {
       </div>
 
       <div style={{ marginTop: 'auto', paddingTop: 12, fontSize: 13, color: MUTED, letterSpacing: '.2em' }}>
-        SANN · SANNSTAY.COM
+        {BRAND_NAME} · {SITE_HOST.toUpperCase()}
       </div>
     </div>
   )

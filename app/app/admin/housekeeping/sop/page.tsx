@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useAdminProperty } from '../../admin-shell'
 import { roomLabel } from '@/lib/room-label'
+import { BRAND_PREFIX } from '@/lib/brand'
 
 // ── Types ─────────────────────────────────────────────────────────────
 type CleanStatus = 'clean' | 'dirty' | 'cleaning' | 'inspection' | 'maintenance'
@@ -201,7 +202,7 @@ export default function HousekeepingSOPPage() {
     }
   }, [rooms, todayRooms])
 
-  const propName = activeProperty?.name?.replace('SANN ', '') ?? '—'
+  const propName = activeProperty?.name?.replace(BRAND_PREFIX, '') ?? '—'
   const todayLabel = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' })
 
   return (

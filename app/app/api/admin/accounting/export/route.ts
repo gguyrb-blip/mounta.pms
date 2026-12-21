@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requirePermission } from '@/lib/require-permission'
 import { createClient } from '@/lib/supabase/server'
 import { buildReport } from '@/lib/accounting-export'
+import { BRAND_NAME } from '@/lib/brand'
 
 // CSV with UTF-8 BOM so Thai shows correctly in Excel.
 const cell = (v: unknown) => {
@@ -26,7 +27,7 @@ export async function GET(req: NextRequest) {
   return new NextResponse(csv, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': `attachment; filename="SANN-${report}-${month}.csv"`,
+      'Content-Disposition': `attachment; filename="${BRAND_NAME}-${report}-${month}.csv"`,
     },
   })
 }

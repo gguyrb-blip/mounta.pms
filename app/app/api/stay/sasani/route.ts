@@ -27,7 +27,7 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 /** /stay is one property's page; which one is configuration, not code. */
-const DEFAULT_SLUG = process.env.STAY_PROPERTY_SLUG || 'thungsao'
+const DEFAULT_SLUG = process.env.STAY_PROPERTY_SLUG || ''
 const MAX_TURNS = 16
 const MAX_CHARS = 1000
 

@@ -16,6 +16,7 @@ import { AdminTopbar, useAdminProperty } from '../../admin-shell'
 import { propertyThByName } from '@/lib/property-th'
 import Bills from './bills'
 import { shrinkForUpload, tooBig } from '@/lib/photo-shrink'
+import { ADMIN_HOST } from '@/lib/brand'
 import {
   LAUNDRY_ITEMS, LAUNDRY_ALL_ITEMS, RETIRED_ITEMS, LAUNDRY_STATUS, LAUNDRY_VENDORS, LAUNDRY_QUOTE, LAUNDRY_PRICE,
   shortLines, daysOut, vendorLabel, costOf, thb,
@@ -261,7 +262,7 @@ export default function LaundryReviewPage() {
 
         {!loading && !rows.length && (
           <div style={{ textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-body)', padding: '40px 0' }}>
-            ยังไม่มีรายการส่งผ้า — แม่บ้านบันทึกได้ที่ <code>app.sannstay.com/laundry</code>
+            ยังไม่มีรายการส่งผ้า — แม่บ้านบันทึกได้ที่ <code>{ADMIN_HOST}/laundry</code>
           </div>
         )}
       </div>

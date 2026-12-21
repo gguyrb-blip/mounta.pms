@@ -17,7 +17,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { syncBedStatus } from '@/lib/bed-status'
 import { createClient } from '@/lib/supabase/server'
 import { getHostelAvailability } from '@/lib/hostel-availability'
-import { nextSannRef } from '@/lib/booking-ref'
+import { nextBookingRef } from '@/lib/booking-ref'
 import { holdFields } from '@/lib/payments/holds'
 import { SASANI_WALKIN_NOTE } from '@/lib/sasani-mark'
 
@@ -208,7 +208,7 @@ export async function POST(req: NextRequest) {
   let guestAt = 0
   for (const line of lines) {
     const u = line.unit
-    const ref = await nextSannRef(supabase)
+    const ref = await nextBookingRef(supabase)
     if (!firstRef) firstRef = ref
     const { data: booking, error: bErr } = await supabase.from('bookings').insert({
       booking_ref: ref, property_id: prop.id, guest_id: g.id,

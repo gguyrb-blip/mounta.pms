@@ -11,6 +11,7 @@
 // check-in email, sent when they are actually issued.
 import { sendEmail, type EmailAttachment } from '@/lib/email'
 import { toHtml as richHtml, toPlain as richPlain } from './rich-text'
+import { BRAND_NAME, HOTEL_PHONE, HOTEL_WA_LINK, SITE_HOST } from '@/lib/brand'
 import {
   RED, TEXT, MUTED, LINE, CREAM, PAGE, SOFT, SITE,
   FONT_STACK, FONT_CSS, logoFor, esc,
@@ -26,8 +27,8 @@ export type GuestLangIn = GuestLang | 'zh'
 // a shade off after somebody adjusts the other.
 // (moved to @/lib/email-brand — see the import above)
 
-const WHATSAPP_DISPLAY = '+66 65 634 6834'
-const WHATSAPP_LINK = 'https://wa.me/66656346834'
+const WHATSAPP_DISPLAY = HOTEL_PHONE
+const WHATSAPP_LINK = HOTEL_WA_LINK
 
 const fmtDate = (d: string | null | undefined, lang: GuestLang) => {
   if (!d) return '—'
@@ -50,7 +51,7 @@ function shell(lang: GuestLang, heading: string, body: string, footer: string, l
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="560" style="width:100%;max-width:560px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 8px rgba(42,31,24,0.06);">
 
         <tr><td style="background:${CREAM};padding:34px 30px 26px;text-align:center;">
-          <img src="${logoUrl}" alt="SANN" height="56" style="display:block;margin:0 auto;height:56px;width:auto;" />
+          <img src="${logoUrl}" alt="${BRAND_NAME}" height="56" style="display:block;margin:0 auto;height:56px;width:auto;" />
           <div style="font-size:10.5px;letter-spacing:4.5px;color:${SOFT};margin-top:10px;font-weight:700;">HAT YAI · THAILAND</div>
         </td></tr>
         <tr><td style="height:3px;background:${RED};font-size:0;line-height:0;">&nbsp;</td></tr>
@@ -68,8 +69,8 @@ function shell(lang: GuestLang, heading: string, body: string, footer: string, l
           <p style="font-size:13px;color:${SOFT};margin:12px 0 0;">${WHATSAPP_DISPLAY}</p>
           <p style="font-size:12.5px;color:${SOFT};margin:22px 0 0;line-height:1.8;">
             ${th ? 'ด้วยความเคารพ' : 'With warm regards'}<br/>
-            <strong style="color:${RED};">${th ? 'ทีมงาน SANN Stay' : 'The SANN Stay Team'}</strong><br/>
-            <a href="${SITE}" style="color:${SOFT};text-decoration:none;">sannstay.com</a>
+            <strong style="color:${RED};">${th ? `ทีมงาน ${BRAND_NAME}` : `The ${BRAND_NAME} Team`}</strong><br/>
+            <a href="${SITE}" style="color:${SOFT};text-decoration:none;">${SITE_HOST}</a>
           </p>
         </td></tr>
 
@@ -128,7 +129,7 @@ export interface BookingEmailParams {
 export async function sendBookingConfirmedEmail(params: BookingEmailParams) {
   const lang: GuestLang = params.lang === 'th' || params.lang == null ? 'th' : 'en'
   const th = lang === 'th'
-  const property = params.propertyName ?? 'SANN Stay'
+  const property = params.propertyName ?? `${BRAND_NAME}`
   const ciT = (params.checkInTime ?? '15:00').slice(0, 5)
   const coT = (params.checkOutTime ?? '12:00').slice(0, 5)
 
@@ -240,8 +241,8 @@ export async function sendBookingConfirmedEmail(params: BookingEmailParams) {
     ${button}`
 
   const text = th
-    ? `เรียน คุณ${params.guestName}\n\n${paid ? `ขอบพระคุณที่เลือกใช้บริการ ${property} ทางเราได้รับการชำระเงินและยืนยันการจองของท่านเรียบร้อยแล้ว` : partial ? `ขอบพระคุณที่เลือกใช้บริการ ${property} ทางเราได้รับชำระเงินมัดจำและยืนยันการจองของท่านแล้ว คงเหลือยอดที่ต้องชำระอีก ${thb(balance)}` : `ขอบพระคุณที่เลือกใช้บริการ ${property} ทางเราได้สำรองห้องพักไว้ให้ท่านแล้ว และจะยืนยันการจองทันทีที่ได้รับชำระเงิน`}\n\nหมายเลขการจอง: ${params.bookingRef}\n${params.roomType ? `ประเภทห้อง: ${params.roomType}\n` : ''}วันเช็คอิน: ${fmtDate(params.checkIn, lang)} (ตั้งแต่ ${ciT} น.)\nวันเช็คเอาต์: ${fmtDate(params.checkOut, lang)} (ก่อน ${coT} น.)\n${total != null ? `ยอดรวม: ${thb(total)}\n` : ''}${partial ? `ชำระมัดจำแล้ว: ${thb(received)}\nยอดคงเหลือที่ต้องชำระ: ${thb(balance)}\n` : ''}สถานะการชำระเงิน: ${T.payStatusValue}\n\n${T.noCode}\n${actionUrl ? `\n${T.btn}: ${actionUrl}\n` : ''}\nติดต่อทีมงาน: ${WHATSAPP_DISPLAY} ${WHATSAPP_LINK}\n\nด้วยความเคารพ\nทีมงาน SANN Stay · sannstay.com`
-    : `Dear ${params.guestName},\n\n${paid ? `Thank you for choosing ${property}. We have received your payment and your reservation is confirmed.` : partial ? `Thank you for choosing ${property}. We have received your deposit and your reservation is confirmed. A balance of ${thb(balance)} remains.` : `Thank you for choosing ${property}. We are holding your room and will confirm the reservation as soon as payment is received.`}\n\nBooking reference: ${params.bookingRef}\n${params.roomType ? `Room type: ${params.roomType}\n` : ''}Check-in: ${fmtDate(params.checkIn, lang)} (from ${ciT})\nCheck-out: ${fmtDate(params.checkOut, lang)} (by ${coT})\n${total != null ? `Total: ${thb(total)}\n` : ''}${partial ? `Deposit received: ${thb(received)}\nBalance due: ${thb(balance)}\n` : ''}Payment status: ${T.payStatusValue}\n\n${T.noCode}\n${actionUrl ? `\n${T.btn}: ${actionUrl}\n` : ''}\nContact us: ${WHATSAPP_DISPLAY} ${WHATSAPP_LINK}\n\nWith warm regards,\nThe SANN Stay Team · sannstay.com`
+    ? `เรียน คุณ${params.guestName}\n\n${paid ? `ขอบพระคุณที่เลือกใช้บริการ ${property} ทางเราได้รับการชำระเงินและยืนยันการจองของท่านเรียบร้อยแล้ว` : partial ? `ขอบพระคุณที่เลือกใช้บริการ ${property} ทางเราได้รับชำระเงินมัดจำและยืนยันการจองของท่านแล้ว คงเหลือยอดที่ต้องชำระอีก ${thb(balance)}` : `ขอบพระคุณที่เลือกใช้บริการ ${property} ทางเราได้สำรองห้องพักไว้ให้ท่านแล้ว และจะยืนยันการจองทันทีที่ได้รับชำระเงิน`}\n\nหมายเลขการจอง: ${params.bookingRef}\n${params.roomType ? `ประเภทห้อง: ${params.roomType}\n` : ''}วันเช็คอิน: ${fmtDate(params.checkIn, lang)} (ตั้งแต่ ${ciT} น.)\nวันเช็คเอาต์: ${fmtDate(params.checkOut, lang)} (ก่อน ${coT} น.)\n${total != null ? `ยอดรวม: ${thb(total)}\n` : ''}${partial ? `ชำระมัดจำแล้ว: ${thb(received)}\nยอดคงเหลือที่ต้องชำระ: ${thb(balance)}\n` : ''}สถานะการชำระเงิน: ${T.payStatusValue}\n\n${T.noCode}\n${actionUrl ? `\n${T.btn}: ${actionUrl}\n` : ''}\nติดต่อทีมงาน: ${WHATSAPP_DISPLAY} ${WHATSAPP_LINK}\n\nด้วยความเคารพ\nทีมงาน ${BRAND_NAME} · ${SITE_HOST}`
+    : `Dear ${params.guestName},\n\n${paid ? `Thank you for choosing ${property}. We have received your payment and your reservation is confirmed.` : partial ? `Thank you for choosing ${property}. We have received your deposit and your reservation is confirmed. A balance of ${thb(balance)} remains.` : `Thank you for choosing ${property}. We are holding your room and will confirm the reservation as soon as payment is received.`}\n\nBooking reference: ${params.bookingRef}\n${params.roomType ? `Room type: ${params.roomType}\n` : ''}Check-in: ${fmtDate(params.checkIn, lang)} (from ${ciT})\nCheck-out: ${fmtDate(params.checkOut, lang)} (by ${coT})\n${total != null ? `Total: ${thb(total)}\n` : ''}${partial ? `Deposit received: ${thb(received)}\nBalance due: ${thb(balance)}\n` : ''}Payment status: ${T.payStatusValue}\n\n${T.noCode}\n${actionUrl ? `\n${T.btn}: ${actionUrl}\n` : ''}\nContact us: ${WHATSAPP_DISPLAY} ${WHATSAPP_LINK}\n\nWith warm regards,\nThe ${BRAND_NAME} Team · ${SITE_HOST}`
 
   const attached = params.attachments?.length
     ? `<p style="margin:18px 0 0;font-size:13px;color:${MUTED};">${th ? 'แนบใบยืนยันการจอง (PDF) มากับอีเมลฉบับนี้แล้ว' : 'Your reservation confirmation is attached as a PDF.'}</p>`
@@ -291,7 +292,7 @@ export async function sendPreArrivalEmail(params: {
   balanceDue?: number | null
 }) {
   const lang: GuestLang = 'en'
-  const property = params.propertyName ?? 'SANN Stay'
+  const property = params.propertyName ?? `${BRAND_NAME}`
   const ciT = (params.checkInTime ?? '15:00').slice(0, 5)
   const coT = (params.checkOutTime ?? '12:00').slice(0, 5)
   const balance = Number(params.balanceDue) || 0
@@ -372,7 +373,7 @@ export async function sendPreArrivalEmail(params: {
     `Contact us: ${WHATSAPP_DISPLAY} ${WHATSAPP_LINK}`,
     '',
     'With warm regards,',
-    'The SANN Stay Team · sannstay.com',
+    `The ${BRAND_NAME} Team · ${SITE_HOST}`,
   ].filter(l => l !== '').join('\n')
 
   return sendEmail({
@@ -420,7 +421,7 @@ export async function sendCheckinCompleteEmail(params: {
 }) {
   const lang: GuestLang = params.lang === 'th' || params.lang == null ? 'th' : 'en'
   const th = lang === 'th'
-  const property = params.propertyName ?? 'SANN Stay'
+  const property = params.propertyName ?? `${BRAND_NAME}`
   const coT = (params.checkOutTime ?? '12:00').slice(0, 5)
   const ciT = (params.checkInTime ?? '15:00').slice(0, 5)
   const hideUnit = !!params.unitInPass && !!params.passUrl
@@ -528,8 +529,8 @@ export async function sendCheckinCompleteEmail(params: {
   ].filter(Boolean).join('\n')
 
   const text = th
-    ? `เรียน คุณ${params.guestName}\n\nยินดีต้อนรับสู่ ${property} ทางเราได้บันทึกการเช็คอินของท่านเรียบร้อยแล้ว\n\nหมายเลขการจอง: ${params.bookingRef}\n${params.roomType ? `ประเภทห้อง: ${params.roomType}\n` : ''}${unitLabel ? `ห้องพัก: ${unitLabel}\n` : ''}${params.checkOut ? `เช็คเอาต์: ${fmtDate(params.checkOut, lang)} ก่อน ${coT} น.\n` : ''}${params.wifiName ? `Wi-Fi: ${params.wifiName}${params.wifiPassword ? ` / ${params.wifiPassword}` : ''}\n` : ''}\n${codesText}\n\n${T.keep}\n${items.map(i => '• ' + richPlain(i)).join('\n')}\n\nติดต่อทีมงาน: ${WHATSAPP_DISPLAY} ${WHATSAPP_LINK}\n\nด้วยความเคารพ\nทีมงาน SANN Stay · sannstay.com`
-    : `Dear ${params.guestName},\n\nWelcome to ${property}. Your check-in is complete.\n\nBooking reference: ${params.bookingRef}\n${params.roomType ? `Room type: ${params.roomType}\n` : ''}${unitLabel ? `Room: ${unitLabel}\n` : ''}${params.checkOut ? `Check-out: ${fmtDate(params.checkOut, lang)} by ${coT}\n` : ''}${params.wifiName ? `Wi-Fi: ${params.wifiName}${params.wifiPassword ? ` / ${params.wifiPassword}` : ''}\n` : ''}\n${codesText}\n\n${T.keep}\n${items.map(i => '• ' + richPlain(i)).join('\n')}\n\nContact us: ${WHATSAPP_DISPLAY} ${WHATSAPP_LINK}\n\nWith warm regards,\nThe SANN Stay Team · sannstay.com`
+    ? `เรียน คุณ${params.guestName}\n\nยินดีต้อนรับสู่ ${property} ทางเราได้บันทึกการเช็คอินของท่านเรียบร้อยแล้ว\n\nหมายเลขการจอง: ${params.bookingRef}\n${params.roomType ? `ประเภทห้อง: ${params.roomType}\n` : ''}${unitLabel ? `ห้องพัก: ${unitLabel}\n` : ''}${params.checkOut ? `เช็คเอาต์: ${fmtDate(params.checkOut, lang)} ก่อน ${coT} น.\n` : ''}${params.wifiName ? `Wi-Fi: ${params.wifiName}${params.wifiPassword ? ` / ${params.wifiPassword}` : ''}\n` : ''}\n${codesText}\n\n${T.keep}\n${items.map(i => '• ' + richPlain(i)).join('\n')}\n\nติดต่อทีมงาน: ${WHATSAPP_DISPLAY} ${WHATSAPP_LINK}\n\nด้วยความเคารพ\nทีมงาน ${BRAND_NAME} · ${SITE_HOST}`
+    : `Dear ${params.guestName},\n\nWelcome to ${property}. Your check-in is complete.\n\nBooking reference: ${params.bookingRef}\n${params.roomType ? `Room type: ${params.roomType}\n` : ''}${unitLabel ? `Room: ${unitLabel}\n` : ''}${params.checkOut ? `Check-out: ${fmtDate(params.checkOut, lang)} by ${coT}\n` : ''}${params.wifiName ? `Wi-Fi: ${params.wifiName}${params.wifiPassword ? ` / ${params.wifiPassword}` : ''}\n` : ''}\n${codesText}\n\n${T.keep}\n${items.map(i => '• ' + richPlain(i)).join('\n')}\n\nContact us: ${WHATSAPP_DISPLAY} ${WHATSAPP_LINK}\n\nWith warm regards,\nThe ${BRAND_NAME} Team · ${SITE_HOST}`
 
   return sendEmail({
     to: params.to, subject: T.subject,

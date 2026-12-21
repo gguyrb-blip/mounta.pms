@@ -19,6 +19,7 @@
 // desk can see it coming, but never settled against the ledger.
 import type { ParseResult, ParsedPayout, PayoutLine } from './types'
 import { round2 } from './types'
+import { OWN_REF_LENGTH, OWN_REF_START } from '@/lib/booking-ref'
 
 /** A CSV line, respecting quoted fields. Beam quotes descriptions with commas. */
 function splitCsv(line: string): string[] {
@@ -82,9 +83,9 @@ export function parseBeam(csv: string): ParseResult {
       pending++
       // No bank date means no payout — but the net is already known, and it is
       // what the P&L fee line is derived from. Kept aside rather than dropped.
-      if (/^SANN\d{5}/.test(ref) && !isRefund) {
+      if (OWN_REF_START.test(ref) && !isRefund) {
         netOnly.push({
-          bookingRef: ref.slice(0, 9),
+          bookingRef: ref.slice(0, OWN_REF_LENGTH),
           gross: num(at(row, 'transaction_amount')) || null,
           net: round2(num(at(row, 'net_amount'))),
         })
@@ -94,7 +95,7 @@ export function parseBeam(csv: string): ParseResult {
 
     const line: PayoutLine = {
       // "SANN00382-mtwo4k0m" — our booking_ref is everything before the dash.
-      bookingRef: /^SANN\d{5}/.test(ref) ? ref.slice(0, 9) : null,
+      bookingRef: OWN_REF_START.test(ref) ? ref.slice(0, OWN_REF_LENGTH) : null,
       otaReservationNo: ref || null,
       gross: num(at(row, 'transaction_amount')) || null,
       net: round2(num(at(row, 'net_amount'))),

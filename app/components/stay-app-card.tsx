@@ -25,6 +25,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { LineIcon } from '@/components/chat-media'
+import { BRAND_NAME } from '@/lib/brand'
 
 type Lang = 'th' | 'en' | 'zh'
 type Mode = 'hidden' | 'in-app' | 'ios-steps' | 'ask' | 'denied' | 'install-only'
@@ -179,7 +180,7 @@ export function StayAppCard({ token, lang, t, suppressAuto = false }: {
       {mode === 'ask' && (<>
         <div style={title}>{done
           ? <><LineIcon name="check" /> {t('เปิดการแจ้งเตือนแล้ว', 'Notifications are on', '已开启通知')}</>
-          : <><LineIcon name="bell" /> {t('เปิดการแจ้งเตือนจาก SANN', 'Turn on notifications from SANN', '开启 SANN 通知')}</>}</div>
+          : <><LineIcon name="bell" /> {t(`เปิดการแจ้งเตือนจาก ${BRAND_NAME}`, `Turn on notifications from ${BRAND_NAME}`, `开启 ${BRAND_NAME} 通知`)}</>}</div>
         {!done && <div style={note}>{why}</div>}
         {!done && (
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -200,7 +201,7 @@ export function StayAppCard({ token, lang, t, suppressAuto = false }: {
       </>)}
 
       {mode === 'ios-steps' && (<>
-        <div style={title}><LineIcon name="phone" /> {t('เพิ่ม SANN ไว้ที่หน้าจอโฮม', 'Add SANN to your home screen', '将 SANN 添加到主屏幕')}</div>
+        <div style={title}><LineIcon name="phone" /> {t(`เพิ่ม ${BRAND_NAME} ไว้ที่หน้าจอโฮม`, `Add ${BRAND_NAME} to your home screen`, `将 ${BRAND_NAME} 添加到主屏幕`)}</div>
         <div style={note}>{why} {t('บน iPhone ต้องติดตั้งไว้ที่หน้าจอโฮมก่อน', 'On iPhone, install it on your home screen first.', 'iPhone 需先添加到主屏幕。')}</div>
         <button type="button" onClick={() => setSheet('ios')} style={btn()}>{t('ดูวิธีติดตั้ง', 'How to install', '查看安装方法')}</button>
       </>)}
@@ -216,9 +217,9 @@ export function StayAppCard({ token, lang, t, suppressAuto = false }: {
 
       {mode === 'denied' && (<>
         <div style={title}><LineIcon name="bell-off" /> {t('การแจ้งเตือนถูกปิดไว้', 'Notifications are blocked', '通知已被关闭')}</div>
-        <div style={note}>{t('เปิดได้ที่การตั้งค่าของเบราว์เซอร์หรือโทรศัพท์ → การแจ้งเตือน → SANN ระหว่างนี้ข้อความจากเจ้าหน้าที่จะอยู่ในแชทเมื่อเปิดหน้านี้',
-          'Turn them on in your browser or phone settings → Notifications → SANN. Meanwhile, replies wait in the chat on this page.',
-          '可在浏览器或手机设置 → 通知 → SANN 中开启。在此之前，回复会保留在本页面的聊天中。')}</div>
+        <div style={note}>{t(`เปิดได้ที่การตั้งค่าของเบราว์เซอร์หรือโทรศัพท์ → การแจ้งเตือน → ${BRAND_NAME} ระหว่างนี้ข้อความจากเจ้าหน้าที่จะอยู่ในแชทเมื่อเปิดหน้านี้`,
+          `Turn them on in your browser or phone settings → Notifications → ${BRAND_NAME}. Meanwhile, replies wait in the chat on this page.`,
+          `可在浏览器或手机设置 → 通知 → ${BRAND_NAME} 中开启。在此之前，回复会保留在本页面的聊天中。`)}</div>
       </>)}
 
       {sheet && <InstallSheet kind={sheet} lang={lang} onClose={closeSheet} onCopy={copyLink} copied={copied} />}
@@ -340,16 +341,16 @@ function build(kind: Sheet, t: T): { title: string; steps: [React.ReactNode, Rea
       steps: [
         [<GShare key="i" />, <>{t('กดปุ่ม ', 'Tap ', '点击 ')}<B>{t('แชร์', 'Share', '分享')}</B>{t(' ที่แถบด้านล่าง (หรือด้านบน) ของ Safari', ' in the bar at the bottom (or top) of Safari', '按钮（位于 Safari 底部或顶部）')}</>],
         [<GPlusSquare key="i" />, <>{t('เลื่อนลงแล้วเลือก ', 'Scroll down and choose ', '向下滑动并选择')}<B>{t('“เพิ่มไปยังหน้าจอโฮม”', '“Add to Home Screen”', '“添加到主屏幕”')}</B></>],
-        [<GPlus key="i" />, <>{t('กด ', 'Tap ', '点击')}<B>{t('“เพิ่ม”', '“Add”', '“添加”')}</B>{t(' แล้วเปิด SANN จากไอคอนบนหน้าจอโฮม', ', then open SANN from the icon on your home screen', '，然后从主屏幕图标打开 SANN')}</>],
+        [<GPlus key="i" />, <>{t('กด ', 'Tap ', '点击')}<B>{t('“เพิ่ม”', '“Add”', '“添加”')}</B>{t(` แล้วเปิด ${BRAND_NAME} จากไอคอนบนหน้าจอโฮม`, `, then open ${BRAND_NAME} from the icon on your home screen`, `，然后从主屏幕图标打开 ${BRAND_NAME}`)}</>],
       ],
-      note: <>{t('ต้องใช้ iOS 16.4 ขึ้นไป และต้อง ', 'Needs iOS 16.4 or later, and SANN must be ', '需要 iOS 16.4 或更高版本，并且必须')}<b>{t('เปิดจากไอคอนบนหน้าจอโฮม', 'opened from the home-screen icon', '从主屏幕图标打开')}</b>{t(' เท่านั้น จึงจะเปิดการแจ้งเตือนได้', ' to turn on notifications.', '才能开启通知。')}</>,
+      note: <>{t('ต้องใช้ iOS 16.4 ขึ้นไป และต้อง ', `Needs iOS 16.4 or later, and ${BRAND_NAME} must be `, '需要 iOS 16.4 或更高版本，并且必须')}<b>{t('เปิดจากไอคอนบนหน้าจอโฮม', 'opened from the home-screen icon', '从主屏幕图标打开')}</b>{t(' เท่านั้น จึงจะเปิดการแจ้งเตือนได้', ' to turn on notifications.', '才能开启通知。')}</>,
     },
     android: {
       title: t('ติดตั้งบน Android', 'Install on Android', '在 Android 上安装'),
       steps: [
         [<GDotsV key="i" />, <>{t('กดปุ่ม ', 'Tap the ', '点击 Chrome 右上角的')}<B>{t('เมนู ⋮', 'menu ⋮', '菜单 ⋮')}</B>{t(' มุมขวาบนของ Chrome', ' at the top right of Chrome', '')}</>],
         [<GPhonePlus key="i" />, <>{t('เลือก ', 'Choose ', '选择')}<B>{t('“เพิ่มลงในหน้าจอหลัก”', '“Add to Home screen”', '“添加到主屏幕”')}</B>{t(' หรือ ', ' or ', '或')}<B>{t('“ติดตั้งแอป”', '“Install app”', '“安装应用”')}</B></>],
-        [<GPlus key="i" />, <>{t('กด ', 'Tap ', '点击')}<B>{t('“เพิ่ม” / “ติดตั้ง”', '“Add” / “Install”', '“添加” / “安装”')}</B>{t(' แล้วเปิด SANN จากไอคอนบนหน้าจอ', ', then open SANN from its icon', '，然后从图标打开 SANN')}</>],
+        [<GPlus key="i" />, <>{t('กด ', 'Tap ', '点击')}<B>{t('“เพิ่ม” / “ติดตั้ง”', '“Add” / “Install”', '“添加” / “安装”')}</B>{t(` แล้วเปิด ${BRAND_NAME} จากไอคอนบนหน้าจอ`, `, then open ${BRAND_NAME} from its icon`, `，然后从图标打开 ${BRAND_NAME}`)}</>],
       ],
       note: <>{t('บน Android ', 'On Android you can ', '在 Android 上，')}<b>{t('เปิดการแจ้งเตือนได้เลย', 'turn on notifications right away', '无需安装即可直接开启通知')}</b>{t(' ในหน้านี้ ไม่ต้องติดตั้งก่อนก็ได้', ' on this page — installing is optional.', '。')}</>,
     },
@@ -358,7 +359,7 @@ function build(kind: Sheet, t: T): { title: string; steps: [React.ReactNode, Rea
       steps: [
         [<GDotsH key="i" />, <>{t('กดปุ่ม ', 'Tap ', '点击屏幕角落的')}<B>⋯</B>{t(' หรือ ', ' or ', '或')}<B>⋮</B>{t(' ที่มุมจอ', ' in a corner of the screen', '')}</>],
         [<GExternal key="i" />, <>{t('เลือก ', 'Choose ', '选择')}<B>{t('“เปิดในเบราว์เซอร์”', '“Open in browser”', '“在浏览器中打开”')}</B>{t(' หรือ ', ' or ', '或')}<B>“Open in Safari”</B></>],
-        [<GPlus key="i" />, <>{t('จากนั้น ', 'Then ', '然后')}<B>{t('เพิ่ม SANN ไว้ที่หน้าจอโฮม', 'add SANN to your home screen', '将 SANN 添加到主屏幕')}</B>{t(' ตามขั้นตอนที่ขึ้นมา', ' using the steps shown there', '')}</>],
+        [<GPlus key="i" />, <>{t('จากนั้น ', 'Then ', '然后')}<B>{t(`เพิ่ม ${BRAND_NAME} ไว้ที่หน้าจอโฮม`, `add ${BRAND_NAME} to your home screen`, `将 ${BRAND_NAME} 添加到主屏幕`)}</B>{t(' ตามขั้นตอนที่ขึ้นมา', ' using the steps shown there', '')}</>],
       ],
       note: <>{t('แอป LINE, Facebook และ Instagram ', 'LINE, Facebook and Instagram ', 'LINE、Facebook 和 Instagram ')}<b>{t('บันทึกไว้หน้าจอโฮมและรับการแจ้งเตือนไม่ได้', 'cannot add to the home screen or show notifications', '无法添加到主屏幕或显示通知')}</b></>,
     },

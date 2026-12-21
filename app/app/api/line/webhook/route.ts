@@ -25,6 +25,7 @@ import { requireStaff } from '@/lib/require-staff'
 import { createClient } from '@/lib/supabase/server'
 import { ADMIN } from '@/lib/email-brand'
 import { LAUNDRY_VENDORS } from '@/lib/laundry-items'
+import { BRAND_NAME } from '@/lib/brand'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -232,7 +233,7 @@ export async function GET(req: NextRequest) {
     hint: !hasSecret
       ? 'ยังไม่ได้ตั้ง LINE_CHANNEL_SECRET — LINE จะยิงมาเท่าไหร่ก็ถูกปฏิเสธหมด ใส่ค่าจาก Developers Console → Basic settings ก่อน'
       : lastReject && seen.size === 0
-      ? 'LINE ยิงเข้ามาแล้วแต่ลายเซ็นไม่ผ่าน — LINE_CHANNEL_SECRET น่าจะเป็นของ channel อื่น ตรวจว่าเป็นของ SANN Laundry จริง'
+      ? `LINE ยิงเข้ามาแล้วแต่ลายเซ็นไม่ผ่าน — LINE_CHANNEL_SECRET น่าจะเป็นของ channel อื่น ตรวจว่าเป็นของ ${BRAND_NAME} Laundry จริง`
       : seen.size === 0
       ? 'ยังไม่เคยเห็นกลุ่มเลย — ตั้ง Webhook URL ใน LINE Developers Console เปิด "Use webhook" แล้วเชิญบอทเข้ากลุ่ม หรือพิมพ์อะไรสักอย่างในกลุ่ม'
       : LAUNDRY_VENDORS.some(v => !vendorGroupId(v.key))

@@ -274,10 +274,10 @@ export default function SettingsPage() {
             <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 14, color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>Contact channels (shown to guests)</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {[
-                { label: 'LINE OA', key: 'line_id' as const, placeholder: '@245qdfzu' },
+                { label: 'LINE OA', key: 'line_id' as const, placeholder: '@yourhotel' },
                 { label: 'Email', key: 'email' as const, placeholder: 'hello@example.com' },
-                { label: 'Website', key: 'website' as const, placeholder: 'sannstay.com' },
-                { label: 'Instagram', key: 'instagram' as const, placeholder: '@sannstayhatyai' },
+                { label: 'Website', key: 'website' as const, placeholder: 'yourhotel.com' },
+                { label: 'Instagram', key: 'instagram' as const, placeholder: '@yourhotel' },
               ].map(f => (
                 <label key={f.key} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }}>{f.label}</span>

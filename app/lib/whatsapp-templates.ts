@@ -1,3 +1,4 @@
+import { BRAND_NAME } from '@/lib/brand'
 // lib/whatsapp-templates.ts — guest WhatsApp scripts, per property.
 // These are NOT sent automatically (no WhatsApp Business API is connected) — the
 // admin booking page shows a "📋 Copy" button per stage so staff pastes the text
@@ -61,7 +62,7 @@ ${link}
 
 หากมีอะไรให้เราช่วยเหลือ ติดต่อเราได้ตลอดเวลาทาง WhatsApp นี้ หรือกดแชทในหน้า Stay Pass
 
-ยินดีต้อนรับสู่ SANN Stay Hatyai 🤍`,
+ยินดีต้อนรับสู่ ${BRAND_NAME} 🤍`,
 
   en: link => `You're all checked in online ✅
 
@@ -73,7 +74,7 @@ Worth saving the link — you can open it any time during your stay.
 
 If there is anything we can help with, message us here on WhatsApp or tap Chat inside your Stay Pass, any time.
 
-Welcome to SANN Stay Hatyai 🤍`,
+Welcome to ${BRAND_NAME} 🤍`,
 
   zh: link => `您已完成在线入住登记 ✅
 
@@ -85,7 +86,7 @@ ${link}
 
 如需任何帮助，欢迎随时通过 WhatsApp 联系我们，或在 Stay Pass 页面点击聊天。
 
-欢迎来到 SANN Stay Hatyai 🤍`,
+欢迎来到 ${BRAND_NAME} 🤍`,
 }
 
 const LANG_LABEL: Record<'th' | 'en' | 'zh', string> = { th: 'ไทย', en: 'English', zh: '中文' }
@@ -116,7 +117,7 @@ In the meantime, if you have any questions or need any recommendations, feel fre
     {
       key: 'before_arrival',
       label: 'Before arrival · check-in form link',
-      text: `Hello from SANN Stay Hatyai 🤍
+      text: `Hello from ${BRAND_NAME} 🤍
 
 We're looking forward to welcoming you soon 😊
 
@@ -131,13 +132,13 @@ Check in time: 15:00 pm
 🔐 Your door access code and full check-in details will be sent after check-in completed.
 
 📍 Property Location
-SANN Stay Hatyai
+${BRAND_NAME}
 100m from Lee Garden
 ${MAPS_URL}
 
 If you have any questions before arrival, please feel free to contact us anytime ✨
 
-See you soon at SANN Stay Hatyai 🤍`,
+See you soon at ${BRAND_NAME} 🤍`,
     },
     {
       // Chronologically between the form link and the during-stay check-up:
@@ -164,7 +165,7 @@ This helps us save energy, prevent unnecessary electricity usage, and keep the h
 
 If you need any help, have any questions, or if there is anything we can assist with during your stay, please feel free to contact us anytime.
 
-Enjoy your stay at SANN Stay Hatyai 🤍`,
+Enjoy your stay at ${BRAND_NAME} 🤍`,
     },
     {
       key: 'before_checkout',
@@ -200,14 +201,14 @@ If there's anything we could've done better, we'd be very grateful if you could 
 
 Even a short review would mean so much. Wishing you safe and inspiring travels — we'd love to welcome you back someday!
 
-SANN!`,
+${BRAND_NAME}!`,
     })
   } else if (src === 'booking_com' || src === 'trip_com') {
     messages.push({
       key: 'after_checkout',
       label: 'After check-out · review request (Booking.com / Trip.com)',
       text: `Hi!
-Thank you again for staying with us — we hope you had a great time here and enjoyed your stay at SANN Stay Hatyai!
+Thank you again for staying with us — we hope you had a great time here and enjoyed your stay at ${BRAND_NAME}!
 
 If you have a moment, we would really appreciate it if you could leave us a quick review on Booking.com. Your feedback means a lot to our small team and really helps future guests feel confident when choosing our place.
 
@@ -221,7 +222,7 @@ Even a short review would mean so much to us.
 
 Wishing you safe and happy travels — we would love to welcome you back someday!
 
-SANN Stay Hatyai 🤍`,
+${BRAND_NAME} 🤍`,
     })
   }
 
@@ -270,7 +271,7 @@ export function buildThungsaoWhatsappMessages(input: {
     {
       key: 'after_checkin',
       label: 'After check-in · welcome',
-      text: `Welcome to SANN Thungsao Hostel 🏡
+      text: `Welcome to ${BRAND_NAME} 🏡
 
 ${greet}
 
@@ -314,7 +315,7 @@ And if anything fell short, please tell us here first instead. We would much rat
 
 Safe travels — we would love to have you back 🤍
 
-SANN Thungsao Hostel`,
+${BRAND_NAME}`,
     },
   ]
 }

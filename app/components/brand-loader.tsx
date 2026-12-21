@@ -5,6 +5,7 @@
 // re-draws itself underneath — the same motif, still readable as SANN.
 // Animations are in globals.css so they respect prefers-reduced-motion.
 import React from 'react'
+import { BRAND_NAME } from '@/lib/brand'
 
 /** The S-A-N-N wave, redrawn as a single stroke. */
 function Wave({ width = 132 }: { width?: number }) {
@@ -36,7 +37,7 @@ export function BrandLoader({ label = 'กำลังโหลด…', minHeigh
     <div role="status" aria-live="polite"
       style={{ minHeight: height, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: compact ? 14 : 24 }}>
       <div className={`mt-loader${compact ? ' compact' : ''}`}>
-        <img className="mark" src="/images/logo.png" alt="SANN" />
+        <img className="mark" src="/images/logo.png" alt={BRAND_NAME} />
         <Wave width={compact ? 92 : 132} />
         {label && <div className="label">{label}</div>}
       </div>

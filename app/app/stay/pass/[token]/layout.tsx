@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { BRAND_NAME } from '@/lib/brand'
 
 // The pass serves both properties, so it cannot inherit /stay's title.
 //
@@ -24,18 +25,18 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
   return {
     ...BASE,
     manifest: `/api/stay/manifest?token=${encodeURIComponent(token)}`,
-    appleWebApp: { capable: true, title: 'SANN', statusBarStyle: 'default' },
+    appleWebApp: { capable: true, title: `${BRAND_NAME}`, statusBarStyle: 'default' },
   }
 }
 
 const BASE: Metadata = {
-  title: { absolute: 'บัตรเข้าพัก · SANN' },
-  description: 'ข้อมูลการเข้าพักของท่านที่ SANN',
+  title: { absolute: `บัตรเข้าพัก · ${BRAND_NAME}` },
+  description: `ข้อมูลการเข้าพักของท่านที่ ${BRAND_NAME}`,
   robots: { index: false, follow: false },
   openGraph: {
-    title: 'บัตรเข้าพัก · SANN',
-    description: 'ข้อมูลการเข้าพักของท่านที่ SANN',
-    images: ['/assets/sann-logo.png'],
+    title: `บัตรเข้าพัก · ${BRAND_NAME}`,
+    description: `ข้อมูลการเข้าพักของท่านที่ ${BRAND_NAME}`,
+    images: ['/images/logo.png'],
     type: 'website',
   },
 }

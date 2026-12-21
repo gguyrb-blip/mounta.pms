@@ -13,6 +13,7 @@ import {
   useInsights, inScope, snap, monthsOf, isFuture, isCurrent, merge, expensesOf, monthName, daysIn,
 } from '../_shared'
 import type { PropertyInsights } from '@/lib/insights'
+import { BRAND_NAME } from '@/lib/brand'
 
 /** Closed months for a set of properties — the comparable ones. */
 function closedOf(p: PropertyInsights[]) {
@@ -136,7 +137,7 @@ export default function BusinessReviewPage() {
           <table className="admin-table--wide" style={table}>
             <thead><tr><th style={th}>Measure</th>
               {data.properties.map(p => <th key={p.id} style={{ ...th, textAlign: 'right' }}>{p.name}</th>)}
-              <th style={{ ...th, textAlign: 'right' }}>SANN Groups</th></tr></thead>
+              <th style={{ ...th, textAlign: 'right' }}>{BRAND_NAME} Groups</th></tr></thead>
             <tbody>
               {([
                 ['Sellable units', (p: PropertyInsights[]) => N(p.reduce((a, x) => a + x.sellable, 0))],

@@ -8,6 +8,7 @@ import KioskFooter from '@/components/kiosk/footer'
 import { QRIcon, WalkIcon, WifiIcon } from '@/components/kiosk/icons'
 import { useCheckIn } from '@/lib/checkin-context'
 import { useWalkIn } from '@/lib/walkin-context'
+import { BRAND_NAME, HOTEL_PHONE } from '@/lib/brand'
 
 function ActionTile({ icon: Icon, title, sub, primary, onClick }: {
   icon: React.ComponentType<{ size?: number; color?: string }>
@@ -77,14 +78,13 @@ export default function WelcomePage() {
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 80 }}>
           <div style={{ textAlign: 'center', maxWidth: 600 }}>
             <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.16em', textTransform: 'uppercase', marginBottom: 16 }}>
-              ◐ SANN Thungsao Hostel
+              ◐ {BRAND_NAME}
             </div>
             <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 64, lineHeight: 1.05, marginBottom: 24 }}>
               Opening <em>soon</em>.
             </div>
             <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', lineHeight: 1.6, marginBottom: 32 }}>
-              The kiosk will go live when SANN Thungsao Hostel opens.<br />
-              For now, our SANN Stay Hatyai 4BR house is welcoming guests.
+              The kiosk will go live once a hostel property is switched on in Settings.
             </div>
             <a href="/admin" style={{
               display: 'inline-flex', alignItems: 'center', gap: 10,
@@ -111,10 +111,10 @@ export default function WelcomePage() {
         position: 'absolute', top: 80, right: 32, bottom: 96, width: 520,
         borderRadius: 'var(--r-2xl)', overflow: 'hidden', boxShadow: 'var(--shadow-lg)',
       }}>
-        <Image src="/assets/hero-bedroom.png" alt="Sann bedroom" fill style={{ objectFit: 'cover' }} />
+        <Image src="/assets/hero-bedroom.png" alt={BRAND_NAME} fill style={{ objectFit: 'cover' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,12,8,0) 50%, rgba(20,12,8,.45) 100%)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', left: 20, bottom: 18, color: '#F8F6F2' }}>
-          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', letterSpacing: '.18em', opacity: .7, marginBottom: 4 }}>SANN THUNGSAO HOSTEL</div>
+          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', letterSpacing: '.18em', opacity: .7, marginBottom: 4 }}>{BRAND_NAME.toUpperCase()}</div>
           <div style={{ fontFamily: 'var(--ff-serif)', fontStyle: 'italic', fontSize: 'var(--fs-title)', lineHeight: 1.1 }}>Soft afternoons, quiet floors.</div>
         </div>
       </div>
@@ -150,7 +150,7 @@ export default function WelcomePage() {
         left={
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <span className="mt-chip"><WifiIcon size={13} color="var(--mt-muted)" />mt_guest</span>
-            <span className="mt-chip">Front desk · 24/7 · +66 65 634 6834</span>
+            {HOTEL_PHONE && <span className="mt-chip">Front desk · 24/7 · {HOTEL_PHONE}</span>}
           </div>
         }
       />

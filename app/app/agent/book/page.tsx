@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { BRAND_NAME } from '@/lib/brand'
 
 interface Agent { id: string; name: string; company_name: string | null; net_rate: number | null }
 interface Quote { available: boolean; reason: string | null; nights: number; net_rate: number; varies?: boolean; rooms_total: number; cleaning_fee: number; total: number; min_nights: number }
@@ -195,7 +196,7 @@ export default function AgentBookPage() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, padding: '0 4px' }}>
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo.png" alt="SANN" style={{ height: 20, width: 'auto', display: 'block', marginBottom: 4 }} />
+            <img src="/images/logo.png" alt={BRAND_NAME} style={{ height: 20, width: 'auto', display: 'block', marginBottom: 4 }} />
             <div style={{ fontSize: 'var(--fs-small)', color: '#6B5346' }}>👤 {agent.name}</div>
           </div>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>

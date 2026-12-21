@@ -13,6 +13,7 @@
 // Thungsao's self check-in — so there is one place where check-in lives.
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { BOOKING_REF_PREFIX, BRAND_NAME, HOTEL_PHONE, HOTEL_WA_LINK } from '@/lib/brand'
 
 type Lang = 'en' | 'th'
 
@@ -91,7 +92,7 @@ export default function CheckinFinder() {
         </div>
 
         <header style={{ textAlign: 'center', padding: '20px 4px 4px' }}>
-          <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', fontStyle: 'italic', color: 'var(--mt-terracotta)' }}>SANN</div>
+          <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', fontStyle: 'italic', color: 'var(--mt-terracotta)' }}>{BRAND_NAME}</div>
           <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-sm)', lineHeight: 1.2, marginTop: 14 }}>
             {t('Find your booking', 'ค้นหาการจองของท่าน')}
           </div>
@@ -109,11 +110,11 @@ export default function CheckinFinder() {
               above the choice, is shorter than asking for it in both halves. */}
           <Field label={t('Booking number', 'หมายเลขการจอง')}>
             <input className="form-input" value={ref} onChange={e => setRef(e.target.value)}
-              style={{ fontFamily: 'var(--ff-mono)' }} placeholder="SANN00123 / 1622929617316379" />
+              style={{ fontFamily: 'var(--ff-mono)' }} placeholder={`${BOOKING_REF_PREFIX}00123 / 1622929617316379`} />
           </Field>
           <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.55, margin: '-6px 0 14px' }}>
-            {t('Our SANN number, or the confirmation code from Booking.com / Airbnb.',
-               'เลข SANN ของเรา หรือรหัสยืนยันจาก Booking.com / Airbnb')}
+            {t('Our booking number, or the confirmation code from Booking.com / Airbnb.',
+               'เลขการจองของเรา หรือรหัสยืนยันจาก Booking.com / Airbnb')}
           </div>
 
           <Field label={t('Name on the booking *', 'ชื่อผู้จอง *')}>
@@ -173,8 +174,8 @@ export default function CheckinFinder() {
         </form>
 
         <div style={{ textAlign: 'center', marginTop: 20 }}>
-          <a href="https://wa.me/66656346834" style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-terracotta)', textDecoration: 'none', fontWeight: 600 }}>
-            💬 {t('Can’t find it? Message us', 'หาไม่เจอ? ทักหาเราได้เลย')} · +66 65 634 6834
+          <a href={HOTEL_WA_LINK || undefined} style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-terracotta)', textDecoration: 'none', fontWeight: 600 }}>
+            💬 {t('Can’t find it? Message us', 'หาไม่เจอ? ทักหาเราได้เลย')}{HOTEL_PHONE && ` · ${HOTEL_PHONE}`}
           </a>
         </div>
       </div>

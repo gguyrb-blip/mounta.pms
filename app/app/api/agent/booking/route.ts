@@ -4,7 +4,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { computeQuote } from '@/lib/pricing'
-import { nextSannRef } from '@/lib/booking-ref'
+import { nextBookingRef } from '@/lib/booking-ref'
 import { getAgent } from '@/lib/agent-auth'
 import { agentRateFor } from '@/lib/agent-rate'
 import { sendHotelNotification } from '@/lib/email'
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
   if (gErr) return NextResponse.json({ error: 'บันทึกข้อมูลแขกไม่สำเร็จ' }, { status: 500 })
 
   // Ref — global SANN#####
-  const ref = await nextSannRef(supabase)
+  const ref = await nextBookingRef(supabase)
 
   const noteText = body.note ? `[TA: ${agent.name}] ${String(body.note)}` : `[จองผ่าน TA Portal · ${agent.name}]`
   const { data: booking, error } = await supabase.from('bookings').insert({

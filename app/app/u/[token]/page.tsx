@@ -14,6 +14,7 @@
 // could assemble from somebody's email address is an opt-out link anybody
 // could press on their behalf.
 import { createClient } from '@/lib/supabase/server'
+import { SITE_HOST, SITE_URL } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
 
@@ -80,9 +81,9 @@ export default async function UnsubscribePage({
           </p>
         )}
 
-        <a href="https://sannstay.com" style={{
+        <a href={SITE_URL} style={{
           display: 'inline-block', marginTop: 22, fontSize: 13, color: '#c53112', textDecoration: 'none',
-        }}>sannstay.com</a>
+        }}>{SITE_HOST}</a>
       </div>
     </main>
   )

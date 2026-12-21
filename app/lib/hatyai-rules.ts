@@ -13,11 +13,12 @@
 // through the same component and neither can drift into its own markup.
 import type { RuleSection, RuleText } from '@/lib/thungsao-rules'
 import { EXTRA_PARKING_THB } from '@/lib/hatyai-parking'
+import { BRAND_NAME } from '@/lib/brand'
 
 export const HATYAI_WELCOME: RuleText = {
-  th: 'ยินดีต้อนรับสู่ ซานน์ สเตย์ หาดใหญ่ — บ้านทั้งหลังนี้เป็นของท่านตลอดการเข้าพัก ขอให้พักผ่อนอย่างเต็มที่เหมือนอยู่บ้านตัวเองนะครับ รบกวนอ่านข้อแนะนำสั้น ๆ ด้านล่างก่อนเข้าพัก',
-  en: 'Welcome to SANN Stay Hatyai — the whole house is yours for your stay, so please make yourself at home. A few short notes before you settle in.',
-  zh: '欢迎入住 SANN Stay Hatyai——整栋房子在您入住期间都属于您，请把这里当成自己家。入住前请先看几点简要说明。',
+  th: `ยินดีต้อนรับสู่ ${BRAND_NAME} — บ้านทั้งหลังนี้เป็นของท่านตลอดการเข้าพัก ขอให้พักผ่อนอย่างเต็มที่เหมือนอยู่บ้านตัวเองนะครับ รบกวนอ่านข้อแนะนำสั้น ๆ ด้านล่างก่อนเข้าพัก`,
+  en: `Welcome to ${BRAND_NAME} — the whole house is yours for your stay, so please make yourself at home. A few short notes before you settle in.`,
+  zh: `欢迎入住 ${BRAND_NAME}——整栋房子在您入住期间都属于您，请把这里当成自己家。入住前请先看几点简要说明。`,
 }
 
 /**

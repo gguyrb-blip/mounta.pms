@@ -20,14 +20,14 @@ import { computeQuote } from '@/lib/pricing'
 import { getHostelAvailability } from '@/lib/hostel-availability'
 import { sendBookingConfirmed, sendHotelNotification } from '@/lib/email'
 import { corsJson, preflight } from '@/lib/cors'
-import { nextSannRef } from '@/lib/booking-ref'
+import { nextBookingRef } from '@/lib/booking-ref'
 import { holdFields } from '@/lib/payments/holds'
 import { sendBookingConfirmedEmail } from '@/lib/email-guest'
 import { recordGuestEmail } from '@/lib/email-log'
 import { createBookingPaymentLink } from '@/lib/payments/booking-link'
 import { guestCheckinUrl } from '@/lib/checkin-link'
+import { SITE_HOST, SITE_URL } from '@/lib/brand'
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sannstay.com').replace(/\/+$/, '')
 
 export async function OPTIONS(req: NextRequest) {
   return preflight(req)
@@ -173,7 +173,7 @@ export async function POST(req: NextRequest) {
   if (gErr) return corsJson(req, { error: 'บันทึกข้อมูลผู้จองไม่สำเร็จ' }, 500)
 
   // ── Booking ref — global SANN##### ──
-  const ref = await nextSannRef(supabase)
+  const ref = await nextBookingRef(supabase)
 
   // ── PromptPay slip details (website QR payment step) ──
   const slipPath = body.slip_path ? String(body.slip_path) : null
@@ -188,7 +188,7 @@ export async function POST(req: NextRequest) {
   const viaSasani = body.via === 'sasani'
   const noteText = (viaSasani
     ? `[ซาซานิ · แชท /stay]${body.note ? ` ${String(body.note)}` : ''}`
-    : body.note ? `[เว็บ] ${String(body.note)}` : '[จองผ่านเว็บไซต์ sannstay.com]')
+    : body.note ? `[เว็บ] ${String(body.note)}` : `[จองผ่านเว็บไซต์ ${SITE_HOST}]`)
     + (unitSummary ? ` | ${unitSummary}` : '') + slipNote
 
   // Held while the guest pays on the gateway; confirmed when the money lands.
@@ -196,7 +196,7 @@ export async function POST(req: NextRequest) {
 
   const created: { id: string; booking_ref: string }[] = []
   for (const p of pending) {
-    const bookingRef = created.length === 0 ? ref : await nextSannRef(supabase)
+    const bookingRef = created.length === 0 ? ref : await nextBookingRef(supabase)
     const { data: row, error } = await supabase.from('bookings').insert({
       booking_ref: bookingRef,
       property_id: propertyId,

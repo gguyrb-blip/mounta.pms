@@ -11,6 +11,7 @@ import { createClient } from '@/lib/supabase/server'
 import { buildReport, REPORTS, REPORT_LABEL, monthBounds } from '@/lib/accounting-export'
 import { makeZip, ZipEntry } from '@/lib/zip'
 import { NOT_A_STAY } from '@/lib/booking-status'
+import { BRAND_NAME } from '@/lib/brand'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -123,7 +124,7 @@ export async function GET(req: NextRequest) {
   }
 
   const readme = [
-    `SANN Stay — ข้อมูลบัญชีเดือน ${month}`,
+    `${BRAND_NAME} — ข้อมูลบัญชีเดือน ${month}`,
     `สร้างเมื่อ ${new Date().toISOString().slice(0, 10)}`,
     propertyId ? '(เฉพาะสาขาที่เลือก)' : '(รวมทุกสาขา)',
     '',
@@ -163,7 +164,7 @@ export async function GET(req: NextRequest) {
   return new Response(stream, {
     headers: {
       'Content-Type': 'application/zip',
-      'Content-Disposition': `attachment; filename="SANN-accounting-${month}.zip"`,
+      'Content-Disposition': `attachment; filename="${BRAND_NAME}-accounting-${month}.zip"`,
       'Cache-Control': 'no-store',
     },
   })

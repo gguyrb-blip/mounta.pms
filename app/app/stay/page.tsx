@@ -19,6 +19,7 @@ import { markFresh } from '@/lib/typing'
 import { ChatFrame, Bot, Me, Typing, Replies, Composer, PhotoButton, ActionButton, Welcome, DatePickCard, Ticket, IdCard, PassCard, type Reply } from '@/components/stay-chat-ui'
 import { RoomCards, cardsFromSasani, type RoomCardData } from '@/components/room-cards'
 import type { SasaniRooms } from '@/lib/sasani'
+import { BOOKING_REF_PREFIX, BRAND_NAME, HOTEL_PHONE, SITE_HOST } from '@/lib/brand'
 
 // ── Icons (stroke set from the design's brand.jsx) ─────────────────────
 function makeIcon(d: React.ReactNode) {
@@ -967,7 +968,7 @@ function drawSlip(opts: {
     x.textAlign = 'center'
   }
   x.fillStyle = '#8B8178'; x.font = '14px -apple-system, sans-serif'; x.textAlign = 'center'
-  x.fillText('WhatsApp +66 65 634 6834 · sannstay.com', cx, H - 44)
+  x.fillText([HOTEL_PHONE, SITE_HOST].filter(Boolean).join(' · '), cx, H - 44)
   return c.toDataURL('image/png')
 }
 
@@ -2034,7 +2035,7 @@ export default function StayPage() {
       : coTime
     const url = drawSlip({ ref: doneRef, unitLabel: stay.unitLabel, pin: stay.doorPin ?? '------', boxes, validUntil, lang })
     const a = document.createElement('a')
-    a.href = url; a.download = `SANN-checkin-${doneRef}.png`
+    a.href = url; a.download = `${BRAND_NAME}-checkin-${doneRef}.png`
     document.body.appendChild(a); a.click(); a.remove()
   }
 
@@ -2165,9 +2166,9 @@ export default function StayPage() {
   }
 
   /** The first question, also the one a line typed on the landing page answers. */
-  const startQ = t('Hi, I’m **Sasani**, the AI receptionist at SANN Thungsao Hostel. Shall I check you in, or book you a room today?',
-                   'สวัสดีค่ะ **ซาซานิ**เองค่ะ พนักงานต้อนรับ AI ของ ซานน์ ทุ่งเสา โฮสเท็ลค่ะ วันนี้ให้ซาซานิช่วยเช็คอิน หรือจองห้องพักดีคะ ?',
-                   '您好，我是 **Sasani**，SANN Thungsao Hostel 的 AI 前台。今天需要我为您办理入住，还是预订房间？')
+  const startQ = t(`Hi, I’m **Sasani**, the AI receptionist at ${BRAND_NAME}. Shall I check you in, or book you a room today?`,
+                   `สวัสดีค่ะ **ซาซานิ**เองค่ะ พนักงานต้อนรับ AI ของ ${BRAND_NAME}ค่ะ วันนี้ให้ซาซานิช่วยเช็คอิน หรือจองห้องพักดีคะ ?`,
+                   `您好，我是 **Sasani**，${BRAND_NAME} 的 AI 前台。今天需要我为您办理入住，还是预订房间？`)
 
   /** From the landing page's ask box (or one of its chips) into the chat. */
   function startChatWith(v: string) {
@@ -2548,9 +2549,9 @@ export default function StayPage() {
         // guest gets for using her rather than the form.
         card = (
           <Welcome title={t('Hi, I’m Sasani', 'สวัสดีค่ะ ซาซานิเองค่ะ', '您好，我是 Sasani')}
-            sub={t('The AI receptionist at SANN Thungsao Hostel. Shall I check you in, or book you a room today?',
-                   'พนักงานต้อนรับ AI ของ ซานน์ ทุ่งเสา โฮสเท็ลค่ะ วันนี้ให้ซาซานิช่วยเช็คอิน หรือจองห้องพักดีคะ ?',
-                   'SANN Thungsao Hostel 的 AI 前台。今天需要我为您办理入住，还是预订房间？')}
+            sub={t(`The AI receptionist at ${BRAND_NAME}. Shall I check you in, or book you a room today?`,
+                   `พนักงานต้อนรับ AI ของ ${BRAND_NAME}ค่ะ วันนี้ให้ซาซานิช่วยเช็คอิน หรือจองห้องพักดีคะ ?`,
+                   `${BRAND_NAME} 的 AI 前台。今天需要我为您办理入住，还是预订房间？`)}
             chips={[
               t('No waiting for staff', 'ไม่ต้องรอพนักงาน', '无需等待工作人员'),
               t('Answers 24/7', 'ตอบ 24 ชม.', '24 小时回复'),
@@ -2570,10 +2571,10 @@ export default function StayPage() {
 
       // ── Check-in ──
       case 'ref': {
-        q = t('What is your booking number? It’s the SANN number in your email, or the confirmation code from Booking.com or Airbnb.',
-              'ขอหมายเลขการจองด้วยค่ะ เป็นเลข SANN ในอีเมล หรือรหัสยืนยันจาก Booking.com / Airbnb ค่ะ',
-              '请提供您的预订号：邮件中的 SANN 编号，或 Booking.com / Airbnb 的确认码。')
-        input = composer('SANN00021', v => {
+        q = t('What is your booking number? It’s the booking number in your email, or the confirmation code from Booking.com or Airbnb.',
+              'ขอหมายเลขการจองด้วยค่ะ เป็นเลขการจองในอีเมล หรือรหัสยืนยันจาก Booking.com / Airbnb ค่ะ',
+              '请提供您的预订号：邮件中的预订号，或 Booking.com / Airbnb 的确认码。')
+        input = composer(`${BOOKING_REF_PREFIX}00021`, v => {
           const ref = v.toUpperCase()
           said(q, ref); setFindRef(ref); setByName(false)
           void doFind({ ref, byName: false }).then(found2)
@@ -3198,7 +3199,7 @@ export default function StayPage() {
         <Body style={{ justifyContent: 'center', gap: 20, padding: '32px 24px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo.png" alt="SANN" style={{ height: 30, width: 'auto', display: 'block' }} />
+            <img src="/images/logo.png" alt={BRAND_NAME} style={{ height: 30, width: 'auto', display: 'block' }} />
             <div style={{ ...mono, fontSize: 'var(--fs-micro)', letterSpacing: '.28em', color: 'var(--mt-muted)', textAlign: 'center' }}>THUNGSAO&nbsp;HOSTEL</div>
           </div>
           <div style={{ ...serif, fontSize: 'var(--fs-display)', lineHeight: 1.08, textAlign: 'center', marginTop: 10 }}>
@@ -3361,10 +3362,10 @@ export default function StayPage() {
           <ErrBanner msg={error} />
           {!byName ? (
             <>
-              <Field label={t('Booking number', 'หมายเลขการจอง')} icon={Ico.Ticket} value={findRef} onChange={v => setFindRef(v.toUpperCase())} placeholder="SANN00021 / HMRCXHXC2A" isMono ok={!!findRef.trim()} />
+              <Field label={t('Booking number', 'หมายเลขการจอง')} icon={Ico.Ticket} value={findRef} onChange={v => setFindRef(v.toUpperCase())} placeholder={`${BOOKING_REF_PREFIX}00021 / HMRCXHXC2A`} isMono ok={!!findRef.trim()} />
               <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: -4, lineHeight: 1.5 }}>
-                {t('Our SANN number, or the confirmation code from Booking.com / Airbnb. Booked on Trip.com or Agoda? Use your name and arrival date below — their number is different from ours.',
-                   'เลข SANN ของเรา หรือรหัสยืนยันจาก Booking.com / Airbnb · หากจองผ่าน Trip.com หรือ Agoda กรุณาใช้ชื่อและวันที่เข้าพักด้านล่าง เพราะเลขที่ท่านได้รับเป็นคนละเลขกับที่โรงแรมได้รับ')}
+                {t('Our booking number, or the confirmation code from Booking.com / Airbnb. Booked on Trip.com or Agoda? Use your name and arrival date below — their number is different from ours.',
+                   'เลขการจองของเรา หรือรหัสยืนยันจาก Booking.com / Airbnb · หากจองผ่าน Trip.com หรือ Agoda กรุณาใช้ชื่อและวันที่เข้าพักด้านล่าง เพราะเลขที่ท่านได้รับเป็นคนละเลขกับที่โรงแรมได้รับ')}
               </div>
             </>
           ) : (
@@ -3393,7 +3394,7 @@ export default function StayPage() {
             </div>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>{byName ? t('Use booking number', 'ใช้หมายเลขการจอง') : t('Find by name + arrival date', 'ค้นหาด้วยชื่อ + วันที่เข้าพัก')}</div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{byName ? t('e.g. SANN00021', 'เช่น SANN00021') : t('For Trip.com / Agoda bookings', 'สำหรับการจองผ่าน Trip.com / Agoda')}</div>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{byName ? t(`e.g. ${BOOKING_REF_PREFIX}00021`, `เช่น ${BOOKING_REF_PREFIX}00021`) : t('For Trip.com / Agoda bookings', 'สำหรับการจองผ่าน Trip.com / Agoda')}</div>
             </div>
             <Ico.ArrowR size={18} color="var(--mt-muted)" />
           </button>

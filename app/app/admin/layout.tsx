@@ -11,10 +11,11 @@
 // 404s included. Set per section instead, the root can be static.
 import type { Metadata } from 'next'
 import AdminShell from './admin-shell'
+import { BRAND_NAME } from '@/lib/brand'
 
 export const metadata: Metadata = {
   manifest: '/staff.webmanifest',
-  appleWebApp: { title: 'SANN', capable: true },
+  appleWebApp: { title: `${BRAND_NAME}`, capable: true },
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

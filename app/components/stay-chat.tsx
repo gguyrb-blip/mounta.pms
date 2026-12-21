@@ -21,6 +21,7 @@ import { useChatPing } from '@/lib/use-chat-ping'
 import { chatHoursText } from '@/lib/chat-hours'
 import { uploadForChat } from '@/lib/chat-upload'
 import { AttachButton, Lightbox, LineIcon, MediaView, UploadingBubble, type ChatMedia } from '@/components/chat-media'
+import { BRAND_NAME } from '@/lib/brand'
 
 type Lang = 'th' | 'en' | 'zh'
 interface Msg { id: string; sender: 'guest' | 'staff' | 'auto'; body: string; at: string; media?: ChatMedia | null; translation?: string | null }
@@ -201,7 +202,7 @@ export function StayChat({ token, lang, channel, initialUnread, initialLatest = 
             {t(`ข้อความใหม่ ${unread} ข้อความ`, unread > 1 ? `${unread} new messages` : '1 new message', `${unread} 条新消息`)}
           </div>
           <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted, #8A7A6D)', marginTop: 1 }}>
-            {t('จากเจ้าหน้าที่ SANN', 'from the SANN team', '来自 SANN 工作人员')}
+            {t(`จากเจ้าหน้าที่ ${BRAND_NAME}`, `from the ${BRAND_NAME} team`, `来自 ${BRAND_NAME} 工作人员`)}
           </div>
           <div style={{
             marginTop: 6, fontSize: 'var(--fs-body)', lineHeight: 1.45, color: 'var(--mt-ink, #3A2A22)',
@@ -233,7 +234,7 @@ export function StayChat({ token, lang, channel, initialUnread, initialLatest = 
         background: 'var(--mt-card, #fff)', borderBottom: '1px solid var(--mt-line, #E7DDD3)',
       }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 'var(--fs-body)', fontWeight: 700 }}>{t('แชทกับเจ้าหน้าที่ SANN', 'Chat with the SANN team', '联系 SANN 工作人员')}</div>
+          <div style={{ fontSize: 'var(--fs-body)', fontWeight: 700 }}>{t(`แชทกับเจ้าหน้าที่ ${BRAND_NAME}`, `Chat with the ${BRAND_NAME} team`, `联系 ${BRAND_NAME} 工作人员`)}</div>
           <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted, #8A7A6D)' }}>
             {t(`ตอบในเวลาทำการ ${chatHoursText()} น.`, `We reply during desk hours, ${chatHoursText()}`, `工作时间 ${chatHoursText()} 内回复`)}
           </div>

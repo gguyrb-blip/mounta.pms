@@ -14,6 +14,7 @@ import { sendVoucherPurchasedEmail, redeemUrl } from '@/lib/email-voucher'
 import { CAMPAIGN } from '@/lib/vouchers'
 import { audit } from '@/lib/audit'
 import { sendHotelNotification } from '@/lib/email'
+import { BRAND_NAME } from '@/lib/brand'
 
 export interface VoucherSettleResult {
   ok: boolean
@@ -87,7 +88,7 @@ export async function settleVoucherOrder(
       orderRef,
       totalPaid: paidAmountBaht || vouchers.reduce((s: number, v: any) => s + Number(v.price_paid), 0),
       faceValue: Number(first.face_value) || CAMPAIGN.faceValue,
-      propertyName: prop?.name ?? 'SANN Thungsao Hostel',
+      propertyName: prop?.name ?? `${BRAND_NAME}`,
       expiresOn: first.expires_on,
       stayDows: first.stay_dows ?? CAMPAIGN.stayDows,
       paidAt: new Date(paidAt),

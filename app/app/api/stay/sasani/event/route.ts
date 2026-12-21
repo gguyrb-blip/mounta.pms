@@ -15,7 +15,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 // /stay is this property's page (the same default as /api/stay/sasani).
-const SLUG = process.env.STAY_PROPERTY_SLUG || 'thungsao'
+const SLUG = process.env.STAY_PROPERTY_SLUG || ''
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({})) as { event?: unknown }

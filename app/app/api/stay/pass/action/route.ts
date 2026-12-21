@@ -26,6 +26,7 @@ import { folioBalance } from '@/lib/folio'
 import { audit } from '@/lib/audit'
 import { buildStayInfo } from '@/lib/stay-info'
 import { requestsToday } from '@/lib/stay-requests'
+import { BRAND_NAME } from '@/lib/brand'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -89,7 +90,7 @@ export async function POST(req: NextRequest) {
   }
 
   const guest = bk.guests?.full_name || bk.ota_guest_name || '—'
-  const property = bk.properties?.name ?? 'SANN'
+  const property = bk.properties?.name ?? `${BRAND_NAME}`
   const info = await buildStayInfo(supabase, bk, en ? 'en' : 'th').catch(() => null)
   const unit = info?.unitLabel ?? '—'
 

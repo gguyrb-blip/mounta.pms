@@ -14,6 +14,7 @@ import { createClient } from '@/lib/supabase/server'
 import { totalsOf, normalizeCode, bkkDate, CAMPAIGN, type Voucher } from '@/lib/vouchers'
 import { sendVoucherPurchasedEmail, redeemUrl } from '@/lib/email-voucher'
 import { audit } from '@/lib/audit'
+import { BRAND_NAME } from '@/lib/brand'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -140,7 +141,7 @@ export async function PATCH(req: NextRequest) {
       orderRef: rows[0].order_ref,
       totalPaid: rows.reduce((s, x) => s + Number(x.price_paid), 0),
       faceValue: Number(rows[0].face_value),
-      propertyName: prop?.name ?? 'SANN Thungsao Hostel',
+      propertyName: prop?.name ?? `${BRAND_NAME}`,
       expiresOn: rows[0].expires_on,
       stayDows: rows[0].stay_dows,
       paidAt: rows[0].paid_at ? new Date(rows[0].paid_at) : undefined,

@@ -2,10 +2,11 @@
 // See app/admin/layout.tsx for why the manifest is set here and not in the
 // root layout.
 import type { Metadata } from 'next'
+import { BRAND_NAME } from '@/lib/brand'
 
 export const metadata: Metadata = {
   manifest: '/staff.webmanifest',
-  appleWebApp: { title: 'SANN', capable: true },
+  appleWebApp: { title: `${BRAND_NAME}`, capable: true },
 }
 
 export default function CleanLayout({ children }: { children: React.ReactNode }) {

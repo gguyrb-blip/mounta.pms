@@ -1,3 +1,4 @@
+import { ADMIN_URL, BRAND_NAME, LOGO_URL as BRAND_LOGO_URL, SITE_URL } from '@/lib/brand'
 // lib/email-brand — the one place SANN's email design is defined.
 //
 // There are two kinds of mail leaving this system: the guest emails
@@ -23,23 +24,20 @@ export const PAGE = '#f3ebdf'
 /** Quieter than MUTED, for captions. */
 export const SOFT = '#8a7461'
 
-export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sannstay.com').replace(/\/+$/, '')
-export const ADMIN = (process.env.NEXT_PUBLIC_ADMIN_URL || 'https://app.sannstay.com').replace(/\/+$/, '')
+export const SITE = SITE_URL
+export const ADMIN = ADMIN_URL
 
 /**
  * Each property has its own wordmark, in two colourways. Email headers sit on
  * cream, so the terracotta version is the right one here; the pale version is
  * for dark backgrounds elsewhere. An unknown property falls back to the plain
- * SANN mark rather than showing a broken image.
+ * brand logo rather than showing a broken image.
  */
-const LOGO_BY_PROPERTY: Record<string, string> = {
-  'sann stay hatyai': 'logo-hatyai.png',
-  'sann thungsao hostel': 'logo-thungsao.png',
-}
+const LOGO_BY_PROPERTY: Record<string, string> = {}
 export function logoFor(propertyName?: string | null): string {
   const key = (propertyName ?? '').toLowerCase()
-  const match = Object.keys(LOGO_BY_PROPERTY).find(k => key.includes(k.replace('sann ', '')))
-  return `${SITE}/images/${match ? LOGO_BY_PROPERTY[match] : 'logo.png'}`
+  const match = Object.keys(LOGO_BY_PROPERTY).find(k => key.includes(k))
+  return match ? `${ADMIN}/images/${LOGO_BY_PROPERTY[match]}` : BRAND_LOGO_URL
 }
 
 /**
@@ -107,7 +105,7 @@ export function shell(opts: {
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="560" style="width:100%;max-width:560px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 8px rgba(42,31,24,0.06);">
 
         <tr><td style="background:${CREAM};padding:34px 30px 26px;text-align:center;">
-          <img src="${opts.logoUrl}" alt="SANN" height="56" style="display:block;margin:0 auto;height:56px;width:auto;" />
+          <img src="${opts.logoUrl}" alt="${BRAND_NAME}" height="56" style="display:block;margin:0 auto;height:56px;width:auto;" />
           <div style="font-size:10.5px;letter-spacing:4.5px;color:${SOFT};margin-top:10px;font-weight:700;">${esc(opts.eyebrow)}</div>
         </td></tr>
         <tr><td style="height:3px;background:${RED};font-size:0;line-height:0;">&nbsp;</td></tr>

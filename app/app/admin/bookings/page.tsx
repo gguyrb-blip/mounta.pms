@@ -14,6 +14,7 @@ import { RateBreakdownEditor } from '@/components/rate-breakdown-editor'
 import { ExtraFeesEditor, type ExtraFee, defaultExtraFees } from '@/components/extra-fees-editor'
 import { BrandLoader } from '@/components/brand-loader'
 import { SasaniTag } from '@/components/sasani-tag'
+import { BOOKING_REF_PREFIX } from '@/lib/brand'
 
 interface BookingRow {
   id: string
@@ -906,7 +907,7 @@ function CreateBookingModal({
           }}>
             🔢 Reservation # will be auto-generated:
             <strong style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-ink)', marginLeft: 4 }}>
-              SANN#####
+              {BOOKING_REF_PREFIX}#####
             </strong>
             &nbsp;(next sequential number)
           </div>
@@ -1026,7 +1027,7 @@ function CreateBookingModal({
             <div style={{ background: '#FEF3F0', border: '1px solid var(--mt-terracotta)', borderRadius: 8, padding: '9px 12px', marginBottom: 8, fontSize: 'var(--fs-caption)', lineHeight: 1.6 }}>
               <b>เลือกไว้ {units.length} ห้อง/เตียง:</b> {units.map(u => u.label).join(' · ')}
               {units.length > 1 && (
-                <><br />ระบบจะสร้าง <b>{units.length} การจอง</b> (เลข SANN คนละเลข) ·
+                <><br />ระบบจะสร้าง <b>{units.length} การจอง</b> (เลขการจองคนละเลข) ·
                   ห้องละ {fmtMoney(perUnitTotal)} · รวม {fmtMoney(grandTotal)}</>
               )}
             </div>

@@ -23,6 +23,7 @@ import { sendHotelNotification, type NotifyOpts } from '@/lib/email'
 import { vendorGroupId, laundryInternalGroupId, lineTextFromNotice, lineFlexFromNotice, pushNoticeTo } from '@/lib/line'
 import { logActivity } from '@/lib/auth'
 import { noticeFor } from '@/lib/laundry-notice'
+import { ADMIN_HOST, BRAND_NAME } from '@/lib/brand'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -131,10 +132,10 @@ async function quotaAlert(supabase: any) {
   await logActivity(null, 'line.quota.alert', { type: 'line' }, { month })
   await sendHotelNotification('🧺 LINE แจ้งผ้า: โควตาของ Bot ในกลุ่มโรงซักหมดแล้ว', {
     'เกิดอะไรขึ้น': 'Bot ที่อยู่ในกลุ่มโรงซักใช้ข้อความฟรีของเดือนนี้ครบแล้ว รายการส่ง/รับผ้าจะไม่เข้า LINE จนกว่าจะสลับ Bot',
-    'ต้องทำ': '1) เตะ Bot ตัวที่อยู่ในกลุ่มออก  2) เชิญ Bot ตัวถัดไป (SANN Laundry 2 / 3) เข้ากลุ่ม  3) กดส่งแจ้งซ้ำจากหน้าซักรีด',
-    'ตรวจว่าตัวไหนอยู่ในกลุ่ม': 'app.sannstay.com/api/line/webhook',
+    'ต้องทำ': `1) เตะ Bot ตัวที่อยู่ในกลุ่มออก  2) เชิญ Bot ตัวถัดไป (${BRAND_NAME} Laundry 2 / 3) เข้ากลุ่ม  3) กดส่งแจ้งซ้ำจากหน้าซักรีด`,
+    'ตรวจว่าตัวไหนอยู่ในกลุ่ม': `${ADMIN_HOST}/api/line/webhook`,
   }, {
-    push: { topic: 'urgent', title: 'LINE แจ้งผ้า: โควตา Bot หมด', body: 'สลับ Bot ในกลุ่มโรงซัก (SANN Laundry 2 / 3)', url: '/admin/housekeeping/laundry' },
+    push: { topic: 'urgent', title: 'LINE แจ้งผ้า: โควตา Bot หมด', body: `สลับ Bot ในกลุ่มโรงซัก (${BRAND_NAME} Laundry 2 / 3)`, url: '/admin/housekeeping/laundry' },
   })
 }
 

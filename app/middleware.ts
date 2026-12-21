@@ -36,8 +36,6 @@ const isProtected = (pathname: string) =>
   pathname.startsWith('/admin') ||
   pathname.startsWith('/kiosk') ||
   pathname.startsWith('/staff') ||
-  // Pre-company expense dashboard: same staff login as /admin, its own link.
-  pathname.startsWith('/project') ||
   isApi(pathname)
 
 // There used to be an x-mt-area header set here for /admin and /clean, so the
@@ -67,5 +65,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/project/:path*', '/api/admin/:path*', '/kiosk/:path*', '/staff/:path*', '/api/walkin'],
+  matcher: ['/admin/:path*', '/api/admin/:path*', '/kiosk/:path*', '/staff/:path*', '/api/walkin'],
 }

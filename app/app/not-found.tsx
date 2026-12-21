@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { BRAND_NAME, HOTEL_PHONE } from '@/lib/brand'
 
 /**
  * Shown for any URL that does not exist.
@@ -21,7 +22,7 @@ export default function NotFound() {
       fontFamily: 'var(--ff-sans)',
     }}>
       <div style={{ textAlign: 'center', maxWidth: 420 }}>
-        <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display)', color: 'var(--mt-terracotta)', lineHeight: 1 }}>SANN</div>
+        <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display)', color: 'var(--mt-terracotta)', lineHeight: 1 }}>{BRAND_NAME}</div>
 
         <h1 style={{ fontSize: 'var(--fs-title)', fontWeight: 600, margin: '22px 0 0' }}>ไม่พบหน้านี้</h1>
         <p style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', margin: '8px 0 0', lineHeight: 1.65 }}>
@@ -44,7 +45,7 @@ export default function NotFound() {
         </div>
 
         <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 20 }}>
-          หรือโทร <a href="tel:+66656346834" style={{ color: 'var(--mt-terracotta)' }}>+66 65 634 6834</a>
+          {HOTEL_PHONE && <>หรือโทร <a href={`tel:${HOTEL_PHONE.replace(/\s/g, '')}`} style={{ color: 'var(--mt-terracotta)' }}>{HOTEL_PHONE}</a></>}
         </p>
       </div>
     </main>

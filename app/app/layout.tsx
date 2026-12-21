@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { TRANSLATE_GUARD } from '@/lib/translate-guard'
 import { SwNav } from '@/components/sw-nav'
+import { BRAND_NAME, PRODUCT_NAME } from '@/lib/brand'
 
 /**
  * The title and description every page inherits.
@@ -24,20 +25,20 @@ import { SwNav } from '@/components/sw-nav'
  */
 const BASE_METADATA: Metadata = {
   title: {
-    template: '%s · SANN',
-    default: 'SANN Hostel OS',
+    template: `%s · ${BRAND_NAME}`,
+    default: 'Mounta PMS',
   },
-  description: 'ระบบจัดการที่พัก SANN — SANN Stay Hatyai และ SANN Thungsao Hostel',
+  description: `ระบบจัดการที่พัก ${BRAND_NAME} · ${PRODUCT_NAME} PMS`,
   robots: { index: false, follow: false },
   // The label under the home-screen icon on iOS; otherwise it is the page
   // title, cut to "เข้าพัก · SANN Th…".
-  appleWebApp: { title: 'SANN' },
+  appleWebApp: { title: `${BRAND_NAME}` },
   // Without this a link pasted into LINE or WhatsApp renders as a bare card.
   openGraph: {
-    siteName: 'SANN',
-    title: 'SANN Hostel OS',
-    description: 'ระบบจัดการที่พัก SANN Stay Hatyai และ SANN Thungsao Hostel',
-    images: ['/assets/sann-logo.png'],
+    siteName: `${BRAND_NAME}`,
+    title: 'Mounta PMS',
+    description: `ระบบจัดการที่พัก ${BRAND_NAME} · ${PRODUCT_NAME} PMS`,
+    images: ['/images/logo.png'],
     type: 'website',
   },
 }
@@ -59,7 +60,7 @@ const BASE_METADATA: Metadata = {
 export const metadata: Metadata = {
   ...BASE_METADATA,
   manifest: '/manifest.webmanifest',
-  appleWebApp: { title: 'SANN', capable: false },
+  appleWebApp: { title: `${BRAND_NAME}`, capable: false },
 }
 
 /** Next 15 moved themeColor out of `metadata`; set there it is dropped. */

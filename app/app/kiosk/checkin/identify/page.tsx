@@ -8,6 +8,7 @@ import StepDots from '@/components/kiosk/step-dots'
 import { TicketIcon, PhoneIcon, UserIcon, ArrowLIcon, ArrowRIcon } from '@/components/kiosk/icons'
 import { useCheckIn } from '@/lib/checkin-context'
 import type { Booking } from '@/lib/types'
+import { BOOKING_REF_PREFIX } from '@/lib/brand'
 
 const STEPS = ['Identify', 'Confirm', 'Rules', 'Locker']
 
@@ -73,7 +74,7 @@ export default function IdentifyPage() {
                 value={query}
                 onChange={e => { setQuery(e.target.value); setStatus('idle') }}
                 onKeyDown={e => e.key === 'Enter' && lookup()}
-                placeholder="SANN00123"
+                placeholder={`${BOOKING_REF_PREFIX}00123`}
                 style={{ fontSize: 'var(--fs-heading)', letterSpacing: '0.02em' }}
                 autoFocus
               />

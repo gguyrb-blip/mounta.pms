@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { BRAND_NAME } from '@/lib/brand'
 
 export default function AgentLoginPage() {
   const router = useRouter()
@@ -33,7 +34,7 @@ export default function AgentLoginPage() {
       <div style={card}>
         <div style={{ textAlign: 'center', marginBottom: 22 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo.png" alt="SANN Stay" style={{ height: 30, width: 'auto', margin: '0 auto', display: 'block' }} />
+          <img src="/images/logo.png" alt={BRAND_NAME} style={{ height: 30, width: 'auto', margin: '0 auto', display: 'block' }} />
           <h1 style={{ fontFamily: 'serif', fontSize: 'var(--fs-title)', margin: '12px 0 4px', color: '#3F2B22' }}>Agent Portal</h1>
           <div style={{ fontSize: 'var(--fs-body)', color: '#8B8178' }}>Travel Agent Booking Portal</div>
         </div>
@@ -52,7 +53,7 @@ export default function AgentLoginPage() {
           </button>
         </form>
         <div style={{ textAlign: 'center', marginTop: 18, fontSize: 'var(--fs-caption)', color: '#A99C8C' }}>
-          ยังไม่มีรหัส? ติดต่อ SANN Stay เพื่อขอเปิดใช้งาน
+          ยังไม่มีรหัส? ติดต่อ {BRAND_NAME} เพื่อขอเปิดใช้งาน
         </div>
       </div>
     </div>

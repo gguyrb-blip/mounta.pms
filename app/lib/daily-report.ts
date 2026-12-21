@@ -5,9 +5,10 @@ import { sendEmail } from './email'
 import { guestDisplayName } from './guest-name'
 import { EXPENSE_LABEL } from './expense-categories'
 import { otaBrand } from '@/lib/ota-brand'
+import { ADMIN_HOST, BRAND_NAME, LOGO_URL as BRAND_LOGO_URL } from '@/lib/brand'
 
 const DAY = 86_400_000
-const LOGO_URL = process.env.LOGO_URL || 'https://sannstay.com/images/logo.png'
+const LOGO_URL = BRAND_LOGO_URL
 
 const RECIPIENTS = [
   { email: 'gguy.rb@gmail.com', name: 'Naphatphon' },
@@ -275,7 +276,7 @@ function renderEmail(reports: DailyReportData[], recipient: string): { subject: 
     ? `<div style="font-size:12px;color:#7C3AED;margin-top:10px;">ค้างจ่ายกรรมการ: ${cf.directorPayable.map(x => `${DIRECTOR_TH[x.director] ?? x.director} ${THB(x.amount)}`).join(' · ')}</div>`
     : ''
 
-  const subject = `SANN Daily Report · ${fmtDay(d.today)} · ${THB(d.fc.revenue)} on the books`
+  const subject = `${BRAND_NAME} Daily Report · ${fmtDay(d.today)} · ${THB(d.fc.revenue)} on the books`
     return `
     <div style="padding:4px 26px 0;">
       <div style="font-family:Georgia,serif;font-size:19px;color:${TEXT};border-bottom:2px solid ${RED};display:inline-block;padding-bottom:3px;">${d.propertyName}</div>
@@ -346,13 +347,13 @@ function renderEmail(reports: DailyReportData[], recipient: string): { subject: 
   }
 
   const totalOnBooks = reports.reduce((sum, r) => sum + r.fc.revenue, 0)
-  const subject = `SANN Daily Report · ${fmtDay(first.today)} · ${THB(totalOnBooks)} on the books`
+  const subject = `${BRAND_NAME} Daily Report · ${fmtDay(first.today)} · ${THB(totalOnBooks)} on the books`
   const html = `
 
   <div style="font-family:Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;background:#fff;color:${TEXT};">
     <div style="background:${CREAM};padding:22px 26px;border-bottom:1px solid ${LINE};">
       <table style="width:100%;"><tr>
-        <td style="vertical-align:bottom;"><img src="${LOGO_URL}" alt="SANN STAY" height="40" style="height:40px;width:auto;display:block;"/><div style="font-size:10px;letter-spacing:3px;color:${MUTED};margin-top:6px;">HAT YAI · THAILAND</div></td>
+        <td style="vertical-align:bottom;"><img src="${LOGO_URL}" alt="${BRAND_NAME}" height="40" style="height:40px;width:auto;display:block;"/><div style="font-size:10px;letter-spacing:3px;color:${MUTED};margin-top:6px;">HAT YAI · THAILAND</div></td>
         <td style="text-align:right;vertical-align:bottom;"><div style="font-size:11px;letter-spacing:2px;color:${MUTED};text-transform:uppercase;">Daily Report</div><div style="font-size:13px;font-weight:bold;margin-top:2px;">${fmtFull(first.today)}</div></td>
       </tr></table>
     </div>
@@ -381,7 +382,7 @@ function renderEmail(reports: DailyReportData[], recipient: string): { subject: 
       ${dpRow}
     </div>
     <div style="background:${CREAM};padding:16px 26px;border-top:1px solid ${LINE};text-align:center;font-size:11px;color:${MUTED};line-height:1.6;">
-      SANN Hostel OS · <span style="color:${RED};">app.sannstay.com/admin</span>
+      Mounta PMS · <span style="color:${RED};">${ADMIN_HOST}/admin</span>
     </div>
   </div>`
   return { subject, html }

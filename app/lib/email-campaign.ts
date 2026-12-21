@@ -24,6 +24,7 @@
 // card to half a list. The photographs are the only images here, and the
 // message reads completely with every one of them blocked.
 import { shell, logoFor, esc, RED, TEXT, MUTED, LINE, SOFT, FONT_STACK, SITE } from '@/lib/email-brand'
+import { BRAND_NAME, SITE_HOST } from '@/lib/brand'
 
 export interface CampaignEmailData {
   price: number
@@ -72,7 +73,7 @@ const spec = (icon: string, th: string, en: string, last = false) => `
 export function campaignEmail(d: CampaignEmailData): { subject: string; html: string; text: string } {
   const save = d.faceValue - d.price
   const pct = Math.round((save / d.faceValue) * 100)
-  const property = d.propertyName ?? 'SANN Thungsao Hostel'
+  const property = d.propertyName ?? `${BRAND_NAME}`
   const notStarted = d.today < d.opensOn
   const photos = (d.photos ?? []).slice(0, 3)
 
@@ -190,7 +191,7 @@ export function campaignEmail(d: CampaignEmailData): { subject: string; html: st
         </a>
       </div>
       <div style="margin-top:10px;">
-        <a href="${SITE}" style="color:${SOFT};text-decoration:none;">sannstay.com</a>
+        <a href="${SITE}" style="color:${SOFT};text-decoration:none;">${SITE_HOST}</a>
       </div>
     </div>`
 

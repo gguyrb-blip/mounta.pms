@@ -7,6 +7,7 @@ import {
   RED, TEXT, MUTED, SOFT, LINE, ADMIN, type Tone,
 } from '@/lib/email-brand'
 import { sendPush, pushText, type PushMessage } from '@/lib/push'
+import { ADMIN_HOST, BRAND_NAME, HOTEL_PHONE, HOTEL_WA_LINK, LOGO_URL as BRAND_LOGO_URL, SITE_HOST } from '@/lib/brand'
 
 const RESEND_URL = 'https://api.resend.com/emails'
 
@@ -207,8 +208,8 @@ export async function sendHotelNotification(
     logoUrl: logoFor(opts.property),
     body: `${banner}<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;">${rows}</table>${table}${footnote}`,
     footer: `${cta}<p style="font-size:12.5px;color:${SOFT};margin:0;line-height:1.7;">
-      SANN Hostel OS<br/>
-      <a href="${ADMIN}/admin" style="color:${SOFT};text-decoration:none;">app.sannstay.com/admin</a>
+      Mounta PMS<br/>
+      <a href="${ADMIN}/admin" style="color:${SOFT};text-decoration:none;">${ADMIN_HOST}/admin</a>
     </p>`,
   })
 
@@ -216,11 +217,10 @@ export async function sendHotelNotification(
 }
 
 // ── Booking confirmation (English only · SANN brand · sent on confirmed booking) ──
-const WHATSAPP_NUMBER = '66656346834'           // +66 65 634 6834
-const WHATSAPP_DISPLAY = '+66 65 634 6834'
-const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`
+const WHATSAPP_DISPLAY = HOTEL_PHONE
+const WHATSAPP_LINK = HOTEL_WA_LINK
 // Real brand wordmark (transparent PNG), hosted on the marketing site.
-const LOGO_URL = process.env.LOGO_URL || 'https://sannstay.com/images/logo.png'
+const LOGO_URL = BRAND_LOGO_URL
 
 /**
  * Kept for the callers that already exist (admin confirm, /api/stay/pay). The
@@ -269,11 +269,11 @@ export async function sendBookingCancelled(params: {
     ? `Dear ${params.guestName}, we&rsquo;re very sorry to let you know that we&rsquo;ve had to cancel your booking below. We sincerely apologise for the inconvenience. Any payment you&rsquo;ve made will be refunded in full, and we&rsquo;d be glad to help you find new dates.`
     : `Dear ${params.guestName}, as requested, your booking below has now been cancelled. We&rsquo;re sorry we won&rsquo;t be hosting you this time — and we&rsquo;d love to welcome you on a future trip to Hat Yai.`
 
-  const subject = `Booking cancelled · ${params.bookingRef} · SANN Stay Hatyai`
+  const subject = `Booking cancelled · ${params.bookingRef} · ${BRAND_NAME}`
   const html = `
   <div style="font-family:Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;color:${TEXT};background:#fff;">
     <div style="background:${CREAM};padding:30px 28px 24px;border-radius:18px 18px 0 0;text-align:center;border:1px solid ${LINE};border-bottom:none;">
-      <img src="${LOGO_URL}" alt="SANN STAY" height="44" style="display:block;margin:0 auto;height:44px;width:auto;" />
+      <img src="${LOGO_URL}" alt="${BRAND_NAME}" height="44" style="display:block;margin:0 auto;height:44px;width:auto;" />
       <div style="font-size:11px;letter-spacing:4px;color:${MUTED};margin-top:8px;">HAT YAI · THAILAND</div>
     </div>
     <div style="border:1px solid ${LINE};border-top:none;border-radius:0 0 18px 18px;padding:30px 28px;">
@@ -294,7 +294,7 @@ export async function sendBookingCancelled(params: {
         <p style="font-size:13px;color:${MUTED};margin:12px 0 0;">or save our number: <a href="${WHATSAPP_LINK}" style="color:${RED};text-decoration:none;font-weight:600;">${WHATSAPP_DISPLAY}</a></p>
       </div>
 
-      <p style="font-size:13px;color:${MUTED};text-align:center;margin-top:24px;">With warmth,<br/><strong style="color:${RED};">The SANN Stay Team</strong> · sannstay.com</p>
+      <p style="font-size:13px;color:${MUTED};text-align:center;margin-top:24px;">With warmth,<br/><strong style="color:${RED};">The ${BRAND_NAME} Team</strong> · ${SITE_HOST}</p>
     </div>
   </div>`
 
@@ -314,7 +314,7 @@ Have a question, or want to rebook? Chat with us on WhatsApp: ${WHATSAPP_DISPLAY
 ${WHATSAPP_LINK}
 
 With warmth,
-The SANN Stay Team · sannstay.com`
+The ${BRAND_NAME} Team · ${SITE_HOST}`
 
   return sendEmail({ to: params.to, subject, html, text, replyTo })
 }

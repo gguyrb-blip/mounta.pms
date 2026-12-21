@@ -18,7 +18,7 @@ import { corsJson, preflight } from '@/lib/cors'
 import { createClient } from '@/lib/supabase/server'
 import { createBookingPaymentLink } from '@/lib/payments/booking-link'
 import { getHostelAvailability } from '@/lib/hostel-availability'
-import { nextSannRef } from '@/lib/booking-ref'
+import { nextBookingRef } from '@/lib/booking-ref'
 import {
   voucherByCode, canStayOn, redeemBlocker, bkkDate, nextDay, isoDow, thDate,
   type Voucher,
@@ -252,7 +252,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ cod
     // the ordinary unpaid-booking case the folio, the stay pass and the desk
     // already handle, and the guest gets the QR on the next screen.
     const total = price + surcharge
-    const bookingRef = await nextSannRef(supabase)
+    const bookingRef = await nextBookingRef(supabase)
     const { data: booking, error } = await supabase.from('bookings').insert({
       booking_ref: bookingRef,
       property_id: v.property_id,

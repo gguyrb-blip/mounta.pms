@@ -6,6 +6,7 @@
 // person answers it, so this page finds the lines that moved and asks.
 import React, { useEffect, useMemo, useState } from 'react'
 import { AdminTopbar } from '../../admin-shell'
+import { BRAND_NAME } from '@/lib/brand'
 import {
   B, N, PC, Bi, Kpi, Flag, Loading, ErrorBox,
   card, eb, sub, mono, tone, th, td, tdR, table, scrollX,
@@ -91,7 +92,7 @@ export default function ManagerReportPage() {
         </select>
         <label style={{ ...eb, alignSelf: 'center' }} htmlFor="sc"><Bi en="Scope" th="ขอบเขต" /></label>
         <select id="sc" value={scope} onChange={e => setScope(e.target.value)} style={selStyle}>
-          <option value="all">SANN Groups</option>
+          <option value="all">{BRAND_NAME} Groups</option>
           {data.properties.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select>
       </div>

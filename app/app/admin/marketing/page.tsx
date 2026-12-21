@@ -14,6 +14,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AdminTopbar } from '../admin-shell'
 import { BrandLoader } from '@/components/brand-loader'
+import { BRAND_NAME } from '@/lib/brand'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -37,7 +38,7 @@ export default function MarketingPage() {
   const [testTo, setTestTo] = useState('')
   const [segment, setSegment] = useState('dorm')
   const [name, setName] = useState('11.11 Super Sale')
-  const [subject, setSubject] = useState('เตียงดอร์ม ฿299/คืน · 11.11 Super Sale · SANN Thungsao Hostel')
+  const [subject, setSubject] = useState(`เตียงดอร์ม ฿299/คืน · 11.11 Super Sale · ${BRAND_NAME}`)
 
   const load = useCallback(async () => {
     const r = await fetch('/api/admin/marketing')

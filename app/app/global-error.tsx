@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { BRAND_NAME } from '@/lib/brand'
 
 /**
  * Shown when a render throws and nothing below caught it.
@@ -136,7 +137,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
         <body style={{ margin: 0, background: '#F8F6F2', color: '#4A342E', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
           <main style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', padding: '32px 20px' }}>
             <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 28, color: '#B23D1D', letterSpacing: '.02em' }}>SANN</div>
+              <div style={{ fontSize: 28, color: '#B23D1D', letterSpacing: '.02em' }}>{BRAND_NAME}</div>
               <p style={{ fontSize: 14, color: '#696057', marginTop: 18 }}>
                 กำลังโหลดหน้าใหม่…<br />
                 <span lang="en">Refreshing…</span>
@@ -153,7 +154,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
       <body style={{ margin: 0, background: '#F8F6F2', color: '#4A342E', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
         <main style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', padding: '32px 20px' }}>
           <div style={{ textAlign: 'center', maxWidth: 420 }}>
-            <div style={{ fontSize: 28, color: '#B23D1D', letterSpacing: '.02em' }}>SANN</div>
+            <div style={{ fontSize: 28, color: '#B23D1D', letterSpacing: '.02em' }}>{BRAND_NAME}</div>
 
             <h1 style={{ fontSize: 21, fontWeight: 600, margin: '22px 0 0' }}>ระบบขัดข้องชั่วคราว</h1>
             <p style={{ fontSize: 14, color: '#696057', margin: '8px 0 0', lineHeight: 1.65 }}>

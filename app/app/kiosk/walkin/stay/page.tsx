@@ -99,7 +99,7 @@ export default function WalkStayPage() {
         {/* Right: image + availability */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ flex: 1, minHeight: 220, borderRadius: 'var(--r-md)', overflow: 'hidden', position: 'relative', boxShadow: 'var(--shadow-md)' }}>
-            <Image src="/assets/hero-bedroom.png" alt="Sann room" fill style={{ objectFit: 'cover' }} />
+            <Image src="/assets/hero-bedroom.png" alt="" fill style={{ objectFit: 'cover' }} />
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,12,8,0) 55%, rgba(20,12,8,.5) 100%)' }} />
             <div style={{ position: 'absolute', left: 14, bottom: 12, color: '#F8F6F2' }}>
               <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-micro)', letterSpacing: '.16em', opacity: .7 }}>OUR ROOMS</div>

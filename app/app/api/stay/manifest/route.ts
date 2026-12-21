@@ -9,6 +9,7 @@
 // No database read: the token is only echoed back into the start URL, and the
 // pass itself checks it on open.
 import { NextRequest, NextResponse } from 'next/server'
+import { BRAND_NAME } from '@/lib/brand'
 
 export const runtime = 'nodejs'
 
@@ -16,8 +17,8 @@ export function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get('token') ?? ''
   if (!/^[A-Za-z0-9_-]{6,80}$/.test(token)) return NextResponse.json({ error: 'bad token' }, { status: 400 })
   const manifest = {
-    name: 'SANN · Stay pass',
-    short_name: 'SANN',
+    name: `${BRAND_NAME} · Stay pass`,
+    short_name: `${BRAND_NAME}`,
     id: `/stay/pass/${token}`,
     start_url: `/stay/pass/${token}?app=1`,
     scope: `/stay/pass/${token}`,

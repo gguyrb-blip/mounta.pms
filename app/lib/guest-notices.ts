@@ -12,6 +12,7 @@
 // language left empty falls back to Thai rather than showing nothing.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { claude, textOf, describeError } from '@/lib/anthropic'
+import { BRAND_NAME } from '@/lib/brand'
 
 export type NoticeLang = 'th' | 'en' | 'zh'
 export type NoticeTone = 'info' | 'warning' | 'lock'
@@ -88,7 +89,7 @@ const SCHEMA = {
   additionalProperties: false,
 } as const
 
-const SYSTEM = `You translate notices that SANN — a hostel and a guest house in Hat Yai, Thailand — shows its guests as a pop-up on their phone during their stay.
+const SYSTEM = `You translate notices that ${BRAND_NAME} — a hostel and a guest house in Thailand — shows its guests as a pop-up on their phone during their stay.
 
 Translate the Thai title and message in <notice> into English and into Simplified Chinese.
 - Write as the property speaking to its guests: warm, courteous, clear and short enough to read on a phone. English in a friendly hotel tone; Chinese polite, using 您.

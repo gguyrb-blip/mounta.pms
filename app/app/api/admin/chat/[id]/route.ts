@@ -11,6 +11,7 @@ import { BOOKING_COLS, CHAT_MAX_LEN, chatClosedReason, chatScope, guestChannel, 
 import { sendGuestPush, pushText } from '@/lib/push'
 import { checkAttachment, mediaLabel, mediaOf, signedLinks } from '@/lib/chat-media'
 import { translate } from '@/lib/chat-translate'
+import { BRAND_NAME } from '@/lib/brand'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -93,7 +94,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     .eq('booking_id', bk.id).eq('sender', 'guest').is('read_by_staff_at', null)
 
   const pushGuest = (body: string) => bk.checkin_form_token
-    ? sendGuestPush(bk.id, { title: 'SANN', body: pushText(body), url: `/stay/pass/${bk.checkin_form_token}?chat=1`, tag: 'mt-chat' })
+    ? sendGuestPush(bk.id, { title: `${BRAND_NAME}`, body: pushText(body), url: `/stay/pass/${bk.checkin_form_token}?chat=1`, tag: 'mt-chat' })
     : Promise.resolve(0)
 
   await Promise.all([ping(guestChannel(bk.id)), ping(staffChannel(), { booking_id: bk.id })])
@@ -131,7 +132,7 @@ async function quickInfo(supabase: any, bk: any) {
     supabase.from('bookings').select('door_code').eq('id', bk.id).maybeSingle(),
   ])
   return {
-    property: String(prop?.name ?? 'SANN').split(' - ')[0],
+    property: String(prop?.name ?? `${BRAND_NAME}`).split(' - ')[0],
     checkIn: String(prop?.check_in_time ?? '15:00').slice(0, 5),
     checkOut: String(prop?.check_out_time ?? '11:00').slice(0, 5),
     checkOutDate: bk.check_out_date,

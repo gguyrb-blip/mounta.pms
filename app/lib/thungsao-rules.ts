@@ -1,3 +1,4 @@
+import { BRAND_NAME } from '@/lib/brand'
 // lib/thungsao-rules — the house rules on the wall at SANN Thungsao Hostel,
 // in the two languages the signage is printed in.
 //
@@ -28,9 +29,9 @@ export interface RuleSection {
 
 export const RULES_TITLE = { th: 'กฎการเข้าพัก', en: 'Our Rules', zh: '入住须知' }
 export const RULES_WELCOME = {
-  th: 'ยินดีต้อนรับสู่ ซานน์ ทุ่งเสา โฮสเทล — พวกเราดีใจมากที่ได้ต้อนรับคุณเข้าพักที่ SANN Thungsao Hostel เพื่อให้ทุกคนได้พักอย่างสบายและรู้สึกเหมือนอยู่บ้าน รบกวนอ่านข้อแนะนำเล็ก ๆ น้อย ๆ ด้านล่างนี้ก่อนเข้าพักนะครับ',
-  en: 'Welcome to SANN Thungsao Hostel — we’re so glad to have you with us. Sharing a space works best when everyone knows the guidelines, so please take a moment to read them below.',
-  zh: '欢迎入住 SANN Thungsao Hostel——很高兴与您相聚。共享空间需要大家彼此体谅，请花一点时间阅读以下须知。',
+  th: `ยินดีต้อนรับสู่ ${BRAND_NAME} — พวกเราดีใจมากที่ได้ต้อนรับคุณเข้าพักที่ ${BRAND_NAME} เพื่อให้ทุกคนได้พักอย่างสบายและรู้สึกเหมือนอยู่บ้าน รบกวนอ่านข้อแนะนำเล็ก ๆ น้อย ๆ ด้านล่างนี้ก่อนเข้าพักนะครับ`,
+  en: `Welcome to ${BRAND_NAME} — we’re so glad to have you with us. Sharing a space works best when everyone knows the guidelines, so please take a moment to read them below.`,
+  zh: `欢迎入住 ${BRAND_NAME}——很高兴与您相聚。共享空间需要大家彼此体谅，请花一点时间阅读以下须知。`,
 }
 export const RULES_FOOTER = { th: 'ที่ที่ทุกการเข้าพักรู้สึกเหมือนบ้าน', en: 'Where every stay feels like home', zh: '让每一次入住都像回家' }
 
@@ -157,7 +158,6 @@ export const THUNGSAO_RULES: RuleSection[] = [
       { th: 'ถ่ายรูปในพื้นที่ส่วนกลางได้ตามสบาย', en: 'Photos are welcome in common areas', zh: '公共区域欢迎拍照' },
       { th: 'ห้ามถ่ายรูปหรือวิดีโอในห้องรวม', en: 'No photos or videos inside the dorm', zh: '宿舍内禁止拍照或录像' },
       { th: 'กรุณาเคารพความเป็นส่วนตัวของผู้เข้าพักท่านอื่น', en: 'Please respect other guests’ privacy', zh: '请尊重其他住客的隐私' },
-      { th: 'แท็กเราบน Instagram: @sannstayhatyai', en: 'Tag us on Instagram: @sannstayhatyai', zh: '欢迎在 Instagram 标记我们：@sannstayhatyai' },
     ],
   },
   {

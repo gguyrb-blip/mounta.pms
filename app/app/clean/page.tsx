@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { BRAND_NAME } from '@/lib/brand'
 
 // PIN entry page — big 10-button numpad, mobile-first
 export default function HousekeeperLoginPage() {
@@ -71,7 +72,7 @@ export default function HousekeeperLoginPage() {
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: 24 }}>
         <div style={{ fontSize: 60, marginBottom: 8 }}>🧹</div>
-        <h1 style={{ margin: 0, fontSize: 'var(--fs-display-sm)', fontWeight: 700, color: '#1E293B' }}>SANN แม่บ้าน</h1>
+        <h1 style={{ margin: 0, fontSize: 'var(--fs-display-sm)', fontWeight: 700, color: '#1E293B' }}>{BRAND_NAME} แม่บ้าน</h1>
         <div style={{ fontSize: 'var(--fs-body)', color: '#64748B', marginTop: 6 }}>ใส่รหัส 4 หลักของคุณ</div>
       </div>
 

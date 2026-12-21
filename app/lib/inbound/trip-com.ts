@@ -1,3 +1,4 @@
+import { OWN_REF_HASH } from '@/lib/booking-ref'
 // lib/inbound/trip-com — read a Trip.com reservation email into fields.
 //
 // Pure text in, plain object out: no network, no database, so the parser can be
@@ -119,7 +120,7 @@ export function parseTripEmail(input: { subject?: string; text: string }): TripR
       /Booking no\.?\s*#?(\d{8,})#?/i,
       /หมายเลขการจอง\s*#?(\d{8,})#?/i,
     ]),
-    propertyRef: pick(all, [/Property confirmation no\.?\s*[:：]?\s*([A-Z]{2,}\d{3,})/i, /#(SANN\d{3,})#/i]),
+    propertyRef: pick(all, [/Property confirmation no\.?\s*[:：]?\s*([A-Z]{2,}\d{3,})/i, OWN_REF_HASH]),
     hotelName: pick(text, [/^\s*(Sann[^\n–—-]*)/im]),
     guestName: pick(text, [/Guest Name[:\s]*([^\n]+)/i, /ชื่อผู้เข้าพัก[:\s]*([^\n]+)/i]),
     roomType,

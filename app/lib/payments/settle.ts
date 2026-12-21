@@ -21,8 +21,8 @@ import { audit } from '@/lib/audit'
 import { sendBookingConfirmedEmail } from '@/lib/email-guest'
 import { recordGuestEmail } from '@/lib/email-log'
 import { guestCheckinUrl } from '../checkin-link'
+import { SITE_URL } from '@/lib/brand'
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sannstay.com').replace(/\/+$/, '')
 
 type Supa = Awaited<ReturnType<typeof createClient>>
 

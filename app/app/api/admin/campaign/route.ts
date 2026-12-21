@@ -32,6 +32,7 @@ import {
   type Voucher,
 } from '@/lib/vouchers'
 import { sendVoucherPurchasedEmail, redeemUrl } from '@/lib/email-voucher'
+import { BRAND_NAME } from '@/lib/brand'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -307,7 +308,7 @@ export async function POST(req: NextRequest) {
     orderRef,
     totalPaid: pricePaid * qty,
     faceValue: C.faceValue,
-    propertyName: prop.name ?? 'SANN Thungsao Hostel',
+    propertyName: prop.name ?? `${BRAND_NAME}`,
     expiresOn: C.expiresOn,
     stayDows: C.stayDows,
     paidAt: new Date(),

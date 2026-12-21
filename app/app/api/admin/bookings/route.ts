@@ -4,7 +4,7 @@ import { cleanRequests } from '@/lib/special-requests'
 import { checkoutNoticesSince } from '@/lib/stay-requests'
 import { requireStaff } from '@/lib/require-staff'
 import { createClient } from '@/lib/supabase/server'
-import { nextSannRef, isSannRef } from '@/lib/booking-ref'
+import { nextBookingRef, isOwnRef } from '@/lib/booking-ref'
 import { audit } from '@/lib/audit'
 import { beamPaidBookingIds } from '@/lib/payment-source'
 import { groupsOf, type BookingGroupInfo, type GroupableBooking } from '@/lib/booking-group'
@@ -385,9 +385,9 @@ export async function POST(req: NextRequest) {
     // Manual ref override only makes sense for a single unit, and only when it
     // is one of OURS — an OTA number pasted here would replace the internal
     // reference instead of being recorded as the channel's.
-    const uRef = i === 0 && isSannRef(body.booking_ref)
+    const uRef = i === 0 && isOwnRef(body.booking_ref)
       ? String(body.booking_ref).trim()
-      : await nextSannRef(supabase)
+      : await nextBookingRef(supabase)
 
     const insertPayload: Record<string, unknown> = {
       booking_ref: uRef,

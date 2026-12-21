@@ -7,6 +7,7 @@ import {
 } from '@/components/kiosk/icons'
 import { useAdminProperty, AdminTopbar, Segmented, Stat } from './admin-shell'
 import { OTA_BRAND, otaBrand } from '@/lib/ota-brand'
+import { BRAND_PREFIX } from '@/lib/brand'
 
 interface OverviewData {
   greeting_name?: string
@@ -76,7 +77,7 @@ export default function AdminOverview() {
   const greeting = now.getHours() < 12 ? 'Good morning' : now.getHours() < 18 ? 'Good afternoon' : 'Good evening'
   const dateLabel = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace(',', ' ·')
 
-  const propName = activeProperty?.name.replace('SANN ', '').split(' - ')[0] ?? 'Property'
+  const propName = activeProperty?.name.replace(BRAND_PREFIX, '').split(' - ')[0] ?? 'Property'
   const revenueDelta = data && data.revenue_lm > 0
     ? Math.round(((data.revenue_mtd - data.revenue_lm) / data.revenue_lm) * 100)
     : null

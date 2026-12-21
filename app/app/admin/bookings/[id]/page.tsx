@@ -21,6 +21,7 @@ import { APP_URL } from '@/lib/app-url'
 import { roomLabel } from '@/lib/room-label'
 import { buildHatyaiWhatsappMessages, buildThungsaoWhatsappMessages, waLink } from '@/lib/whatsapp-templates'
 import { BrandLoader } from '@/components/brand-loader'
+import { BOOKING_REF_PREFIX } from '@/lib/brand'
 
 interface Booking {
   id: string
@@ -2676,7 +2677,7 @@ function PartyBlock({ bookingId }: { bookingId: string }) {
 
       <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', marginTop: others.length ? 9 : 0 }}>
         {linking ? (<>
-          <input value={ref} onChange={e => setRef(e.target.value)} placeholder="SANN00821"
+          <input value={ref} onChange={e => setRef(e.target.value)} placeholder={`${BOOKING_REF_PREFIX}00821`}
             style={{ ...input, flex: 1, minWidth: 130, fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }} />
           <button type="button" disabled={busy || !ref.trim()} onClick={() => act('POST', { ref })}
             style={{ ...btnGhost, fontSize: 'var(--fs-caption)', fontWeight: 600 }}>

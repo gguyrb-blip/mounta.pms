@@ -15,6 +15,7 @@
 // allotment at or below the bed count is still a manual job.
 import { NextRequest } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { ADMIN_HOST, BRAND_NAME } from '@/lib/brand'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -91,10 +92,10 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ roo
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//SANN Hostel OS//Calendar//EN',
+    'PRODID:-//Mounta PMS//Calendar//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    `X-WR-CALNAME:${escapeText(roomRow.room_number ?? 'SANN room')}`,
+    `X-WR-CALNAME:${escapeText(roomRow.room_number ?? `${BRAND_NAME} room`)}`,
   ]
   const dtstamp = stamp()
   const blocked: string[] = []
@@ -143,7 +144,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ roo
   for (const r of toRanges(blocked.filter(d => d >= today))) {
     lines.push(
       'BEGIN:VEVENT',
-      `UID:room-${roomId}-${ymd(r.start)}@sannstay.com`,
+      `UID:room-${roomId}-${ymd(r.start)}@${ADMIN_HOST}`,
       `DTSTAMP:${dtstamp}`,
       `DTSTART;VALUE=DATE:${ymd(r.start)}`,
       `DTEND;VALUE=DATE:${ymd(r.end)}`,

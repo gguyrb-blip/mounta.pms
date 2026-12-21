@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import { AdminTopbar, useAdminProperty } from '../admin-shell'
 import { BrandLoader } from '@/components/brand-loader'
+import { BRAND_PREFIX } from '@/lib/brand'
 
 interface Housekeeper {
   id: string
@@ -109,7 +110,7 @@ export default function HousekeepersPage() {
         <div className="admin-page-header">
           <div>
             <h1>Housekeepers</h1>
-            <div className="sub">Manage cleaning staff PINs · {activeProperty?.name?.replace('SANN ', '') ?? '—'}</div>
+            <div className="sub">Manage cleaning staff PINs · {activeProperty?.name?.replace(BRAND_PREFIX, '') ?? '—'}</div>
           </div>
           <button className="mt-btn dark" onClick={openAdd}>+ Add housekeeper</button>
         </div>
@@ -232,7 +233,7 @@ export default function HousekeepersPage() {
                             color: sel ? '#fff' : 'var(--mt-ink)',
                             borderRadius: 16, fontSize: 'var(--fs-caption)', cursor: 'pointer',
                           }}>
-                            {p.name.replace('SANN ', '')}
+                            {p.name.replace(BRAND_PREFIX, '')}
                           </button>
                         )
                       })}
