@@ -77,21 +77,21 @@ export default function BankReconcile() {
     <div>
       {/* ── Upload ─────────────────────────────────────────────────── */}
       <div style={{
-        border: '2px dashed var(--sann-line)', borderRadius: 14, padding: '26px 20px',
-        textAlign: 'center', background: 'var(--sann-card)', marginBottom: 18,
+        border: '2px dashed var(--mt-line)', borderRadius: 14, padding: '26px 20px',
+        textAlign: 'center', background: 'var(--mt-card)', marginBottom: 18,
       }}
         onDragOver={e => e.preventDefault()}
         onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files?.[0]; if (f) void upload(f) }}>
         <div style={{ fontSize: 30, marginBottom: 8 }}>🏦</div>
         <div style={{ fontSize: 'var(--fs-body)', fontWeight: 600, marginBottom: 4 }}>อัปโหลด statement ธนาคาร (PDF หรือ CSV)</div>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6, marginBottom: 14 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6, marginBottom: 14 }}>
           <b>PDF</b> — statement รายเดือนที่ธนาคารส่งมาทางอีเมล ใช้ได้เลย
           <br /><b>CSV</b> — K PLUS / K BIZ → รายการเดินบัญชี → ส่งออกเป็น CSV
           <br />ลากมาวางตรงนี้ได้ · ระบบจะเทียบกับ Cash Flow ให้ — ไม่มีการบันทึกไฟล์ลงระบบ
         </div>
         <input ref={fileRef} type="file" accept=".pdf,.csv,application/pdf,text/csv" style={{ display: 'none' }}
           onChange={e => { const f = e.target.files?.[0]; if (f) void upload(f) }} />
-        <button className="sann-btn" disabled={busy} onClick={() => fileRef.current?.click()}
+        <button className="mt-btn" disabled={busy} onClick={() => fileRef.current?.click()}
           style={{ padding: '10px 22px', borderRadius: 10, fontSize: 'var(--fs-body)', fontWeight: 600, cursor: busy ? 'default' : 'pointer' }}>
           {busy ? 'กำลังเทียบ…' : 'เลือกไฟล์'}
         </button>
@@ -170,19 +170,19 @@ export default function BankReconcile() {
           {/* ── Matched, collapsed ─────────────────────────────────── */}
           <div style={{ marginTop: 18 }}>
             <button onClick={() => setShowMatched(v => !v)}
-              style={{ border: 0, background: 'none', color: 'var(--sann-terracotta)', fontSize: 'var(--fs-small)', padding: 0, cursor: 'pointer' }}>
+              style={{ border: 0, background: 'none', color: 'var(--mt-terracotta)', fontSize: 'var(--fs-small)', padding: 0, cursor: 'pointer' }}>
               {showMatched ? '▾' : '▸'} ตรงกันแล้ว {r.matched.length} รายการ
               {r.matched.filter((m: any) => m.grouped).length > 0
                 && ` (รวมก้อน ${r.matched.filter((m: any) => m.grouped).length})`}
             </button>
             {showMatched && (
-              <div style={{ marginTop: 10, border: '1px solid var(--sann-line)', borderRadius: 10, overflow: 'hidden' }}>
+              <div style={{ marginTop: 10, border: '1px solid var(--mt-line)', borderRadius: 10, overflow: 'hidden' }}>
                 {r.matched.map((m: any, i: number) => (
-                  <div key={i} style={{ padding: '9px 13px', borderTop: i ? '1px solid var(--sann-line-2)' : 0, fontSize: 'var(--fs-caption)' }}>
+                  <div key={i} style={{ padding: '9px 13px', borderTop: i ? '1px solid var(--mt-line-2)' : 0, fontSize: 'var(--fs-caption)' }}>
                     <div style={{ display: 'flex', gap: 10 }}>
-                      <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-muted)' }}>{m.bank.date}</span>
+                      <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-muted)' }}>{m.bank.date}</span>
                       <span style={{ flex: 1 }}>{m.bank.kind}</span>
-                      <span style={{ fontFamily: 'var(--ff-mono)', color: m.bank.amount > 0 ? '#047857' : 'var(--sann-ink)' }}>
+                      <span style={{ fontFamily: 'var(--ff-mono)', color: m.bank.amount > 0 ? '#047857' : 'var(--mt-ink)' }}>
                         {m.bank.amount > 0 ? '+' : '−'}{THB(Math.abs(m.bank.amount))}
                       </span>
                     </div>
@@ -190,14 +190,14 @@ export default function BankReconcile() {
                         showing in full: it is the case a reader would otherwise
                         assume was wrong. */}
                     {m.grouped && (
-                      <div style={{ marginTop: 4, paddingLeft: 14, color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', lineHeight: 1.7 }}>
+                      <div style={{ marginTop: 4, paddingLeft: 14, color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', lineHeight: 1.7 }}>
                         {m.system.map((s: any, j: number) => (
                           <div key={j}>= {THB(Math.abs(s.amount))} · {s.label}{s.bookingRefs?.length ? ` · ${s.bookingRefs.join(' + ')}` : ''}</div>
                         ))}
                       </div>
                     )}
                     {m.dayGap > 0 && !m.grouped && (
-                      <div style={{ paddingLeft: 14, color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>
+                      <div style={{ paddingLeft: 14, color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>
                         ระบบลงวันที่ {m.system[0].date} (ห่าง {m.dayGap} วัน) · {m.system[0].label}
                       </div>
                     )}
@@ -232,7 +232,7 @@ function Bucket({ title, hint, empty, rows, tone }: {
         <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, color: ok ? '#3F5A34' : c.fg }}>
           {ok ? `✓ ${empty}` : title}
         </div>
-        {!ok && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3, lineHeight: 1.5 }}>{hint}</div>}
+        {!ok && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3, lineHeight: 1.5 }}>{hint}</div>}
       </div>
       {!ok && (
         <div style={{ border: `1px solid ${c.border}`, borderTop: 'none', borderRadius: '0 0 10px 10px', overflow: 'hidden' }}>
@@ -245,14 +245,14 @@ function Bucket({ title, hint, empty, rows, tone }: {
               <Tag key={i} onClick={x.pick} title={x.pick ? 'คีย์รายการนี้เข้าระบบ' : undefined}
                 style={{
                   display: 'flex', gap: 12, alignItems: 'baseline', padding: '10px 14px',
-                  borderTop: i ? '1px solid var(--sann-line-2)' : 0, borderLeft: 0, borderRight: 0, borderBottom: 0,
-                  background: 'var(--sann-card)', fontSize: 'var(--fs-small)', width: '100%', textAlign: 'left',
+                  borderTop: i ? '1px solid var(--mt-line-2)' : 0, borderLeft: 0, borderRight: 0, borderBottom: 0,
+                  background: 'var(--mt-card)', fontSize: 'var(--fs-small)', width: '100%', textAlign: 'left',
                   font: 'inherit', cursor: x.pick ? 'pointer' : undefined,
                 }}>
-                <span style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', flexShrink: 0 }}>{x.date}</span>
+                <span style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', flexShrink: 0 }}>{x.date}</span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   {x.label}
-                  {x.sub && <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>{x.sub}</span>}
+                  {x.sub && <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>{x.sub}</span>}
                 </span>
                 <span style={{
                   fontFamily: 'var(--ff-mono)', fontWeight: 700, whiteSpace: 'nowrap',
@@ -260,7 +260,7 @@ function Bucket({ title, hint, empty, rows, tone }: {
                 }}>
                   {x.amount > 0 ? 'เข้า ' : 'ออก '}{THB(Math.abs(x.amount))}
                 </span>
-                {x.pick && <span style={{ flexShrink: 0, color: 'var(--sann-terracotta)', fontSize: 'var(--fs-caption)' }}>คีย์ ↗</span>}
+                {x.pick && <span style={{ flexShrink: 0, color: 'var(--mt-terracotta)', fontSize: 'var(--fs-caption)' }}>คีย์ ↗</span>}
               </Tag>
             )
           })}

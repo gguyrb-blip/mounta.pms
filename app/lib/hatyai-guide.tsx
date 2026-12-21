@@ -37,9 +37,9 @@ import {
   ShirtIcon, TrashIcon, TvIcon, WasherIcon, WifiIcon,
 } from '@/components/line-icons'
 
-const LINK: React.CSSProperties = { color: 'var(--sann-terracotta)', fontWeight: 600 }
+const LINK: React.CSSProperties = { color: 'var(--mt-terracotta)', fontWeight: 600 }
 /** An icon inside a sentence takes the house colour; a "mind this" one, amber. */
-const ICON_INLINE: React.CSSProperties = { color: 'var(--sann-terracotta)' }
+const ICON_INLINE: React.CSSProperties = { color: 'var(--mt-terracotta)' }
 const WARN: React.CSSProperties = { color: '#B45309' }
 
 /**
@@ -76,8 +76,8 @@ function ParkingPhotos({ lang }: { lang: GuideLang }) {
           style={{ flexShrink: 0, width: 132, textDecoration: 'none', color: 'inherit' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={p.src} alt={lang === 'th' ? p.th : p.en} loading="lazy"
-            style={{ width: 132, height: 176, objectFit: 'cover', borderRadius: 10, border: '1px solid var(--sann-line)', display: 'block', background: 'var(--sann-bg-2, #F2ECE5)' }} />
-          <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', lineHeight: 1.4, marginTop: 5 }}>
+            style={{ width: 132, height: 176, objectFit: 'cover', borderRadius: 10, border: '1px solid var(--mt-line)', display: 'block', background: 'var(--mt-bg-2, #F2ECE5)' }} />
+          <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', lineHeight: 1.4, marginTop: 5 }}>
             {lang === 'th' ? p.th : p.en}
           </div>
         </a>
@@ -273,19 +273,19 @@ export function HatyaiGuideSection({ lockboxCode, lang, title }: { lockboxCode: 
     <div style={{ marginTop: 16, textAlign: 'left' }}>
       {/* Hide the native <summary> disclosure triangle (inconsistent across
           browsers) in favour of the custom "+" chevron below. */}
-      <style>{`.sann-guide summary::-webkit-details-marker { display: none; } .sann-guide summary::marker { content: ""; } .sann-guide-chev { transform: rotate(0deg); transition: transform .15s; } .sann-guide details[open] .sann-guide-chev { transform: rotate(45deg); }`}</style>
-      <div style={{ fontSize: 11, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.18em', fontFamily: 'var(--ff-mono)', marginBottom: 8, textAlign: 'center' }}>
+      <style>{`.mt-guide summary::-webkit-details-marker { display: none; } .mt-guide summary::marker { content: ""; } .mt-guide-chev { transform: rotate(0deg); transition: transform .15s; } .mt-guide details[open] .mt-guide-chev { transform: rotate(45deg); }`}</style>
+      <div style={{ fontSize: 11, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.18em', fontFamily: 'var(--ff-mono)', marginBottom: 8, textAlign: 'center' }}>
         {title}
       </div>
-      <div className="sann-guide" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div className="mt-guide" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {hatyaiGuide(lockboxCode, lang).map((s, i) => (
-          <details key={i} style={{ background: 'var(--sann-card, #fff)', borderRadius: 12, border: '1px solid var(--sann-line)', overflow: 'hidden' }}>
+          <details key={i} style={{ background: 'var(--mt-card, #fff)', borderRadius: 12, border: '1px solid var(--mt-line)', overflow: 'hidden' }}>
             <summary style={{ padding: '12px 14px', fontSize: 14, fontWeight: 500, cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ display: 'grid', placeItems: 'center', width: 30, height: 30, borderRadius: 9, background: '#FEF3F0', color: 'var(--sann-terracotta)', fontSize: 17, flexShrink: 0 }}>{s.icon}</span>
+              <span style={{ display: 'grid', placeItems: 'center', width: 30, height: 30, borderRadius: 9, background: '#FEF3F0', color: 'var(--mt-terracotta)', fontSize: 17, flexShrink: 0 }}>{s.icon}</span>
               <span style={{ flex: 1 }}>{s.title}</span>
-              <span className="sann-guide-chev" style={{ display: 'inline-block', color: 'var(--sann-terracotta)', fontSize: 18, fontWeight: 700 }}>+</span>
+              <span className="mt-guide-chev" style={{ display: 'inline-block', color: 'var(--mt-terracotta)', fontSize: 18, fontWeight: 700 }}>+</span>
             </summary>
-            <div style={{ padding: '0 14px 14px', fontSize: 13, color: 'var(--sann-muted)', lineHeight: 1.6 }}>
+            <div style={{ padding: '0 14px 14px', fontSize: 13, color: 'var(--mt-muted)', lineHeight: 1.6 }}>
               {s.body}
             </div>
           </details>

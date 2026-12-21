@@ -20,7 +20,7 @@ import { ExtraFeesEditor, type ExtraFee, defaultExtraFees, normalizeFee } from '
 import { APP_URL } from '@/lib/app-url'
 import { roomLabel } from '@/lib/room-label'
 import { buildHatyaiWhatsappMessages, buildThungsaoWhatsappMessages, waLink } from '@/lib/whatsapp-templates'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 
 interface Booking {
   id: string
@@ -894,7 +894,7 @@ export default function BookingDetailPage() {
   if (loading) return (
     <>
       <AdminTopbar title="Booking" />
-      <div className="admin-content"><SannLoader label="กำลังโหลดการจอง…" /></div>
+      <div className="admin-content"><BrandLoader label="กำลังโหลดการจอง…" /></div>
     </>
   )
   if (!booking) return (
@@ -963,19 +963,19 @@ export default function BookingDetailPage() {
             style={{
               width: '100%', maxWidth: 640, maxHeight: '92vh',
               display: 'flex', flexDirection: 'column',
-              background: 'var(--sann-card)', borderRadius: 16,
-              border: '1px solid var(--sann-line)', overflow: 'hidden',
+              background: 'var(--mt-card)', borderRadius: 16,
+              border: '1px solid var(--mt-line)', overflow: 'hidden',
               boxShadow: '0 24px 60px -20px rgba(40,28,22,.5)',
             }}>
             <div style={{
               display: 'flex', alignItems: 'flex-start', gap: 12,
-              padding: '14px 16px', borderBottom: '1px solid var(--sann-line)',
+              padding: '14px 16px', borderBottom: '1px solid var(--mt-line)',
             }}>
               <div style={{ minWidth: 0, flex: 1 }}>
                 <div style={{ fontSize: 'var(--fs-body)', fontWeight: 700, lineHeight: 1.4 }}>
                   {preview.subject ?? (EMAIL_KIND[preview.kind] ?? preview.kind)}
                 </div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>
                   ถึง {preview.to ?? '—'} · {new Date(preview.at).toLocaleString('th-TH', {
                     timeZone: 'Asia/Bangkok', day: 'numeric', month: 'short', year: 'numeric',
                     hour: '2-digit', minute: '2-digit',
@@ -984,9 +984,9 @@ export default function BookingDetailPage() {
               </div>
               <button onClick={() => setPreview(null)} aria-label="ปิด"
                 style={{
-                  border: '1px solid var(--sann-line)', background: 'var(--sann-bg-2)',
+                  border: '1px solid var(--mt-line)', background: 'var(--mt-bg-2)',
                   borderRadius: 8, width: 30, height: 30, cursor: 'pointer',
-                  fontSize: 'var(--fs-body)', lineHeight: 1, color: 'var(--sann-muted)', flexShrink: 0,
+                  fontSize: 'var(--fs-body)', lineHeight: 1, color: 'var(--mt-muted)', flexShrink: 0,
                 }}>×</button>
             </div>
 
@@ -998,7 +998,7 @@ export default function BookingDetailPage() {
                 title="อีเมลที่ส่ง" sandbox="" srcDoc={preview.html}
                 style={{ flex: 1, width: '100%', minHeight: 420, border: 0, background: '#fff' }} />
             ) : (
-              <div style={{ padding: '28px 22px', fontSize: 'var(--fs-small)', lineHeight: 1.8, color: 'var(--sann-muted)' }}>
+              <div style={{ padding: '28px 22px', fontSize: 'var(--fs-small)', lineHeight: 1.8, color: 'var(--mt-muted)' }}>
                 อีเมลฉบับนี้ส่งออกไปก่อนที่ระบบจะเริ่มเก็บเนื้อหา จึงไม่มีตัวจดหมายให้เปิดดู
                 <br />
                 <span style={{ fontSize: 'var(--fs-caption)' }}>
@@ -1014,7 +1014,7 @@ export default function BookingDetailPage() {
 
         {/* Back link */}
         <div style={{ marginBottom: 14 }}>
-          <Link href="/admin/bookings" style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', textDecoration: 'none' }}>
+          <Link href="/admin/bookings" style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', textDecoration: 'none' }}>
             ← All bookings
           </Link>
         </div>
@@ -1042,7 +1042,7 @@ export default function BookingDetailPage() {
               <OtaBadge source={booking.booking_source} size={26} />
               {booking.booking_ref}
             </h1>
-            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', lineHeight: 1.5 }}>
+            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', lineHeight: 1.5 }}>
               {booking.properties?.name}<br />
               {fmtDate(booking.check_in_date)} → {fmtDate(booking.check_out_date)} · <strong>{booking.nights} nights</strong> · {booking.num_guests} guest{booking.num_guests > 1 ? 's' : ''}
             </div>
@@ -1057,12 +1057,12 @@ export default function BookingDetailPage() {
               sheets — documents & emails, and the rarely-needed undo / cancel /
               delete — so the header is not a wall of fifteen buttons. */}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button className="sann-btn" style={{ background: 'var(--sann-terracotta)', color: '#fff' }} onClick={() => setCashierOpen(true)} title="เปิดโฟลิโอ / รับชำระ — เปิดซ้อนบนหน้านี้">
+            <button className="mt-btn" style={{ background: 'var(--mt-terracotta)', color: '#fff' }} onClick={() => setCashierOpen(true)} title="เปิดโฟลิโอ / รับชำระ — เปิดซ้อนบนหน้านี้">
               🧾 Cashier
             </button>
             {/* Straight into this guest's chat thread, with what they have
                 written that nobody has read yet. */}
-            <button className="sann-btn" onClick={() => router.push(`/admin/chat?b=${booking.id}`)}
+            <button className="mt-btn" onClick={() => router.push(`/admin/chat?b=${booking.id}`)}
               title="แชทกับลูกค้า — เปิดได้ตั้งแต่วันเช็คอินถึงวันเช็คเอาต์" style={{ position: 'relative' }}>
               💬 แชท
               {chatUnread > 0 && (
@@ -1070,15 +1070,15 @@ export default function BookingDetailPage() {
               )}
             </button>
             {booking.status === 'pending' && (
-              <button className="sann-btn" style={{ background: '#16A34A', color: '#fff' }} onClick={() => setStatus('confirmed')}>
+              <button className="mt-btn" style={{ background: '#16A34A', color: '#fff' }} onClick={() => setStatus('confirmed')}>
                 ✓ ยืนยันการจอง
               </button>
             )}
             {booking.status === 'confirmed' && (
-              <button className="sann-btn" onClick={() => setStatus('checked_in')}>Check in</button>
+              <button className="mt-btn" onClick={() => setStatus('checked_in')}>Check in</button>
             )}
             {booking.status === 'checked_in' && (
-              <button className="sann-btn" onClick={() => setStatus('checked_out')}>Check out</button>
+              <button className="mt-btn" onClick={() => setStatus('checked_out')}>Check out</button>
             )}
             <button style={{ ...btnGhost, display: 'inline-flex', alignItems: 'center', gap: 8 }} onClick={() => setSheet('docs')}>
               <SheetIcon name="doc" size={18} /> เอกสารและอีเมล
@@ -1203,8 +1203,8 @@ export default function BookingDetailPage() {
         {/* Housekeeping the guest asked for, which the desk may also be chasing. */}
         {notices.filter(n => n.kind !== 'checkout').length > 0 && (
           <div style={{
-            background: 'var(--sann-bg-2, #FAEEE1)', border: '1px solid var(--sann-line)', borderRadius: 10,
-            padding: '9px 13px', marginBottom: 16, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6,
+            background: 'var(--mt-bg-2, #FAEEE1)', border: '1px solid var(--mt-line)', borderRadius: 10,
+            padding: '9px 13px', marginBottom: 16, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6,
           }}>
             {notices.filter(n => n.kind !== 'checkout').map(n => (
               <div key={n.kind}>
@@ -1266,13 +1266,13 @@ export default function BookingDetailPage() {
                   ? 'Cancelled by Guest'
                   : 'Cancelled'}
                 {booking.cancelled_at && (
-                  <span style={{ color: 'var(--sann-muted)', fontWeight: 400, marginLeft: 8 }}>
+                  <span style={{ color: 'var(--mt-muted)', fontWeight: 400, marginLeft: 8 }}>
                     · {fmtDateTime(booking.cancelled_at)}
                   </span>
                 )}
               </div>
               {booking.cancellation_notes && (
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)', marginTop: 4, whiteSpace: 'pre-wrap' }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', marginTop: 4, whiteSpace: 'pre-wrap' }}>
                   {booking.cancellation_notes}
                 </div>
               )}
@@ -1285,7 +1285,7 @@ export default function BookingDetailPage() {
                   title="ลูกค้าติดต่อกลับมา / กดผิด — กู้คืนกลับเป็น Confirmed (ระบบจะเช็คก่อนว่ายูนิตยังว่าง)">
                   {restoring ? '⏳ กำลังกู้คืน…' : '↩ กู้คืนการจอง'}
                 </button>
-                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginLeft: 10 }}>
+                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginLeft: 10 }}>
                   รหัสประตูถูกยกเลิกไปแล้ว ต้องออกใหม่หลังกู้คืน
                 </span>
               </div>
@@ -1309,15 +1309,15 @@ export default function BookingDetailPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <span style={{
                   fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-title)', fontWeight: 700,
-                  letterSpacing: '.04em', color: 'var(--sann-ink)',
+                  letterSpacing: '.04em', color: 'var(--mt-ink)',
                 }}>{booking.booking_ref}</span>
                 <button type="button"
                   onClick={() => { navigator.clipboard?.writeText(booking.booking_ref); showToast('คัดลอกแล้ว') }}
-                  style={{ background: 'none', border: '1px solid var(--sann-line)', borderRadius: 7, cursor: 'pointer', fontSize: 'var(--fs-caption)', padding: '4px 10px', color: 'var(--sann-muted)', fontFamily: 'inherit' }}>
+                  style={{ background: 'none', border: '1px solid var(--mt-line)', borderRadius: 7, cursor: 'pointer', fontSize: 'var(--fs-caption)', padding: '4px 10px', color: 'var(--mt-muted)', fontFamily: 'inherit' }}>
                   คัดลอก
                 </button>
               </div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 8, lineHeight: 1.6 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 8, lineHeight: 1.6 }}>
                 🔒 เลขจองภายใน รันอัตโนมัติและ<b>แก้ไม่ได้</b> — folio ลิงก์เช็คอิน และอีเมลที่ส่งไปแล้วอ้างอิงเลขนี้อยู่
                 <br />เลขของ OTA (Trip.com / Agoda / Booking.com) ใส่ในช่อง <b>“OTA Reservation No.”</b> ด้านล่าง
               </div>
@@ -1333,7 +1333,7 @@ export default function BookingDetailPage() {
                 placeholder="e.g. HMABC123 / 1234567890"
                 style={{ ...input, fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-body)', letterSpacing: '.03em' }}
               />
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 6, lineHeight: 1.5 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 6, lineHeight: 1.5 }}>
                 รหัสยืนยัน/เลขจองของ OTA นั้น ๆ (Airbnb, Booking.com, Agoda, Trip.com) — ใช้กระทบยอด payout / ค้นหาแขก
               </div>
               {/* Directly under the reservation number, because that number is
@@ -1368,7 +1368,7 @@ export default function BookingDetailPage() {
                 <div style={{
                   marginTop: 12, padding: '10px 12px', borderRadius: 10,
                   background: '#F5EDFC', border: '1px solid #E2CFF5',
-                  fontSize: 'var(--fs-caption)', lineHeight: 1.7, color: 'var(--sann-ink)',
+                  fontSize: 'var(--fs-caption)', lineHeight: 1.7, color: 'var(--mt-ink)',
                 }}>
                   Counts in Occupancy, not in ADR — the room was used but never sold.
                   Value given away <b>{fmtMoney(compSuggestion)}</b>, from this room&apos;s normal
@@ -1378,7 +1378,7 @@ export default function BookingDetailPage() {
               )}
 
               {edit.booking_source === 'travel_agent' && (
-                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--sann-line)' }}>
+                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--mt-line)' }}>
                   <FormGrid cols="1fr 1fr">
                     <FormRow label="Travel agent">
                       <select style={input} value={edit.agent_id}
@@ -1408,7 +1408,7 @@ export default function BookingDetailPage() {
                   </FormGrid>
                 </div>
               )}
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 8, lineHeight: 1.5 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 8, lineHeight: 1.5 }}>
                 💡 คีย์ช่องทางผิดก็แก้ได้ที่นี่ — ช่องทางมีผลกับค่าคอมมิชชั่น, P&L และ City Ledger · กด Save changes ด้านล่างเพื่อบันทึก
               </div>
             </Card>
@@ -1447,7 +1447,7 @@ export default function BookingDetailPage() {
                       gap: 12,
                       marginTop: 12,
                       paddingTop: 12,
-                      borderTop: '1px solid var(--sann-line)',
+                      borderTop: '1px solid var(--mt-line)',
                     }}>
                       <Indicator
                         label="Book window"
@@ -1476,7 +1476,7 @@ export default function BookingDetailPage() {
                 right={
                   formStatus === 'completed' ? <span style={{ color: '#16A34A', fontSize: 'var(--fs-caption)' }}>✓ Completed {booking.checkin_form_completed_at && fmtDateTime(booking.checkin_form_completed_at)}</span>
                   : formStatus === 'sent' ? <span style={{ color: '#CA8A04', fontSize: 'var(--fs-caption)' }}>⋯ Sent {booking.checkin_form_sent_at && fmtDateTime(booking.checkin_form_sent_at)} · awaiting guest</span>
-                  : <span style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>Not yet generated</span>
+                  : <span style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>Not yet generated</span>
                 }
               />
 
@@ -1488,12 +1488,12 @@ export default function BookingDetailPage() {
                       style={{ ...input, flex: 1, minWidth: 240, fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}
                       onFocus={e => e.currentTarget.select()}
                     />
-                    <button className="sann-btn" style={{ whiteSpace: 'nowrap' }}
+                    <button className="mt-btn" style={{ whiteSpace: 'nowrap' }}
                       onClick={() => copyText(selfCheckinUrl, 'Check-in link')}>Copy link</button>
-                    <a className="sann-btn secondary" href={selfCheckinUrl} target="_blank" rel="noreferrer"
+                    <a className="mt-btn secondary" href={selfCheckinUrl} target="_blank" rel="noreferrer"
                       style={{ whiteSpace: 'nowrap', textDecoration: 'none' }}>Open</a>
                   </div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.55 }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.55 }}>
                     เช็คอินออนไลน์ของทุ่งเสา — ส่งทาง LINE / WhatsApp ได้เลย เลขการจองเติมให้แล้ว
                     ลูกค้าแค่กรอกพาสปอร์ตและเซ็น จบแล้วจะเห็น
                     <b>รหัสประตู · กล่องกุญแจ · Wi-Fi · ขั้นตอนล็อกเกอร์</b> ทันที
@@ -1508,9 +1508,9 @@ export default function BookingDetailPage() {
                       style={{ ...input, flex: 1, minWidth: 240, fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}
                       onFocus={e => e.currentTarget.select()}
                     />
-                    <button className="sann-btn" onClick={copyLink} style={{ whiteSpace: 'nowrap' }}>Copy link</button>
+                    <button className="mt-btn" onClick={copyLink} style={{ whiteSpace: 'nowrap' }}>Copy link</button>
                   </div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                     Send via Airbnb chat / LINE / WhatsApp. The guest can fill in passport details, sign, and accept TM-30 from any device.
                   </div>
                   <button style={btnGhost} onClick={generateFormLink} disabled={generating}>
@@ -1518,7 +1518,7 @@ export default function BookingDetailPage() {
                   </button>
                 </div>
               ) : (
-                <button className="sann-btn" onClick={generateFormLink} disabled={generating}>
+                <button className="mt-btn" onClick={generateFormLink} disabled={generating}>
                   {generating ? 'Generating…' : '✉ Generate check-in form link'}
                 </button>
               )}
@@ -1533,10 +1533,10 @@ export default function BookingDetailPage() {
                   forgot the code", and a Hat Yai guest whom staff checked in at
                   the desk asks that just as often, with no form link to fall
                   back on. */}
-              <div style={{ marginTop: 14, paddingTop: 13, borderTop: '1px dashed var(--sann-line)' }}>
+              <div style={{ marginTop: 14, paddingTop: 13, borderTop: '1px dashed var(--mt-line)' }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 7, flexWrap: 'wrap' }}>
                     <span style={{ fontSize: 'var(--fs-small)', fontWeight: 700 }}>🎟 Your Stay Pass</span>
-                    <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                    <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                       {isThungsao ? 'รหัสประตู · กล่องกุญแจ · Wi-Fi · ล็อกเกอร์' : 'รหัสประตู · รหัสกล่องกุญแจ · คู่มือบ้าน'}
                     </span>
                   </div>
@@ -1547,20 +1547,20 @@ export default function BookingDetailPage() {
                         style={{ ...input, flex: 1, minWidth: 240, fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}
                         onFocus={e => e.currentTarget.select()}
                       />
-                      <button className="sann-btn" style={{ whiteSpace: 'nowrap' }}
+                      <button className="mt-btn" style={{ whiteSpace: 'nowrap' }}
                         onClick={() => copyText(passUrl, 'Stay Pass link')}>Copy link</button>
-                      <a className="sann-btn secondary" href={passUrl} target="_blank" rel="noreferrer"
+                      <a className="mt-btn secondary" href={passUrl} target="_blank" rel="noreferrer"
                         style={{ whiteSpace: 'nowrap', textDecoration: 'none' }}>Open</a>
                     </div>
                   ) : (
                     // No token: staff checked this guest in themselves, before
                     // check-in started minting one. Nothing is sent — this only
                     // creates the link so it can be copied.
-                    <button className="sann-btn" onClick={makeStayPass} disabled={makingPass}>
+                    <button className="mt-btn" onClick={makeStayPass} disabled={makingPass}>
                       {makingPass ? 'กำลังสร้าง…' : '🎟 สร้างลิงก์ Stay Pass'}
                     </button>
                   )}
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 7, lineHeight: 1.55 }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 7, lineHeight: 1.55 }}>
                     {!passUrl && <>การจองนี้ยังไม่มีลิงก์ (เช็คอินให้ลูกค้าเองโดยไม่ได้ส่งฟอร์ม) — กดปุ่มด้านบนเพื่อสร้าง<br /></>}
                     {!isThungsao && <><b>ลิงก์เดียวกับฟอร์มเช็คอินด้านบน</b> — เมื่อลูกค้าเช็คอินแล้ว
                     (กรอกฟอร์มเอง หรือเราเช็คอินให้) หน้าเดิมจะกลายเป็นบัตรเข้าพักเอง<br /></>}
@@ -1640,11 +1640,11 @@ export default function BookingDetailPage() {
                 return next
               })} />
               {linkGuest && (
-                <div style={{ margin: '-8px 0 14px', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.5 }}>
-                  กด Save แล้วการจองนี้จะผูกกับแขกเดิม <b style={{ color: 'var(--sann-ink)' }}>{linkGuest.name}</b>
+                <div style={{ margin: '-8px 0 14px', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.5 }}>
+                  กด Save แล้วการจองนี้จะผูกกับแขกเดิม <b style={{ color: 'var(--mt-ink)' }}>{linkGuest.name}</b>
                   {linkGuest.registrationId && passportGuests.length === 0 && ' และดึงวันเกิด เพศ รูปพาสปอร์ต จากครั้งก่อนมาให้'}
                   {' · '}<button type="button" onClick={() => setLinkGuest(null)}
-                    style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--sann-terracotta)', fontFamily: 'inherit', fontSize: 'inherit' }}>ไม่ผูก</button>
+                    style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--mt-terracotta)', fontFamily: 'inherit', fontSize: 'inherit' }}>ไม่ผูก</button>
                 </div>
               )}
 
@@ -1693,8 +1693,8 @@ export default function BookingDetailPage() {
                     onClick={() => setRateLines(rateLines.map(r => ({ ...r, rate: channelRate })))}
                     style={{
                       padding: '4px 10px', fontSize: 'var(--fs-caption)', background: 'none',
-                      border: '1px solid var(--sann-line)', borderRadius: 6, cursor: 'pointer',
-                      color: 'var(--sann-muted)',
+                      border: '1px solid var(--mt-line)', borderRadius: 6, cursor: 'pointer',
+                      color: 'var(--mt-muted)',
                     }}>
                     ↻ Reset to channel rate ฿{channelRate.toLocaleString()}
                   </button>
@@ -1720,7 +1720,7 @@ export default function BookingDetailPage() {
                   <div style={{
                     marginTop: 12,
                     padding: '12px 16px',
-                    background: 'var(--sann-ink)',
+                    background: 'var(--mt-ink)',
                     color: '#fff',
                     borderRadius: 10,
                     display: 'flex',
@@ -1755,10 +1755,10 @@ export default function BookingDetailPage() {
                 <FormRow label="Balance">
                   <div style={{
                     padding: '9px 12px',
-                    border: '1px solid var(--sann-line)',
+                    border: '1px solid var(--mt-line)',
                     borderRadius: 8,
                     fontSize: 'var(--fs-small)',
-                    background: 'var(--sann-bg-2)',
+                    background: 'var(--mt-bg-2)',
                     fontFamily: 'var(--ff-mono)',
                     textAlign: 'right',
                   }}>
@@ -1810,14 +1810,14 @@ export default function BookingDetailPage() {
                     const endVal = codeEnd || defEnd
                     const edited = startVal !== defStart || endVal !== defEnd
                     return (
-                      <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--sann-line)' }}>
-                        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 6 }}>
+                      <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--mt-line)' }}>
+                        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 6 }}>
                           ช่วงเวลาที่รหัสใช้ได้ · ปรับได้ถ้าลูกค้ามาก่อนเวลา แล้วกด 🔑 TTLock เพื่อออกรหัสใหม่
                         </div>
                         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                           <input type="datetime-local" style={{ ...input, flex: 1, minWidth: 190, fontSize: 'var(--fs-caption)' }}
                             value={startVal} onChange={e => setCodeStart(e.target.value)} />
-                          <span style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>→</span>
+                          <span style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>→</span>
                           <input type="datetime-local" style={{ ...input, flex: 1, minWidth: 190, fontSize: 'var(--fs-caption)' }}
                             value={endVal} onChange={e => setCodeEnd(e.target.value)} />
                           {edited && (
@@ -1826,7 +1826,7 @@ export default function BookingDetailPage() {
                               title="กลับไปใช้เวลาเช็คอิน/เช็คเอาต์ปกติ">↺ ค่าเริ่มต้น</button>
                           )}
                           <button type="button" onClick={() => genDoorCode(startVal, endVal)} disabled={genningCode}
-                            style={{ ...btnGhost, whiteSpace: 'nowrap', flexShrink: 0, borderColor: 'var(--sann-terracotta)', color: 'var(--sann-terracotta)', fontWeight: 600 }}
+                            style={{ ...btnGhost, whiteSpace: 'nowrap', flexShrink: 0, borderColor: 'var(--mt-terracotta)', color: 'var(--mt-terracotta)', fontWeight: 600 }}
                             title="ออกรหัสจริงบนล็อก TTLock (ล็อกสุ่มรหัสให้) · กดซ้ำ = ยกเลิกรหัสเดิมแล้วออกใหม่">
                             {genningCode ? '⏳ กำลังสร้าง…' : '🔑 TTLock'}
                           </button>
@@ -1842,7 +1842,7 @@ export default function BookingDetailPage() {
                         {genMsg ? (
                           <div style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.5, marginTop: 7, whiteSpace: 'pre-wrap', color: genMsg.ok ? '#15803D' : '#B91C1C' }}>{genMsg.text}</div>
                         ) : (
-                          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 5 }}>
+                          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 5 }}>
                             ระบบจะปัดเป็นชั่วโมงเต็มโดยอัตโนมัติ (ข้อกำหนดของ TTLock)
                           </div>
                         )}
@@ -1860,13 +1860,13 @@ export default function BookingDetailPage() {
                   <input style={input} value={edit.vehicle_plates}
                     onChange={e => setEdit({ ...edit, vehicle_plates: e.target.value })}
                     placeholder="กข 1234 สงขลา, ฮล 8899 กรุงเทพมหานคร" />
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 5 }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 5 }}>
                     เว้นว่าง = ไม่ได้นำรถมา · คันแรกคือคันที่ใช้ที่จอดที่มีให้ คันถัดไปคือที่จอดเพิ่ม
                   </div>
                 </FormRow>
                 <FormRow label="Internal notes (not shown to guest)">
                   <textarea rows={3} style={{ ...input, resize: 'vertical', fontFamily: 'inherit' }} value={edit.internal_notes} onChange={e => setEdit({ ...edit, internal_notes: e.target.value })} />
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.04em', marginTop: 14, marginBottom: 6 }}>Special requests</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.04em', marginTop: 14, marginBottom: 6 }}>Special requests</div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
                     {SPECIAL_REQUESTS.map(r => {
                       const on = edit.special_requests.includes(r.key)
@@ -1878,9 +1878,9 @@ export default function BookingDetailPage() {
                           style={{
                             padding: '7px 13px', borderRadius: 999, cursor: 'pointer',
                             fontSize: 'var(--fs-caption)', fontWeight: 700, fontFamily: 'inherit',
-                            background: on ? r.color : 'var(--sann-card)',
-                            color: on ? '#fff' : 'var(--sann-muted)',
-                            border: `1px solid ${on ? r.color : 'var(--sann-line)'}`,
+                            background: on ? r.color : 'var(--mt-card)',
+                            color: on ? '#fff' : 'var(--mt-muted)',
+                            border: `1px solid ${on ? r.color : 'var(--mt-line)'}`,
                           }}>
                           {on ? '✓ ' : ''}{r.label}
                         </button>
@@ -1897,7 +1897,7 @@ export default function BookingDetailPage() {
             <Card>
               <CardHeader title="📧 อีเมลที่ส่งถึงลูกค้า" />
               {emails.length === 0 ? (
-                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>
+                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>
                   ยังไม่มีอีเมลที่ส่งออกสำหรับการจองนี้
                 </div>
               ) : (
@@ -1919,8 +1919,8 @@ export default function BookingDetailPage() {
                         style={{
                           display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap',
                           width: '100%', textAlign: 'left', font: 'inherit',
-                          padding: '9px 12px', borderRadius: 10, background: 'var(--sann-bg-2)',
-                          border: '1px solid var(--sann-line)',
+                          padding: '9px 12px', borderRadius: 10, background: 'var(--mt-bg-2)',
+                          border: '1px solid var(--mt-line)',
                           cursor: m.id ? 'pointer' : 'default',
                           opacity: busy ? 0.6 : 1,
                         }}>
@@ -1929,8 +1929,8 @@ export default function BookingDetailPage() {
                           background: st.bg, color: st.fg, whiteSpace: 'nowrap',
                         }}>{st.label}</span>
                         <span style={{ fontSize: 'var(--fs-small)', fontWeight: 600 }}>{EMAIL_KIND[m.kind] ?? m.kind}</span>
-                        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{m.to_email ?? '—'}</span>
-                        <span style={{ marginLeft: 'auto', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', whiteSpace: 'nowrap' }}>
+                        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{m.to_email ?? '—'}</span>
+                        <span style={{ marginLeft: 'auto', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', whiteSpace: 'nowrap' }}>
                           {new Date(m.created_at).toLocaleString('th-TH', {
                             timeZone: 'Asia/Bangkok', day: 'numeric', month: 'short',
                             hour: '2-digit', minute: '2-digit',
@@ -1948,9 +1948,9 @@ export default function BookingDetailPage() {
                           style={{
                             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                             width: 30, height: 30, borderRadius: 999, flexShrink: 0,
-                            border: '1px solid var(--sann-terracotta)',
-                            background: busy ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-                            color: busy ? '#fff' : 'var(--sann-terracotta)',
+                            border: '1px solid var(--mt-terracotta)',
+                            background: busy ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+                            color: busy ? '#fff' : 'var(--mt-terracotta)',
                           }}>
                           {busy ? (
                             <span style={{ fontSize: 'var(--fs-body)', lineHeight: 1 }}>…</span>
@@ -1977,7 +1977,7 @@ export default function BookingDetailPage() {
             {/hatyai/i.test(booking.properties?.name || '') && (
               <Card>
                 <CardHeader title="📱 WhatsApp messages" />
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 12, marginTop: -6 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 12, marginTop: -6 }}>
                   ยังไม่ได้เชื่อม WhatsApp API — กด Copy แล้วไปวางส่งในแอป WhatsApp ของคุณเอง
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -1992,7 +1992,7 @@ export default function BookingDetailPage() {
                   }).map(m => {
                     const link = waLink(booking.guests?.phone, m.text)
                     return (
-                    <div key={m.key} style={{ border: '1px solid var(--sann-line)', borderRadius: 10, padding: '10px 12px' }}>
+                    <div key={m.key} style={{ border: '1px solid var(--mt-line)', borderRadius: 10, padding: '10px 12px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
                         <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600 }}>{m.label}</div>
                         <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
@@ -2013,7 +2013,7 @@ export default function BookingDetailPage() {
                           )}
                         </div>
                       </div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', whiteSpace: 'pre-wrap', maxHeight: 90, overflow: 'auto', lineHeight: 1.5 }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', whiteSpace: 'pre-wrap', maxHeight: 90, overflow: 'auto', lineHeight: 1.5 }}>
                         {m.text}
                       </div>
                     </div>
@@ -2030,7 +2030,7 @@ export default function BookingDetailPage() {
             {isThungsao && (
               <Card>
                 <CardHeader title="📱 WhatsApp messages" />
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 12, marginTop: -6 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 12, marginTop: -6 }}>
                   ยังไม่ได้เชื่อม WhatsApp API — กด Copy แล้วไปวางส่งในแอป WhatsApp ของคุณเอง
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -2050,7 +2050,7 @@ export default function BookingDetailPage() {
                   }).map(m => {
                     const link = waLink(booking.guests?.phone, m.text)
                     return (
-                    <div key={m.key} style={{ border: '1px solid var(--sann-line)', borderRadius: 10, padding: '10px 12px' }}>
+                    <div key={m.key} style={{ border: '1px solid var(--mt-line)', borderRadius: 10, padding: '10px 12px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
                         <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600 }}>{m.label}</div>
                         <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
@@ -2071,7 +2071,7 @@ export default function BookingDetailPage() {
                           )}
                         </div>
                       </div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', whiteSpace: 'pre-wrap', maxHeight: 90, overflow: 'auto', lineHeight: 1.5 }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', whiteSpace: 'pre-wrap', maxHeight: 90, overflow: 'auto', lineHeight: 1.5 }}>
                         {m.text}
                       </div>
                     </div>
@@ -2081,7 +2081,7 @@ export default function BookingDetailPage() {
               </Card>
             )}
 
-            <button className="sann-btn" onClick={save} disabled={saving} style={{ alignSelf: 'flex-start', minWidth: 140 }}>
+            <button className="mt-btn" onClick={save} disabled={saving} style={{ alignSelf: 'flex-start', minWidth: 140 }}>
               {saving ? 'Saving…' : 'Save changes'}
             </button>
           </div>
@@ -2150,7 +2150,7 @@ export default function BookingDetailPage() {
                       {plates.map((p, i) => (
                         <span key={i}>
                           {p}
-                          <span style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', marginInlineStart: 6 }}>
+                          <span style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', marginInlineStart: 6 }}>
                             {i === 0 ? 'included' : 'extra'}
                           </span>
                         </span>
@@ -2172,16 +2172,16 @@ export default function BookingDetailPage() {
               {/* "paid" on its own doesn't say how. Beam links, cash and bank
                   transfers all land here so staff can see it at a glance. */}
               {paySources.length > 0 && (
-                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--sann-line)', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>Paid via</div>
+                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--mt-line)', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>Paid via</div>
                   {paySources.map((ps, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10, padding: '9px 11px', background: 'var(--sann-bg-2)', borderRadius: 8 }}>
+                    <div key={i} style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10, padding: '9px 11px', background: 'var(--mt-bg-2)', borderRadius: 8 }}>
                       <div style={{ minWidth: 0 }}>
                         <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                           {ps.via === 'beam' && <span style={{ fontSize: 'var(--fs-micro)', fontWeight: 700, padding: '1px 6px', borderRadius: 5, background: '#0E7490', color: '#fff', letterSpacing: '.04em' }}>ONLINE</span>}
                           {ps.label}
                         </div>
-                        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginTop: 3, wordBreak: 'break-all' }}>
+                        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginTop: 3, wordBreak: 'break-all' }}>
                           {ps.at ? fmtDateTime(ps.at) : '—'}{ps.ref ? ` · ${ps.ref}` : ''}{ps.note ? ` · ${ps.note}` : ''}
                         </div>
                       </div>
@@ -2191,7 +2191,7 @@ export default function BookingDetailPage() {
                 </div>
               )}
 
-              <button className="sann-btn" style={{ width: '100%', marginTop: 12, background: 'var(--sann-terracotta)', color: '#fff', border: 'none' }}
+              <button className="mt-btn" style={{ width: '100%', marginTop: 12, background: 'var(--mt-terracotta)', color: '#fff', border: 'none' }}
                 onClick={() => setCashierOpen(true)}>
                 🧾 รับชำระ / ตัดจ่ายที่ Cashier
               </button>
@@ -2204,7 +2204,7 @@ export default function BookingDetailPage() {
                 <CardHeader title="Travel agent" />
                 <div style={{ marginBottom: 12 }}>
                   <div style={{ fontWeight: 600, fontSize: 'var(--fs-body)' }}>{booking.agents.name}</div>
-                  {booking.agents.company_name && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{booking.agents.company_name}</div>}
+                  {booking.agents.company_name && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{booking.agents.company_name}</div>}
                 </div>
                 {booking.agents.contact_person && (
                   <SummaryRow label="Contact" value={booking.agents.contact_person} />
@@ -2232,7 +2232,7 @@ export default function BookingDetailPage() {
             {booking.ical_uid && (
               <Card>
                 <CardHeader title="iCal source" />
-                <div style={{ fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)', color: 'var(--sann-muted)', wordBreak: 'break-all', lineHeight: 1.5 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)', color: 'var(--mt-muted)', wordBreak: 'break-all', lineHeight: 1.5 }}>
                   {booking.ical_uid}
                 </div>
               </Card>
@@ -2243,7 +2243,7 @@ export default function BookingDetailPage() {
         {toast && (
           <div style={{
             position: 'fixed', bottom: 20, right: 20, padding: '10px 16px',
-            background: 'var(--sann-ink)', color: '#fff', borderRadius: 8, fontSize: 'var(--fs-small)',
+            background: 'var(--mt-ink)', color: '#fff', borderRadius: 8, fontSize: 'var(--fs-small)',
             boxShadow: '0 4px 14px rgba(0,0,0,.15)', zIndex: 60,
           }}>{toast}</div>
         )}
@@ -2272,9 +2272,9 @@ export default function BookingDetailPage() {
             style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 120, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
           >
             <div onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 16, padding: 24, maxWidth: 420, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,.3)' }}>
-              <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--sann-ink)', marginBottom: 10 }}>ลบการจองถาวร?</div>
-              <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)', lineHeight: 1.6, marginBottom: 8 }}>
-                กำลังจะลบ <b style={{ color: 'var(--sann-ink)', fontFamily: 'var(--ff-mono)' }}>{booking.booking_ref}</b> ออกจากระบบอย่างถาวร — ข้อมูลแขก / รูป passport / การชำระเงิน จะถูกลบไปด้วย และ <b>กู้คืนไม่ได้</b>
+              <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--mt-ink)', marginBottom: 10 }}>ลบการจองถาวร?</div>
+              <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', lineHeight: 1.6, marginBottom: 8 }}>
+                กำลังจะลบ <b style={{ color: 'var(--mt-ink)', fontFamily: 'var(--ff-mono)' }}>{booking.booking_ref}</b> ออกจากระบบอย่างถาวร — ข้อมูลแขก / รูป passport / การชำระเงิน จะถูกลบไปด้วย และ <b>กู้คืนไม่ได้</b>
               </div>
               <div style={{ fontSize: 'var(--fs-small)', color: '#B91C1C', marginBottom: 18 }}>ถ้าแค่อยากยกเลิกการจอง ให้ใช้ปุ่ม Cancel แทน</div>
               <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
@@ -2386,7 +2386,7 @@ function RoomBedTag({ booking, onMove, compact }: {
 
   const eyebrow: React.CSSProperties = {
     fontFamily: 'var(--ff-sans)', fontSize: 'var(--fs-caption)', fontWeight: 700,
-    letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--sann-muted)',
+    letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--mt-muted)',
   }
   return (
     <span style={{
@@ -2399,19 +2399,19 @@ function RoomBedTag({ booking, onMove, compact }: {
             <span style={eyebrow}>{bedCode ? 'เตียง' : 'ห้อง'}</span>
             <span style={{
               fontSize: compact ? 'var(--fs-display-sm)' : 'var(--fs-display-md)',
-              fontWeight: 800, lineHeight: 1, letterSpacing: '.01em', color: 'var(--sann-terracotta)',
+              fontWeight: 800, lineHeight: 1, letterSpacing: '.01em', color: 'var(--mt-terracotta)',
             }}>{big}</span>
           </span>
         ) : (
-          <span style={{ fontFamily: 'var(--ff-sans)', fontSize: 'var(--fs-heading)', fontWeight: 700, lineHeight: 1.25, color: 'var(--sann-terracotta)' }}>{roomLabel(room, 'th')}</span>
+          <span style={{ fontFamily: 'var(--ff-sans)', fontSize: 'var(--fs-heading)', fontWeight: 700, lineHeight: 1.25, color: 'var(--mt-terracotta)' }}>{roomLabel(room, 'th')}</span>
         )}
         {caption && (
-          <span style={{ fontFamily: 'var(--ff-sans)', fontSize: 'var(--fs-caption)', fontWeight: 400, color: 'var(--sann-muted)', lineHeight: 1.35 }}>{caption}</span>
+          <span style={{ fontFamily: 'var(--ff-sans)', fontSize: 'var(--fs-caption)', fontWeight: 400, color: 'var(--mt-muted)', lineHeight: 1.35 }}>{caption}</span>
         )}
       </span>
       <button onClick={onMove}
         title={bedCode ? 'ย้ายเตียง' : 'ย้ายห้อง'}
-        style={{ background: 'none', border: '1px solid var(--sann-line)', borderRadius: 7, cursor: 'pointer', fontSize: 'var(--fs-caption)', padding: '3px 8px', color: 'var(--sann-terracotta)', fontFamily: 'inherit', flexShrink: 0 }}>
+        style={{ background: 'none', border: '1px solid var(--mt-line)', borderRadius: 7, cursor: 'pointer', fontSize: 'var(--fs-caption)', padding: '3px 8px', color: 'var(--mt-terracotta)', fontFamily: 'inherit', flexShrink: 0 }}>
         {bedCode ? 'เปลี่ยนเตียง' : 'เปลี่ยนห้อง'}
       </button>
     </span>
@@ -2482,11 +2482,11 @@ function GuestLookup({ onPick }: {
         placeholder="🔍 ค้นแขกเดิม — ชื่อ / โทร / อีเมล / เลขพาสปอร์ต"
       />
       {q.trim().length >= 2 && (
-        <div style={{ marginTop: 6, border: '1px solid var(--sann-line)', borderRadius: 9, background: 'var(--sann-bg)', maxHeight: 260, overflowY: 'auto' }}>
+        <div style={{ marginTop: 6, border: '1px solid var(--mt-line)', borderRadius: 9, background: 'var(--mt-bg)', maxHeight: 260, overflowY: 'auto' }}>
           {busy && !hits ? (
-            <div style={{ padding: '10px 12px', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>กำลังค้น…</div>
+            <div style={{ padding: '10px 12px', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>กำลังค้น…</div>
           ) : !hits?.length ? (
-            <div style={{ padding: '10px 12px', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>ไม่พบแขกที่ตรงกับ “{q.trim()}”</div>
+            <div style={{ padding: '10px 12px', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>ไม่พบแขกที่ตรงกับ “{q.trim()}”</div>
           ) : hits.map(g => (
             <button key={g.id} type="button"
               onClick={() => {
@@ -2499,16 +2499,16 @@ function GuestLookup({ onPick }: {
               }}
               style={{
                 display: 'block', width: '100%', textAlign: 'left', background: 'none',
-                border: 'none', borderBottom: '1px solid var(--sann-line)', cursor: 'pointer',
-                padding: '9px 12px', fontFamily: 'inherit', color: 'var(--sann-ink)',
+                border: 'none', borderBottom: '1px solid var(--mt-line)', cursor: 'pointer',
+                padding: '9px 12px', fontFamily: 'inherit', color: 'var(--mt-ink)',
               }}>
               <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600 }}>
-                {g.full_name}{g.is_vip && <span style={{ marginLeft: 6, fontSize: 'var(--fs-micro)', color: 'var(--sann-terracotta)' }}>VIP</span>}
+                {g.full_name}{g.is_vip && <span style={{ marginLeft: 6, fontSize: 'var(--fs-micro)', color: 'var(--mt-terracotta)' }}>VIP</span>}
               </div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                 {[g.phone, g.email, g.nationality].filter(Boolean).join(' · ') || 'ไม่มีข้อมูลติดต่อ'}
               </div>
-              <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginTop: 2 }}>
+              <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginTop: 2 }}>
                 {g.stays > 0 ? `เคยพัก ${g.stays} ครั้ง${g.lastStay ? ` · ล่าสุด ${g.lastStay}` : ''}` : 'ยังไม่เคยเข้าพัก'}
               </div>
               <LikelySame sameAs={g.sameAs} />
@@ -2517,9 +2517,9 @@ function GuestLookup({ onPick }: {
         </div>
       )}
       {note && (
-        <div style={{ marginTop: 6, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.5 }}>
+        <div style={{ marginTop: 6, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.5 }}>
           {note} · <button type="button" onClick={() => setNote(null)}
-            style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--sann-terracotta)', fontFamily: 'inherit', fontSize: 'inherit' }}>ปิด</button>
+            style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--mt-terracotta)', fontFamily: 'inherit', fontSize: 'inherit' }}>ปิด</button>
         </div>
       )}
     </div>
@@ -2652,13 +2652,13 @@ function PartyBlock({ bookingId }: { bookingId: string }) {
   return (
     <div style={{
       marginTop: 10, padding: '10px 12px', borderRadius: 10,
-      background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)',
+      background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)',
     }}>
       {!!others.length && (<>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 6 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 6 }}>
           👥 มาด้วยกัน {members.length} การจอง{' '}
           {source === 'staff'
-            ? <b style={{ color: 'var(--sann-ink)' }}>· เจ้าหน้าที่กำหนดเอง</b>
+            ? <b style={{ color: 'var(--mt-ink)' }}>· เจ้าหน้าที่กำหนดเอง</b>
             : <span>· ระบบจับให้จากชื่อ/เลขการจอง</span>}
         </div>
         <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.8 }}>
@@ -2669,7 +2669,7 @@ function PartyBlock({ bookingId }: { bookingId: string }) {
             </div>
           ))}
         </div>
-        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginTop: 6, lineHeight: 1.6 }}>
+        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginTop: 6, lineHeight: 1.6 }}>
           บัตรเข้าพักของแขกจะแสดงรหัสกล่องกุญแจของทุกห้องในกลุ่มนี้
         </div>
       </>)}
@@ -2690,7 +2690,7 @@ function PartyBlock({ bookingId }: { bookingId: string }) {
           </button>
           {!!others.length && (
             <button type="button" disabled={busy} onClick={() => act('DELETE')}
-              style={{ ...btnGhost, fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)' }}
+              style={{ ...btnGhost, fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)' }}
               title="เอาการจองนี้ออกจากกลุ่ม และกันไม่ให้ระบบจับกลับเข้าไปอีก">
               แยกออกจากกลุ่ม
             </button>
@@ -2709,7 +2709,7 @@ function Card({ children }: { children: React.ReactNode }) {
 function CardHeader({ title, right }: { title: string; right?: React.ReactNode }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, gap: 12, flexWrap: 'wrap' }}>
-      <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{title}</div>
+      <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{title}</div>
       {right && <div style={{ flexShrink: 0 }}>{right}</div>}
     </div>
   )
@@ -2722,7 +2722,7 @@ function FormGrid({ children, cols = '1fr 1fr' }: { children: React.ReactNode; c
 function FormRow({ label, children, full }: { label: string; children: React.ReactNode; full?: boolean }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 5, gridColumn: full ? '1 / -1' : undefined, marginBottom: full ? 14 : 0 }}>
-      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.04em' }}>{label}</span>
+      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.04em' }}>{label}</span>
       {children}
     </div>
   )
@@ -2738,16 +2738,16 @@ function SummaryRow({ label, value, mono, large, last, tone }: {
       alignItems: 'baseline',
       gap: 12,
       padding: '9px 0',
-      borderBottom: last ? 'none' : '1px solid var(--sann-line)',
+      borderBottom: last ? 'none' : '1px solid var(--mt-line)',
     }}>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', flexShrink: 0 }}>{label}</div>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', flexShrink: 0 }}>{label}</div>
       <div style={{
         fontSize: large ? 15 : 13,
         fontFamily: mono ? 'var(--ff-mono)' : 'inherit',
         fontWeight: mono || large ? 600 : 400,
         textAlign: 'right',
         wordBreak: 'break-word',
-        color: tone === 'warning' ? '#CA8A04' : 'var(--sann-ink)',
+        color: tone === 'warning' ? '#CA8A04' : 'var(--mt-ink)',
       }}>
         {value}
       </div>
@@ -2760,10 +2760,10 @@ function Indicator({ label, value, tone }: { label: string; value: React.ReactNo
     <div style={{
       padding: '10px 12px',
       borderRadius: 8,
-      background: 'var(--sann-bg-2)',
-      border: '1px solid var(--sann-line)',
+      background: 'var(--mt-bg-2)',
+      border: '1px solid var(--mt-line)',
     }}>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
         {label}
       </div>
       <div style={{
@@ -2771,7 +2771,7 @@ function Indicator({ label, value, tone }: { label: string; value: React.ReactNo
         fontSize: 'var(--fs-heading)',
         fontFamily: 'var(--ff-mono)',
         fontWeight: 600,
-        color: tone === 'warning' ? '#B91C1C' : 'var(--sann-ink)',
+        color: tone === 'warning' ? '#B91C1C' : 'var(--mt-ink)',
       }}>
         {value}
       </div>
@@ -2797,11 +2797,11 @@ function Pill({ color, label }: { color: string; label: string }) {
 
 const input: React.CSSProperties = {
   padding: '9px 12px',
-  border: '1px solid var(--sann-line)',
+  border: '1px solid var(--mt-line)',
   borderRadius: 8,
   fontSize: 'var(--fs-small)',
-  background: 'var(--sann-bg)',
-  color: 'var(--sann-ink)',
+  background: 'var(--mt-bg)',
+  color: 'var(--mt-ink)',
   width: '100%',
   boxSizing: 'border-box',
 }
@@ -2809,11 +2809,11 @@ const input: React.CSSProperties = {
 const btnGhost: React.CSSProperties = {
   padding: '8px 14px',
   background: 'none',
-  border: '1px solid var(--sann-line)',
+  border: '1px solid var(--mt-line)',
   borderRadius: 8,
   fontSize: 'var(--fs-small)',
   cursor: 'pointer',
-  color: 'var(--sann-ink)',
+  color: 'var(--mt-ink)',
 }
 
 const btnDanger: React.CSSProperties = {
@@ -3014,10 +3014,10 @@ function PassportGallery({
     <Card>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, gap: 12, flexWrap: 'wrap' }}>
         <div>
-          <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+          <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
             Passport photos · TM.30
           </div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4 }}>
             {uploaded} / {expectedCount} uploaded
             {complete && <span style={{ color: '#16A34A', marginLeft: 8 }}>✓ Ready for TM.30</span>}
             {!complete && expectedCount > uploaded && <span style={{ color: '#CA8A04', marginLeft: 8 }}>⋯ Missing {expectedCount - uploaded}</span>}
@@ -3030,15 +3030,15 @@ function PassportGallery({
           <button style={btnGhost} onClick={openPrevious}>
             {prevOpen ? '✕ Close' : '⇱ Import from a previous stay'}
           </button>
-          <button style={{ ...btnGhost, borderColor: 'var(--sann-terracotta)', color: 'var(--sann-terracotta)', fontWeight: 600 }} onClick={() => { setAdding(a => !a); setAddErr(null) }}>
+          <button style={{ ...btnGhost, borderColor: 'var(--mt-terracotta)', color: 'var(--mt-terracotta)', fontWeight: 600 }} onClick={() => { setAdding(a => !a); setAddErr(null) }}>
             {adding ? '✕ Cancel' : '➕ Add guest'}
           </button>
         </div>
       </div>
 
       {prevOpen && (
-        <div style={{ marginBottom: 16, padding: 14, border: '1px solid var(--sann-line)', borderRadius: 10, background: 'var(--sann-bg)' }}>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10, lineHeight: 1.5 }}>
+        <div style={{ marginBottom: 16, padding: 14, border: '1px solid var(--mt-line)', borderRadius: 10, background: 'var(--mt-bg)' }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10, lineHeight: 1.5 }}>
             Guests already registered on an earlier stay here — an extension, or someone who has been before.
             Tick who is staying and their passport details, photo included, are copied onto this booking.
           </div>
@@ -3055,7 +3055,7 @@ function PassportGallery({
               onChange={e => setQuery(e.target.value)}
               placeholder="🔍 Search past guests by name (both properties)"
             />
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 5 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 5 }}>
               {searching ? 'Searching…'
                 : hits ? `${hits.length} match${hits.length === 1 ? '' : 'es'} · clear the box to go back to suggestions`
                 : 'Type at least 2 letters. Leave empty to see who this booking suggests.'}
@@ -3063,9 +3063,9 @@ function PassportGallery({
           </div>
 
           {(prevBusy && !prev && !hits) || (searching && !hits) ? (
-            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>Looking…</div>
+            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>Looking…</div>
           ) : shown && shown.length === 0 ? (
-            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>
+            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>
               {hits
                 ? `No past guest named “${query.trim()}” has a saved registration. Only stays with a document number, nationality, date of birth or photo can be imported.`
                 : 'Nothing to import — no earlier stay here matches this booking\u2019s unit, name, phone or email. Try searching by name above.'}
@@ -3078,7 +3078,7 @@ function PassportGallery({
                   <label key={c.id} style={{
                     display: 'flex', gap: 10, alignItems: 'flex-start', cursor: 'pointer',
                     padding: '9px 11px', borderRadius: 9, background: '#fff',
-                    border: `1px solid ${on ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
+                    border: `1px solid ${on ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
                   }}>
                     <input type="checkbox" checked={on} style={{ marginTop: 3 }} onChange={() => {
                       setPicked(p => { const n = new Set(p); n.has(c.id) ? n.delete(c.id) : n.add(c.id); return n })
@@ -3088,13 +3088,13 @@ function PassportGallery({
                         {c.full_name}
                         {c.has_photo && <span title="Passport photo will be copied too" style={{ marginLeft: 7, fontSize: 'var(--fs-caption)' }}>📷</span>}
                       </div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                         {[c.passport_number, c.nationality, c.date_of_birth].filter(Boolean).join(' · ') || 'no document details'}
                       </div>
                       {/* Why this person is being offered — a same-unit
                           continuation is evidence, a name match is a guess, and
                           staff should be able to tell them apart. */}
-                      <div style={{ fontSize: 'var(--fs-caption)', color: c.rank === 0 ? '#047857' : 'var(--sann-muted)', marginTop: 3 }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: c.rank === 0 ? '#047857' : 'var(--mt-muted)', marginTop: 3 }}>
                         {c.reason} · {c.from_ref} · left {c.stayed_until}
                       </div>
                     </div>
@@ -3108,7 +3108,7 @@ function PassportGallery({
 
           {!!(shown?.length) && (
             <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-              <button style={{ ...btnGhost, background: 'var(--sann-terracotta)', color: '#fff', borderColor: 'var(--sann-terracotta)', fontWeight: 600 }}
+              <button style={{ ...btnGhost, background: 'var(--mt-terracotta)', color: '#fff', borderColor: 'var(--mt-terracotta)', fontWeight: 600 }}
                 onClick={importPicked} disabled={prevBusy || !picked.size}>
                 {prevBusy ? 'Importing…' : `Import ${picked.size || ''} guest${picked.size === 1 ? '' : 's'}`.trim()}
               </button>
@@ -3119,8 +3119,8 @@ function PassportGallery({
       )}
 
       {adding && (
-        <div style={{ marginBottom: 16, padding: 14, border: '1px solid var(--sann-line)', borderRadius: 10, background: 'var(--sann-bg)' }}>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10, lineHeight: 1.5 }}>
+        <div style={{ marginBottom: 16, padding: 14, border: '1px solid var(--mt-line)', borderRadius: 10, background: 'var(--mt-bg)' }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10, lineHeight: 1.5 }}>
             Add a guest who wasn&apos;t on the original form — e.g. a child listed on a parent&apos;s Border Pass. Attach the same Border Pass page as the photo if you have it.
           </div>
           <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
@@ -3137,13 +3137,13 @@ function PassportGallery({
             </select>
             <input style={input} type="date" value={form.date_of_birth} onChange={e => setForm({ ...form, date_of_birth: e.target.value })} />
             <div style={{ gridColumn: '1 / -1' }}>
-              <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', display: 'block', marginBottom: 4 }}>Photo (optional — e.g. the Border Pass page listing this child)</label>
+              <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', display: 'block', marginBottom: 4 }}>Photo (optional — e.g. the Border Pass page listing this child)</label>
               <input type="file" accept="image/*" onChange={e => setFile(e.target.files?.[0] ?? null)} style={{ fontSize: 'var(--fs-caption)' }} />
             </div>
           </div>
           {addErr && <div style={{ marginTop: 8, color: '#B91C1C', fontSize: 'var(--fs-caption)' }}>{addErr}</div>}
           <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-            <button style={{ ...btnGhost, background: 'var(--sann-terracotta)', color: '#fff', borderColor: 'var(--sann-terracotta)', fontWeight: 600 }} onClick={saveGuest} disabled={saving}>
+            <button style={{ ...btnGhost, background: 'var(--mt-terracotta)', color: '#fff', borderColor: 'var(--mt-terracotta)', fontWeight: 600 }} onClick={saveGuest} disabled={saving}>
               {saving ? 'Saving…' : 'Save guest'}
             </button>
             <button style={btnGhost} onClick={() => { setAdding(false); setForm(emptyForm); setFile(null); setAddErr(null) }} disabled={saving}>Cancel</button>
@@ -3152,13 +3152,13 @@ function PassportGallery({
       )}
 
       {guests.length === 0 ? (
-        <div style={{ padding: '24px 12px', textAlign: 'center', fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', background: 'var(--sann-bg)', borderRadius: 10 }}>
+        <div style={{ padding: '24px 12px', textAlign: 'center', fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', background: 'var(--mt-bg)', borderRadius: 10 }}>
           No passport photos yet. Send the check-in form link to the guest.
         </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 12 }}>
           {guests.map(g => (
-            <div key={g.id} style={{ position: 'relative', border: '1px solid var(--sann-line)', borderRadius: 10, overflow: 'hidden', background: 'var(--sann-bg)' }}>
+            <div key={g.id} style={{ position: 'relative', border: '1px solid var(--mt-line)', borderRadius: 10, overflow: 'hidden', background: 'var(--mt-bg)' }}>
               {!g.is_primary && (
                 <button
                   onClick={() => removeGuest(g.id, g.full_name)}
@@ -3182,7 +3182,7 @@ function PassportGallery({
                   }}
                 />
               ) : (
-                <div style={{ width: '100%', aspectRatio: '3 / 4', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-display-md)' }}>
+                <div style={{ width: '100%', aspectRatio: '3 / 4', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-display-md)' }}>
                   📷
                 </div>
               )}
@@ -3205,11 +3205,11 @@ function PassportGallery({
                     </select>
                     <div style={{ display: 'flex', gap: 5 }}>
                       <button onClick={() => saveEdit(g.id)} disabled={savingEdit}
-                        style={{ flex: 1, padding: '6px 0', borderRadius: 7, border: 'none', background: 'var(--sann-terracotta)', color: '#fff', fontSize: 'var(--fs-caption)', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
+                        style={{ flex: 1, padding: '6px 0', borderRadius: 7, border: 'none', background: 'var(--mt-terracotta)', color: '#fff', fontSize: 'var(--fs-caption)', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
                         {savingEdit ? '…' : 'บันทึก'}
                       </button>
                       <button onClick={() => setEditingId(null)} disabled={savingEdit}
-                        style={{ padding: '6px 10px', borderRadius: 7, border: '1px solid var(--sann-line)', background: 'transparent', color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', cursor: 'pointer', fontFamily: 'inherit' }}>
+                        style={{ padding: '6px 10px', borderRadius: 7, border: '1px solid var(--mt-line)', background: 'transparent', color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', cursor: 'pointer', fontFamily: 'inherit' }}>
                         ยกเลิก
                       </button>
                     </div>
@@ -3219,7 +3219,7 @@ function PassportGallery({
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 2 }}>
                       <div style={{
                         width: 18, height: 18, borderRadius: '50%', flexShrink: 0,
-                        background: g.is_primary ? 'var(--sann-terracotta)' : 'var(--sann-muted)',
+                        background: g.is_primary ? 'var(--mt-terracotta)' : 'var(--mt-muted)',
                         color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
                         fontSize: 'var(--fs-micro)', fontWeight: 700,
                       }}>{g.guest_index}</div>
@@ -3228,10 +3228,10 @@ function PassportGallery({
                           place of issue instead of the name — TM-30 is filed
                           from these rows, so they must be correctable here. */}
                       <button onClick={() => startEdit(g)} title="แก้ไขข้อมูลผู้เข้าพัก"
-                        style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 'var(--fs-caption)', padding: 0, lineHeight: 1, color: 'var(--sann-muted)', flexShrink: 0 }}>✎</button>
+                        style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 'var(--fs-caption)', padding: 0, lineHeight: 1, color: 'var(--mt-muted)', flexShrink: 0 }}>✎</button>
                     </div>
-                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', fontFamily: 'var(--ff-mono)' }}>{g.passport_number ?? '—'}</div>
-                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>{g.nationality ?? '—'}</div>
+                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', fontFamily: 'var(--ff-mono)' }}>{g.passport_number ?? '—'}</div>
+                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>{g.nationality ?? '—'}</div>
                   </>
                 )}
               </div>
@@ -3268,17 +3268,17 @@ function CancelBookingModal({
       display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 20,
     }}>
       <div onClick={e => e.stopPropagation()} style={{
-        width: '100%', maxWidth: 480, background: 'var(--sann-card)',
-        borderRadius: 14, padding: 26, border: '1px solid var(--sann-line)',
+        width: '100%', maxWidth: 480, background: 'var(--mt-card)',
+        borderRadius: 14, padding: 26, border: '1px solid var(--mt-line)',
       }}>
         <h2 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)', color: '#B91C1C', margin: 0, marginBottom: 6 }}>
           Cancel booking
         </h2>
-        <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginBottom: 18, fontFamily: 'var(--ff-mono)' }}>
+        <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginBottom: 18, fontFamily: 'var(--ff-mono)' }}>
           {bookingRef}
         </div>
 
-        <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 8 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 8 }}>
           Cancellation reason
         </div>
 
@@ -3301,7 +3301,7 @@ function CancelBookingModal({
           />
         </div>
 
-        <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 6 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 6 }}>
           Notes (optional)
         </div>
         <textarea
@@ -3311,9 +3311,9 @@ function CancelBookingModal({
           placeholder="e.g. Guest called to cancel due to flight cancellation"
           style={{
             width: '100%', padding: '9px 12px',
-            border: '1px solid var(--sann-line)', borderRadius: 8,
-            fontSize: 'var(--fs-small)', background: 'var(--sann-bg)',
-            color: 'var(--sann-ink)', fontFamily: 'inherit',
+            border: '1px solid var(--mt-line)', borderRadius: 8,
+            fontSize: 'var(--fs-small)', background: 'var(--mt-bg)',
+            color: 'var(--mt-ink)', fontFamily: 'inherit',
             resize: 'vertical', boxSizing: 'border-box',
           }}
         />
@@ -3331,10 +3331,10 @@ function CancelBookingModal({
           ⚠ This will mark the booking as <strong>cancelled</strong>. Status, dates, and other data are preserved for reporting.
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--sann-line)' }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--mt-line)' }}>
           <button onClick={onClose} disabled={submitting} style={{
-            padding: '9px 16px', background: 'none', border: '1px solid var(--sann-line)',
-            borderRadius: 8, fontSize: 'var(--fs-small)', cursor: 'pointer', color: 'var(--sann-ink)',
+            padding: '9px 16px', background: 'none', border: '1px solid var(--mt-line)',
+            borderRadius: 8, fontSize: 'var(--fs-small)', cursor: 'pointer', color: 'var(--mt-ink)',
           }}>Keep booking</button>
           <button onClick={submit} disabled={!reason || submitting} style={{
             padding: '9px 16px', background: '#B91C1C', color: '#fff',
@@ -3367,8 +3367,8 @@ function ReasonOption({
       style={{
         textAlign: 'left',
         padding: '12px 14px',
-        background: selected ? color + '15' : 'var(--sann-bg)',
-        border: '2px solid ' + (selected ? color : 'var(--sann-line)'),
+        background: selected ? color + '15' : 'var(--mt-bg)',
+        border: '2px solid ' + (selected ? color : 'var(--mt-line)'),
         borderRadius: 10,
         cursor: 'pointer',
         fontFamily: 'inherit',
@@ -3376,10 +3376,10 @@ function ReasonOption({
       <div style={{ fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)', fontWeight: 700, color }}>
         {code}
       </div>
-      <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--sann-ink)', marginTop: 4 }}>
+      <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--mt-ink)', marginTop: 4 }}>
         {title.split('—')[1]?.trim() ?? title}
       </div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4, lineHeight: 1.4 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4, lineHeight: 1.4 }}>
         {desc}
       </div>
     </button>
@@ -3484,31 +3484,31 @@ function MoveRoomModal({ bookingId, onClose, onMoved }: {
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
     }}>
       <div onClick={e => e.stopPropagation()} style={{
-        background: 'var(--sann-bg)', borderRadius: 14, width: '100%', maxWidth: 520,
+        background: 'var(--mt-bg)', borderRadius: 14, width: '100%', maxWidth: 520,
         maxHeight: '86vh', overflow: 'auto', padding: 22,
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, marginBottom: 4 }}>
           <h2 style={{ margin: 0, fontSize: 'var(--fs-heading)' }}>เปลี่ยนห้องพัก</h2>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', fontSize: 'var(--fs-title)', cursor: 'pointer', color: 'var(--sann-muted)', lineHeight: 1 }}>×</button>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', fontSize: 'var(--fs-title)', cursor: 'pointer', color: 'var(--mt-muted)', lineHeight: 1 }}>×</button>
         </div>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 14 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 14 }}>
           สถานะห้องคำนวณจากวันที่เข้าพักของการจองนี้{dates && ` · ${dates}`}
         </div>
 
         {err && <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#B91C1C', borderRadius: 8, padding: '9px 12px', fontSize: 'var(--fs-caption)', marginBottom: 12 }}>{err}</div>}
 
         {loading ? (
-          <div style={{ padding: '24px 0' }}><SannLoader /></div>
+          <div style={{ padding: '24px 0' }}><BrandLoader /></div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {units.map(u => {
               const selectedRoom = pick?.room_id === u.id
               if (u.isDorm) {
                 return (
-                  <div key={u.id} style={{ border: '1px solid var(--sann-line)', borderRadius: 10, padding: '11px 13px' }}>
+                  <div key={u.id} style={{ border: '1px solid var(--mt-line)', borderRadius: 10, padding: '11px 13px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 9 }}>
                       <span style={{ fontWeight: 600, fontSize: 'var(--fs-small)' }}>{u.room_number}</span>
-                      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>เลือกเตียง</span>
+                      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>เลือกเตียง</span>
                       {!u.active && <span style={{ fontSize: 'var(--fs-caption)', color: '#B91C1C' }}>· ปิดใช้งาน</span>}
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -3522,9 +3522,9 @@ function MoveRoomModal({ bookingId, onClose, onMoved }: {
                             style={{
                               minWidth: 46, padding: '6px 9px', borderRadius: 8, fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)',
                               cursor: disabled ? 'not-allowed' : 'pointer',
-                              border: on ? '1.5px solid var(--sann-terracotta)' : '1px solid var(--sann-line)',
+                              border: on ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
                               background: on ? '#FEF3F0' : b.status === 'booked' ? '#FEE2E2' : b.status === 'closed' ? '#FEF9C3' : '#fff',
-                              color: b.status === 'booked' ? '#B91C1C' : b.status === 'closed' ? '#854D0E' : 'var(--sann-ink)',
+                              color: b.status === 'booked' ? '#B91C1C' : b.status === 'closed' ? '#854D0E' : 'var(--mt-ink)',
                               opacity: disabled ? .65 : 1,
                             }}>
                             {b.bed_code}{b.status === 'current' ? ' ●' : ''}
@@ -3544,12 +3544,12 @@ function MoveRoomModal({ bookingId, onClose, onMoved }: {
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
                     textAlign: 'left', padding: '11px 13px', borderRadius: 10, fontFamily: 'inherit',
                     cursor: disabled ? 'not-allowed' : 'pointer',
-                    border: on ? '1.5px solid var(--sann-terracotta)' : '1px solid var(--sann-line)',
+                    border: on ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
                     background: on ? '#FEF3F0' : '#fff', opacity: disabled ? .7 : 1,
                   }}>
                   <span>
-                    <span style={{ fontWeight: 600, fontSize: 'var(--fs-small)', color: 'var(--sann-ink)' }}>{u.room_number}</span>
-                    <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginLeft: 8 }}>
+                    <span style={{ fontWeight: 600, fontSize: 'var(--fs-small)', color: 'var(--mt-ink)' }}>{u.room_number}</span>
+                    <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginLeft: 8 }}>
                       พักได้ {u.capacity}{!u.active && ' · ปิดใช้งาน'}
                       {u.clash && ` · ${u.clash}`}
                     </span>
@@ -3561,11 +3561,11 @@ function MoveRoomModal({ bookingId, onClose, onMoved }: {
           </div>
         )}
 
-        <div style={{ display: 'flex', gap: 8, marginTop: 18, paddingTop: 14, borderTop: '1px solid var(--sann-line)' }}>
-          <button className="sann-btn dark" disabled={!pick || saving} onClick={() => save()}>
+        <div style={{ display: 'flex', gap: 8, marginTop: 18, paddingTop: 14, borderTop: '1px solid var(--mt-line)' }}>
+          <button className="mt-btn dark" disabled={!pick || saving} onClick={() => save()}>
             {saving ? 'กำลังย้าย…' : '✓ ย้ายห้อง'}
           </button>
-          <button className="sann-btn secondary" onClick={onClose} disabled={saving}>ยกเลิก</button>
+          <button className="mt-btn secondary" onClick={onClose} disabled={saving}>ยกเลิก</button>
         </div>
       </div>
 
@@ -3575,13 +3575,13 @@ function MoveRoomModal({ bookingId, onClose, onMoved }: {
           display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
         }}>
           <div onClick={e => e.stopPropagation()} style={{
-            background: 'var(--sann-bg)', borderRadius: 14, width: '100%', maxWidth: 440, padding: 22,
+            background: 'var(--mt-bg)', borderRadius: 14, width: '100%', maxWidth: 440, padding: 22,
             border: '2px solid #E0A33B', boxShadow: '0 12px 40px rgba(0,0,0,.25)',
           }}>
             <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, marginBottom: 10 }}>⚠ ลูกค้าได้รับเลขห้อง/เตียงไปแล้ว</div>
-            <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.7, color: 'var(--sann-ink)' }}>
+            <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.7, color: 'var(--mt-ink)' }}>
               <div style={{ fontFamily: 'var(--ff-mono)', fontWeight: 600 }}>{bookingRef}</div>
-              <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>
+              <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>
                 {[informed.checkedIn ? 'เช็คอินแล้ว' : null,
                   informed.emailedAt ? `ส่งอีเมลเช็คอินเมื่อ ${new Date(informed.emailedAt).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` : null,
                 ].filter(Boolean).join(' · ')}
@@ -3593,8 +3593,8 @@ function MoveRoomModal({ bookingId, onClose, onMoved }: {
               {current?.box && <> และอย่าลืมให้คืนกุญแจกล่อง <b>{current.box}</b></>}
             </div>
             <div style={{ display: 'flex', gap: 8, marginTop: 18, justifyContent: 'flex-end' }}>
-              <button className="sann-btn secondary" onClick={() => setAskFirst(false)}>ยกเลิก</button>
-              <button className="sann-btn dark" onClick={() => save(true)} disabled={saving}>
+              <button className="mt-btn secondary" onClick={() => setAskFirst(false)}>ยกเลิก</button>
+              <button className="mt-btn dark" onClick={() => save(true)} disabled={saving}>
                 {saving ? 'กำลังย้าย…' : 'ย้ายห้อง/เตียง'}
               </button>
             </div>
@@ -3630,7 +3630,7 @@ function MoveNoticePopup({ notice, busy, onEmail, onToldOtherwise, onLater }: {
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
     }}>
       <div style={{
-        background: 'var(--sann-bg)', borderRadius: 14, width: '100%', maxWidth: 440, padding: 22,
+        background: 'var(--mt-bg)', borderRadius: 14, width: '100%', maxWidth: 440, padding: 22,
         border: '2px solid #B91C1C', boxShadow: '0 12px 40px rgba(0,0,0,.25)',
       }}>
         <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, marginBottom: 6 }}>
@@ -3638,19 +3638,19 @@ function MoveNoticePopup({ notice, busy, onEmail, onToldOtherwise, onLater }: {
         </div>
         <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.7 }}>
           <div style={{ fontWeight: 700, margin: '6px 0' }}>{notice.from} → {notice.to}</div>
-          <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>
+          <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>
             {notice.bookingRef} · ย้ายเมื่อ {at} · ลูกค้ายังถือเลขเดิมอยู่
             {notice.oldBox && ` · อย่าลืมให้คืนกุญแจกล่อง ${notice.oldBox}`}
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 16 }}>
-          <button className="sann-btn dark" style={big} disabled={busy} onClick={() => onEmail('th')}>🔑 ส่งอีเมลเช็คอิน (ไทย)</button>
-          <button className="sann-btn dark" style={big} disabled={busy} onClick={() => onEmail('en')}>🔑 Check-in email (EN)</button>
-          <button className="sann-btn secondary" style={big} disabled={busy} onClick={() => onToldOtherwise()}>แจ้งทาง LINE / โทรแล้ว</button>
+          <button className="mt-btn dark" style={big} disabled={busy} onClick={() => onEmail('th')}>🔑 ส่งอีเมลเช็คอิน (ไทย)</button>
+          <button className="mt-btn dark" style={big} disabled={busy} onClick={() => onEmail('en')}>🔑 Check-in email (EN)</button>
+          <button className="mt-btn secondary" style={big} disabled={busy} onClick={() => onToldOtherwise()}>แจ้งทาง LINE / โทรแล้ว</button>
         </div>
         <div style={{ textAlign: 'right', marginTop: 12 }}>
           <button onClick={onLater} disabled={busy} style={{
-            background: 'none', border: 'none', cursor: 'pointer', color: 'var(--sann-muted)',
+            background: 'none', border: 'none', cursor: 'pointer', color: 'var(--mt-muted)',
             fontFamily: 'inherit', fontSize: 'var(--fs-caption)', textDecoration: 'underline',
           }}>ไว้ทีหลัง</button>
         </div>
@@ -3734,37 +3734,37 @@ function RefundModal({ bookingId, bookingRef, cancelled, stayed, onClose, onDone
   const opt = (key: 'beam_void' | 'bank_transfer' | 'cash', title: string, desc: string, disabled = false, why = '') => (
     <button type="button" disabled={disabled} onClick={() => setMethod(key)} style={{
       textAlign: 'left', padding: '12px 14px', borderRadius: 12, cursor: disabled ? 'not-allowed' : 'pointer', font: 'inherit',
-      border: `1.5px solid ${method === key ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-      background: method === key ? 'var(--sann-bg-2)' : '#fff', opacity: disabled ? .5 : 1,
+      border: `1.5px solid ${method === key ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+      background: method === key ? 'var(--mt-bg-2)' : '#fff', opacity: disabled ? .5 : 1,
     }}>
-      <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)', color: 'var(--sann-ink)' }}>{title}</div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3, lineHeight: 1.5 }}>{disabled && why ? why : desc}</div>
+      <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)', color: 'var(--mt-ink)' }}>{title}</div>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3, lineHeight: 1.5 }}>{disabled && why ? why : desc}</div>
     </button>
   )
 
   return (
     <div onClick={() => !busy && onClose()} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 120, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
       <div onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 16, padding: 22, maxWidth: 480, width: '100%', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,.3)' }}>
-        <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--sann-ink)' }}>คืนเงิน · <span style={{ fontFamily: 'var(--ff-mono)' }}>{bookingRef}</span></div>
-        {!info && !err && <div style={{ color: 'var(--sann-muted)', marginTop: 12 }}>กำลังโหลด…</div>}
+        <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--mt-ink)' }}>คืนเงิน · <span style={{ fontFamily: 'var(--ff-mono)' }}>{bookingRef}</span></div>
+        {!info && !err && <div style={{ color: 'var(--mt-muted)', marginTop: 12 }}>กำลังโหลด…</div>}
         {info && (
           <>
-            <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)', margin: '6px 0 16px' }}>
-              ลูกค้าชำระมา <b style={{ color: 'var(--sann-ink)', fontFamily: 'var(--ff-mono)' }}>฿{info.paid.toLocaleString()}</b>
+            <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', margin: '6px 0 16px' }}>
+              ลูกค้าชำระมา <b style={{ color: 'var(--mt-ink)', fontFamily: 'var(--ff-mono)' }}>฿{info.paid.toLocaleString()}</b>
               {info.beam && <> · ชำระผ่าน Beam{info.beam_payout_received ? ' (Beam โอนเข้าบัญชีแล้ว)' : ' (Beam ยังไม่โอนเข้าบัญชี)'}</>}
             </div>
-            <label style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 14 }}>จำนวนเงินที่คืน (฿)
+            <label style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 14 }}>จำนวนเงินที่คืน (฿)
               <input type="number" inputMode="decimal" min={0} max={info.paid} step="0.01" value={amountTxt}
                 onChange={e => setAmountTxt(e.target.value)} style={{ ...input, marginTop: 4, fontFamily: 'var(--ff-mono)' }} />
               <span style={{ display: 'block', marginTop: 4 }}>
                 {!amountOk ? <span style={{ color: '#B91C1C' }}>ใส่จำนวนระหว่าง 0 ถึง ฿{info.paid.toLocaleString()}</span>
-                  : partial ? <>คืนบางส่วน · เก็บไว้ <b style={{ color: 'var(--sann-ink)' }}>฿{kept.toLocaleString()}</b> เป็นรายได้</>
+                  : partial ? <>คืนบางส่วน · เก็บไว้ <b style={{ color: 'var(--mt-ink)' }}>฿{kept.toLocaleString()}</b> เป็นรายได้</>
                   : 'คืนเต็มจำนวน · การจองจะถูกยกเลิก'}
               </span>
             </label>
             {partial && (
               <div style={{ marginBottom: 14 }}>
-                <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 8 }}>หลังคืนเงิน การจองนี้…</div>
+                <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 8 }}>หลังคืนเงิน การจองนี้…</div>
                 <div style={{ display: 'grid', gap: 8 }}>
                   {([
                     ['stay', 'ยังเข้าพัก / เข้าพักแล้ว', `ลดราคา ชดเชย หรือพักสั้นลง — การจองอยู่ต่อ ยอดขายเหลือ ฿${kept.toLocaleString()}`, false],
@@ -3774,16 +3774,16 @@ function RefundModal({ bookingId, bookingRef, cancelled, stayed, onClose, onDone
                   ] as const).map(([k, t, d, off]) => (
                     <button key={k} type="button" disabled={off} onClick={() => setAfter(k)} style={{
                       textAlign: 'left', padding: '10px 14px', borderRadius: 12, font: 'inherit', cursor: off ? 'not-allowed' : 'pointer', opacity: off ? .5 : 1,
-                      border: `1.5px solid ${after === k ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`, background: after === k ? 'var(--sann-bg-2)' : '#fff',
+                      border: `1.5px solid ${after === k ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`, background: after === k ? 'var(--mt-bg-2)' : '#fff',
                     }}>
-                      <div style={{ fontWeight: 700, fontSize: 'var(--fs-small)', color: 'var(--sann-ink)' }}>{t}</div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2, lineHeight: 1.5 }}>{d}</div>
+                      <div style={{ fontWeight: 700, fontSize: 'var(--fs-small)', color: 'var(--mt-ink)' }}>{t}</div>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2, lineHeight: 1.5 }}>{d}</div>
                     </button>
                   ))}
                 </div>
               </div>
             )}
-            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 8 }}>คืนเงินยังไง?</div>
+            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 8 }}>คืนเงินยังไง?</div>
             <div style={{ display: 'grid', gap: 8 }}>
               {info.beam && opt('beam_void', 'Void บน Beam',
                 'ยกเลิกรายการในหน้า Beam ก่อนเงินเข้าบัญชี — ไม่มีเงินเข้าออก ไม่เกิด Transaction และไม่เสียค่าธรรมเนียม',
@@ -3796,11 +3796,11 @@ function RefundModal({ bookingId, bookingRef, cancelled, stayed, onClose, onDone
             </div>
             {method && method !== 'beam_void' && (
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 14 }}>
-                <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>วันที่คืนเงิน
+                <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>วันที่คืนเงิน
                   <input type="date" style={{ ...input, marginTop: 4 }} value={date} onChange={e => setDate(e.target.value)} />
                 </label>
                 {!cancelled && !partial && (
-                  <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>เหตุผลที่ยกเลิก
+                  <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>เหตุผลที่ยกเลิก
                     <select style={{ ...input, marginTop: 4 }} value={reason} onChange={e => setReason(e.target.value as 'CXL' | 'CXU')}>
                       <option value="CXU">CXU — ลูกค้ายกเลิก</option>
                       <option value="CXL">CXL — โรงแรมยกเลิก</option>
@@ -3810,7 +3810,7 @@ function RefundModal({ bookingId, bookingRef, cancelled, stayed, onClose, onDone
               </div>
             )}
             {method === 'beam_void' && !cancelled && (
-              <label style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 14 }}>เหตุผลที่ยกเลิก
+              <label style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 14 }}>เหตุผลที่ยกเลิก
                 <select style={{ ...input, marginTop: 4 }} value={reason} onChange={e => setReason(e.target.value as 'CXL' | 'CXU')}>
                   <option value="CXU">CXU — ลูกค้ายกเลิก</option>
                   <option value="CXL">CXL — โรงแรมยกเลิก</option>
@@ -3818,7 +3818,7 @@ function RefundModal({ bookingId, bookingRef, cancelled, stayed, onClose, onDone
               </label>
             )}
             {method && (
-              <label style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 10 }}>หมายเหตุ
+              <label style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 10 }}>หมายเหตุ
                 <input style={{ ...input, marginTop: 4 }} value={note} onChange={e => setNote(e.target.value)}
                   placeholder="เช่น ลูกค้าเป็นผู้หญิง จองห้องรวมผู้ชาย · เลขอ้างอิงการโอน" />
               </label>

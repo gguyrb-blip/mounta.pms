@@ -58,8 +58,8 @@ const SOURCE: Record<string, string> = {
 }
 const STATUS: Record<string, { label: string; tone: string }> = {
   confirmed: { label: 'ยืนยันแล้ว', tone: '#2F6F4F' },
-  checked_in: { label: 'เช็คอินแล้ว', tone: 'var(--sann-terracotta)' },
-  checked_out: { label: 'เช็คเอาต์แล้ว', tone: 'var(--sann-muted)' },
+  checked_in: { label: 'เช็คอินแล้ว', tone: 'var(--mt-terracotta)' },
+  checked_out: { label: 'เช็คเอาต์แล้ว', tone: 'var(--mt-muted)' },
   cancelled: { label: 'ยกเลิก', tone: '#A8453B' },
   no_show: { label: 'ไม่มา', tone: '#A8453B' },
   pending: { label: 'รอชำระ', tone: '#B07D3B' },
@@ -95,8 +95,8 @@ export default function GuestProfilePage() {
     } finally { setSaving(false) }
   }
 
-  if (error) return <><AdminTopbar title="Guest" /><div className="admin-content"><p style={{ color: 'var(--sann-muted)' }}>{error}</p></div></>
-  if (!data) return <><AdminTopbar title="Guest" /><div className="admin-content"><p style={{ color: 'var(--sann-muted)' }}>กำลังโหลด…</p></div></>
+  if (error) return <><AdminTopbar title="Guest" /><div className="admin-content"><p style={{ color: 'var(--mt-muted)' }}>{error}</p></div></>
+  if (!data) return <><AdminTopbar title="Guest" /><div className="admin-content"><p style={{ color: 'var(--mt-muted)' }}>กำลังโหลด…</p></div></>
 
   const g = data.guest
   const s = data.summary
@@ -110,23 +110,23 @@ export default function GuestProfilePage() {
         <button onClick={() => router.push('/admin/guests')} style={backBtn}>← กลับไปรายชื่อลูกค้า</button>
 
         {/* ── Identity ─────────────────────────────────────────────── */}
-        <div className="sann-card" style={{ padding: 20, marginBottom: 16 }}>
+        <div className="mt-card" style={{ padding: 20, marginBottom: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
             <div>
               <h1 style={{ fontSize: 'var(--fs-display-sm)', margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-                {g.is_vip && <span style={{ color: 'var(--sann-terracotta)' }}>★</span>}
+                {g.is_vip && <span style={{ color: 'var(--mt-terracotta)' }}>★</span>}
                 {g.full_name}
               </h1>
-              <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)', marginTop: 4 }}>
+              <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)', marginTop: 4 }}>
                 ลูกค้าตั้งแต่ {fmt(g.created_at)}
                 {s.stays > 0 && ` · เข้าพัก ${s.stays} ครั้ง · ${s.total_nights} คืน`}
               </div>
             </div>
             <button onClick={() => patch({ is_vip: !g.is_vip })} disabled={saving} style={{
               ...pill,
-              background: g.is_vip ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-              border: `1px solid ${g.is_vip ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-              color: g.is_vip ? '#fff' : 'var(--sann-ink)',
+              background: g.is_vip ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+              border: `1px solid ${g.is_vip ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+              color: g.is_vip ? '#fff' : 'var(--mt-ink)',
             }}>{g.is_vip ? '★ ลูกค้าคนสำคัญ' : '☆ ตั้งเป็นลูกค้าคนสำคัญ'}</button>
           </div>
 
@@ -151,13 +151,13 @@ export default function GuestProfilePage() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16, alignItems: 'start' }}>
           {/* ── Favourites ─────────────────────────────────────────── */}
-          <div className="sann-card" style={{ padding: 20 }}>
+          <div className="mt-card" style={{ padding: 20 }}>
             <h2 style={h2}>Guest favourites</h2>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 12 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 12 }}>
               นับจากประวัติการเข้าพักจริง ไม่ได้กรอกไว้
             </div>
             {s.stays === 0 ? (
-              <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>ยังไม่เคยเข้าพัก</div>
+              <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>ยังไม่เคยเข้าพัก</div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <Fav label="เตียง / ห้องที่ชอบ" value={f.unit ? f.unit.value : null}
@@ -173,8 +173,8 @@ export default function GuestProfilePage() {
               </div>
             )}
 
-            <div style={{ borderTop: '1px solid var(--sann-line)', marginTop: 16, paddingTop: 14 }}>
-              <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.04em' }}>
+            <div style={{ borderTop: '1px solid var(--mt-line)', marginTop: 16, paddingTop: 14 }}>
+              <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.04em' }}>
                 บันทึกของพนักงาน
               </label>
               <textarea
@@ -184,14 +184,14 @@ export default function GuestProfilePage() {
                 rows={3}
                 style={{
                   width: '100%', marginTop: 6, padding: '10px 12px', fontSize: 'var(--fs-small)', lineHeight: 1.6,
-                  borderRadius: 8, border: '1px solid var(--sann-line)', background: 'var(--sann-bg)',
-                  color: 'var(--sann-ink)', fontFamily: 'inherit', resize: 'vertical', outline: 'none',
+                  borderRadius: 8, border: '1px solid var(--mt-line)', background: 'var(--mt-bg)',
+                  color: 'var(--mt-ink)', fontFamily: 'inherit', resize: 'vertical', outline: 'none',
                   boxSizing: 'border-box',
                 }}
               />
               {dirty && (
                 <button onClick={() => patch({ notes })} disabled={saving}
-                  style={{ ...pill, marginTop: 8, background: 'var(--sann-terracotta)', border: 0, color: '#fff' }}>
+                  style={{ ...pill, marginTop: 8, background: 'var(--mt-terracotta)', border: 0, color: '#fff' }}>
                   {saving ? 'กำลังบันทึก…' : 'บันทึก'}
                 </button>
               )}
@@ -199,16 +199,16 @@ export default function GuestProfilePage() {
           </div>
 
           {/* ── Documents ──────────────────────────────────────────── */}
-          <div className="sann-card" style={{ padding: 20 }}>
+          <div className="mt-card" style={{ padding: 20 }}>
             <h2 style={h2}>บัตรประชาชน / หนังสือเดินทาง</h2>
             {data.documents.length === 0 ? (
-              <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>ยังไม่มีเอกสารในระบบ</div>
+              <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>ยังไม่มีเอกสารในระบบ</div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {data.documents.map((d, i) => (
                   <div key={`${d.booking_id}-${i}`} style={{
                     display: 'flex', gap: 12, padding: 10, borderRadius: 10,
-                    background: 'var(--sann-bg)', border: '1px solid var(--sann-line)',
+                    background: 'var(--mt-bg)', border: '1px solid var(--mt-line)',
                   }}>
                     {d.photo_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -216,20 +216,20 @@ export default function GuestProfilePage() {
                         <img src={d.photo_url} alt="" style={{ width: 74, height: 54, objectFit: 'cover', borderRadius: 6, display: 'block' }} />
                       </a>
                     ) : (
-                      <div style={{ width: 74, height: 54, borderRadius: 6, background: 'var(--sann-line-2, #eee)', display: 'grid', placeItems: 'center', fontSize: 10, color: 'var(--sann-muted)' }}>ไม่มีรูป</div>
+                      <div style={{ width: 74, height: 54, borderRadius: 6, background: 'var(--mt-line-2, #eee)', display: 'grid', placeItems: 'center', fontSize: 10, color: 'var(--mt-muted)' }}>ไม่มีรูป</div>
                     )}
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontWeight: 600, fontSize: 'var(--fs-small)' }}>{d.full_name ?? '—'}</div>
                       <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}>{d.passport_number ?? '—'}</div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                         {d.document_type ? DOC[d.document_type] : '—'}
                         {d.nationality ? ` · ${d.nationality}` : ''}
                         {d.gender ? ` · ${GENDER[d.gender] ?? d.gender}` : ''}
                         {d.date_of_birth ? ` · เกิด ${fmt(d.date_of_birth)}` : ''}
                       </div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                         ยื่นเมื่อ {fmt(d.taken_on)}
-                        {d.ref && <> · <Link href={`/admin/bookings/${d.booking_id}`} style={{ color: 'var(--sann-terracotta)', textDecoration: 'none', fontFamily: 'var(--ff-mono)' }}>{d.ref}</Link></>}
+                        {d.ref && <> · <Link href={`/admin/bookings/${d.booking_id}`} style={{ color: 'var(--mt-terracotta)', textDecoration: 'none', fontFamily: 'var(--ff-mono)' }}>{d.ref}</Link></>}
                       </div>
                     </div>
                   </div>
@@ -240,22 +240,22 @@ export default function GuestProfilePage() {
         </div>
 
         {/* ── Stay history ─────────────────────────────────────────── */}
-        <div className="sann-card" style={{ padding: 20, marginTop: 16 }}>
+        <div className="mt-card" style={{ padding: 20, marginTop: 16 }}>
           <h2 style={h2}>ประวัติการเข้าพัก</h2>
           {s.stays > 0 && (
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 12 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 12 }}>
               ครั้งแรก {fmt(s.first_stay)} · ล่าสุดเช็คเอาต์ {fmt(s.last_checkout)} · รวม ฿{s.total_spent.toLocaleString()}
               {s.upcoming > 0 && ` · มีจองล่วงหน้า ${s.upcoming}`}
               {s.cancelled > 0 && ` · ยกเลิก ${s.cancelled}`}
             </div>
           )}
           {data.stays.length === 0 ? (
-            <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>ยังไม่มีประวัติ</div>
+            <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>ยังไม่มีประวัติ</div>
           ) : (
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', minWidth: 720, borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
                 <thead>
-                  <tr style={{ borderBottom: '1px solid var(--sann-line)' }}>
+                  <tr style={{ borderBottom: '1px solid var(--mt-line)' }}>
                     {['การจอง', 'สาขา', 'ห้อง / เตียง', 'เข้า', 'ออก', 'คืน', 'ช่องทาง', 'ยอด', 'สถานะ'].map(h => (
                       <th key={h} style={th}>{h}</th>
                     ))}
@@ -263,18 +263,18 @@ export default function GuestProfilePage() {
                 </thead>
                 <tbody>
                   {data.stays.map((st, i) => {
-                    const tone = STATUS[st.status] ?? { label: st.status, tone: 'var(--sann-muted)' }
+                    const tone = STATUS[st.status] ?? { label: st.status, tone: 'var(--mt-muted)' }
                     return (
-                      <tr key={st.id} style={{ borderBottom: i < data.stays.length - 1 ? '1px solid var(--sann-line)' : 'none' }}>
+                      <tr key={st.id} style={{ borderBottom: i < data.stays.length - 1 ? '1px solid var(--mt-line)' : 'none' }}>
                         <td style={td}>
-                          <Link href={`/admin/bookings/${st.id}`} style={{ color: 'var(--sann-terracotta)', textDecoration: 'none', fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}>{st.ref}</Link>
+                          <Link href={`/admin/bookings/${st.id}`} style={{ color: 'var(--mt-terracotta)', textDecoration: 'none', fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}>{st.ref}</Link>
                         </td>
-                        <td style={{ ...td, color: 'var(--sann-muted)' }}>{st.property ?? '—'}</td>
+                        <td style={{ ...td, color: 'var(--mt-muted)' }}>{st.property ?? '—'}</td>
                         <td style={{ ...td, fontWeight: 600 }}>{st.unit}</td>
                         <td style={td}>{fmt(st.check_in)}</td>
                         <td style={td}>{fmt(st.left_on ?? st.check_out)}</td>
                         <td style={td}>{st.nights ?? '—'}</td>
-                        <td style={{ ...td, color: 'var(--sann-muted)' }}>{SOURCE[st.source ?? ''] ?? st.source ?? '—'}</td>
+                        <td style={{ ...td, color: 'var(--mt-muted)' }}>{SOURCE[st.source ?? ''] ?? st.source ?? '—'}</td>
                         <td style={{ ...td, fontFamily: 'var(--ff-mono)' }}>฿{st.total.toLocaleString()}</td>
                         <td style={{ ...td, color: tone.tone, whiteSpace: 'nowrap' }}>{tone.label}</td>
                       </tr>
@@ -355,42 +355,42 @@ function MergePanel({ guest, onMerged }: {
   }
 
   return (
-    <div className="sann-card" style={{ padding: 20, marginTop: 16 }}>
+    <div className="mt-card" style={{ padding: 20, marginTop: 16 }}>
       <h2 style={h2}>รวมรายชื่อซ้ำ</h2>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10, lineHeight: 1.6 }}>
         คนเดียวกันที่ถูกบันทึกไว้หลายรายการ — กดรวมเพื่อย้ายการจองและข้อมูลพาสปอร์ตมาไว้ที่นี่
         ตรวจเลขพาสปอร์ต วันเกิด หรือเบอร์โทรก่อน ชื่อซ้ำอาจเป็นคนละคน
       </div>
       <input value={q} onChange={e => setQ(e.target.value)}
         placeholder="ค้นชื่อ / โทร / อีเมล / เลขพาสปอร์ต"
-        style={{ width: '100%', padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontFamily: 'inherit', fontSize: 'var(--fs-small)', background: 'var(--sann-bg)', color: 'var(--sann-ink)' }} />
+        style={{ width: '100%', padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontFamily: 'inherit', fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)' }} />
       {msg && <div style={{ marginTop: 8, fontSize: 'var(--fs-caption)' }}>{msg}</div>}
       {hits && (
         hits.length === 0 ? (
-          <div style={{ marginTop: 10, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>ไม่พบรายชื่ออื่นที่ตรงกัน</div>
+          <div style={{ marginTop: 10, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>ไม่พบรายชื่ออื่นที่ตรงกัน</div>
         ) : (
-          <div style={{ marginTop: 10, border: '1px solid var(--sann-line)', borderRadius: 9 }}>
+          <div style={{ marginTop: 10, border: '1px solid var(--mt-line)', borderRadius: 9 }}>
             {hits.map((h, i) => (
               <div key={h.id} style={{
                 display: 'flex', gap: 10, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap',
-                padding: '10px 12px', borderTop: i ? '1px solid var(--sann-line)' : 'none',
+                padding: '10px 12px', borderTop: i ? '1px solid var(--mt-line)' : 'none',
               }}>
                 <div style={{ minWidth: 0, flex: '1 1 220px' }}>
-                  <Link href={`/admin/guests/${h.id}`} style={{ fontWeight: 600, fontSize: 'var(--fs-small)', color: 'var(--sann-ink)' }}>{h.full_name}</Link>
+                  <Link href={`/admin/guests/${h.id}`} style={{ fontWeight: 600, fontSize: 'var(--fs-small)', color: 'var(--mt-ink)' }}>{h.full_name}</Link>
                   {h.why && (
                     <span style={{ marginLeft: 8, fontSize: 'var(--fs-caption)', fontWeight: 700, color: '#8A5A12', background: '#FDF3E3', padding: '1px 8px', borderRadius: 999 }}>
                       น่าจะคนเดียวกัน · {h.why}
                     </span>
                   )}
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2, lineHeight: 1.5 }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2, lineHeight: 1.5 }}>
                     {[h.passport_number && `พาสปอร์ต ${h.passport_number}`, h.date_of_birth && `เกิด ${fmt(h.date_of_birth)}`,
                       h.phone, h.email, h.nationality].filter(Boolean).join(' · ') || 'ไม่มีข้อมูลติดต่อ'}
                   </div>
-                  <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                  <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginTop: 2 }}>
                     {h.stays > 0 ? `เคยพัก ${h.stays} ครั้ง${h.recent?.length ? ` · ${h.recent.map(r => r.ref).join(', ')}` : ''}` : 'ยังไม่เคยเข้าพัก'}
                   </div>
                 </div>
-                <button onClick={() => merge(h)} disabled={!!busyId} className="sann-btn secondary"
+                <button onClick={() => merge(h)} disabled={!!busyId} className="mt-btn secondary"
                   style={{ padding: '6px 12px', whiteSpace: 'nowrap' }}>
                   {busyId === h.id ? '⏳ กำลังรวม…' : 'รวมเข้ามาที่นี่'}
                 </button>
@@ -406,7 +406,7 @@ function MergePanel({ guest, onMerged }: {
 function Cell({ label, value, mono }: { label: string; value: string | null; mono?: boolean }) {
   return (
     <div>
-      <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.04em' }}>{label}</div>
+      <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.04em' }}>{label}</div>
       <div style={{ fontSize: 'var(--fs-body)', marginTop: 2, fontFamily: mono ? 'var(--ff-mono)' : 'inherit', wordBreak: 'break-word' }}>{value || '—'}</div>
     </div>
   )
@@ -415,10 +415,10 @@ function Cell({ label, value, mono }: { label: string; value: string | null; mon
 function Fav({ label, value, note }: { label: string; value: string | null; note: string | null }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'baseline' }}>
-      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', whiteSpace: 'nowrap' }}>{label}</span>
+      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', whiteSpace: 'nowrap' }}>{label}</span>
       <span style={{ textAlign: 'right' }}>
         <span style={{ fontSize: 'var(--fs-small)', fontWeight: 600 }}>{value || '—'}</span>
-        {note && <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', display: 'block' }}>{note}</span>}
+        {note && <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', display: 'block' }}>{note}</span>}
       </span>
     </div>
   )
@@ -427,10 +427,10 @@ function Fav({ label, value, note }: { label: string; value: string | null; note
 const h2: React.CSSProperties = { fontSize: 'var(--fs-body)', margin: '0 0 2px' }
 const grid: React.CSSProperties = {
   display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-  gap: 14, marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--sann-line)',
+  gap: 14, marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--mt-line)',
 }
 const th: React.CSSProperties = {
-  padding: '9px 12px', textAlign: 'left', fontWeight: 600, color: 'var(--sann-muted)',
+  padding: '9px 12px', textAlign: 'left', fontWeight: 600, color: 'var(--mt-muted)',
   fontSize: 'var(--fs-caption)', letterSpacing: '.04em', textTransform: 'uppercase', whiteSpace: 'nowrap',
 }
 const td: React.CSSProperties = { padding: '10px 12px', whiteSpace: 'nowrap' }
@@ -438,7 +438,7 @@ const pill: React.CSSProperties = {
   padding: '8px 14px', borderRadius: 999, fontSize: 'var(--fs-caption)', cursor: 'pointer', fontFamily: 'inherit',
 }
 const backBtn: React.CSSProperties = {
-  background: 'none', border: 0, color: 'var(--sann-muted)', fontSize: 'var(--fs-small)',
+  background: 'none', border: 0, color: 'var(--mt-muted)', fontSize: 'var(--fs-small)',
   cursor: 'pointer', padding: '4px 0', marginBottom: 12, fontFamily: 'inherit',
 }
 const notice: React.CSSProperties = {

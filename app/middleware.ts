@@ -40,7 +40,7 @@ const isProtected = (pathname: string) =>
   pathname.startsWith('/project') ||
   isApi(pathname)
 
-// There used to be an x-sann-area header set here for /admin and /clean, so the
+// There used to be an x-mt-area header set here for /admin and /clean, so the
 // root layout could pick the staff manifest. Reading it made every page in the
 // app render per request; the manifest is now set by app/admin/layout.tsx and
 // app/clean/layout.tsx, and /clean (public, PIN not login) left the matcher.

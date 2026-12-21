@@ -10,7 +10,7 @@ import { useAdminProperty, AdminTopbar } from '../admin-shell'
 import { guestDisplayName } from '@/lib/guest-name'
 import { BedIcon } from '@/components/kiosk/icons'
 import { roomLabel } from '@/lib/room-label'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 import { ROOM_AMENITIES } from '@/lib/room-amenities'
 
 interface BedRow { id: string; bed_code: string; position: string; key_box_code: string | null }
@@ -55,13 +55,13 @@ function today() { return new Date().toISOString().slice(0, 10) }
 function fmtDate(s: string) { return new Date(s).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) }
 
 const inp: React.CSSProperties = {
-  width: '100%', padding: '10px 12px', border: '1px solid var(--sann-line)',
-  borderRadius: 8, fontSize: 'var(--fs-body)', fontFamily: 'inherit', background: 'var(--sann-bg)', color: 'var(--sann-ink)', boxSizing: 'border-box',
+  width: '100%', padding: '10px 12px', border: '1px solid var(--mt-line)',
+  borderRadius: 8, fontSize: 'var(--fs-body)', fontFamily: 'inherit', background: 'var(--mt-bg)', color: 'var(--mt-ink)', boxSizing: 'border-box',
 }
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--sann-muted)', marginBottom: 5 }}>{label}</div>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--mt-muted)', marginBottom: 5 }}>{label}</div>
       {children}
     </div>
   )
@@ -125,11 +125,11 @@ function RoomPhotos({ roomId }: { roomId: string }) {
   }
 
   return (
-    <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--sann-line)' }}>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>
+    <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--mt-line)' }}>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>
         Room photos (shown on the booking page)
       </div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10 }}>
         The first photo is the cover guests see first · use the arrows to reorder
       </div>
 
@@ -138,19 +138,19 @@ function RoomPhotos({ roomId }: { roomId: string }) {
       {photos.length > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(104px, 1fr))', gap: 8, marginBottom: 10 }}>
           {photos.map((ph, i) => (
-            <div key={ph.path} style={{ position: 'relative', borderRadius: 8, overflow: 'hidden', border: i === 0 ? '2px solid var(--sann-terracotta)' : '1px solid var(--sann-line)' }}>
+            <div key={ph.path} style={{ position: 'relative', borderRadius: 8, overflow: 'hidden', border: i === 0 ? '2px solid var(--mt-terracotta)' : '1px solid var(--mt-line)' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={ph.url} alt="" style={{ width: '100%', height: 78, objectFit: 'cover', display: 'block' }} />
               {i === 0 && (
-                <span style={{ position: 'absolute', top: 4, left: 4, background: 'var(--sann-terracotta)', color: '#fff', fontSize: 'var(--fs-micro)', fontWeight: 700, borderRadius: 4, padding: '1px 5px' }}>Cover</span>
+                <span style={{ position: 'absolute', top: 4, left: 4, background: 'var(--mt-terracotta)', color: '#fff', fontSize: 'var(--fs-micro)', fontWeight: 700, borderRadius: 4, padding: '1px 5px' }}>Cover</span>
               )}
-              <div style={{ display: 'flex', borderTop: '1px solid var(--sann-line)' }}>
+              <div style={{ display: 'flex', borderTop: '1px solid var(--mt-line)' }}>
                 <button type="button" disabled={busy || i === 0} onClick={() => move(i, -1)}
                   style={{ flex: 1, border: 'none', background: '#fff', cursor: 'pointer', fontSize: 12, padding: '3px 0', opacity: i === 0 ? .3 : 1 }}>←</button>
                 <button type="button" disabled={busy || i === photos.length - 1} onClick={() => move(i, 1)}
-                  style={{ flex: 1, border: 'none', borderLeft: '1px solid var(--sann-line)', background: '#fff', cursor: 'pointer', fontSize: 12, padding: '3px 0', opacity: i === photos.length - 1 ? .3 : 1 }}>→</button>
+                  style={{ flex: 1, border: 'none', borderLeft: '1px solid var(--mt-line)', background: '#fff', cursor: 'pointer', fontSize: 12, padding: '3px 0', opacity: i === photos.length - 1 ? .3 : 1 }}>→</button>
                 <button type="button" disabled={busy} onClick={() => remove(ph.path)}
-                  style={{ flex: 1, border: 'none', borderLeft: '1px solid var(--sann-line)', background: '#fff', color: '#B91C1C', cursor: 'pointer', fontSize: 12, padding: '3px 0' }}>✕</button>
+                  style={{ flex: 1, border: 'none', borderLeft: '1px solid var(--mt-line)', background: '#fff', color: '#B91C1C', cursor: 'pointer', fontSize: 12, padding: '3px 0' }}>✕</button>
               </div>
             </div>
           ))}
@@ -159,7 +159,7 @@ function RoomPhotos({ roomId }: { roomId: string }) {
 
       <input ref={fileRef} type="file" multiple accept="image/*" disabled={busy}
         onChange={e => void upload(e.target.files)} style={{ fontSize: 'var(--fs-caption)', width: '100%' }} />
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 5 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 5 }}>
         Select several at once · max 10 MB each{busy && ' · uploading…'}
       </div>
     </div>
@@ -171,11 +171,11 @@ function RoomAmenities({ value, onChange }: { value: string[]; onChange: (v: str
   const has = (k: string) => value.includes(k)
   const toggle = (k: string) => onChange(has(k) ? value.filter(x => x !== k) : [...value, k])
   return (
-    <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--sann-line)' }}>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>
+    <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--mt-line)' }}>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>
         Amenities (shown on the booking page)
       </div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10 }}>
         Tick only what this room really has · then press “Save” below
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(158px, 1fr))', gap: 6 }}>
@@ -184,13 +184,13 @@ function RoomAmenities({ value, onChange }: { value: string[]; onChange: (v: str
             style={{
               display: 'flex', alignItems: 'center', gap: 7, textAlign: 'left',
               padding: '7px 9px', borderRadius: 8, fontSize: 'var(--fs-caption)', cursor: 'pointer',
-              border: has(a.key) ? '1.5px solid var(--sann-terracotta)' : '1px solid var(--sann-line)',
+              border: has(a.key) ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
               background: has(a.key) ? '#FEF3F0' : '#fff',
-              color: 'var(--sann-ink)',
+              color: 'var(--mt-ink)',
             }}>
             <span>{a.icon}</span>
             <span style={{ flex: 1 }}>{a.th}</span>
-            {has(a.key) && <span style={{ color: 'var(--sann-terracotta)', fontWeight: 700 }}>✓</span>}
+            {has(a.key) && <span style={{ color: 'var(--mt-terracotta)', fontWeight: 700 }}>✓</span>}
           </button>
         ))}
       </div>
@@ -238,18 +238,18 @@ function RoomFeeds({ roomId, isDorm, bedCount, allotment, onSaveAllotment }: {
   }
 
   return (
-    <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--sann-line)' }}>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>
+    <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--mt-line)' }}>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>
         OTA calendars (this room type only)
       </div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10 }}>
         Booking.com keeps a separate calendar per room type — paste the link for <b>this room type</b> only
       </div>
 
       <Field label="Our calendar link (Export → paste into Booking.com)">
         <div style={{ display: 'flex', gap: 6 }}>
           <input readOnly value={exportUrl} style={{ ...inp, fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }} />
-          <button className="sann-btn secondary" style={{ padding: '6px 12px', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}
+          <button className="mt-btn secondary" style={{ padding: '6px 12px', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}
             onClick={() => { void navigator.clipboard.writeText(exportUrl); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>
             {copied ? '✓ Copied' : 'Copy'}
           </button>
@@ -257,7 +257,7 @@ function RoomFeeds({ roomId, isDorm, bedCount, allotment, onSaveAllotment }: {
       </Field>
 
       {isDorm && (
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 10, lineHeight: 1.6, background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', borderRadius: 8, padding: '9px 11px' }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 10, lineHeight: 1.6, background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', borderRadius: 8, padding: '9px 11px' }}>
           ℹ <b>Dorms:</b> an imported dorm calendar <b>never blocks a bed</b>, because iCal cannot say WHICH bed was sold —
           the thing that actually prevents overselling is the <b>allotment below</b> · the Export link still works normally
         </div>
@@ -299,8 +299,8 @@ function RoomFeeds({ roomId, isDorm, bedCount, allotment, onSaveAllotment }: {
         </div>
       )}
 
-      {msg && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 8 }}>{msg}</div>}
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 8, lineHeight: 1.6 }}>
+      {msg && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 8 }}>{msg}</div>}
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 8, lineHeight: 1.6 }}>
         Saved automatically as you edit · pull the real calendars from Channels → Sync
       </div>
     </div>
@@ -318,18 +318,18 @@ function RoomCard({ room, onManage }: { room: RoomData; onManage: () => void }) 
   const guestName = active[0] ? guestDisplayName(active[0]) : null
 
   return (
-    <div className="sann-card" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 14, opacity: room.active ? 1 : .6 }}>
+    <div className="mt-card" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 14, opacity: room.active ? 1 : .6 }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
         <div>
           <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, letterSpacing: '-.01em' }}>
             {isDormType(room.type) && room.room_number !== 'WHOLE' ? `🛏 ${room.room_number}` : roomLabel(room.room_number, 'th')}
             {!room.active && <span style={{ marginLeft: 8, fontSize: 'var(--fs-caption)', fontWeight: 700, color: '#B91C1C', background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: 6, padding: '2px 7px' }}>Disabled</span>}
           </div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
             Floor {room.floor} · {TYPE_LABEL[room.type] ?? room.type} · {isDormType(room.type) ? `${room.beds.length} beds` : `sleeps ${room.capacity}`}
           </div>
           {room.bed_info && (
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>🛏 {room.bed_info}</div>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>🛏 {room.bed_info}</div>
           )}
         </div>
         <span className={`admin-pill ${isOccupied ? 'pill-checkin' : 'pill-available'}`}>
@@ -338,38 +338,38 @@ function RoomCard({ room, onManage }: { room: RoomData; onManage: () => void }) 
       </div>
 
       {isOccupied && active[0] && (
-        <div style={{ background: 'var(--sann-bg)', border: '1px solid var(--sann-line)', borderRadius: 10, padding: '12px 14px', display: 'flex', gap: 10, alignItems: 'center' }}>
-          <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--sann-terracotta)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 14, fontWeight: 700, flexShrink: 0 }}>
+        <div style={{ background: 'var(--mt-bg)', border: '1px solid var(--mt-line)', borderRadius: 10, padding: '12px 14px', display: 'flex', gap: 10, alignItems: 'center' }}>
+          <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--mt-terracotta)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 14, fontWeight: 700, flexShrink: 0 }}>
             {(guestName ?? 'G')[0].toUpperCase()}
           </div>
           <div>
             <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600 }}>{guestName}</div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>Departure {fmtDate(active[0].check_out_date)} · {active[0].booking_ref}</div>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>Departure {fmtDate(active[0].check_out_date)} · {active[0].booking_ref}</div>
           </div>
         </div>
       )}
 
       {upcoming.length > 0 && (
         <div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600, letterSpacing: '.06em', textTransform: 'uppercase', marginBottom: 6 }}>Expected arrivals</div>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600, letterSpacing: '.06em', textTransform: 'uppercase', marginBottom: 6 }}>Expected arrivals</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             {upcoming.map(b => (
-              <div key={b.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-caption)', padding: '6px 0', borderBottom: '1px solid var(--sann-line)' }}>
+              <div key={b.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-caption)', padding: '6px 0', borderBottom: '1px solid var(--mt-line)' }}>
                 <span>{b.guests?.full_name || b.ota_guest_name || 'Guest'}</span>
-                <span style={{ color: 'var(--sann-muted)' }}>{fmtDate(b.check_in_date)} → {fmtDate(b.check_out_date)}</span>
+                <span style={{ color: 'var(--mt-muted)' }}>{fmtDate(b.check_in_date)} → {fmtDate(b.check_out_date)}</span>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--sann-line)', paddingTop: 10 }}>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
-          <strong style={{ color: 'var(--sann-ink)' }}>฿{Number(room.price_per_night).toLocaleString()}</strong>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--mt-line)', paddingTop: 10 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
+          <strong style={{ color: 'var(--mt-ink)' }}>฿{Number(room.price_per_night).toLocaleString()}</strong>
           /night{isDormType(room.type) ? ' / bed' : ''}
           {room.key_box_code && <span style={{ marginLeft: 8 }}>· box <b style={{ fontFamily: 'var(--ff-mono)' }}>{room.key_box_code}</b></span>}
         </div>
-        <button className="sann-btn secondary" style={{ padding: '6px 14px', fontSize: 'var(--fs-small)' }} onClick={onManage}>⚙ Manage</button>
+        <button className="mt-btn secondary" style={{ padding: '6px 14px', fontSize: 'var(--fs-small)' }} onClick={onManage}>⚙ Manage</button>
       </div>
     </div>
   )
@@ -463,12 +463,12 @@ function RoomModal({ propertyId, room, onClose, onSaved }: {
 
   return (
     <div {...modal} aria-label={isNew ? 'Add a room' : 'Edit room'} onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.4)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', zIndex: 100, padding: 20, overflowY: 'auto' }}>
-      <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: 520, background: 'var(--sann-card)', borderRadius: 14, padding: 24, border: '1px solid var(--sann-line)', marginTop: 30, marginBottom: 30 }}>
+      <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: 520, background: 'var(--mt-card)', borderRadius: 14, padding: 24, border: '1px solid var(--mt-line)', marginTop: 30, marginBottom: 30 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
           <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)' }}>{isNew ? 'Add a room' : `Edit · ${room!.room_number}`}</div>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', fontSize: 'var(--fs-title)', cursor: 'pointer', color: 'var(--sann-muted)', lineHeight: 1 }}>×</button>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', fontSize: 'var(--fs-title)', cursor: 'pointer', color: 'var(--mt-muted)', lineHeight: 1 }}>×</button>
         </div>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 16 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 16 }}>
           {isNew ? 'Create a new room or dorm for this property' : 'Room details · type · price · key box code · website copy'}
         </div>
 
@@ -520,11 +520,11 @@ function RoomModal({ propertyId, room, onClose, onSaved }: {
         {/* Guest-facing copy — this is exactly what sannstay.com/book renders
             under the room name, so staff can rename/re-describe a room without
             a code change. */}
-        <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--sann-line)' }}>
-          <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>
+        <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--mt-line)' }}>
+          <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>
             Shown on the booking website
           </div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10 }}>
             sannstay.com/book shows the <b>room name/number</b> plus these two fields · both may be left blank
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -544,24 +544,24 @@ function RoomModal({ propertyId, room, onClose, onSaved }: {
         {!isNew && dorm && (
           <div style={{ marginTop: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>Beds ({room!.beds.length})</div>
-              <button className="sann-btn secondary" style={{ padding: '4px 12px', fontSize: 'var(--fs-caption)' }} disabled={saving} onClick={addBed}>+ Add bed</button>
+              <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>Beds ({room!.beds.length})</div>
+              <button className="mt-btn secondary" style={{ padding: '4px 12px', fontSize: 'var(--fs-caption)' }} disabled={saving} onClick={addBed}>+ Add bed</button>
             </div>
-            <div style={{ border: '1px solid var(--sann-line)', borderRadius: 10, overflow: 'hidden' }}>
+            <div style={{ border: '1px solid var(--mt-line)', borderRadius: 10, overflow: 'hidden' }}>
               {room!.beds.map((b, i) => (
-                <div key={b.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', borderTop: i === 0 ? 'none' : '1px solid var(--sann-line)', fontSize: 'var(--fs-small)' }}>
+                <div key={b.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', borderTop: i === 0 ? 'none' : '1px solid var(--mt-line)', fontSize: 'var(--fs-small)' }}>
                   <span style={{ fontFamily: 'var(--ff-mono)', fontWeight: 700, width: 28 }}>{b.bed_code}</span>
-                  <span style={{ color: 'var(--sann-muted)', width: 34 }}>{b.position === 'upper' ? 'Upper' : 'Lower'}</span>
+                  <span style={{ color: 'var(--mt-muted)', width: 34 }}>{b.position === 'upper' ? 'Upper' : 'Lower'}</span>
                   <input defaultValue={b.key_box_code ?? ''} placeholder="Box code"
                     onBlur={e => { if (e.target.value !== (b.key_box_code ?? '')) void saveBedBox(b, e.target.value) }}
                     style={{ ...inp, flex: 1, padding: '6px 10px', fontSize: 'var(--fs-small)', fontFamily: 'var(--ff-mono)' }} />
                   <button onClick={() => removeBed(b.id)} disabled={saving}
-                    style={{ background: 'none', border: '1px solid var(--sann-line)', borderRadius: 7, color: '#B91C1C', cursor: 'pointer', padding: '4px 9px', fontSize: 'var(--fs-caption)' }}>Delete</button>
+                    style={{ background: 'none', border: '1px solid var(--mt-line)', borderRadius: 7, color: '#B91C1C', cursor: 'pointer', padding: '4px 9px', fontSize: 'var(--fs-caption)' }}>Delete</button>
                 </div>
               ))}
-              {room!.beds.length === 0 && <div style={{ padding: 12, fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>No beds yet — press &quot;+ Add bed&quot;</div>}
+              {room!.beds.length === 0 && <div style={{ padding: 12, fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>No beds yet — press &quot;+ Add bed&quot;</div>}
             </div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 6 }}>Key box code for each bed — saved automatically as you type</div>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 6 }}>Key box code for each bed — saved automatically as you type</div>
           </div>
         )}
 
@@ -576,13 +576,13 @@ function RoomModal({ propertyId, room, onClose, onSaved }: {
             onSaveAllotment={async v => { await call('PATCH', { id: room!.id, ota_allotment: v }); onSaved() }} />
         )}
 
-        <div style={{ display: 'flex', gap: 8, marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--sann-line)', flexWrap: 'wrap' }}>
-          <button className="sann-btn dark" disabled={saving} onClick={save}>
+        <div style={{ display: 'flex', gap: 8, marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--mt-line)', flexWrap: 'wrap' }}>
+          <button className="mt-btn dark" disabled={saving} onClick={save}>
             {saving ? 'Saving…' : isNew ? '✓ Create room' : '✓ Save'}
           </button>
           {!isNew && (
             <>
-              <button className="sann-btn secondary" disabled={saving} onClick={toggleActive}>
+              <button className="mt-btn secondary" disabled={saving} onClick={toggleActive}>
                 {room!.active ? '⏸ Disable' : '▶ Enable'}
               </button>
               <button disabled={saving} onClick={removeRoom}
@@ -593,7 +593,7 @@ function RoomModal({ propertyId, room, onClose, onSaved }: {
           )}
         </div>
         {!isNew && (
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 10 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 10 }}>
             Disable = the room disappears from the booking page and calendars, but its booking history stays · only rooms with no bookings attached can be deleted permanently
           </div>
         )}
@@ -640,13 +640,13 @@ export default function RoomsPage() {
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <Link href="/admin/rooms/key-boxes" className="sann-btn">Key boxes</Link>
-            <button className="sann-btn dark" onClick={() => setModal('create')}>+ Add room</button>
+            <Link href="/admin/rooms/key-boxes" className="mt-btn">Key boxes</Link>
+            <button className="mt-btn dark" onClick={() => setModal('create')}>+ Add room</button>
           </div>
         </div>
 
         {loading ? (
-          <SannLoader label="Loading rooms…" />
+          <BrandLoader label="Loading rooms…" />
         ) : loadErr ? (
           <div className="admin-card" style={{ padding: 24, background: '#FEF2F2', border: '1px solid #FECACA', color: '#B91C1C' }}>
             <div style={{ fontWeight: 700, marginBottom: 6 }}>Could not load rooms</div>
@@ -657,10 +657,10 @@ export default function RoomsPage() {
                 <b> nothing has been lost</b>, the rooms are all still there
               </div>
             )}
-            <button className="sann-btn secondary" style={{ marginTop: 12, padding: '6px 14px', fontSize: 'var(--fs-small)' }} onClick={load}>Try again</button>
+            <button className="mt-btn secondary" style={{ marginTop: 12, padding: '6px 14px', fontSize: 'var(--fs-small)' }} onClick={load}>Try again</button>
           </div>
         ) : rooms.length === 0 ? (
-          <div className="admin-card" style={{ padding: 32, textAlign: 'center', color: 'var(--sann-muted)' }}>
+          <div className="admin-card" style={{ padding: 32, textAlign: 'center', color: 'var(--mt-muted)' }}>
             No rooms yet — press &quot;+ Add room&quot; to start
           </div>
         ) : (

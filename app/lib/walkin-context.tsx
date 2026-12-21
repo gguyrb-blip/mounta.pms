@@ -12,7 +12,7 @@ type Action =
   | { type: 'SET_LOCKER';     locker: Locker }
   | { type: 'RESET' }
 
-const STORAGE_KEY = 'sann_walkin_state'
+const STORAGE_KEY = 'mt_walkin_state'
 
 const today = new Date().toISOString().slice(0, 10)
 const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10)

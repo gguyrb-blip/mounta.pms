@@ -84,12 +84,12 @@ const STATE: Record<UnitState, StateStyle> = {
 // nothing to do. Each state also differs in fill, so they read apart without
 // colour — and the label is always on the pill.
 const STATE_V2: Record<UnitState, StateStyle> = {
-  vacant:     { label: 'Vacant',           bg: 'transparent',                  fg: 'var(--sann-muted)', bd: '#DAD7D1' },
-  due_in:     { label: 'Expect Arrival',   bg: 'var(--sann-terracotta)',       fg: '#FFFFFF' },
-  checked_in: { label: 'Actual Arrival',   bg: 'var(--sann-ink)',              fg: '#FFFFFF' },
-  staying:    { label: 'Stayover',         bg: 'var(--sann-bg-2)',             fg: 'var(--sann-ink)' },
-  due_out:    { label: 'Expect Departure', bg: '#FFFFFF',                      fg: 'var(--sann-terracotta)', bd: 'var(--sann-terracotta)' },
-  overdue_in: { label: 'Overdue Arrival',  bg: 'var(--sann-terracotta-soft)',  fg: 'var(--sann-terracotta)', bd: 'var(--sann-terracotta)' },
+  vacant:     { label: 'Vacant',           bg: 'transparent',                  fg: 'var(--mt-muted)', bd: '#DAD7D1' },
+  due_in:     { label: 'Expect Arrival',   bg: 'var(--mt-terracotta)',       fg: '#FFFFFF' },
+  checked_in: { label: 'Actual Arrival',   bg: 'var(--mt-ink)',              fg: '#FFFFFF' },
+  staying:    { label: 'Stayover',         bg: 'var(--mt-bg-2)',             fg: 'var(--mt-ink)' },
+  due_out:    { label: 'Expect Departure', bg: '#FFFFFF',                      fg: 'var(--mt-terracotta)', bd: 'var(--mt-terracotta)' },
+  overdue_in: { label: 'Overdue Arrival',  bg: 'var(--mt-terracotta-soft)',  fg: 'var(--mt-terracotta)', bd: 'var(--mt-terracotta)' },
 }
 // Overdue leads: it is the only state on the board that is nobody's routine —
 // every other tile is work the day was expecting.
@@ -222,17 +222,17 @@ export default function RoomBoardPage() {
             <h1>Room Board</h1>
             <div className="sub">{activeProperty?.name ?? 'Property'} · check in and out from here</div>
           </div>
-          <button className="sann-btn secondary" onClick={load}>↻ Refresh</button>
+          <button className="mt-btn secondary" onClick={load}>↻ Refresh</button>
         </div>
 
         {/* Day stepper */}
-        <div className="sann-card" style={{ padding: 12, marginBottom: 14, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-          <button className="sann-btn secondary" onClick={() => setDate(shift(date, -1))}>‹ Yesterday</button>
-          <button className="sann-btn secondary" onClick={() => setDate(today)}>Today</button>
-          <button className="sann-btn secondary" onClick={() => setDate(shift(date, 1))}>Tomorrow ›</button>
+        <div className="mt-card" style={{ padding: 12, marginBottom: 14, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+          <button className="mt-btn secondary" onClick={() => setDate(shift(date, -1))}>‹ Yesterday</button>
+          <button className="mt-btn secondary" onClick={() => setDate(today)}>Today</button>
+          <button className="mt-btn secondary" onClick={() => setDate(shift(date, 1))}>Tomorrow ›</button>
           <input type="date" className="form-input" value={date} onChange={e => setDate(e.target.value)}
             style={{ width: 165, padding: '7px 10px' }} />
-          {date !== today && <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)', fontWeight: 600 }}>Not today</span>}
+          {date !== today && <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)', fontWeight: 600 }}>Not today</span>}
         </div>
 
         {/* Counts — the shape of the day in one line, with In-house as the
@@ -255,7 +255,7 @@ export default function RoomBoardPage() {
           {inHouse > 0 && (
             <span title="Actual Arrival + Stayover — everyone sleeping here tonight" style={{
               fontSize: 'var(--fs-caption)', fontWeight: 700, padding: '5px 13px', borderRadius: 999,
-              background: '#fff', color: 'var(--sann-ink)', border: '1.5px solid var(--sann-ink)',
+              background: '#fff', color: 'var(--mt-ink)', border: '1.5px solid var(--mt-ink)',
             }}>In-house {inHouse}</span>
           )}
         </div>
@@ -269,12 +269,12 @@ export default function RoomBoardPage() {
         )}
 
         {loading ? (
-          <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)' }}>Loading…</div>
+          <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)' }}>Loading…</div>
         ) : board.map(p => (
-          <div key={p.property_id} className="sann-card" style={{ padding: 0, marginBottom: 16, overflow: 'hidden' }}>
-            <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--sann-line)', fontWeight: 700, fontSize: 'var(--fs-body)' }}>
+          <div key={p.property_id} className="mt-card" style={{ padding: 0, marginBottom: 16, overflow: 'hidden' }}>
+            <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--mt-line)', fontWeight: 700, fontSize: 'var(--fs-body)' }}>
               {short(p.property_name)}
-              <span style={{ fontWeight: 400, color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', marginLeft: 8 }}>
+              <span style={{ fontWeight: 400, color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', marginLeft: 8 }}>
                 {/* A unit closed on the timeline is out of stock tonight: not a
                     unit to sell and not a vacancy, unless someone is in it. */}
                 {p.units.filter(u => !u.closed || u.state !== 'vacant').length} units ·{' '}
@@ -312,14 +312,14 @@ export default function RoomBoardPage() {
                     // v2: the pill carries the state; the card only flags the
                     // two that need the desk — someone due in or due out.
                     border: u.state === 'vacant' ? '1px dashed #D3CFC8'
-                      : (u.state === 'due_out' || u.state === 'overdue_in') ? '1.5px solid var(--sann-terracotta)'
-                      : '1px solid var(--sann-line)',
-                    borderRadius: 20, background: b ? '#fff' : 'var(--sann-bg-2)',
+                      : (u.state === 'due_out' || u.state === 'overdue_in') ? '1.5px solid var(--mt-terracotta)'
+                      : '1px solid var(--mt-line)',
+                    borderRadius: 20, background: b ? '#fff' : 'var(--mt-bg-2)',
                     padding: '14px 15px 13px', display: 'flex', flexDirection: 'column', gap: 7,
                     minHeight: 132,
                   } : {
-                    border: `1px solid ${u.state === 'vacant' ? 'var(--sann-line)' : st.fg + '55'}`,
-                    borderTop: `3px solid ${u.state === 'vacant' ? 'var(--sann-line)' : st.fg}`,
+                    border: `1px solid ${u.state === 'vacant' ? 'var(--mt-line)' : st.fg + '55'}`,
+                    borderTop: `3px solid ${u.state === 'vacant' ? 'var(--mt-line)' : st.fg}`,
                     borderRadius: 12, background: b ? '#fff' : '#FCFCFB',
                     padding: '12px 13px 11px', display: 'flex', flexDirection: 'column', gap: 7,
                     minHeight: 132,
@@ -354,16 +354,16 @@ export default function RoomBoardPage() {
                         <button onClick={() => router.push(`/admin/bookings/${b.id}`)}
                           style={{
                             border: 0, background: 'transparent', padding: 0, cursor: 'pointer',
-                            textAlign: 'left', font: 'inherit', color: 'var(--sann-ink)',
+                            textAlign: 'left', font: 'inherit', color: 'var(--mt-ink)',
                           }}>
                           <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600, lineHeight: 1.35 }}>{b.guest}</div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>
                             <OtaBadge source={b.source} size={15} />
                             {b.ref}
                             {b.sasani && <SasaniTag full size={16} />}
                             <RequestTags requests={b.special_requests} size={9.5} gap={3} />
                           </div>
-                          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                             {b.check_in} → {b.check_out} · {b.guests} guest{b.guests > 1 ? 's' : ''}
                           </div>
                           {/* How stale, in the unit the desk thinks in. "Since
@@ -407,7 +407,7 @@ export default function RoomBoardPage() {
                             names both halves. After check-out the arrival
                             becomes the headline and this line shows who left. */}
                         {u.other && (
-                          <div style={{ borderTop: '1px dashed var(--sann-line)', paddingTop: 6 }}>
+                          <div style={{ borderTop: '1px dashed var(--mt-line)', paddingTop: 6 }}>
                             <SideLine role={u.other.role} guest={u.other.guest} title={u.other.ref} sasani={u.other.sasani}
                               onOpen={() => router.push(`/admin/bookings/${u.other!.id}`)} />
                           </div>
@@ -415,7 +415,7 @@ export default function RoomBoardPage() {
 
                         <div style={{ display: 'flex', gap: 6, marginTop: 'auto', flexWrap: 'wrap' }}>
                           {(u.state === 'due_in' || u.state === 'overdue_in') && (
-                            <button className="sann-btn" disabled={busyId === b.id}
+                            <button className="mt-btn" disabled={busyId === b.id}
                               style={miniBtn} onClick={() => setStatus(b, 'checked_in')}>
                               {busyId === b.id ? '⏳' : '✓ Check in'}
                             </button>
@@ -425,14 +425,14 @@ export default function RoomBoardPage() {
                               hold, so that case belongs to the full no-show on
                               the booking screen. */}
                           {u.state === 'overdue_in' && shift(b.check_in, 1) < b.check_out && (
-                            <button className="sann-btn secondary" disabled={busyId === b.id}
+                            <button className="mt-btn secondary" disabled={busyId === b.id}
                               style={miniBtn} title="Guest missed last night but is still coming — release that night, keep the rest"
                               onClick={() => noShowFirstNight(b)}>
                               {busyId === b.id ? '⏳' : '🌙 No show 1st night'}
                             </button>
                           )}
                           {(u.state === 'due_out' || u.state === 'checked_in' || u.state === 'staying') && (
-                            <button className="sann-btn secondary" disabled={busyId === b.id}
+                            <button className="mt-btn secondary" disabled={busyId === b.id}
                               style={miniBtn} onClick={() => setStatus(b, 'checked_out')}>
                               {busyId === b.id ? '⏳' : '→ Check out'}
                             </button>
@@ -440,14 +440,14 @@ export default function RoomBoardPage() {
                           {/* Takes the rest of the row and says what it is: a bare
                               💵 at a phone's width was a 44px dot, easy to miss and
                               easy to mistake for a status. */}
-                          <button className={b.balance > 0.005 ? 'sann-btn' : 'sann-btn secondary'}
+                          <button className={b.balance > 0.005 ? 'mt-btn' : 'mt-btn secondary'}
                             style={{ ...miniBtn, flex: '1 1 96px', whiteSpace: 'nowrap' }}
                             title={b.balance > 0.005 ? `Outstanding ฿${b.balance.toLocaleString()}` : 'Folio / take payment'}
                             onClick={() => setCashierId(b.id)}>💵 Cashier</button>
                         </div>
                       </>
                     ) : (
-                      <div style={{ marginTop: 'auto', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                      <div style={{ marginTop: 'auto', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                         {/* A vacant bed nobody has made up is not stock you
                             can sell, so the empty card says which it is. */}
                         {!hk.sellable ? hk.name : date === today ? 'Sellable tonight' : 'No reservation'}
@@ -458,7 +458,7 @@ export default function RoomBoardPage() {
                             and it only gets to be the second question if the
                             first one is still on top. */}
                         {u.other && (
-                          <div style={{ marginTop: 7, paddingTop: 7, borderTop: '1px dashed var(--sann-line)' }}>
+                          <div style={{ marginTop: 7, paddingTop: 7, borderTop: '1px dashed var(--mt-line)' }}>
                             <SideLine role={u.other.role} guest={u.other.guest} title={u.other.ref} sasani={u.other.sasani}
                               onOpen={() => router.push(`/admin/bookings/${u.other!.id}`)} />
                           </div>
@@ -497,7 +497,7 @@ export default function RoomBoardPage() {
           </Legend>
         </div>
 
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.7 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.7 }}>
           The Cashier button turns solid and shows the amount when a folio is
           outstanding · check-out is blocked until that balance reaches 0.
         </div>
@@ -524,22 +524,22 @@ function SideLine({ role, guest, title, sasani, onOpen }: {
       style={{
         border: 0, background: 'transparent', padding: 0, cursor: 'pointer',
         textAlign: 'left', font: 'inherit', fontSize: 'var(--fs-caption)',
-        color: 'var(--sann-muted)', lineHeight: 1.4, display: 'block', width: '100%',
+        color: 'var(--mt-muted)', lineHeight: 1.4, display: 'block', width: '100%',
         overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
       }}>
       {role === 'arriving' ? '↳ Arrival: ' : '↳ Departure: '}
       {sasani && <span style={{ marginRight: 4 }}><SasaniTag full size={13} /></span>}
-      <span style={{ fontWeight: 600, color: 'var(--sann-ink)' }}>{guest}</span>
+      <span style={{ fontWeight: 600, color: 'var(--mt-ink)' }}>{guest}</span>
     </button>
   )
 }
 
 function Legend({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="sann-card" style={{ padding: '12px 15px' }}>
+    <div className="mt-card" style={{ padding: '12px 15px' }}>
       <div style={{
         fontSize: 'var(--fs-caption)', fontWeight: 700, letterSpacing: '.07em', textTransform: 'uppercase',
-        color: 'var(--sann-muted)', marginBottom: 8,
+        color: 'var(--mt-muted)', marginBottom: 8,
       }}>{title}</div>
       <dl style={{ margin: 0, fontSize: 'var(--fs-caption)', lineHeight: 1.6 }}>{children}</dl>
     </div>
@@ -549,8 +549,8 @@ function Legend({ title, children }: { title: string; children: React.ReactNode 
 function Term({ k, v }: { k: string; v: string }) {
   return (
     <div style={{ display: 'flex', gap: 8, marginBottom: 4 }}>
-      <dt style={{ fontWeight: 700, color: 'var(--sann-ink)', flex: '0 0 132px' }}>{k}</dt>
-      <dd style={{ margin: 0, color: 'var(--sann-muted)', flex: 1 }}>{v}</dd>
+      <dt style={{ fontWeight: 700, color: 'var(--mt-ink)', flex: '0 0 132px' }}>{k}</dt>
+      <dd style={{ margin: 0, color: 'var(--mt-muted)', flex: 1 }}>{v}</dd>
     </div>
   )
 }

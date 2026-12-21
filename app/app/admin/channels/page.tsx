@@ -166,7 +166,7 @@ export default function ChannelsPage() {
     <>
       <AdminTopbar
         breadcrumb={{ property: 'Sann Stay', current: 'OTA channels' }}
-        right={<div className="sann-chip dot" style={{ color: 'var(--sann-success)' }}>Live · {connected} channels</div>}
+        right={<div className="mt-chip dot" style={{ color: 'var(--mt-success)' }}>Live · {connected} channels</div>}
         search={false}
       />
 
@@ -181,10 +181,10 @@ export default function ChannelsPage() {
             </div>
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
-            <button className="sann-btn secondary" onClick={syncAll} disabled={syncing}>
+            <button className="mt-btn secondary" onClick={syncAll} disabled={syncing}>
               <RefreshIcon size={16} /> {syncing ? 'Syncing…' : 'Sync now'}
             </button>
-            <a href="/admin/properties" className="sann-btn dark"><PlusIcon size={16} color="#fff" /> Connect channel</a>
+            <a href="/admin/properties" className="mt-btn dark"><PlusIcon size={16} color="#fff" /> Connect channel</a>
           </div>
         </div>
 
@@ -197,7 +197,7 @@ export default function ChannelsPage() {
         </div>
 
         {/* Channels list */}
-        <div className="sann-card" style={{ padding: '18px 22px', display: 'flex', flexDirection: 'column' }}>
+        <div className="mt-card" style={{ padding: '18px 22px', display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
             <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>Connected channels</div>
             <Segmented value={filter} onChange={setFilter} items={[
@@ -206,38 +206,38 @@ export default function ChannelsPage() {
           </div>
 
           {filteredRows.length === 0
-            ? <div style={{ padding: 32, textAlign: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>No channels match filter</div>
+            ? <div style={{ padding: 32, textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>No channels match filter</div>
             : <div style={{ overflowX: 'auto' }}>{filteredRows.map((r, i) => <ChannelRow key={i} {...r} onSync={syncAll} />)}</div>
           }
         </div>
 
         {/* Conflict alert */}
         {conflicts > 0 && (
-          <div className="sann-card" style={{ padding: 0, overflow: 'hidden', borderColor: 'rgba(168,69,59,.3)' }}>
+          <div className="mt-card" style={{ padding: 0, overflow: 'hidden', borderColor: 'rgba(168,69,59,.3)' }}>
             <div style={{ padding: '14px 18px', background: 'rgba(168,69,59,.06)', display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--sann-danger)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--mt-danger)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <BellIcon size={16} color="#fff" />
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500, color: 'var(--sann-danger)' }}>Double booking · {Math.round(conflicts)} conflict{conflicts > 1 ? 's' : ''} detected</div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>Two channels pulled a booking for the same dates. Open the room board to see the clash and move one of them.</div>
+                <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500, color: 'var(--mt-danger)' }}>Double booking · {Math.round(conflicts)} conflict{conflicts > 1 ? 's' : ''} detected</div>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>Two channels pulled a booking for the same dates. Open the room board to see the clash and move one of them.</div>
               </div>
-              <Link href="/admin/room-board" className="sann-btn dark">Open room board</Link>
+              <Link href="/admin/room-board" className="mt-btn dark">Open room board</Link>
             </div>
           </div>
         )}
 
         {/* Sync results */}
         {syncResults.length > 0 && (
-          <div className="sann-card" style={{ padding: 16 }}>
+          <div className="mt-card" style={{ padding: 16 }}>
             <div style={{ fontSize: 'var(--fs-small)', fontWeight: 500, marginBottom: 8 }}>Last sync result</div>
             {syncResults.map((r, i) => (
-              <div key={i} style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: r.note ? 6 : 2 }}>
-                <span style={{ textTransform: 'capitalize', color: 'var(--sann-ink)', fontWeight: 500 }}>{r.source.replace('_', ' ')}</span>
-                {r.room && <span style={{ color: 'var(--sann-ink)' }}> · {r.room}</span>}:
-                {' '}+{r.inserted} new · {r.updated} updated{r.errors.length > 0 && <span style={{ color: 'var(--sann-danger)' }}> · {r.errors.length} errors</span>}
+              <div key={i} style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: r.note ? 6 : 2 }}>
+                <span style={{ textTransform: 'capitalize', color: 'var(--mt-ink)', fontWeight: 500 }}>{r.source.replace('_', ' ')}</span>
+                {r.room && <span style={{ color: 'var(--mt-ink)' }}> · {r.room}</span>}:
+                {' '}+{r.inserted} new · {r.updated} updated{r.errors.length > 0 && <span style={{ color: 'var(--mt-danger)' }}> · {r.errors.length} errors</span>}
                 {/* Some feeds deliberately import nothing — say so, or it reads as a bug. */}
-                {r.note && <div style={{ fontSize: 'var(--fs-caption)', marginTop: 2, paddingLeft: 10, borderLeft: '2px solid var(--sann-line)' }}>{r.note}</div>}
+                {r.note && <div style={{ fontSize: 'var(--fs-caption)', marginTop: 2, paddingLeft: 10, borderLeft: '2px solid var(--mt-line)' }}>{r.note}</div>}
               </div>
             ))}
           </div>
@@ -246,25 +246,25 @@ export default function ChannelsPage() {
         {/* Availability lives on the Calendar page, which already draws a lane
             per dorm bed. A second, coarser copy here showed the whole dorm as
             one row — no way to see which beds were free. */}
-        <div style={{ padding: '14px 16px', background: 'var(--sann-bg-2)', borderRadius: 10, fontSize: 'var(--fs-caption)', color: 'var(--sann-ink-2)', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-          <CalendarIcon size={17} color="var(--sann-terracotta)" />
+        <div style={{ padding: '14px 16px', background: 'var(--mt-bg-2)', borderRadius: 10, fontSize: 'var(--fs-caption)', color: 'var(--mt-ink-2)', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <CalendarIcon size={17} color="var(--mt-terracotta)" />
           <div style={{ flex: 1, minWidth: 220, lineHeight: 1.6 }}>
             <b>ดูห้องว่าง/เตียงว่างที่หน้า Calendar</b> — แสดงแยกรายเตียงของ Dorm ครบทุกเตียง
           </div>
-          <a href="/admin/calendar" className="sann-btn secondary" style={{ fontSize: 'var(--fs-caption)', padding: '7px 14px', textDecoration: 'none' }}>
+          <a href="/admin/calendar" className="mt-btn secondary" style={{ fontSize: 'var(--fs-caption)', padding: '7px 14px', textDecoration: 'none' }}>
             เปิด Calendar →
           </a>
         </div>
 
         {/* How syncing actually works here — the old copy promised a 15-minute
             two-way sync that nothing was scheduled to perform. */}
-        <div style={{ padding: '12px 16px', background: 'var(--sann-bg-2)', borderRadius: 10, fontSize: 'var(--fs-caption)', color: 'var(--sann-ink-2)', display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-          <SparkIcon size={16} color="var(--sann-terracotta)" />
+        <div style={{ padding: '12px 16px', background: 'var(--mt-bg-2)', borderRadius: 10, fontSize: 'var(--fs-caption)', color: 'var(--mt-ink-2)', display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+          <SparkIcon size={16} color="var(--mt-terracotta)" />
           <div style={{ lineHeight: 1.7 }}>
             <b>การ sync ทำงานยังไง</b> — ดึงอัตโนมัติวันละครั้ง และดึงให้อีกครั้งเมื่อเปิดหน้านี้ถ้าข้อมูลเก่าเกิน 15 นาที ·
             กด <b>Sync now</b> ได้ทุกเมื่อเมื่อมีอีเมลจองใหม่เข้ามา<br />
-            ใส่ลิงก์ปฏิทิน: โฮสเทลที่แยกประเภทห้อง ใส่ที่ <a href="/admin/rooms" style={{ color: 'var(--sann-terracotta)' }}>Rooms → ⚙ จัดการ</a> ·
-            บ้านทั้งหลังใส่ที่ <a href="/admin/properties" style={{ color: 'var(--sann-terracotta)' }}>Properties</a>
+            ใส่ลิงก์ปฏิทิน: โฮสเทลที่แยกประเภทห้อง ใส่ที่ <a href="/admin/rooms" style={{ color: 'var(--mt-terracotta)' }}>Rooms → ⚙ จัดการ</a> ·
+            บ้านทั้งหลังใส่ที่ <a href="/admin/properties" style={{ color: 'var(--mt-terracotta)' }}>Properties</a>
           </div>
         </div>
 
@@ -335,33 +335,33 @@ function ChannelRow({
   brand, name, propName, status, sub, sync, last, bookings, today, onSync,
 }: ChannelRowData & { onSync: () => void }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '42px 1.5fr 1.5fr 1fr 0.8fr 0.8fr 110px', gap: 18, alignItems: 'center', padding: '14px 0', borderTop: '1px solid var(--sann-line-2)', minWidth: 720 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: '42px 1.5fr 1.5fr 1fr 0.8fr 0.8fr 110px', gap: 18, alignItems: 'center', padding: '14px 0', borderTop: '1px solid var(--mt-line-2)', minWidth: 720 }}>
       <BrandLogo brand={brand} />
       <div>
         <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>{name}</div>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{propName}</div>
-        {sub && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-warning)', marginTop: 2 }}>{sub}</div>}
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{propName}</div>
+        {sub && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-warning)', marginTop: 2 }}>{sub}</div>}
       </div>
       <div>
-        <div className="sann-chip dot" style={{
-          color: status === 'live' ? 'var(--sann-success)' : 'var(--sann-warning)',
+        <div className="mt-chip dot" style={{
+          color: status === 'live' ? 'var(--mt-success)' : 'var(--mt-warning)',
           fontSize: 'var(--fs-caption)',
         }}>
           {status === 'live' ? 'Live' : 'Paused'}
         </div>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 5 }}>{sync}</div>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 5 }}>{sync}</div>
       </div>
       <div>
         <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}>{last}</div>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>last sync</div>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>last sync</div>
       </div>
       <div style={{ textAlign: 'right' }}>
         <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', fontWeight: 500 }}>{bookings}</div>
-        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>total bookings</div>
+        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>total bookings</div>
       </div>
       <div style={{ textAlign: 'right' }}>
-        <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', fontWeight: 500, color: today > 0 ? 'var(--sann-terracotta)' : 'var(--sann-muted)' }}>{today}</div>
-        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>today</div>
+        <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', fontWeight: 500, color: today > 0 ? 'var(--mt-terracotta)' : 'var(--mt-muted)' }}>{today}</div>
+        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>today</div>
       </div>
       <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
         <button className="admin-icon-btn" style={{ width: 32, height: 32 }} onClick={onSync} title="Sync now">
@@ -403,11 +403,11 @@ function ChannelCalendar({ calendar }: { calendar: CalendarData }) {
   }
 
   return (
-    <div className="sann-card" style={{ padding: '18px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <div className="mt-card" style={{ padding: '18px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>Live calendar · all channels</div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>Tap a booking to see the channel source</div>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>Tap a booking to see the channel source</div>
         </div>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {OTA_SEGMENTS.flatMap(g => g.sources).map(k => <SrcChip key={k} c={srcColor(k)} l={otaBrand(k).label} />)}
@@ -420,13 +420,13 @@ function ChannelCalendar({ calendar }: { calendar: CalendarData }) {
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 0, paddingLeft: 180, marginBottom: 8 }}>
             {days.map((d, i) => (
               <div key={i} style={{ width: colW, textAlign: 'center', padding: '4px 0' }}>
-                <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', textTransform: 'uppercase' }}>
                   {d.toLocaleDateString('en-US', { weekday: 'short' })}
                 </div>
                 <div style={{
                   fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-body)',
                   fontWeight: i === todayCol ? 600 : 400,
-                  color: i === todayCol ? 'var(--sann-terracotta)' : 'var(--sann-ink)',
+                  color: i === todayCol ? 'var(--mt-terracotta)' : 'var(--mt-ink)',
                 }}>
                   {d.getDate()}
                 </div>
@@ -441,23 +441,23 @@ function ChannelCalendar({ calendar }: { calendar: CalendarData }) {
                 position: 'absolute',
                 left: 180 + todayCol * colW + colW / 2,
                 top: 0, bottom: 0,
-                width: 1, background: 'var(--sann-terracotta)', opacity: .5, zIndex: 2,
+                width: 1, background: 'var(--mt-terracotta)', opacity: .5, zIndex: 2,
               }} />
             )}
 
             {calendar.rooms.length === 0
-              ? <div style={{ padding: 40, textAlign: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>No rooms configured for this property</div>
+              ? <div style={{ padding: 40, textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>No rooms configured for this property</div>
               : calendar.rooms.map((r, ri) => {
                 const roomBookings = calendar.bookings.filter(b => b.room_id === r.id)
                 return (
-                  <div key={r.id} style={{ display: 'flex', alignItems: 'center', height: 54, borderTop: ri === 0 ? 'none' : '1px solid var(--sann-line-2)' }}>
+                  <div key={r.id} style={{ display: 'flex', alignItems: 'center', height: 54, borderTop: ri === 0 ? 'none' : '1px solid var(--mt-line-2)' }}>
                     <div style={{ width: 180, paddingRight: 14, flexShrink: 0 }}>
                       <div style={{ fontSize: 'var(--fs-small)', fontWeight: 500 }}>Room {r.room_number}</div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textTransform: 'capitalize' }}>{r.type.replace('_', ' ')}</div>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textTransform: 'capitalize' }}>{r.type.replace('_', ' ')}</div>
                     </div>
                     <div style={{ flex: 1, position: 'relative', height: '100%' }}>
                       {days.map((_, di) => (
-                        <div key={di} style={{ position: 'absolute', left: di * colW, top: 8, bottom: 8, width: colW, borderLeft: di === 0 ? 'none' : '1px dashed var(--sann-line-2)' }} />
+                        <div key={di} style={{ position: 'absolute', left: di * colW, top: 8, bottom: 8, width: colW, borderLeft: di === 0 ? 'none' : '1px dashed var(--mt-line-2)' }} />
                       ))}
                       {roomBookings.map((b) => {
                         const startOff = Math.max(0, offsetDays(b.check_in_date))
@@ -483,7 +483,7 @@ function ChannelCalendar({ calendar }: { calendar: CalendarData }) {
                               color: '#fff', fontSize: 'var(--fs-caption)', fontWeight: 500,
                               boxShadow: '0 2px 4px rgba(0,0,0,.08)',
                               border: b.conflict ? '1.5px solid #fff' : 'none',
-                              outline: b.conflict ? '2px solid var(--sann-danger)' : 'none',
+                              outline: b.conflict ? '2px solid var(--mt-danger)' : 'none',
                               textDecoration: 'none',
                               cursor: 'pointer', zIndex: b.conflict ? 3 : 1,
                               overflow: 'hidden', whiteSpace: 'nowrap',
@@ -513,7 +513,7 @@ function SrcChip({ c, l }: { c: string; l: string }) {
       display: 'inline-flex', alignItems: 'center', gap: 6,
       padding: '4px 10px', borderRadius: 999,
       background: c + '18', border: '1px solid ' + c + '40',
-      fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)',
+      fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)',
     }}>
       <span style={{ width: 7, height: 7, borderRadius: '50%', background: c }} />
       {l}

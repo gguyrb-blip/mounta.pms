@@ -195,8 +195,8 @@ export default function StayPassPage() {
   const queue: Notice[] = data?.notices
     ?? (data && isDorm ? [{ id: 'valuables', version: '1', tone: 'lock', title: '', body: '' }] : [])
   const keyOf = (n: Notice) => n.id === 'valuables' && n.version === '1' && !n.title
-    ? `sann_valuables_ack_${token}`
-    : `sann_notice_ack_${token}_${n.id}_${n.version}`
+    ? `mt_valuables_ack_${token}`
+    : `mt_notice_ack_${token}_${n.id}_${n.version}`
   const [acked, setAcked] = useState<Record<string, true>>({})
   const [later, setLater] = useState<Record<string, true>>({})
   const queueKeys = queue.map(keyOf).join('|')
@@ -234,7 +234,7 @@ export default function StayPassPage() {
         <div style={{ ...serif, fontSize: 'var(--fs-display-sm)', lineHeight: 1.2, marginBottom: 10 }}>
           {t('ขอบคุณที่มาพักกับเรา', 'Thank you for staying with us')}
         </div>
-        <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)', lineHeight: 1.65, marginBottom: 20 }}>
+        <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', lineHeight: 1.65, marginBottom: 20 }}>
           {t(`แจ้งทีมงานเรียบร้อยแล้ว · ${farewell.unit}`,
              `We have told our team · ${farewell.unit}`,
              `已通知我们的团队 · ${farewell.unit}`)}
@@ -250,14 +250,14 @@ export default function StayPassPage() {
   if (error && thanks) return (
     <Shell lang={lang} onLang={setLang}>
       <div style={{ ...card, padding: '30px 24px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--sann-terracotta, #B23D1D)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--mt-terracotta, #B23D1D)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
         </svg>
         <div style={{ fontSize: 'var(--fs-heading, 20px)', fontWeight: 700 }}>{thanks.title}</div>
-        <div style={{ fontSize: 'var(--fs-body)', lineHeight: 1.7, color: 'var(--sann-ink)' }}>{thanks.thanks}</div>
+        <div style={{ fontSize: 'var(--fs-body)', lineHeight: 1.7, color: 'var(--mt-ink)' }}>{thanks.thanks}</div>
         {thanks.reviewUrl && (
           <>
-            {thanks.ask && <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.7, color: 'var(--sann-muted)' }}>{thanks.ask}</div>}
+            {thanks.ask && <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.7, color: 'var(--mt-muted)' }}>{thanks.ask}</div>}
             <div aria-hidden style={{ display: 'flex', gap: 4, color: '#E0A100', marginTop: 4 }}>
               {[0, 1, 2, 3, 4].map(i => (
                 <svg key={i} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
@@ -268,8 +268,8 @@ export default function StayPassPage() {
             <a href={thanks.reviewUrl} target="_blank" rel="noreferrer" style={{ ...btnPrimary, width: '100%', boxSizing: 'border-box' }}>{thanks.button}</a>
           </>
         )}
-        <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>{thanks.close}</div>
-        <a href={WA} style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>{t('ติดต่อทีมงาน', 'Message us')}</a>
+        <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>{thanks.close}</div>
+        <a href={WA} style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>{t('ติดต่อทีมงาน', 'Message us')}</a>
       </div>
     </Shell>
   )
@@ -282,7 +282,7 @@ export default function StayPassPage() {
       </div>
     </Shell>
   )
-  if (!data) return <Shell lang={lang} onLang={setLang}><div style={{ ...card, padding: 28, textAlign: 'center', color: 'var(--sann-muted)' }}>{t('กำลังโหลด…', 'Loading…')}</div></Shell>
+  if (!data) return <Shell lang={lang} onLang={setLang}><div style={{ ...card, padding: 28, textAlign: 'center', color: 'var(--mt-muted)' }}>{t('กำลังโหลด…', 'Loading…')}</div></Shell>
 
   // Has the stay actually begun? Compared on the Bangkok calendar day, because
   // the guest's own device may be on another clock and the arrival date is a
@@ -361,8 +361,8 @@ export default function StayPassPage() {
               <div key={u.ref} style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
                 padding: '11px 13px', borderRadius: 10,
-                background: u.isMine ? 'var(--sann-terracotta-soft, #FDF3EE)' : 'var(--sann-bg-2)',
-                border: u.isMine ? '1px solid var(--sann-terracotta)' : '1px solid transparent',
+                background: u.isMine ? 'var(--mt-terracotta-soft, #FDF3EE)' : 'var(--mt-bg-2)',
+                border: u.isMine ? '1px solid var(--mt-terracotta)' : '1px solid transparent',
               }}>
                 {/* Which box, then the code that opens it — the order the
                     guest does it in, and the order they read a line in. The
@@ -379,18 +379,18 @@ export default function StayPassPage() {
                   {u.keyBox ? (
                     <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
                       <div style={{ minWidth: 0 }}>
-                        <div style={{ ...mono, fontSize: 'var(--fs-micro)', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--sann-muted)' }}>
+                        <div style={{ ...mono, fontSize: 'var(--fs-micro)', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--mt-muted)' }}>
                           {t('กล่องกุญแจหมายเลข', 'Key box no.', '钥匙盒编号')}
                         </div>
-                        <div style={{ ...mono, fontSize: 'var(--fs-display-sm)', fontWeight: 700, lineHeight: 1.15, color: 'var(--sann-terracotta)' }}>
+                        <div style={{ ...mono, fontSize: 'var(--fs-display-sm)', fontWeight: 700, lineHeight: 1.15, color: 'var(--mt-terracotta)' }}>
                           {u.keyBox.number}
                         </div>
                       </div>
                       <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                        <div style={{ ...mono, fontSize: 'var(--fs-micro)', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--sann-muted)' }}>
+                        <div style={{ ...mono, fontSize: 'var(--fs-micro)', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--mt-muted)' }}>
                           {t('รหัสกล่องกุญแจ', 'Key box code', '钥匙盒密码')}
                         </div>
-                        <div style={{ ...mono, fontSize: 'var(--fs-display-sm)', fontWeight: 700, lineHeight: 1.15, color: 'var(--sann-terracotta)' }}>
+                        <div style={{ ...mono, fontSize: 'var(--fs-display-sm)', fontWeight: 700, lineHeight: 1.15, color: 'var(--mt-terracotta)' }}>
                           {u.keyBox.code ?? '—'}
                         </div>
                       </div>
@@ -404,7 +404,7 @@ export default function StayPassPage() {
                       when it is theirs, and a word repeating what the colour
                       has said takes the line that names the bed. */}
                   {u.keyBox && (
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3, lineHeight: 1.5 }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3, lineHeight: 1.5 }}>
                       {u.unitLabel}
                     </div>
                   )}
@@ -417,13 +417,13 @@ export default function StayPassPage() {
               key that leaves with the guest is a lock to re-key. */}
           <div style={{
             marginTop: 12, padding: '10px 12px', borderRadius: 10,
-            background: 'var(--sann-bg-2)', fontSize: 'var(--fs-caption)', lineHeight: 1.6,
-            color: 'var(--sann-muted)',
+            background: 'var(--mt-bg-2)', fontSize: 'var(--fs-caption)', lineHeight: 1.6,
+            color: 'var(--mt-muted)',
           }}>
             {t('🔑 เมื่อเช็คเอาต์ กรุณานำกุญแจและคีย์การ์ดกลับไปใส่ใน',
                '🔑 When you check out, please return the key and keycard to ',
                '🔑 退房时，请将钥匙与门禁卡放回')}
-            <b style={{ color: 'var(--sann-ink)' }}>
+            <b style={{ color: 'var(--mt-ink)' }}>
               {t('กล่องกุญแจเดิมของท่าน', 'the same key box you took them from')}
             </b>
             {t('ด้วยครับ', '.')}
@@ -441,7 +441,7 @@ export default function StayPassPage() {
             <div style={{
               marginTop: 10, padding: '12px 13px', borderRadius: 10,
               background: 'rgba(168,69,59,.07)', border: '1px solid rgba(168,69,59,.3)',
-              color: 'var(--sann-danger, #A8453B)', fontSize: 'var(--fs-small)', fontWeight: 700, lineHeight: 1.65,
+              color: 'var(--mt-danger, #A8453B)', fontSize: 'var(--fs-small)', fontWeight: 700, lineHeight: 1.65,
             }}>
               {t('⚠️ กรุณารับผิดชอบต่อทรัพย์สินมีค่าของท่าน ไม่เก็บของมีค่าไว้ตรงที่นอนของท่าน กรุณาเก็บของมีค่าไว้ในล็อกเกอร์ที่ทางที่พักจัดให้ และตรวจสอบว่าทำการล็อคแล้วทุกครั้ง',
                  '⚠️ Please take care of your valuables. Do not leave them on or around your bed — keep them in the locker provided and check that it is locked every time.',
@@ -453,15 +453,15 @@ export default function StayPassPage() {
 
       {/* Door code */}
       {data.doorCode && (
-        <div style={{ ...card, padding: 20, textAlign: 'center', background: data.doorCodePending ? '#FFFBEB' : 'var(--sann-card)', borderColor: data.doorCodePending ? '#FDE68A' : undefined }}>
+        <div style={{ ...card, padding: 20, textAlign: 'center', background: data.doorCodePending ? '#FFFBEB' : 'var(--mt-card)', borderColor: data.doorCodePending ? '#FDE68A' : undefined }}>
           <Eyebrow>{t('รหัสประตูหลัก', 'Main door code')}</Eyebrow>
-          <div style={{ ...mono, fontSize: 38, fontWeight: 700, letterSpacing: '.12em', color: 'var(--sann-terracotta)', margin: '8px 0 4px' }}>
+          <div style={{ ...mono, fontSize: 38, fontWeight: 700, letterSpacing: '.12em', color: 'var(--mt-terracotta)', margin: '8px 0 4px' }}>
             {data.doorCode}#
           </div>
           {/* When it starts working, before how to use it: a guest trying the
               code at noon needs the reason it does not open, not the keypad
               instructions they have already followed correctly. */}
-          <div style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.65, color: 'var(--sann-ink)', fontWeight: 500 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.65, color: 'var(--mt-ink)', fontWeight: 500 }}>
             {t(`รหัสประตูหลักของท่านจะใช้ได้ตั้งแต่เวลา ${data.checkInTime} น. เป็นต้นไป ตามเวลาเช็คอินของที่พัก`,
                `Your main door code starts working from ${data.checkInTime}, the property's check-in time.`,
                `您的大门密码将于 ${data.checkInTime} 起生效，即本住宿的入住时间。`)}
@@ -490,7 +490,7 @@ export default function StayPassPage() {
           <div style={{ minWidth: 0 }}>
             <Eyebrow>Wi-Fi</Eyebrow>
             <div style={{ ...mono, fontSize: 'var(--fs-body)', fontWeight: 600, marginTop: 3, overflowWrap: 'anywhere' }}>{data.wifi.ssid}</div>
-            {data.wifi.password && <div style={{ ...mono, fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--sann-terracotta)' }}>{data.wifi.password}</div>}
+            {data.wifi.password && <div style={{ ...mono, fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--mt-terracotta)' }}>{data.wifi.password}</div>}
           </div>
           {data.wifi.password && (
             <button onClick={() => copy(data.wifi.password!, 'wifi')} style={{ ...btnGhost, flexShrink: 0 }}>
@@ -507,9 +507,9 @@ export default function StayPassPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 9, marginTop: 10 }}>
             {data.items.map((it, i) => (
               <div key={i} style={{ display: 'flex', gap: 10, fontSize: 'var(--fs-small)', lineHeight: 1.55 }}>
-                <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', width: 16, flexShrink: 0 }}>{i + 1}</span>
+                <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', width: 16, flexShrink: 0 }}>{i + 1}</span>
                 <span>{segments(it).map((sg, k) => sg.bold
-                  ? <b key={k} style={{ color: 'var(--sann-ink)' }}>{sg.text}</b>
+                  ? <b key={k} style={{ color: 'var(--mt-ink)' }}>{sg.text}</b>
                   : <React.Fragment key={k}>{sg.text}</React.Fragment>)}</span>
               </div>
             ))}
@@ -561,16 +561,16 @@ export default function StayPassPage() {
             one guest pressed it the morning before their stay began, and the
             notice it raised read as corrupt data for a day. */}
         <div style={canRequestHousekeeping
-          ? { borderTop: '1px solid var(--sann-line)', marginTop: 16, paddingTop: 16 }
+          ? { borderTop: '1px solid var(--mt-line)', marginTop: 16, paddingTop: 16 }
           : { marginTop: 12 }}>
           {stayStarted ? (
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6, marginBottom: 10 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6, marginBottom: 10 }}>
             {t('เมื่อคืนกุญแจและคีย์การ์ดเข้ากล่องกุญแจเดิมเรียบร้อยแล้ว กรุณากดปุ่มด้านล่างเพื่อแจ้งทีมงาน',
                'Once your key and keycard are back in your key box, press below to let our team know.',
                '钥匙与门禁卡放回原钥匙盒后，请点击下方按钮通知我们的团队。')}
           </div>
           ) : (
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
             {t(`ปุ่มแจ้งเช็คเอาต์จะขึ้นในวันเช็คอิน (${fmtDate(data.checkIn)})`,
                `The check-out button appears on your arrival day (${fmtDate(data.checkIn)}).`,
                `退房通知按钮将于入住当天显示（${fmtDate(data.checkIn)}）。`)}
@@ -609,18 +609,18 @@ export default function StayPassPage() {
           what matters is the residential soi outside rather than the guests
           next door, because there are none. */}
       <div style={{ ...card, padding: 20 }}>
-        <div style={{ ...serif, fontSize: 'var(--fs-display-sm)', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--sann-terracotta)' }}>
+        <div style={{ ...serif, fontSize: 'var(--fs-display-sm)', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--mt-terracotta)' }}>
           {ruleText(RULES_TITLE, lang)}
         </div>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.7, margin: '8px 0 16px' }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.7, margin: '8px 0 16px' }}>
           {ruleText(welcome, lang)}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {rules.map(sec => (
-            <div key={sec.title.en} style={{ borderTop: '1px solid var(--sann-line)', paddingTop: 13 }}>
+            <div key={sec.title.en} style={{ borderTop: '1px solid var(--mt-line)', paddingTop: 13 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 7 }}>
                 <span style={{ fontSize: 'var(--fs-heading)' }}>{sec.icon}</span>
-                <span style={{ fontSize: 'var(--fs-small)', fontWeight: 700, letterSpacing: '.05em', textTransform: 'uppercase', color: 'var(--sann-terracotta)' }}>
+                <span style={{ fontSize: 'var(--fs-small)', fontWeight: 700, letterSpacing: '.05em', textTransform: 'uppercase', color: 'var(--mt-terracotta)' }}>
                   {ruleText(sec.title, lang)}
                 </span>
               </div>
@@ -630,7 +630,7 @@ export default function StayPassPage() {
                 ))}
               </ul>
               {sec.note && (
-                <div style={{ marginTop: 8, padding: '8px 11px', borderRadius: 8, background: 'var(--sann-bg-2)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>
+                <div style={{ marginTop: 8, padding: '8px 11px', borderRadius: 8, background: 'var(--mt-bg-2)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
                   ⚠️ {ruleText(sec.note, lang)}
                 </div>
               )}
@@ -641,7 +641,7 @@ export default function StayPassPage() {
 
       <div style={{ textAlign: 'center', padding: '4px 0 8px' }}>
         <a href={WA} style={btnPrimary}>💬 WhatsApp · +66 65 634 6834</a>
-        <div style={{ ...serif, fontSize: 'var(--fs-body)', color: 'var(--sann-muted)', marginTop: 16 }}>{ruleText(RULES_FOOTER, lang)}</div>
+        <div style={{ ...serif, fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', marginTop: 16 }}>{ruleText(RULES_FOOTER, lang)}</div>
       </div>
     </Shell>
   )
@@ -676,7 +676,7 @@ function ValuablesNotice({ lang, onLang, t, notice, onAck, onClose }: {
         <button onClick={onClose} aria-label={t('ปิด', 'Close', '关闭')}
           style={{
             position: 'absolute', top: 10, right: 10, width: 44, height: 44, borderRadius: 22,
-            border: 0, background: 'transparent', cursor: 'pointer', color: 'var(--sann-muted)',
+            border: 0, background: 'transparent', cursor: 'pointer', color: 'var(--mt-muted)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -689,9 +689,9 @@ function ValuablesNotice({ lang, onLang, t, notice, onAck, onClose }: {
             <button key={l} onClick={() => onLang(l)} aria-pressed={lang === l}
               style={{
                 padding: '5px 12px', borderRadius: 999, fontSize: 'var(--fs-caption)', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
-                border: '1px solid var(--sann-line, #E7DDD3)',
-                background: lang === l ? 'var(--sann-ink, #3A2A22)' : 'transparent',
-                color: lang === l ? '#fff' : 'var(--sann-muted, #8A7A6D)',
+                border: '1px solid var(--mt-line, #E7DDD3)',
+                background: lang === l ? 'var(--mt-ink, #3A2A22)' : 'transparent',
+                color: lang === l ? '#fff' : 'var(--mt-muted, #8A7A6D)',
               }}>{l === 'th' ? 'ไทย' : l === 'zh' ? '中文' : 'EN'}</button>
           ))}
         </div>
@@ -701,7 +701,7 @@ function ValuablesNotice({ lang, onLang, t, notice, onAck, onClose }: {
           const tone = notice?.tone ?? 'lock'
           const pal = tone === 'info'
             ? { bg: 'rgba(37,99,235,.1)', fg: '#2563EB' }
-            : { bg: 'rgba(168,69,59,.1)', fg: 'var(--sann-danger, #A8453B)' }
+            : { bg: 'rgba(168,69,59,.1)', fg: 'var(--mt-danger, #A8453B)' }
           return (
             <div style={{
               width: 52, height: 52, borderRadius: 26, background: pal.bg, color: pal.fg,
@@ -718,7 +718,7 @@ function ValuablesNotice({ lang, onLang, t, notice, onAck, onClose }: {
         <div id="valuables-title" style={{ fontSize: 'var(--fs-title)', fontWeight: 700, lineHeight: 1.3, marginBottom: 8 }}>
           {notice ? notice.title : t('โปรดดูแลทรัพย์สินมีค่าของท่าน', 'Please look after your valuables', '请妥善保管您的贵重物品')}
         </div>
-        <div style={{ fontSize: 'var(--fs-body)', lineHeight: 1.7, color: 'var(--sann-ink)', whiteSpace: 'pre-line' }}>
+        <div style={{ fontSize: 'var(--fs-body)', lineHeight: 1.7, color: 'var(--mt-ink)', whiteSpace: 'pre-line' }}>
           {notice ? notice.body : t('กรุณารับผิดชอบต่อทรัพย์สินมีค่าของท่าน ไม่เก็บของมีค่าไว้ตรงที่นอนของท่าน กรุณาเก็บของมีค่าไว้ในล็อกเกอร์ที่ทางที่พักจัดให้ และตรวจสอบว่าทำการล็อคแล้วทุกครั้ง',
              'Please take care of your valuables. Do not leave them on or around your bed — keep them in the locker provided and check that it is locked every time.',
              '请妥善保管您的贵重物品。请勿将贵重物品放在床位上或周围，请存放在住宿提供的储物柜内，并每次确认已上锁。')}
@@ -727,7 +727,7 @@ function ValuablesNotice({ lang, onLang, t, notice, onAck, onClose }: {
         <button onClick={onAck} autoFocus
           style={{
             width: '100%', marginTop: 18, minHeight: 50, borderRadius: 12, border: 0, cursor: 'pointer',
-            background: 'var(--sann-terracotta, #B23D1D)', color: '#fff', fontFamily: 'inherit',
+            background: 'var(--mt-terracotta, #B23D1D)', color: '#fff', fontFamily: 'inherit',
             fontSize: 'var(--fs-body)', fontWeight: 600,
           }}>
           {t('รับทราบ เข้าใจแล้ว', 'Got it, I understand', '我已了解')}
@@ -740,16 +740,16 @@ function ValuablesNotice({ lang, onLang, t, notice, onAck, onClose }: {
 // ── chrome ──────────────────────────────────────────────────────────────
 function Shell({ children, lang, onLang }: { children: React.ReactNode; lang: Lang; onLang: (l: Lang) => void }) {
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--sann-bg, #FAF7F3)', color: 'var(--sann-ink, #3A2A22)' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--mt-bg, #FAF7F3)', color: 'var(--mt-ink, #3A2A22)' }}>
       <div style={{ maxWidth: 520, margin: '0 auto', padding: '16px 14px 96px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
           {(['th', 'en', 'zh'] as Lang[]).map(l => (
             <button key={l} onClick={() => onLang(l)}
               style={{
                 padding: '5px 12px', borderRadius: 999, fontSize: 'var(--fs-caption)', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
-                border: '1px solid var(--sann-line, #E7DDD3)',
-                background: lang === l ? 'var(--sann-ink, #3A2A22)' : 'transparent',
-                color: lang === l ? '#fff' : 'var(--sann-muted, #8A7A6D)',
+                border: '1px solid var(--mt-line, #E7DDD3)',
+                background: lang === l ? 'var(--mt-ink, #3A2A22)' : 'transparent',
+                color: lang === l ? '#fff' : 'var(--mt-muted, #8A7A6D)',
               }}>{l === 'th' ? 'ไทย' : l === 'zh' ? '中文' : 'EN'}</button>
           ))}
         </div>
@@ -759,12 +759,12 @@ function Shell({ children, lang, onLang }: { children: React.ReactNode; lang: La
   )
 }
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <div style={{ ...mono, fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', letterSpacing: '.14em', textTransform: 'uppercase' }}>{children}</div>
+  return <div style={{ ...mono, fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', letterSpacing: '.14em', textTransform: 'uppercase' }}>{children}</div>
 }
 function Row({ k, v, last }: { k: string; v: React.ReactNode; last?: boolean }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, padding: '9px 0', borderBottom: last ? 'none' : '1px solid var(--sann-line)' }}>
-      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{k}</span>
+    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, padding: '9px 0', borderBottom: last ? 'none' : '1px solid var(--mt-line)' }}>
+      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{k}</span>
       <span style={{ fontSize: 'var(--fs-small)', textAlign: 'right' }}>{v}</span>
     </div>
   )
@@ -772,15 +772,15 @@ function Row({ k, v, last }: { k: string; v: React.ReactNode; last?: boolean }) 
 const mono: React.CSSProperties = { fontFamily: 'var(--ff-mono, ui-monospace, monospace)' }
 const serif: React.CSSProperties = { fontFamily: 'var(--ff-serif, Georgia, serif)' }
 const card: React.CSSProperties = {
-  background: 'var(--sann-card, #fff)', border: '1px solid var(--sann-line, #E7DDD3)',
+  background: 'var(--mt-card, #fff)', border: '1px solid var(--mt-line, #E7DDD3)',
   borderRadius: 16, boxShadow: '0 1px 2px rgba(58,42,34,.04)',
 }
 const btnGhost: React.CSSProperties = {
-  padding: '9px 16px', borderRadius: 10, border: '1px solid var(--sann-line, #E7DDD3)',
-  background: 'transparent', color: 'var(--sann-ink, #3A2A22)', fontSize: 'var(--fs-small)', fontWeight: 500,
+  padding: '9px 16px', borderRadius: 10, border: '1px solid var(--mt-line, #E7DDD3)',
+  background: 'transparent', color: 'var(--mt-ink, #3A2A22)', fontSize: 'var(--fs-small)', fontWeight: 500,
   cursor: 'pointer', fontFamily: 'inherit',
 }
 const btnPrimary: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 24px', borderRadius: 12,
-  background: 'var(--sann-terracotta, #B23D1D)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 500, textDecoration: 'none',
+  background: 'var(--mt-terracotta, #B23D1D)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 500, textDecoration: 'none',
 }

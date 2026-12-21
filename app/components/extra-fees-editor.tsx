@@ -48,31 +48,31 @@ export function ExtraFeesEditor({
   function addFee() { onChange([...fees, { type: 'misc', amount: 0, note: '' }]) }
 
   const total = fees.reduce((s, f) => s + (Number(f.amount) || 0), 0)
-  const inp: React.CSSProperties = { padding: '6px 8px', border: '1px solid var(--sann-line)', borderRadius: 6, fontSize: 'var(--fs-small)', background: 'var(--sann-bg)' }
+  const inp: React.CSSProperties = { padding: '6px 8px', border: '1px solid var(--mt-line)', borderRadius: 6, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)' }
 
   return (
-    <div style={{ border: '1px solid var(--sann-line)', borderRadius: 10, overflow: 'hidden', background: 'var(--sann-bg-2)' }}>
-      <div style={{ padding: '10px 14px', background: 'var(--sann-card)', borderBottom: fees.length > 0 ? '1px solid var(--sann-line)' : 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em' }}>Extra fees</span>
-        <button type="button" onClick={addFee} style={{ padding: '4px 10px', fontSize: 'var(--fs-caption)', fontWeight: 600, background: 'none', border: '1px solid var(--sann-line)', borderRadius: 6, cursor: 'pointer', color: 'var(--sann-ink)' }}>+ Add fee</button>
+    <div style={{ border: '1px solid var(--mt-line)', borderRadius: 10, overflow: 'hidden', background: 'var(--mt-bg-2)' }}>
+      <div style={{ padding: '10px 14px', background: 'var(--mt-card)', borderBottom: fees.length > 0 ? '1px solid var(--mt-line)' : 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em' }}>Extra fees</span>
+        <button type="button" onClick={addFee} style={{ padding: '4px 10px', fontSize: 'var(--fs-caption)', fontWeight: 600, background: 'none', border: '1px solid var(--mt-line)', borderRadius: 6, cursor: 'pointer', color: 'var(--mt-ink)' }}>+ Add fee</button>
       </div>
 
       {fees.length === 0 ? (
-        <div style={{ padding: '12px 14px', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textAlign: 'center' }}>ยังไม่มีค่าธรรมเนียมเพิ่ม — กด + Add fee</div>
+        <div style={{ padding: '12px 14px', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'center' }}>ยังไม่มีค่าธรรมเนียมเพิ่ม — กด + Add fee</div>
       ) : (
         <>
           {fees.map((fee, i) => (
-            <div key={i} style={{ display: 'grid', gridTemplateColumns: '150px 110px 1fr 30px', gap: 8, padding: '8px 14px', alignItems: 'center', borderBottom: i < fees.length - 1 ? '1px solid var(--sann-line)' : 'none' }}>
+            <div key={i} style={{ display: 'grid', gridTemplateColumns: '150px 110px 1fr 30px', gap: 8, padding: '8px 14px', alignItems: 'center', borderBottom: i < fees.length - 1 ? '1px solid var(--mt-line)' : 'none' }}>
               <select value={fee.type} onChange={e => updateFee(i, { type: e.target.value })} style={inp}>
                 {FEE_TYPES.map(t => <option key={t.key} value={t.key}>{t.label}</option>)}
               </select>
               <input type="number" value={fee.amount} onChange={e => updateFee(i, { amount: Number(e.target.value) || 0 })} placeholder="0" style={{ ...inp, fontFamily: 'var(--ff-mono)', textAlign: 'right' }} />
               <input type="text" value={fee.note ?? ''} onChange={e => updateFee(i, { note: e.target.value })} placeholder="หมายเหตุ (ถ้ามี)" style={inp} />
-              <button type="button" onClick={() => removeFee(i)} title="Remove" style={{ width: 28, height: 28, borderRadius: 6, background: 'transparent', border: '1px solid var(--sann-line)', cursor: 'pointer', color: 'var(--sann-muted)', fontSize: 14, lineHeight: 1 }}>✕</button>
+              <button type="button" onClick={() => removeFee(i)} title="Remove" style={{ width: 28, height: 28, borderRadius: 6, background: 'transparent', border: '1px solid var(--mt-line)', cursor: 'pointer', color: 'var(--mt-muted)', fontSize: 14, lineHeight: 1 }}>✕</button>
             </div>
           ))}
-          <div style={{ padding: '10px 14px', background: 'var(--sann-card)', borderTop: '1px solid var(--sann-line)', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>Fees subtotal</span>
+          <div style={{ padding: '10px 14px', background: 'var(--mt-card)', borderTop: '1px solid var(--mt-line)', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>Fees subtotal</span>
             <span style={{ fontSize: 'var(--fs-body)', fontWeight: 700, fontFamily: 'var(--ff-mono)' }}>฿{total.toLocaleString()}</span>
           </div>
         </>

@@ -5,7 +5,7 @@
 // change, a person, or a reservation number.
 import React, { useCallback, useEffect, useState } from 'react'
 import { AdminTopbar } from '../admin-shell'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 import { ACTION_LABEL } from '@/lib/activity-labels'
 
 interface Change { from: unknown; to: unknown }
@@ -177,7 +177,7 @@ export default function ActivityLogPage() {
             <h1>Activity log</h1>
             <div className="sub">บันทึกทุกการเปลี่ยนแปลงในระบบหลังบ้าน — ใคร ทำอะไร เปลี่ยนจากอะไรเป็นอะไร</div>
           </div>
-          <button className="sann-btn secondary" onClick={exportCsv} disabled={!entries.length}
+          <button className="mt-btn secondary" onClick={exportCsv} disabled={!entries.length}
             style={{ fontSize: 'var(--fs-small)' }}>
             ⬇ Export CSV
           </button>
@@ -190,9 +190,9 @@ export default function ActivityLogPage() {
               <button key={p.days} onClick={() => setPeriod(p.days)}
                 style={{
                   padding: '6px 11px', borderRadius: 8, fontSize: 'var(--fs-caption)', cursor: 'pointer', fontFamily: 'inherit',
-                  border: period === p.days ? '1.5px solid var(--sann-terracotta)' : '1px solid var(--sann-line)',
-                  background: period === p.days ? '#FEF3F0' : 'var(--sann-bg)',
-                  color: 'var(--sann-ink)',
+                  border: period === p.days ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
+                  background: period === p.days ? '#FEF3F0' : 'var(--mt-bg)',
+                  color: 'var(--mt-ink)',
                 }}>{p.label}</button>
             ))}
           </div>
@@ -215,7 +215,7 @@ export default function ActivityLogPage() {
         )}
 
         {loading ? (
-          <SannLoader />
+          <BrandLoader />
         ) : (
           <>
             <div className="admin-card" style={{ padding: 0, overflow: 'auto' }}>
@@ -224,7 +224,7 @@ export default function ActivityLogPage() {
                   the entry it belongs to. */}
               <table className="admin-table--wide" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
                 <thead>
-                  <tr style={{ background: 'var(--sann-bg-2)', textAlign: 'left' }}>
+                  <tr style={{ background: 'var(--mt-bg-2)', textAlign: 'left' }}>
                     <th style={th}>เวลา</th>
                     <th style={th}>ผู้ใช้</th>
                     <th style={th}>การกระทำ</th>
@@ -240,12 +240,12 @@ export default function ActivityLogPage() {
                     return (
                       <React.Fragment key={e.id}>
                         <tr onClick={() => hasDetail && toggle(e.id)}
-                          style={{ borderTop: '1px solid var(--sann-line)', cursor: hasDetail ? 'pointer' : 'default' }}>
-                          <td style={{ ...td, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', whiteSpace: 'nowrap' }}>
+                          style={{ borderTop: '1px solid var(--mt-line)', cursor: hasDetail ? 'pointer' : 'default' }}>
+                          <td style={{ ...td, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', whiteSpace: 'nowrap' }}>
                             {fmtWhen(e.created_at)}
                           </td>
                           <td style={{ ...td, fontSize: 'var(--fs-caption)' }}>
-                            {e.staff_email || <span style={{ color: 'var(--sann-muted)' }}>ระบบ</span>}
+                            {e.staff_email || <span style={{ color: 'var(--mt-muted)' }}>ระบบ</span>}
                           </td>
                           <td style={td}>
                             <span style={{
@@ -255,35 +255,35 @@ export default function ActivityLogPage() {
                               {ACTION_LABEL[e.action] ?? e.action}
                             </span>
                           </td>
-                          <td style={{ ...td, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                          <td style={{ ...td, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                             {summarise(e)}
                             {hasDetail && <span style={{ marginLeft: 8, opacity: .55 }}>{open ? '▲' : '▼'}</span>}
                           </td>
                         </tr>
                         {open && (
-                          <tr style={{ background: 'var(--sann-bg-2)' }}>
+                          <tr style={{ background: 'var(--mt-bg-2)' }}>
                             <td colSpan={4} style={{ padding: '12px 16px 16px' }}>
                               {changes && Object.keys(changes).length > 0 && (
                                 <table style={{ borderCollapse: 'collapse', fontSize: 'var(--fs-caption)', marginBottom: 10 }}>
                                   <tbody>
                                     {Object.entries(changes).map(([field, c]) => (
                                       <tr key={field}>
-                                        <td style={{ padding: '3px 14px 3px 0', color: 'var(--sann-muted)', whiteSpace: 'nowrap' }}>{field}</td>
+                                        <td style={{ padding: '3px 14px 3px 0', color: 'var(--mt-muted)', whiteSpace: 'nowrap' }}>{field}</td>
                                         <td style={{ padding: '3px 8px 3px 0', color: '#B91C1C', textDecoration: 'line-through' }}>{val(c.from)}</td>
-                                        <td style={{ padding: '3px 8px', color: 'var(--sann-muted)' }}>→</td>
+                                        <td style={{ padding: '3px 8px', color: 'var(--mt-muted)' }}>→</td>
                                         <td style={{ padding: '3px 0', color: '#166534', fontWeight: 600 }}>{val(c.to)}</td>
                                       </tr>
                                     ))}
                                   </tbody>
                                 </table>
                               )}
-                              <div style={{ fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)', color: 'var(--sann-muted)', wordBreak: 'break-all' }}>
+                              <div style={{ fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)', color: 'var(--mt-muted)', wordBreak: 'break-all' }}>
                                 {e.action}
                                 {e.target_type && ` · ${e.target_type}:${e.target_id}`}
                                 {e.ip_address && ` · IP ${e.ip_address}`}
                               </div>
                               {Object.keys(rest(e.meta)).length > 0 && (
-                                <div style={{ fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)', color: 'var(--sann-muted)', marginTop: 6, wordBreak: 'break-all' }}>
+                                <div style={{ fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)', color: 'var(--mt-muted)', marginTop: 6, wordBreak: 'break-all' }}>
                                   {JSON.stringify(rest(e.meta))}
                                 </div>
                               )}
@@ -294,7 +294,7 @@ export default function ActivityLogPage() {
                     )
                   })}
                   {entries.length === 0 && (
-                    <tr><td colSpan={4} style={{ ...td, textAlign: 'center', color: 'var(--sann-muted)', padding: 40 }}>
+                    <tr><td colSpan={4} style={{ ...td, textAlign: 'center', color: 'var(--mt-muted)', padding: 40 }}>
                       ไม่พบรายการในช่วงเวลา/ตัวกรองนี้
                     </td></tr>
                   )}
@@ -303,8 +303,8 @@ export default function ActivityLogPage() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 12 }}>
-              {more && <button className="sann-btn secondary" onClick={loadMore}>โหลดเพิ่ม</button>}
-              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+              {more && <button className="mt-btn secondary" onClick={loadMore}>โหลดเพิ่ม</button>}
+              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                 แสดง {entries.length} รายการ{more ? ' (ยังมีอีก)' : ''}
               </span>
             </div>
@@ -344,9 +344,9 @@ function summarise(e: LogEntry): string {
   return bits.join(' · ')
 }
 
-const th: React.CSSProperties = { padding: '12px 14px', fontSize: 'var(--fs-caption)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--sann-muted)' }
+const th: React.CSSProperties = { padding: '12px 14px', fontSize: 'var(--fs-caption)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--mt-muted)' }
 const td: React.CSSProperties = { padding: '11px 14px', verticalAlign: 'middle' }
 const sel: React.CSSProperties = {
-  padding: '7px 11px', border: '1px solid var(--sann-line)', borderRadius: 8,
-  fontSize: 'var(--fs-caption)', fontFamily: 'inherit', background: 'var(--sann-bg)', color: 'var(--sann-ink)',
+  padding: '7px 11px', border: '1px solid var(--mt-line)', borderRadius: 8,
+  fontSize: 'var(--fs-caption)', fontFamily: 'inherit', background: 'var(--mt-bg)', color: 'var(--mt-ink)',
 }

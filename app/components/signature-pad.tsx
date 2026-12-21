@@ -83,12 +83,12 @@ export default function SignaturePad({ value, onChange, label }: {
     <div>
       {label && (
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 6 }}>
-          <span style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted, #8B8178)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
+          <span style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted, #8B8178)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
             {label}
           </span>
           {!empty && (
             <button type="button" onClick={clear}
-              style={{ border: 0, background: 'none', color: 'var(--sann-terracotta, #B23D1D)', fontSize: 'var(--fs-caption)', cursor: 'pointer', padding: 0 }}>
+              style={{ border: 0, background: 'none', color: 'var(--mt-terracotta, #B23D1D)', fontSize: 'var(--fs-caption)', cursor: 'pointer', padding: 0 }}>
               ล้างลายเซ็น
             </button>
           )}
@@ -101,7 +101,7 @@ export default function SignaturePad({ value, onChange, label }: {
           style={{
             width: '100%', height: 150, display: 'block',
             borderRadius: 12, background: '#fff',
-            border: `1px ${empty ? 'dashed' : 'solid'} var(--sann-line, #E5DED4)`,
+            border: `1px ${empty ? 'dashed' : 'solid'} var(--mt-line, #E5DED4)`,
             // Without this the browser pans the page instead of drawing.
             touchAction: 'none', cursor: 'crosshair',
           }}
@@ -109,7 +109,7 @@ export default function SignaturePad({ value, onChange, label }: {
         {empty && (
           <div style={{
             position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            pointerEvents: 'none', color: 'var(--sann-muted, #B0A79C)', fontSize: 'var(--fs-small)',
+            pointerEvents: 'none', color: 'var(--mt-muted, #B0A79C)', fontSize: 'var(--fs-small)',
           }}>
             ✍️ เซ็นชื่อตรงนี้
           </div>

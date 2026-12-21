@@ -92,8 +92,8 @@ function forwardTripEmails() {
 
 function forwardChannel(ch) {
   const props = PropertiesService.getScriptProperties()
-  const label = GmailApp.getUserLabelByName('sann-imported')
-    || GmailApp.createLabel('sann-imported')
+  const label = GmailApp.getUserLabelByName('mt-imported')
+    || GmailApp.createLabel('mt-imported')
 
   /**
    * The first run for a channel ADOPTS its backlog instead of importing it.

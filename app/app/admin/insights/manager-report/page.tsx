@@ -161,7 +161,7 @@ export default function ManagerReportPage() {
                   <tr key={key}>
                     <td style={td}><Bi en={label} th={thai} block /></td>
                     <td style={tdR}>{fmt(v)}</td>
-                    <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{w == null ? '—' : fmt(w)}</td>
+                    <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{w == null ? '—' : fmt(w)}</td>
                     <Chg v={v} w={w} fmt={fmt} inverted={inverted} />
                     <td style={tdR}>{fmt(ytd[key] as number)}</td>
                   </tr>
@@ -193,11 +193,11 @@ export default function ManagerReportPage() {
               <tr>
                 <td style={td}><Bi en="Room revenue" th="รายได้ค่าห้อง" block /></td>
                 <td style={tdR}>{B(now.rev)}</td>
-                <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{was ? B(was.rev) : '—'}</td>
+                <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{was ? B(was.rev) : '—'}</td>
                 <Chg v={now.rev} w={was ? was.rev : null} fmt={B} />
-                <td style={{ ...tdR, color: 'var(--sann-muted)' }}>100.0%</td>
+                <td style={{ ...tdR, color: 'var(--mt-muted)' }}>100.0%</td>
                 <td style={tdR}>{B(ytd.rev)}</td>
-                <td style={{ ...tdR, color: 'var(--sann-muted)' }}>100.0%</td>
+                <td style={{ ...tdR, color: 'var(--mt-muted)' }}>100.0%</td>
               </tr>
               <tr><td colSpan={7} style={{ ...th, borderBottom: 0, paddingTop: 14 }}>Operating expenses</td></tr>
               {keys.map(k => {
@@ -206,11 +206,11 @@ export default function ManagerReportPage() {
                   <tr key={k}>
                     <td style={td}>{k}</td>
                     <td style={tdR}>{B(v)}</td>
-                    <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{w == null ? '—' : B(w)}</td>
+                    <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{w == null ? '—' : B(w)}</td>
                     <Chg v={v} w={w} fmt={B} inverted />
-                    <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{now.rev ? PC(v / now.rev * 100) : '—'}</td>
+                    <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{now.rev ? PC(v / now.rev * 100) : '—'}</td>
                     <td style={tdR}>{B(y)}</td>
-                    <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{ytd.rev ? PC(y / ytd.rev * 100) : '—'}</td>
+                    <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{ytd.rev ? PC(y / ytd.rev * 100) : '—'}</td>
                   </tr>
                 )
               })}
@@ -221,30 +221,30 @@ export default function ManagerReportPage() {
                 <tr>
                   <td style={td}>Channel commission &amp; payment fees</td>
                   <td style={tdR}>{B(now.channelCost)}</td>
-                  <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{was ? B(was.channelCost) : '—'}</td>
+                  <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{was ? B(was.channelCost) : '—'}</td>
                   <Chg v={now.channelCost} w={was ? was.channelCost : null} fmt={B} inverted />
-                  <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{now.rev ? PC(now.channelCost / now.rev * 100) : '—'}</td>
+                  <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{now.rev ? PC(now.channelCost / now.rev * 100) : '—'}</td>
                   <td style={tdR}>{B(ytd.channelCost)}</td>
-                  <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{ytd.rev ? PC(ytd.channelCost / ytd.rev * 100) : '—'}</td>
+                  <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{ytd.rev ? PC(ytd.channelCost / ytd.rev * 100) : '—'}</td>
                 </tr>
               )}
               <tr style={{ fontWeight: 600 }}>
-                <td style={{ ...td, borderTop: '1px solid var(--sann-line)' }}>Total expenses</td>
-                <td style={{ ...tdR, borderTop: '1px solid var(--sann-line)' }}>{B(now.expense + now.channelCost)}</td>
-                <td style={{ ...tdR, borderTop: '1px solid var(--sann-line)', color: 'var(--sann-muted)' }}>{was ? B(was.expense + was.channelCost) : '—'}</td>
+                <td style={{ ...td, borderTop: '1px solid var(--mt-line)' }}>Total expenses</td>
+                <td style={{ ...tdR, borderTop: '1px solid var(--mt-line)' }}>{B(now.expense + now.channelCost)}</td>
+                <td style={{ ...tdR, borderTop: '1px solid var(--mt-line)', color: 'var(--mt-muted)' }}>{was ? B(was.expense + was.channelCost) : '—'}</td>
                 <Chg v={now.expense + now.channelCost} w={was ? was.expense + was.channelCost : null} fmt={B} inverted top />
-                <td style={{ ...tdR, borderTop: '1px solid var(--sann-line)', color: 'var(--sann-muted)' }}>{now.rev ? PC((now.expense + now.channelCost) / now.rev * 100) : '—'}</td>
-                <td style={{ ...tdR, borderTop: '1px solid var(--sann-line)' }}>{B(ytd.expense + ytd.channelCost)}</td>
-                <td style={{ ...tdR, borderTop: '1px solid var(--sann-line)', color: 'var(--sann-muted)' }}>{ytd.rev ? PC((ytd.expense + ytd.channelCost) / ytd.rev * 100) : '—'}</td>
+                <td style={{ ...tdR, borderTop: '1px solid var(--mt-line)', color: 'var(--mt-muted)' }}>{now.rev ? PC((now.expense + now.channelCost) / now.rev * 100) : '—'}</td>
+                <td style={{ ...tdR, borderTop: '1px solid var(--mt-line)' }}>{B(ytd.expense + ytd.channelCost)}</td>
+                <td style={{ ...tdR, borderTop: '1px solid var(--mt-line)', color: 'var(--mt-muted)' }}>{ytd.rev ? PC((ytd.expense + ytd.channelCost) / ytd.rev * 100) : '—'}</td>
               </tr>
               <tr style={{ fontWeight: 600 }}>
                 <td style={td}>Net profit</td>
                 <td style={{ ...tdR, ...tone(now.net) }}>{B(now.net)}</td>
-                <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{was ? B(was.net) : '—'}</td>
+                <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{was ? B(was.net) : '—'}</td>
                 <Chg v={now.net} w={was ? was.net : null} fmt={B} />
-                <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{PC(now.margin)}</td>
+                <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{PC(now.margin)}</td>
                 <td style={{ ...tdR, ...tone(ytd.net) }}>{B(ytd.net)}</td>
-                <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{PC(ytd.margin)}</td>
+                <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{PC(ytd.margin)}</td>
               </tr>
             </tbody>
           </table>
@@ -273,11 +273,11 @@ export default function ManagerReportPage() {
                   {exceptions.map(x => (
                     <tr key={x.label}>
                       <td style={td}>{x.label}</td>
-                      <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{B(x.w)}</td>
+                      <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{B(x.w)}</td>
                       <td style={tdR}>{B(x.v)}</td>
                       <td style={{ ...tdR, ...tone(x.d) }}>
                         {x.d > 0 ? '+' : ''}{B(x.d)}
-                        {x.pct != null && <span style={{ color: 'var(--sann-muted)' }}> ({x.pct > 0 ? '+' : ''}{PC(x.pct)})</span>}
+                        {x.pct != null && <span style={{ color: 'var(--mt-muted)' }}> ({x.pct > 0 ? '+' : ''}{PC(x.pct)})</span>}
                       </td>
                     </tr>
                   ))}
@@ -302,15 +302,15 @@ export default function ManagerReportPage() {
             <tbody>
               {ahead.map(m => { const s = snap(props, [m])
                 return <tr key={m}>
-                  <td style={td}>{monthName(m, true)}{isCurrent(props, m) ? <span style={{ color: 'var(--sann-muted)' }}> · month to date</span> : ''}</td>
+                  <td style={td}>{monthName(m, true)}{isCurrent(props, m) ? <span style={{ color: 'var(--mt-muted)' }}> · month to date</span> : ''}</td>
                   <td style={tdR}>{B(s.rev)}</td><td style={tdR}>{N(s.nights)}</td>
-                  <td style={{ ...tdR, color: 'var(--sann-muted)' }}>{PC(s.occ)}</td>
+                  <td style={{ ...tdR, color: 'var(--mt-muted)' }}>{PC(s.occ)}</td>
                 </tr> })}
               <tr style={{ fontWeight: 600 }}>
-                <td style={{ ...td, borderTop: '1px solid var(--sann-line)' }}>Total ahead</td>
-                <td style={{ ...tdR, borderTop: '1px solid var(--sann-line)' }}>{B(snap(props, ahead).rev)}</td>
-                <td style={{ ...tdR, borderTop: '1px solid var(--sann-line)' }}>{N(snap(props, ahead).nights)}</td>
-                <td style={{ borderTop: '1px solid var(--sann-line)' }} />
+                <td style={{ ...td, borderTop: '1px solid var(--mt-line)' }}>Total ahead</td>
+                <td style={{ ...tdR, borderTop: '1px solid var(--mt-line)' }}>{B(snap(props, ahead).rev)}</td>
+                <td style={{ ...tdR, borderTop: '1px solid var(--mt-line)' }}>{N(snap(props, ahead).nights)}</td>
+                <td style={{ borderTop: '1px solid var(--mt-line)' }} />
               </tr>
             </tbody>
           </table>
@@ -333,17 +333,17 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 const selStyle: React.CSSProperties = {
   font: 'inherit', fontSize: 'var(--fs-small)', fontWeight: 600, padding: '9px 12px', borderRadius: 9,
-  border: '1px solid var(--sann-line)', background: 'var(--sann-card)', color: 'var(--sann-ink)', maxWidth: '100%',
+  border: '1px solid var(--mt-line)', background: 'var(--mt-card)', color: 'var(--mt-ink)', maxWidth: '100%',
 }
 
 /** Two cells: the change, then the change as a share of what it was. */
 function Chg({ v, w, fmt, inverted, top }: {
   v: number; w: number | null; fmt: (n: number) => string; inverted?: boolean; top?: boolean
 }) {
-  const border = top ? { borderTop: '1px solid var(--sann-line)' } : {}
-  if (w == null) return <><td style={{ ...tdR, ...border, color: 'var(--sann-muted)' }}>—</td><td style={{ ...tdR, ...border, color: 'var(--sann-muted)' }}>—</td></>
+  const border = top ? { borderTop: '1px solid var(--mt-line)' } : {}
+  if (w == null) return <><td style={{ ...tdR, ...border, color: 'var(--mt-muted)' }}>—</td><td style={{ ...tdR, ...border, color: 'var(--mt-muted)' }}>—</td></>
   const d = v - w
-  const colour = d === 0 ? { color: 'var(--sann-muted)' } : tone(inverted ? -d : d)
+  const colour = d === 0 ? { color: 'var(--mt-muted)' } : tone(inverted ? -d : d)
   return (
     <>
       <td style={{ ...tdR, ...border, ...colour }}>{d > 0 ? '+' : ''}{fmt(d)}</td>
@@ -425,7 +425,7 @@ function Commentary({ scope, month, today }: { scope: string; month: string; tod
         <div key={f.k}>
           <label htmlFor={f.k} style={{ display: 'block', fontSize: 'var(--fs-caption)', fontWeight: 600, margin: '14px 0 5px' }}>
             <Bi en={f.en} th={f.th} />
-            <span style={{ display: 'block', fontWeight: 400, color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', marginTop: 2 }}>{f.hint}</span>
+            <span style={{ display: 'block', fontWeight: 400, color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', marginTop: 2 }}>{f.hint}</span>
           </label>
           <textarea id={f.k} value={form[f.k]} onChange={e => set(f.k, e.target.value)} placeholder="—" style={taStyle} />
         </div>
@@ -443,12 +443,12 @@ function Commentary({ scope, month, today }: { scope: string; month: string; tod
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 12, flexWrap: 'wrap' }}>
         <button onClick={save} disabled={saving} style={{
           font: 'inherit', fontWeight: 600, fontSize: 'var(--fs-small)', cursor: saving ? 'default' : 'pointer',
-          padding: '9px 18px', borderRadius: 9, border: '1px solid var(--sann-terracotta)',
-          background: 'var(--sann-terracotta)', color: '#fff', opacity: saving ? .5 : 1,
+          padding: '9px 18px', borderRadius: 9, border: '1px solid var(--mt-terracotta)',
+          background: 'var(--mt-terracotta)', color: '#fff', opacity: saving ? .5 : 1,
         }}><Bi en="Save" th="บันทึก" /></button>
         <span style={{
           ...mono, fontSize: 'var(--fs-caption)',
-          color: status.kind === 'ok' ? 'var(--sann-success)' : status.kind === 'err' ? 'var(--sann-danger)' : 'var(--sann-muted)',
+          color: status.kind === 'ok' ? 'var(--mt-success)' : status.kind === 'err' ? 'var(--mt-danger)' : 'var(--mt-muted)',
         }}>{status.text}{dirty ? ' · unsaved changes' : ''}</span>
       </div>
     </section>
@@ -457,7 +457,7 @@ function Commentary({ scope, month, today }: { scope: string; month: string; tod
 
 const taStyle: React.CSSProperties = {
   font: 'inherit', fontSize: 'var(--fs-small)', width: '100%', padding: '10px 12px', borderRadius: 9,
-  border: '1px solid var(--sann-line)', background: 'var(--sann-bg)', color: 'var(--sann-ink)',
+  border: '1px solid var(--mt-line)', background: 'var(--mt-bg)', color: 'var(--mt-ink)',
   resize: 'vertical', lineHeight: 1.6, minHeight: 92,
 }
 const inStyle: React.CSSProperties = { ...taStyle, minHeight: 0, resize: 'none' }

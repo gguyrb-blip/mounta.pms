@@ -2,7 +2,7 @@
 import { APP_URL } from '@/lib/app-url'
 import React, { useEffect, useState, useCallback } from 'react'
 import { useAdminProperty, AdminTopbar } from '../admin-shell'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 
 interface PropertyFull {
   id: string
@@ -104,7 +104,7 @@ export default function PropertiesPage() {
         </div>
 
       {loading ? (
-        <SannLoader />
+        <BrandLoader />
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           {properties.map(p => {
@@ -112,19 +112,19 @@ export default function PropertiesPage() {
             const isActive = p.id === activeId
             const results = syncResults[p.id] ?? []
             return (
-              <div key={p.id} className="admin-card" style={{ borderColor: isActive ? 'var(--sann-terracotta)' : undefined, borderWidth: isActive ? 2 : 1 }}>
+              <div key={p.id} className="admin-card" style={{ borderColor: isActive ? 'var(--mt-terracotta)' : undefined, borderWidth: isActive ? 2 : 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
                   <div>
                     <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 500 }}>{p.name}</div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontFamily: 'var(--ff-mono)', textTransform: 'uppercase', letterSpacing: '.08em' }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontFamily: 'var(--ff-mono)', textTransform: 'uppercase', letterSpacing: '.08em' }}>
                       {p.property_type} · slug: {p.slug}
                     </div>
                   </div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                     Last synced: {fmtDateTime(p.ical_last_sync_at)}
                   </div>
                 </div>
-                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginBottom: 16 }}>{p.address}</div>
+                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginBottom: 16 }}>{p.address}</div>
 
                 {/* iCal URLs — property level, so a blocked night closes the
                     WHOLE property. A hostel's OTA calendars are per room type
@@ -163,15 +163,15 @@ export default function PropertiesPage() {
                 </div>
 
                 {/* Export this calendar — paste into each OTA's "Import calendar" */}
-                <div style={{ marginBottom: 16, padding: '12px 14px', background: 'var(--sann-bg-2)', borderRadius: 10, border: '1px solid var(--sann-line)' }}>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600, marginBottom: 6 }}>
+                <div style={{ marginBottom: 16, padding: '12px 14px', background: 'var(--mt-bg-2)', borderRadius: 10, border: '1px solid var(--mt-line)' }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600, marginBottom: 6 }}>
                     📤 Export URL — Import this on Airbnb / Booking.com / Agoda / Trip.com so they block your dates
                   </div>
                   <div style={{ display: 'flex', gap: 8 }}>
                     <input readOnly
                       value={`${APP_URL}/api/ical/${p.id}.ics`}
                       onFocus={e => e.currentTarget.select()}
-                      style={{ flex: 1, padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-caption)', background: 'var(--sann-card)', color: 'var(--sann-ink)', fontFamily: 'var(--ff-mono)' }} />
+                      style={{ flex: 1, padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-caption)', background: 'var(--mt-card)', color: 'var(--mt-ink)', fontFamily: 'var(--ff-mono)' }} />
                     <button type="button" className="admin-btn secondary" style={{ whiteSpace: 'nowrap' }}
                       onClick={() => { navigator.clipboard.writeText(`${APP_URL}/api/ical/${p.id}.ics`); setToast('Copied export URL') }}>
                       Copy
@@ -220,13 +220,13 @@ export default function PropertiesPage() {
 
                 {/* Sync results */}
                 {results.length > 0 && (
-                  <div style={{ marginTop: 16, padding: 14, background: '#FAF7F3', borderRadius: 10, border: '1px solid var(--sann-line)' }}>
+                  <div style={{ marginTop: 16, padding: 14, background: '#FAF7F3', borderRadius: 10, border: '1px solid var(--mt-line)' }}>
                     <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 500, marginBottom: 8 }}>Last sync results:</div>
                     {results.map((r, i) => (
-                      <div key={i} style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 4 }}>
-                        <span style={{ textTransform: 'capitalize', fontWeight: 500, color: 'var(--sann-ink)' }}>{r.source.replace('_',' ')}</span>:
+                      <div key={i} style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 4 }}>
+                        <span style={{ textTransform: 'capitalize', fontWeight: 500, color: 'var(--mt-ink)' }}>{r.source.replace('_',' ')}</span>:
                         {' '}{r.fetched} events · {r.inserted} new · {r.updated} updated · {r.skipped} skipped
-                        {r.errors.length > 0 && <span style={{ color: 'var(--sann-danger)' }}> · {r.errors.length} errors</span>}
+                        {r.errors.length > 0 && <span style={{ color: 'var(--mt-danger)' }}> · {r.errors.length} errors</span>}
                       </div>
                     ))}
                   </div>
@@ -259,7 +259,7 @@ function Channel({ label, hint, value, onChange }: {
         onChange={e => onChange(e.target.value)}
         style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}
       />
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4 }}>{hint}</div>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4 }}>{hint}</div>
     </div>
   )
 }

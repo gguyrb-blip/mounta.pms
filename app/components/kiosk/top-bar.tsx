@@ -26,7 +26,7 @@ export default function KioskTopBar({ lang = 'EN', onLangChange }: TopBarProps) 
       position: 'absolute', top: 0, left: 0, right: 0, height: 68,
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       padding: '0 32px',
-      borderBottom: '1px solid var(--sann-line)',
+      borderBottom: '1px solid var(--mt-line)',
       background: 'rgba(248,246,242,.92)',
       backdropFilter: 'blur(8px)',
       zIndex: 10,
@@ -34,23 +34,23 @@ export default function KioskTopBar({ lang = 'EN', onLangChange }: TopBarProps) 
       <Image src="/assets/sann-logo.png" alt="SANN" height={24} width={107} style={{ objectFit: 'contain' }} />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>
           <WifiIcon size={14} />
-          <span style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}>sann_guest</span>
+          <span style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}>mt_guest</span>
         </div>
-        <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', color: 'var(--sann-ink)', fontWeight: 500 }}>
+        <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', color: 'var(--mt-ink)', fontWeight: 500 }}>
           {time}
         </div>
         {onLangChange && (
-          <div style={{ display: 'inline-flex', background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', borderRadius: 999, padding: 3 }}>
+          <div style={{ display: 'inline-flex', background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', borderRadius: 999, padding: 3 }}>
             {(['EN', 'TH'] as const).map(l => (
               <button key={l}
                 onClick={() => onLangChange(l)}
                 style={{
                   padding: '7px 16px', borderRadius: 999, border: 0, cursor: 'pointer',
                   fontFamily: 'var(--ff-sans)', fontSize: 'var(--fs-small)', fontWeight: 500,
-                  background: lang === l ? 'var(--sann-ink)' : 'transparent',
-                  color: lang === l ? '#fff' : 'var(--sann-muted)',
+                  background: lang === l ? 'var(--mt-ink)' : 'transparent',
+                  color: lang === l ? '#fff' : 'var(--mt-muted)',
                   transition: 'all .15s',
                 }}>
                 {l === 'EN' ? 'EN' : 'ภาษาไทย'}

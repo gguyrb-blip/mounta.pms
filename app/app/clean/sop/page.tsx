@@ -169,7 +169,7 @@ const ALL_TASK_IDS: string[] = PHASES.flatMap(p =>
   p.tasks ? p.tasks.map(t => t.id) : (p.groups ?? []).flatMap(g => g.tasks.map(t => t.id))
 )
 
-const STORAGE_KEY = 'sann_sop_work_v1'
+const STORAGE_KEY = 'mt_sop_work_v1'
 const todayKey = () => new Date().toISOString().slice(0, 10)
 function loadDone(): Record<string, boolean> {
   if (typeof window === 'undefined') return {}
@@ -221,7 +221,7 @@ function buildOwnerMsg(supplies: Record<string, string>, otteri: string, notes: 
 บ้านพร้อมรับแขกค่ะ`
 }
 
-const SUPPLY_KEY = 'sann_sop_supplies_v1'
+const SUPPLY_KEY = 'mt_sop_supplies_v1'
 function loadSupplies(): { supplies: Record<string, string>; otteri: string; notes: string } {
   if (typeof window === 'undefined') return { supplies: {}, otteri: '', notes: '' }
   try {

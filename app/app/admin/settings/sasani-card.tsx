@@ -40,8 +40,8 @@ function FunnelBlock({ f }: { f: Funnel }) {
     )
   }
   const n = (k: string) => f.totals[k] ?? 0
-  const cell: React.CSSProperties = { padding: '6px 8px', borderTop: '1px solid var(--sann-line)', fontFamily: 'var(--ff-mono)', textAlign: 'right' }
-  const head: React.CSSProperties = { padding: '0 8px 6px', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600, textAlign: 'right' }
+  const cell: React.CSSProperties = { padding: '6px 8px', borderTop: '1px solid var(--mt-line)', fontFamily: 'var(--ff-mono)', textAlign: 'right' }
+  const head: React.CSSProperties = { padding: '0 8px 6px', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600, textAlign: 'right' }
   const row = (label: string, key: 'checkin' | 'walkin') => (
     <tr>
       <td style={{ ...cell, fontFamily: 'inherit', textAlign: 'left' }}>{label}</td>
@@ -50,13 +50,13 @@ function FunnelBlock({ f }: { f: Funnel }) {
     </tr>
   )
   return (
-    <div style={{ background: 'var(--sann-bg)', border: '1px solid var(--sann-line)', borderRadius: 10, padding: '12px 14px', fontSize: 'var(--fs-small)' }}>
+    <div style={{ background: 'var(--mt-bg)', border: '1px solid var(--mt-line)', borderRadius: 10, padding: '12px 14px', fontSize: 'var(--fs-small)' }}>
       <div style={{ fontWeight: 700, marginBottom: 2 }}>Last 7 days</div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10 }}>
         {/* /stay opens on her chat, so this is everyone who reached the page
             and picked a language with her on. */}
-        Saw the chat <b style={{ color: 'var(--sann-ink)' }}>{n('chat_open')}</b> · questions asked{' '}
-        <b style={{ color: 'var(--sann-ink)' }}>{n('message_stay')}</b> on /stay, <b style={{ color: 'var(--sann-ink)' }}>{n('message_site')}</b> on sannstay.com
+        Saw the chat <b style={{ color: 'var(--mt-ink)' }}>{n('chat_open')}</b> · questions asked{' '}
+        <b style={{ color: 'var(--mt-ink)' }}>{n('message_stay')}</b> on /stay, <b style={{ color: 'var(--mt-ink)' }}>{n('message_site')}</b> on sannstay.com
       </div>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
@@ -71,15 +71,15 @@ function FunnelBlock({ f }: { f: Funnel }) {
           {row('Walk-in', 'walkin')}
         </tbody>
       </table>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 8, lineHeight: 1.5 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 8, lineHeight: 1.5 }}>
         Counted since {f.from} (Bangkok). A start is counted once per browser tab; a finish when the guest has their code.
       </div>
     </div>
   )
 }
 
-const titleStyle: React.CSSProperties ={ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 4, color: 'var(--sann-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }
-const inputStyle: React.CSSProperties = { padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--sann-bg)', color: 'var(--sann-ink)' }
+const titleStyle: React.CSSProperties ={ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 4, color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }
+const inputStyle: React.CSSProperties = { padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)' }
 
 export function SasaniCard({ propertyId }: { propertyId: string | null }) {
   const [s, setS] = useState<State | null>(null)
@@ -142,9 +142,9 @@ export function SasaniCard({ propertyId }: { propertyId: string | null }) {
   const dirty = !!s?.migrated && (limit !== String(s.daily_limit ?? '') || notes !== (s.notes ?? ''))
 
   return (
-    <div className="sann-card" style={{ padding: '20px 24px' }}>
+    <div className="mt-card" style={{ padding: '20px 24px' }}>
       <div style={titleStyle}>Sasani · booking assistant</div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 14, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 14, lineHeight: 1.6 }}>
         {s?.hostel === false
           ? <>Lets the chat on <b>sannstay.com</b> book this house: it checks the dates, quotes the exact price (cleaning fee and minimum stay included) and books it —
             the same 30-minute hold and pay link as a website booking. Off until you turn it on.</>
@@ -155,22 +155,22 @@ export function SasaniCard({ propertyId }: { propertyId: string | null }) {
       {err && (
         <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#B91C1C', borderRadius: 10, padding: '10px 13px', fontSize: 'var(--fs-caption)', marginBottom: 12 }}>{err}</div>
       )}
-      {!s && !err && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>Checking…</div>}
+      {!s && !err && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>Checking…</div>}
 
       {s && (
         <>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
             <div style={{
               display: 'inline-flex', alignItems: 'center', gap: 7,
-              background: live ? '#ECFDF3' : s.enabled ? '#FFFBEB' : 'var(--sann-bg-2)',
-              border: `1px solid ${live ? '#A7F3D0' : s.enabled ? '#FDE68A' : 'var(--sann-line)'}`,
-              color: live ? '#067647' : s.enabled ? '#B45309' : 'var(--sann-muted)',
+              background: live ? '#ECFDF3' : s.enabled ? '#FFFBEB' : 'var(--mt-bg-2)',
+              border: `1px solid ${live ? '#A7F3D0' : s.enabled ? '#FDE68A' : 'var(--mt-line)'}`,
+              color: live ? '#067647' : s.enabled ? '#B45309' : 'var(--mt-muted)',
               borderRadius: 9, padding: '7px 12px', fontSize: 'var(--fs-small)', fontWeight: 700,
             }}>
               {live ? (s.hostel === false ? '● On — books this house on sannstay.com' : '● On — showing on /stay and sannstay.com') : s.enabled ? '⚠ On, but not showing' : '○ Off'}
             </div>
             {s.migrated && (
-              <button type="button" className={s.enabled ? 'sann-btn secondary' : 'sann-btn'} onClick={flip}
+              <button type="button" className={s.enabled ? 'mt-btn secondary' : 'mt-btn'} onClick={flip}
                 disabled={!!busy} style={{ fontSize: 'var(--fs-caption)' }}>
                 {busy === 'switch' ? 'Saving…' : s.enabled ? 'Turn off' : 'Turn on'}
               </button>
@@ -185,17 +185,17 @@ export function SasaniCard({ propertyId }: { propertyId: string | null }) {
 
           {s.migrated && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ background: 'var(--sann-bg)', border: '1px solid var(--sann-line)', borderRadius: 10, padding: '12px 14px', fontSize: 'var(--fs-small)' }}>
+              <div style={{ background: 'var(--mt-bg)', border: '1px solid var(--mt-line)', borderRadius: 10, padding: '12px 14px', fontSize: 'var(--fs-small)' }}>
                 Messages today <b style={{ fontSize: 'var(--fs-heading)', fontFamily: 'var(--ff-mono)' }}>{s.used_today ?? 0}</b>
-                <span style={{ color: 'var(--sann-muted)' }}> / {s.daily_limit ?? 0}</span>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>
+                <span style={{ color: 'var(--mt-muted)' }}> / {s.daily_limit ?? 0}</span>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>
                   Every guest message counts once. At the limit she hands guests to LINE / WhatsApp until midnight (Bangkok time).
                   {s.hostel === false && ' The website’s chat speaks for both places and is counted on the hostel while the hostel’s Sasani is on.'}
                 </div>
                 {s.model && (
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 6, paddingTop: 6, borderTop: '1px solid var(--sann-line)' }}>
-                    Answers with <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-ink)' }}>{s.model}</span>
-                    {s.advisor && s.advisor !== 'off' && <> · asks <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-ink)' }}>{s.advisor}</span> for advice on hard questions</>}
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 6, paddingTop: 6, borderTop: '1px solid var(--mt-line)' }}>
+                    Answers with <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-ink)' }}>{s.model}</span>
+                    {s.advisor && s.advisor !== 'off' && <> · asks <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-ink)' }}>{s.advisor}</span> for advice on hard questions</>}
                   </div>
                 )}
               </div>
@@ -204,25 +204,25 @@ export function SasaniCard({ propertyId }: { propertyId: string | null }) {
               {funnel && s.hostel !== false && <FunnelBlock f={funnel} />}
 
               <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600 }}>Daily message limit (0–5000)</span>
+                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }}>Daily message limit (0–5000)</span>
                 <input type="number" min={0} max={5000} value={limit} onChange={e => setLimit(e.target.value)}
                   style={{ ...inputStyle, fontFamily: 'var(--ff-mono)', maxWidth: 160 }} />
               </label>
 
               <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600 }}>
+                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }}>
                   What she may tell guests — one fact per line
                 </span>
                 <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={9} maxLength={6000}
                   style={{ ...inputStyle, resize: 'vertical', lineHeight: 1.55 }} />
-                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.5 }}>
+                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.5 }}>
                   Prices, free beds, check-in and check-out times come from the system. Anything not written here or in Property info, she does not claim — she says so and gives the LINE ID and phone number instead.
                   Never put door codes or key-box numbers here.
                 </span>
               </label>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <button type="button" className="sann-btn secondary" disabled={!dirty || !!busy}
+                <button type="button" className="mt-btn secondary" disabled={!dirty || !!busy}
                   onClick={() => void put({ daily_limit: limit === '' ? 0 : Number(limit), notes }, 'save')}
                   style={{ fontSize: 'var(--fs-caption)', opacity: dirty ? 1 : .5 }}>
                   {busy === 'save' ? 'Saving…' : 'Save Sasani'}

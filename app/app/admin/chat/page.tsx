@@ -44,7 +44,7 @@ const REPLY_LANGS: [string, string][] = [
   ['en', 'อังกฤษ'], ['zh', 'จีน'], ['ko', 'เกาหลี'], ['ja', 'ญี่ปุ่น'], ['ru', 'รัสเซีย'],
   ['ms', 'มาเลย์'], ['vi', 'เวียดนาม'], ['id', 'อินโดนีเซีย'], ['fr', 'ฝรั่งเศส'], ['de', 'เยอรมัน'],
 ]
-const replyKey = (bookingId: string) => `sann_chat_reply_lang_${bookingId}`
+const replyKey = (bookingId: string) => `mt_chat_reply_lang_${bookingId}`
 
 /** "Suksan Buntawee" → "SB", "ZHENG, DEXIN" → "ZD"; one letter for one word. */
 const initialsOf = (name: string | null | undefined) => {
@@ -206,10 +206,10 @@ export default function AdminChatPage() {
         <span style={{ fontWeight: t.unread ? 700 : 600, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {t.guest ?? t.ref}
         </span>
-        {t.last && <span style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', flexShrink: 0 }}>{shortWhen(t.last.at)}</span>}
+        {t.last && <span style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', flexShrink: 0 }}>{shortWhen(t.last.at)}</span>}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 2 }}>
-        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {t.last
             ? `${t.last.sender === 'guest' ? '' : t.last.sender === 'auto' ? 'อัตโนมัติ: ' : 'คุณ: '}${t.last.body}`
             : where(t)}
@@ -217,7 +217,7 @@ export default function AdminChatPage() {
         {t.unread > 0 && <span className="admin-nav-count" style={{ marginLeft: 0 }}>{t.unread}</span>}
       </div>
       {t.last && (
-        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginTop: 2 }}>
+        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginTop: 2 }}>
           {where(t)}{t.closed ? ' · ปิดแล้ว' : ''}
         </div>
       )}
@@ -229,13 +229,13 @@ export default function AdminChatPage() {
       <AdminTopbar title="Chat" />
       <div className={`admin-chat ${sel ? 'has-sel' : ''}`}>
         <aside className="admin-chat-list">
-          <div style={{ padding: 12, borderBottom: '1px solid var(--sann-line)' }}>
+          <div style={{ padding: 12, borderBottom: '1px solid var(--mt-line)' }}>
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="ค้นหาชื่อ เลขการจอง เตียง หรือที่พัก"
               aria-label="ค้นหาแชท" className="admin-chat-search" />
           </div>
           <div style={{ overflowY: 'auto', flex: 1 }}>
             {threads === null && <div className="admin-chat-empty">กำลังโหลด…</div>}
-            {listErr && <div className="admin-chat-empty" style={{ color: 'var(--sann-danger, #A8453B)' }}>{listErr}</div>}
+            {listErr && <div className="admin-chat-empty" style={{ color: 'var(--mt-danger, #A8453B)' }}>{listErr}</div>}
             {threads && !listErr && !shown?.length && (
               <div className="admin-chat-empty">{q ? 'ไม่พบที่ค้นหา' : 'ยังไม่มีแชท และวันนี้ไม่มีแขกเข้าพัก'}</div>
             )}
@@ -271,7 +271,7 @@ export default function AdminChatPage() {
                     </div>
                   )}
                 </div>
-                {b?.closed && <span className="sann-chip">ปิดแล้ว</span>}
+                {b?.closed && <span className="mt-chip">ปิดแล้ว</span>}
                 {b && !b.closed && (
                   <div style={{ position: 'relative', flexShrink: 0 }}>
                     <button type="button" className="admin-chat-round admin-chat-langbtn" onClick={() => setLangMenu(o => !o)}

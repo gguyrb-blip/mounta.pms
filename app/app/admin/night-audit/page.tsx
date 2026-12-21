@@ -52,7 +52,7 @@ function NightAuditPageBody() {
     } catch (e) { setMsg('✗ ' + (e as Error).message) } finally { setRunning(false) }
   }
 
-  const card: React.CSSProperties = { background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 14, padding: 20 }
+  const card: React.CSSProperties = { background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 14, padding: 20 }
 
   return (
     <>
@@ -67,14 +67,14 @@ function NightAuditPageBody() {
 
         <div style={{ ...card, marginBottom: 18, display: 'flex', gap: 16, alignItems: 'flex-end', flexWrap: 'wrap' }}>
           <div>
-            <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600, display: 'block', marginBottom: 5 }}>คืนของวันที่</label>
+            <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600, display: 'block', marginBottom: 5 }}>คืนของวันที่</label>
             <input type="date" value={date} max={bkkToday()} onChange={e => e.target.value && setDate(e.target.value)}
-              style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid var(--sann-line)', fontSize: 'var(--fs-body)', fontFamily: 'inherit', color: 'var(--sann-ink)', background: '#fff' }} />
+              style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid var(--mt-line)', fontSize: 'var(--fs-body)', fontFamily: 'inherit', color: 'var(--mt-ink)', background: '#fff' }} />
           </div>
-          <div style={{ flex: 1, minWidth: 160, fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>
-            {data && <>มี <b style={{ color: 'var(--sann-ink)' }}>{data.bookings.length}</b> ห้องเข้าพัก · ยังไม่โพสต์ <b style={{ color: data.to_post > 0 ? '#CA8A04' : '#16A34A' }}>{data.to_post}</b> · ยอดค่าห้องที่จะโพสต์ <b style={{ color: 'var(--sann-ink)' }}>{THB(data.total)}</b></>}
+          <div style={{ flex: 1, minWidth: 160, fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>
+            {data && <>มี <b style={{ color: 'var(--mt-ink)' }}>{data.bookings.length}</b> ห้องเข้าพัก · ยังไม่โพสต์ <b style={{ color: data.to_post > 0 ? '#CA8A04' : '#16A34A' }}>{data.to_post}</b> · ยอดค่าห้องที่จะโพสต์ <b style={{ color: 'var(--mt-ink)' }}>{THB(data.total)}</b></>}
           </div>
-          <button className="sann-btn" style={{ background: data && data.to_post > 0 ? 'var(--sann-terracotta)' : '#9CA3AF', color: '#fff', border: 'none' }}
+          <button className="mt-btn" style={{ background: data && data.to_post > 0 ? 'var(--mt-terracotta)' : '#9CA3AF', color: '#fff', border: 'none' }}
             onClick={runClose} disabled={running || !data || data.to_post === 0}>
             {running ? 'กำลังปิดรอบ…' : `🌙 ปิดรอบวัน (${data?.to_post ?? 0})`}
           </button>
@@ -83,13 +83,13 @@ function NightAuditPageBody() {
         {msg && <div style={{ padding: 12, background: msg.startsWith('✓') ? '#F0FDF4' : '#FEF2F2', color: msg.startsWith('✓') ? '#15803D' : '#B91C1C', borderRadius: 8, marginBottom: 16, fontSize: 'var(--fs-small)' }}>{msg}</div>}
 
         <div style={card}>
-          {loading && !data ? <div style={{ color: 'var(--sann-muted)' }}>กำลังโหลด…</div> : !data || data.bookings.length === 0 ? (
-            <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>ไม่มีห้องเข้าพักในคืนนี้ (ต้องเป็นการจองที่เช็คอินแล้ว/ยืนยันแล้ว และคืนนี้อยู่ในช่วงเข้าพัก)</div>
+          {loading && !data ? <div style={{ color: 'var(--mt-muted)' }}>กำลังโหลด…</div> : !data || data.bookings.length === 0 ? (
+            <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>ไม่มีห้องเข้าพักในคืนนี้ (ต้องเป็นการจองที่เช็คอินแล้ว/ยืนยันแล้ว และคืนนี้อยู่ในช่วงเข้าพัก)</div>
           ) : (
             <div style={{ overflowX: 'auto' }}>
               <table className="admin-table--wide" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
                 <thead>
-                  <tr style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
+                  <tr style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
                     <th style={{ textAlign: 'left', padding: '4px 6px 8px 0', fontWeight: 600 }}>เลขจอง</th>
                     <th style={{ textAlign: 'left', padding: '4px 6px 8px', fontWeight: 600 }}>แขก</th>
                     <th style={{ textAlign: 'left', padding: '4px 6px 8px', fontWeight: 600 }}>ช่องทาง</th>
@@ -99,7 +99,7 @@ function NightAuditPageBody() {
                 </thead>
                 <tbody>
                   {data.bookings.map(r => (
-                    <tr key={r.id} style={{ borderTop: '1px solid var(--sann-line)' }}>
+                    <tr key={r.id} style={{ borderTop: '1px solid var(--mt-line)' }}>
                       <td style={{ padding: '9px 6px 9px 0', fontFamily: 'var(--ff-mono)', fontWeight: 600 }}>{r.booking_ref}</td>
                       <td style={{ padding: '9px 6px' }}>{r.guest}</td>
                       <td style={{ padding: '9px 6px' }}>{SRC[r.source] ?? r.source}</td>
@@ -122,7 +122,7 @@ function NightAuditPageBody() {
           )}
         </div>
 
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 14, lineHeight: 1.6 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 14, lineHeight: 1.6 }}>
           💡 กด <b>ปิดรอบวัน</b> ทุกวัน → ระบบโพสต์ <b>ค่าห้อง (รายคืน) + ค่าบริการที่คีย์ไว้</b> เข้า Cashier/folio ให้แต่ละห้อง · การตัดจ่าย (รวม City Ledger ของ OTA) ทำเองใน Cashier ทุกใบ · กดซ้ำวันเดิมไม่โพสต์เบิ้ล
         </div>
       </div>

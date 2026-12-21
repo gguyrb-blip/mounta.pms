@@ -93,7 +93,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     .eq('booking_id', bk.id).eq('sender', 'guest').is('read_by_staff_at', null)
 
   const pushGuest = (body: string) => bk.checkin_form_token
-    ? sendGuestPush(bk.id, { title: 'SANN', body: pushText(body), url: `/stay/pass/${bk.checkin_form_token}?chat=1`, tag: 'sann-chat' })
+    ? sendGuestPush(bk.id, { title: 'SANN', body: pushText(body), url: `/stay/pass/${bk.checkin_form_token}?chat=1`, tag: 'mt-chat' })
     : Promise.resolve(0)
 
   await Promise.all([ping(guestChannel(bk.id)), ping(staffChannel(), { booking_id: bk.id })])

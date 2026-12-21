@@ -106,8 +106,8 @@ export default function AttachmentsPanel({ entityType, entityId, title, subtitle
   }
 
   const inp: React.CSSProperties = {
-    padding: '8px 10px', border: '1px solid var(--sann-line)', borderRadius: 8,
-    fontSize: 'var(--fs-small)', fontFamily: 'inherit', background: '#fff', color: 'var(--sann-ink)', boxSizing: 'border-box',
+    padding: '8px 10px', border: '1px solid var(--mt-line)', borderRadius: 8,
+    fontSize: 'var(--fs-small)', fontFamily: 'inherit', background: '#fff', color: 'var(--mt-ink)', boxSizing: 'border-box',
   }
 
   return (
@@ -115,36 +115,36 @@ export default function AttachmentsPanel({ entityType, entityId, title, subtitle
       <div onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 14, padding: 22, maxWidth: 520, width: '100%', marginTop: 40, marginBottom: 40, boxShadow: '0 20px 60px rgba(0,0,0,.3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
           <div>
-            <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--sann-ink)' }}>เอกสารแนบ</div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>{title}{subtitle ? ` · ${subtitle}` : ''}</div>
+            <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--mt-ink)' }}>เอกสารแนบ</div>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>{title}{subtitle ? ` · ${subtitle}` : ''}</div>
           </div>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', fontSize: 'var(--fs-title)', cursor: 'pointer', color: 'var(--sann-muted)', lineHeight: 1 }}>×</button>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', fontSize: 'var(--fs-title)', cursor: 'pointer', color: 'var(--mt-muted)', lineHeight: 1 }}>×</button>
         </div>
 
         {err && <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#B91C1C', borderRadius: 10, padding: '9px 12px', fontSize: 'var(--fs-caption)', marginTop: 12 }}>{err}</div>}
 
-        <div style={{ marginTop: 16, border: '1px solid var(--sann-line)', borderRadius: 10, overflow: 'hidden' }}>
+        <div style={{ marginTop: 16, border: '1px solid var(--mt-line)', borderRadius: 10, overflow: 'hidden' }}>
           {loading ? (
-            <div style={{ padding: 16, fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>กำลังโหลด…</div>
+            <div style={{ padding: 16, fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>กำลังโหลด…</div>
           ) : items.length === 0 ? (
-            <div style={{ padding: 16, fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>ยังไม่มีเอกสารแนบ</div>
+            <div style={{ padding: 16, fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>ยังไม่มีเอกสารแนบ</div>
           ) : items.map((a, i) => (
-            <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderTop: i === 0 ? 'none' : '1px solid var(--sann-line)' }}>
+            <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderTop: i === 0 ? 'none' : '1px solid var(--mt-line)' }}>
               <span style={{ fontSize: 'var(--fs-heading)' }}>{kindMeta(a.kind).icon}</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600 }}>{kindMeta(a.kind).label}</div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {a.note ? `${a.note} · ` : ''}{fmtWhen(a.created_at)} · .{a.path.split('.').pop()}
                 </div>
               </div>
-              <button onClick={() => void view(a.path)} style={{ border: '1px solid var(--sann-line)', background: '#fff', borderRadius: 7, cursor: 'pointer', padding: '4px 10px', fontSize: 'var(--fs-caption)' }}>ดู</button>
+              <button onClick={() => void view(a.path)} style={{ border: '1px solid var(--mt-line)', background: '#fff', borderRadius: 7, cursor: 'pointer', padding: '4px 10px', fontSize: 'var(--fs-caption)' }}>ดู</button>
               <button onClick={() => void remove(a)} disabled={busy} style={{ border: '1px solid #FECACA', background: '#fff', borderRadius: 7, color: '#B91C1C', cursor: 'pointer', padding: '4px 9px', fontSize: 'var(--fs-caption)' }}>ลบ</button>
             </div>
           ))}
         </div>
 
-        <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--sann-line)' }}>
-          <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', marginBottom: 8 }}>เพิ่มเอกสาร</div>
+        <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--mt-line)' }}>
+          <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', marginBottom: 8 }}>เพิ่มเอกสาร</div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <select value={kind} onChange={e => setKind(e.target.value)} style={{ ...inp, width: 150 }}>
               {DOC_KINDS.map(d => <option key={d.key} value={d.key}>{d.icon} {d.label}</option>)}
@@ -154,14 +154,14 @@ export default function AttachmentsPanel({ entityType, entityId, title, subtitle
           <input ref={fileRef} type="file" multiple accept="image/*,application/pdf" disabled={busy}
             onChange={e => void upload(e.target.files)}
             style={{ marginTop: 10, fontSize: 'var(--fs-caption)', width: '100%' }} />
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 6 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 6 }}>
             เลือกได้หลายไฟล์พร้อมกัน · รูปภาพหรือ PDF · ไม่เกิน 10 MB ต่อไฟล์
             {busy && ' · กำลังอัปโหลด…'}
           </div>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 18 }}>
-          <button onClick={onClose} className="sann-btn dark" style={{ padding: '8px 18px', fontSize: 'var(--fs-small)' }}>เสร็จสิ้น</button>
+          <button onClick={onClose} className="mt-btn dark" style={{ padding: '8px 18px', fontSize: 'var(--fs-small)' }}>เสร็จสิ้น</button>
         </div>
       </div>
     </div>

@@ -15,10 +15,10 @@ export default function StepDots({ total, current, labels }: StepDotsProps) {
           width: i === current ? 22 : 6,
           borderRadius: 999,
           background: i < current
-            ? 'var(--sann-success)'
+            ? 'var(--mt-success)'
             : i === current
-              ? 'var(--sann-terracotta)'
-              : 'var(--sann-line)',
+              ? 'var(--mt-terracotta)'
+              : 'var(--mt-line)',
           transition: 'width .2s ease, background .2s ease',
         }} title={labels?.[i]} />
       ))}

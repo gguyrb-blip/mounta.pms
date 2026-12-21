@@ -31,7 +31,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e as InstallEvent })
 }
 
-const SNOOZE_KEY = 'sann_clean_appcard_snoozed'
+const SNOOZE_KEY = 'mt_clean_appcard_snoozed'
 const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000
 
 const ua = () => (typeof navigator === 'undefined' ? '' : navigator.userAgent)
@@ -113,15 +113,15 @@ export function StaffAppCard({ api }: { api: '/api/admin/push' | '/api/clean/pus
 
   const card: React.CSSProperties = {
     margin: '0 0 14px', padding: '16px 16px 14px', borderRadius: 16,
-    background: 'var(--sann-warning-soft, #F6E9D4)', color: 'var(--sann-warning-ink, #845D1E)',
+    background: 'var(--mt-warning-soft, #F6E9D4)', color: 'var(--mt-warning-ink, #845D1E)',
     border: '1px solid rgba(132,93,30,.18)', position: 'relative',
   }
   const btn = (primary: boolean, disabled = false): React.CSSProperties => ({
     minHeight: 44, padding: '0 16px', borderRadius: 999, font: 'inherit',
     fontSize: 'var(--fs-small)', fontWeight: 700, cursor: disabled ? 'default' : 'pointer',
     border: primary ? 'none' : '1px solid rgba(132,93,30,.35)',
-    background: primary ? 'var(--sann-terracotta)' : 'transparent',
-    color: primary ? '#fff' : 'var(--sann-warning-ink, #845D1E)',
+    background: primary ? 'var(--mt-terracotta)' : 'transparent',
+    color: primary ? '#fff' : 'var(--mt-warning-ink, #845D1E)',
     opacity: disabled ? 0.45 : 1, whiteSpace: 'nowrap',
   })
 
@@ -197,7 +197,7 @@ function Step({ n, done, label, note, children }: {
       <span aria-hidden style={{
         width: 26, height: 26, borderRadius: '50%', flexShrink: 0, display: 'grid', placeItems: 'center',
         fontSize: 'var(--fs-caption)', fontWeight: 800,
-        background: done ? 'var(--sann-success, #5C7A4F)' : 'var(--sann-warning-ink, #845D1E)', color: '#fff',
+        background: done ? 'var(--mt-success, #5C7A4F)' : 'var(--mt-warning-ink, #845D1E)', color: '#fff',
       }}>{done ? '✓' : n}</span>
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: 'block', fontSize: 'var(--fs-body)', fontWeight: 700, textDecoration: done ? 'line-through' : 'none', opacity: done ? .65 : 1 }}>{label}</span>

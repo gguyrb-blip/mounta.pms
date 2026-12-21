@@ -118,7 +118,7 @@ const COPY = {
 
 // ── The conversation ─────────────────────────────────────────────────────────
 
-const STORE = 'sann_sasani_chat_v1'
+const STORE = 'mt_sasani_chat_v1'
 const ERR_CODES: ErrCode[] = ['busy', 'slow_down', 'off', 'refused', 'error']
 
 export interface SasaniState {
@@ -279,7 +279,7 @@ export const SASANI_CSS = `
 @keyframes s-key{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
 .s-glow{animation:s-glow 2.2s ease-in-out infinite}
 @keyframes s-glow{0%,100%{opacity:.35}50%{opacity:1}}
-.s-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sann-muted);margin-right:4px;animation:s-dot 1.2s ease-in-out infinite}
+.s-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mt-muted);margin-right:4px;animation:s-dot 1.2s ease-in-out infinite}
 .s-dot:nth-child(2){animation-delay:.15s}.s-dot:nth-child(3){animation-delay:.3s}
 @keyframes s-dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 .s-sugg::-webkit-scrollbar{display:none}
@@ -363,8 +363,8 @@ const clock = (iso: string) =>
 function BookingCard({ c, l, help }: { c: SasaniCard; l: L; help: string }) {
   const pending = c.status !== 'confirmed'
   return (
-    <div style={{ flex: 'none', alignSelf: 'flex-start', width: 'min(320px, 92%)', background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 18, overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
-      <div style={{ background: 'var(--sann-ink)', color: '#fff', padding: '10px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+    <div style={{ flex: 'none', alignSelf: 'flex-start', width: 'min(320px, 92%)', background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 18, overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
+      <div style={{ background: 'var(--mt-ink)', color: '#fff', padding: '10px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
         <span style={{ fontSize: 'var(--fs-caption)', opacity: .8 }}>{COPY.card[l]}</span>
         <span style={{ fontFamily: 'var(--ff-mono)', fontWeight: 600, fontSize: 'var(--fs-small)' }}>{c.ref}</span>
       </div>
@@ -375,16 +375,16 @@ function BookingCard({ c, l, help }: { c: SasaniCard; l: L; help: string }) {
             background: pending ? '#FFF3D6' : '#ECFDF3', color: pending ? '#8A5A00' : '#067647',
           }}>{pending ? COPY.pending[l] : COPY.paid[l]}</span>
         </div>
-        <div style={{ color: 'var(--sann-ink)' }}>
+        <div style={{ color: 'var(--mt-ink)' }}>
           {day(c.checkIn, l)} → {day(c.checkOut, l)} · {c.nights} {c.nights === 1 ? COPY.night[l] : COPY.nights[l]}
         </div>
         {c.lines.map((x, i) => (
-          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, color: 'var(--sann-muted)' }}>
+          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, color: 'var(--mt-muted)' }}>
             <span>{x.qty > 1 ? `${x.qty}× ` : ''}{x.name}</span>
             <span style={{ fontFamily: 'var(--ff-mono)' }}>฿{x.amount.toLocaleString()}</span>
           </div>
         ))}
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, borderTop: '1px solid var(--sann-line)', paddingTop: 6, marginTop: 2, fontWeight: 600 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, borderTop: '1px solid var(--mt-line)', paddingTop: 6, marginTop: 2, fontWeight: 600 }}>
           <span>{COPY.total[l]}</span>
           <span style={{ fontFamily: 'var(--ff-mono)' }}>฿{c.total.toLocaleString()}</span>
         </div>
@@ -392,19 +392,19 @@ function BookingCard({ c, l, help }: { c: SasaniCard; l: L; help: string }) {
       <div style={{ padding: '0 14px 14px', display: 'flex', flexDirection: 'column', gap: 8 }}>
         {pending && c.payUrl && (
           <a href={c.payUrl} target="_blank" rel="noopener noreferrer"
-            style={{ display: 'block', textAlign: 'center', padding: '11px 14px', borderRadius: 12, background: 'var(--sann-terracotta)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-small)', textDecoration: 'none' }}>
+            style={{ display: 'block', textAlign: 'center', padding: '11px 14px', borderRadius: 12, background: 'var(--mt-terracotta)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-small)', textDecoration: 'none' }}>
             {COPY.pay[l]} · ฿{c.total.toLocaleString()}
           </a>
         )}
         {pending && !c.payUrl && (
-          <a href={help} target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)', fontWeight: 600 }}>{COPY.noLink[l]}</a>
+          <a href={help} target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)', fontWeight: 600 }}>{COPY.noLink[l]}</a>
         )}
         {pending && (
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
             {c.holdUntil ? COPY.holdTill[l].replace('{t}', clock(c.holdUntil)) : COPY.hold[l]}
           </div>
         )}
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{COPY.mail[l]}</div>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{COPY.mail[l]}</div>
       </div>
     </div>
   )
@@ -419,16 +419,16 @@ export function SasaniEntry({ s, lang, onOpen }: { s: SasaniState; lang: string;
   if (!s.enabled && !s.items.length) return null
   return (
     <button type="button" onClick={() => (onOpen ? onOpen() : s.setOpen(true))}
-      style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px', borderRadius: 'var(--r-lg)', background: 'var(--sann-card)', border: '1px solid var(--sann-line)', boxShadow: 'var(--shadow-sm)', cursor: 'pointer', textAlign: 'left', width: '100%', fontFamily: 'inherit', color: 'var(--sann-ink)' }}>
+      style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px', borderRadius: 'var(--r-lg)', background: 'var(--mt-card)', border: '1px solid var(--mt-line)', boxShadow: 'var(--shadow-sm)', cursor: 'pointer', textAlign: 'left', width: '100%', fontFamily: 'inherit', color: 'var(--mt-ink)' }}>
       <style>{SASANI_CSS}</style>
       <span style={{ width: 52, height: 52, borderRadius: '50%', background: '#FDF1EA', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
         <SasaniCat size={48} />
       </span>
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: 'block', fontSize: 'var(--fs-heading)', fontWeight: 600 }}>{COPY.entryTitle[l]}</span>
-        <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.5, marginTop: 2 }}>{COPY.entrySub[l]}</span>
+        <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.5, marginTop: 2 }}>{COPY.entrySub[l]}</span>
       </span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--sann-terracotta)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M4.5 12h15m-5-5 5 5-5 5" /></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mt-terracotta)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M4.5 12h15m-5-5 5 5-5 5" /></svg>
     </button>
   )
 }
@@ -478,21 +478,21 @@ export function SasaniChat({ s, lang, help, bottom = 24, fab = true }: {
 
       {s.open && (
         <section role="dialog" aria-modal="true" aria-label={COPY.name[l]}
-          style={{ position: 'fixed', top: 0, bottom: 0, left: '50%', transform: 'translateX(-50%)', width: '100%', maxWidth: 430, zIndex: 50, display: 'flex', flexDirection: 'column', background: 'var(--sann-bg)', color: 'var(--sann-ink)', fontFamily: 'var(--ff-sans)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 'calc(10px + env(safe-area-inset-top, 0px)) 14px 10px', background: 'var(--sann-card)', borderBottom: '1px solid var(--sann-line)' }}>
+          style={{ position: 'fixed', top: 0, bottom: 0, left: '50%', transform: 'translateX(-50%)', width: '100%', maxWidth: 430, zIndex: 50, display: 'flex', flexDirection: 'column', background: 'var(--mt-bg)', color: 'var(--mt-ink)', fontFamily: 'var(--ff-sans)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 'calc(10px + env(safe-area-inset-top, 0px)) 14px 10px', background: 'var(--mt-card)', borderBottom: '1px solid var(--mt-line)' }}>
             <span style={{ width: 42, height: 42, borderRadius: '50%', background: '#FDF1EA', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
               <SasaniCat size={40} />
             </span>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontWeight: 600, fontSize: 'var(--fs-heading)', lineHeight: 1.2 }}>{COPY.name[l]}</div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{COPY.role[l]}</div>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{COPY.role[l]}</div>
             </div>
             <button type="button" onClick={() => s.setOpen(false)} aria-label={COPY.close[l]}
-              style={{ marginLeft: 'auto', width: 36, height: 36, borderRadius: '50%', border: '1px solid var(--sann-line)', background: 'var(--sann-card)', cursor: 'pointer', fontSize: 'var(--fs-heading)', lineHeight: 1, color: 'var(--sann-ink)' }}>✕</button>
+              style={{ marginLeft: 'auto', width: 36, height: 36, borderRadius: '50%', border: '1px solid var(--mt-line)', background: 'var(--mt-card)', cursor: 'pointer', fontSize: 'var(--fs-heading)', lineHeight: 1, color: 'var(--mt-ink)' }}>✕</button>
           </div>
 
           <div ref={logRef} aria-live="polite"
-            style={{ flex: 1, minHeight: 0, overflowY: 'auto', overscrollBehavior: 'contain', padding: 16, display: 'flex', flexDirection: 'column', gap: 10, background: 'var(--sann-bg-2)' }}>
+            style={{ flex: 1, minHeight: 0, overflowY: 'auto', overscrollBehavior: 'contain', padding: 16, display: 'flex', flexDirection: 'column', gap: 10, background: 'var(--mt-bg-2)' }}>
             <Bubble bot><Said text={COPY.hi[l]} /></Bubble>
             {s.items.map((it, i) => {
               if (it.kind === 'me') return <Bubble key={i}>{it.text}</Bubble>
@@ -512,7 +512,7 @@ export function SasaniChat({ s, lang, help, bottom = 24, fab = true }: {
                   {COPY.err[it.code][l]}
                   {human && (
                     <div style={{ marginTop: 6 }}>
-                      <a href={help} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sann-terracotta)', fontWeight: 600 }}>{COPY.human[l]} →</a>
+                      <a href={help} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--mt-terracotta)', fontWeight: 600 }}>{COPY.human[l]} →</a>
                     </div>
                   )}
                 </Bubble>
@@ -521,16 +521,16 @@ export function SasaniChat({ s, lang, help, bottom = 24, fab = true }: {
             {s.busy && (
               <Bubble bot>
                 <span aria-hidden="true"><span className="s-dot" /><span className="s-dot" /><span className="s-dot" /></span>
-                <span role="status" style={{ marginLeft: 6, color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>{COPY[s.doing][l]}{s.slow ? COPY.slowTail[l] : ''}</span>
+                <span role="status" style={{ marginLeft: 6, color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>{COPY[s.doing][l]}{s.slow ? COPY.slowTail[l] : ''}</span>
               </Bubble>
             )}
           </div>
 
           {!said && (
-            <div className="s-sugg" style={{ display: 'flex', gap: 6, overflowX: 'auto', padding: '8px 14px 0', scrollbarWidth: 'none', background: 'var(--sann-bg)' }}>
+            <div className="s-sugg" style={{ display: 'flex', gap: 6, overflowX: 'auto', padding: '8px 14px 0', scrollbarWidth: 'none', background: 'var(--mt-bg)' }}>
               {COPY.sugg[l].map(q => (
                 <button key={q} type="button" onClick={() => s.send(q, lang)} disabled={s.busy}
-                  style={{ flex: 'none', border: '1px solid var(--sann-line)', background: 'var(--sann-card)', borderRadius: 999, padding: '7px 12px', fontSize: 'var(--fs-caption)', cursor: 'pointer', whiteSpace: 'nowrap', color: 'var(--sann-ink)', fontFamily: 'inherit' }}>
+                  style={{ flex: 'none', border: '1px solid var(--mt-line)', background: 'var(--mt-card)', borderRadius: 999, padding: '7px 12px', fontSize: 'var(--fs-caption)', cursor: 'pointer', whiteSpace: 'nowrap', color: 'var(--mt-ink)', fontFamily: 'inherit' }}>
                   {q}
                 </button>
               ))}
@@ -538,18 +538,18 @@ export function SasaniChat({ s, lang, help, bottom = 24, fab = true }: {
           )}
 
           <form onSubmit={e => { e.preventDefault(); s.send(s.draft, lang); inputRef.current?.focus() }}
-            style={{ display: 'flex', gap: 8, alignItems: 'flex-end', padding: '10px 14px 6px', background: 'var(--sann-bg)' }}>
+            style={{ display: 'flex', gap: 8, alignItems: 'flex-end', padding: '10px 14px 6px', background: 'var(--mt-bg)' }}>
             {/* 16px, literally: iOS zooms the page into any smaller input. */}
             <textarea ref={inputRef} value={s.draft} onChange={e => s.setDraft(e.target.value)} rows={1} maxLength={1000}
               enterKeyHint="send" aria-label={COPY.ph[l]} placeholder={COPY.ph[l]}
               onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); s.send(s.draft, lang) } }}
-              style={{ flex: 1, minWidth: 0, resize: 'none', border: '1px solid var(--sann-line)', borderRadius: 20, padding: '10px 14px', fontFamily: 'inherit', fontSize: 16, lineHeight: 1.4, maxHeight: 120, background: 'var(--sann-card)', color: 'var(--sann-ink)', outline: 'none' }} />
+              style={{ flex: 1, minWidth: 0, resize: 'none', border: '1px solid var(--mt-line)', borderRadius: 20, padding: '10px 14px', fontFamily: 'inherit', fontSize: 16, lineHeight: 1.4, maxHeight: 120, background: 'var(--mt-card)', color: 'var(--mt-ink)', outline: 'none' }} />
             <button type="submit" disabled={s.busy || !s.draft.trim()}
-              style={{ flex: 'none', height: 42, padding: '0 16px', borderRadius: 999, border: 0, background: 'var(--sann-ink)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-small)', cursor: 'pointer', fontFamily: 'inherit', opacity: s.busy || !s.draft.trim() ? .45 : 1 }}>
+              style={{ flex: 'none', height: 42, padding: '0 16px', borderRadius: 999, border: 0, background: 'var(--mt-ink)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-small)', cursor: 'pointer', fontFamily: 'inherit', opacity: s.busy || !s.draft.trim() ? .45 : 1 }}>
               {COPY.send[l]}
             </button>
           </form>
-          <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', textAlign: 'center', padding: '0 16px calc(8px + env(safe-area-inset-bottom, 0px))', background: 'var(--sann-bg)' }}>
+          <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', textAlign: 'center', padding: '0 16px calc(8px + env(safe-area-inset-bottom, 0px))', background: 'var(--mt-bg)' }}>
             {COPY.foot[l]}
           </div>
         </section>
@@ -564,8 +564,8 @@ function Bubble({ children, bot, err }: { children: React.ReactNode; bot?: boole
       flex: 'none', maxWidth: '86%', padding: '10px 14px', borderRadius: 18, fontSize: 'var(--fs-body)', lineHeight: 1.55, overflowWrap: 'anywhere',
       alignSelf: bot ? 'flex-start' : 'flex-end',
       ...(bot
-        ? { background: err ? '#FBEAE5' : 'var(--sann-card)', border: `1px solid ${err ? '#F2C6B8' : 'var(--sann-line)'}`, borderBottomLeftRadius: 6, color: err ? 'var(--sann-terracotta)' : 'var(--sann-ink)' }
-        : { background: 'var(--sann-ink)', color: '#fff', borderBottomRightRadius: 6, whiteSpace: 'pre-wrap' }),
+        ? { background: err ? '#FBEAE5' : 'var(--mt-card)', border: `1px solid ${err ? '#F2C6B8' : 'var(--mt-line)'}`, borderBottomLeftRadius: 6, color: err ? 'var(--mt-terracotta)' : 'var(--mt-ink)' }
+        : { background: 'var(--mt-ink)', color: '#fff', borderBottomRightRadius: 6, whiteSpace: 'pre-wrap' }),
     }}>
       {children}
     </div>

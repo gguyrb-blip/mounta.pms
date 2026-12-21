@@ -23,7 +23,7 @@ npm install
 ## ขั้นตอนที่ 3 — สร้าง Supabase project
 
 1. ไปที่ https://supabase.com → **New project**
-2. ตั้งชื่อ `sann-hostel`, เลือก Region ที่ใกล้ที่สุด (Singapore)
+2. ตั้งชื่อ `mt-hostel`, เลือก Region ที่ใกล้ที่สุด (Singapore)
 3. รอ project สร้างเสร็จ (~2 นาที)
 4. ไปที่ **Settings → API** → copy:
    - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
@@ -74,7 +74,7 @@ npm run dev
 
 ### 7a. Push ขึ้น GitHub ก่อน
 
-1. ไปที่ https://github.com → **New repository** → ชื่อ `sann-kiosk`
+1. ไปที่ https://github.com → **New repository** → ชื่อ `mt-kiosk`
 2. รันใน terminal:
 ```bash
 cd kiosk-app
@@ -88,7 +88,7 @@ git push -u origin main
 ### 7b. Deploy ไป Vercel
 
 1. ไปที่ https://vercel.com → **Add New Project**
-2. เลือก GitHub repo `sann-kiosk`
+2. เลือก GitHub repo `mt-kiosk`
 3. ใส่ Environment Variables (จาก .env.local ทั้ง 3 ตัว)
 4. กด **Deploy**
 

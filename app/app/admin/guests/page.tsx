@@ -114,48 +114,48 @@ function GuestsPageBody() {
 
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 20, flexWrap: 'wrap' }}>
           <div style={{ position: 'relative', flex: '1 1 300px', maxWidth: 380 }}>
-            <SearchIcon size={15} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--sann-muted)' }} />
+            <SearchIcon size={15} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--mt-muted)' }} />
             <input
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="ค้นหาชื่อ เลขเอกสาร เบอร์โทร อีเมล เลขการจอง…"
               style={{
-                width: '100%', padding: '9px 12px 9px 34px', border: '1px solid var(--sann-line)',
-                borderRadius: 10, background: 'var(--sann-card)', fontSize: 'var(--fs-small)', outline: 'none',
-                color: 'var(--sann-ink)', fontFamily: 'inherit',
+                width: '100%', padding: '9px 12px 9px 34px', border: '1px solid var(--mt-line)',
+                borderRadius: 10, background: 'var(--mt-card)', fontSize: 'var(--fs-small)', outline: 'none',
+                color: 'var(--mt-ink)', fontFamily: 'inherit',
               }}
             />
           </div>
           <button onClick={() => setVipOnly(v => !v)} style={{
             padding: '8px 14px', borderRadius: 999, fontSize: 'var(--fs-caption)', cursor: 'pointer', fontFamily: 'inherit',
-            background: vipOnly ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-            border: `1px solid ${vipOnly ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-            color: vipOnly ? '#fff' : 'var(--sann-ink)', whiteSpace: 'nowrap',
+            background: vipOnly ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+            border: `1px solid ${vipOnly ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+            color: vipOnly ? '#fff' : 'var(--mt-ink)', whiteSpace: 'nowrap',
           }}>★ ลูกค้าคนสำคัญ {vipCount ? `(${vipCount})` : ''}</button>
         </div>
 
         {loading ? (
-          <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)' }}>กำลังโหลด…</div>
+          <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)' }}>กำลังโหลด…</div>
         ) : error ? (
-          <div className="sann-card" style={{ padding: 24, background: '#FEF3F0', border: '1px solid #F5D5CB', color: '#8C3A28' }}>
+          <div className="mt-card" style={{ padding: 24, background: '#FEF3F0', border: '1px solid #F5D5CB', color: '#8C3A28' }}>
             <div style={{ fontWeight: 600, marginBottom: 4 }}>โหลดรายชื่อลูกค้าไม่สำเร็จ</div>
             <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.6 }}>{error}</div>
             <button onClick={load} style={{ ...retry, marginTop: 10 }}>ลองใหม่</button>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="sann-card" style={{ padding: 40, textAlign: 'center' }}>
-            <UserIcon size={32} style={{ color: 'var(--sann-muted)', marginBottom: 12 }} />
-            <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)' }}>
+          <div className="mt-card" style={{ padding: 40, textAlign: 'center' }}>
+            <UserIcon size={32} style={{ color: 'var(--mt-muted)', marginBottom: 12 }} />
+            <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)' }}>
               {query || vipOnly ? 'ไม่พบลูกค้าที่ตรงกับที่ค้นหา' : 'ยังไม่มีลูกค้า'}
             </div>
           </div>
         ) : (
-          <div className="sann-card" style={{ overflowX: 'auto' }}>
+          <div className="mt-card" style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', minWidth: 900, borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
               <thead>
-                <tr style={{ borderBottom: '1px solid var(--sann-line)' }}>
+                <tr style={{ borderBottom: '1px solid var(--mt-line)' }}>
                   {['ชื่อ', 'สัญชาติ / เพศ', 'เอกสาร', 'ติดต่อ', 'เข้าพัก', 'การจองล่าสุด', 'เช็คเอาต์ล่าสุด'].map(h => (
-                    <th key={h} style={{ padding: '10px 14px', textAlign: 'left', fontWeight: 600, color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', letterSpacing: '.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
+                    <th key={h} style={{ padding: '10px 14px', textAlign: 'left', fontWeight: 600, color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', letterSpacing: '.04em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -164,41 +164,41 @@ function GuestsPageBody() {
                   <tr key={g.id}
                     onClick={() => router.push(`/admin/guests/${g.id}`)}
                     style={{
-                      borderBottom: i < filtered.length - 1 ? '1px solid var(--sann-line)' : 'none',
+                      borderBottom: i < filtered.length - 1 ? '1px solid var(--mt-line)' : 'none',
                       cursor: 'pointer', transition: 'background .1s',
                     }}
-                    onMouseEnter={e => (e.currentTarget.style.background = 'var(--sann-bg)')}
+                    onMouseEnter={e => (e.currentTarget.style.background = 'var(--mt-bg)')}
                     onMouseLeave={e => (e.currentTarget.style.background = '')}>
                     <td style={{ padding: '12px 14px' }}>
                       <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>
-                        {g.is_vip && <span title="ลูกค้าคนสำคัญ" style={{ color: 'var(--sann-terracotta)' }}>★</span>}
+                        {g.is_vip && <span title="ลูกค้าคนสำคัญ" style={{ color: 'var(--mt-terracotta)' }}>★</span>}
                         {g.full_name}
                       </div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', display: 'flex', gap: 8 }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', display: 'flex', gap: 8 }}>
                         {g.date_of_birth && <span>เกิด {fmt(g.date_of_birth)}</span>}
                         {g.notes && <span title={g.notes}>📝</span>}
-                        {g.upcoming > 0 && <span style={{ color: 'var(--sann-terracotta)' }}>มีจองล่วงหน้า {g.upcoming}</span>}
+                        {g.upcoming > 0 && <span style={{ color: 'var(--mt-terracotta)' }}>มีจองล่วงหน้า {g.upcoming}</span>}
                       </div>
                     </td>
-                    <td style={{ padding: '12px 14px', color: 'var(--sann-muted)', whiteSpace: 'nowrap' }}>
+                    <td style={{ padding: '12px 14px', color: 'var(--mt-muted)', whiteSpace: 'nowrap' }}>
                       {g.nationality ?? '—'}{g.gender ? ` · ${GENDER[g.gender] ?? g.gender}` : ''}
                     </td>
                     <td style={{ padding: '12px 14px' }}>
                       <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}>{g.passport_number ?? '—'}</div>
                       {g.passport_number && (
-                        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>
+                        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>
                           {docKind(g.passport_number)}{g.has_photo ? ' · มีรูป' : ''}
                         </div>
                       )}
                     </td>
                     <td style={{ padding: '12px 14px' }}>
                       <div>{g.phone ?? '—'}</div>
-                      {g.email && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{g.email}</div>}
+                      {g.email && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{g.email}</div>}
                     </td>
                     <td style={{ padding: '12px 14px', whiteSpace: 'nowrap' }}>
                       <div style={{ fontWeight: 600 }}>{g.stays} ครั้ง</div>
                       {g.total_spent > 0 && (
-                        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontFamily: 'var(--ff-mono)' }}>
+                        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontFamily: 'var(--ff-mono)' }}>
                           ฿{g.total_spent.toLocaleString()}
                         </div>
                       )}
@@ -206,7 +206,7 @@ function GuestsPageBody() {
                     <td style={{ padding: '12px 14px', whiteSpace: 'nowrap' }}>
                       {g.last_booking ? (
                         <Link href={`/admin/bookings/${g.last_booking.id}`} onClick={e => e.stopPropagation()}
-                          style={{ color: 'var(--sann-terracotta)', textDecoration: 'none', fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}>
+                          style={{ color: 'var(--mt-terracotta)', textDecoration: 'none', fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }}>
                           {g.last_booking.ref}
                         </Link>
                       ) : '—'}
@@ -221,7 +221,7 @@ function GuestsPageBody() {
           </div>
         )}
 
-        <div style={{ marginTop: 12, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+        <div style={{ marginTop: 12, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
           {filtered.length} คน{filtered.length !== guests.length ? ` จากทั้งหมด ${guests.length}` : ''}
         </div>
       </div>

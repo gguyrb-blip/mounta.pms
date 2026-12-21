@@ -12,7 +12,7 @@ function Wave({ width = 132 }: { width?: number }) {
     <svg className="wave" width={width} height={16} viewBox="0 0 132 16" fill="none" aria-hidden>
       <path
         d="M4 11c6-9 12 5 18-1s12-9 18 0 12 9 18 0 12-9 18 0 12 9 18-1 12-5 18 2"
-        stroke="var(--sann-terracotta)"
+        stroke="var(--mt-terracotta)"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -26,7 +26,7 @@ function Wave({ width = 132 }: { width?: number }) {
  * `compact` shrinks the mark and the block for guest screens on a phone, where
  * the desktop size would push the real content below the fold.
  */
-export function SannLoader({ label = 'กำลังโหลด…', minHeight, compact }: {
+export function BrandLoader({ label = 'กำลังโหลด…', minHeight, compact }: {
   label?: string | null
   minHeight?: number | string
   compact?: boolean
@@ -35,7 +35,7 @@ export function SannLoader({ label = 'กำลังโหลด…', minHeight
   return (
     <div role="status" aria-live="polite"
       style={{ minHeight: height, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: compact ? 14 : 24 }}>
-      <div className={`sann-loader${compact ? ' compact' : ''}`}>
+      <div className={`mt-loader${compact ? ' compact' : ''}`}>
         <img className="mark" src="/images/logo.png" alt="SANN" />
         <Wave width={compact ? 92 : 132} />
         {label && <div className="label">{label}</div>}
@@ -49,24 +49,24 @@ export function SannLoader({ label = 'กำลังโหลด…', minHeight
  * `light` for use on a filled (terracotta / ink) button, where the default
  * terracotta-on-line ring would be invisible.
  */
-export function SannSpinner({ size = 16, light, style }: {
+export function BrandSpinner({ size = 16, light, style }: {
   size?: number
   light?: boolean
   style?: React.CSSProperties
 }) {
   return (
-    <span className={`sann-spin-ring${light ? ' light' : ''}`} role="status" aria-label="loading"
+    <span className={`mt-spin-ring${light ? ' light' : ''}`} role="status" aria-label="loading"
       style={{ width: size, height: size, ...style }} />
   )
 }
 
 /** Placeholder block for content whose shape is already known. */
-export function SannSkeleton({ height = 14, width = '100%', style }: {
+export function BrandSkeleton({ height = 14, width = '100%', style }: {
   height?: number | string
   width?: number | string
   style?: React.CSSProperties
 }) {
-  return <div className="sann-skeleton" style={{ height, width, ...style }} aria-hidden />
+  return <div className="mt-skeleton" style={{ height, width, ...style }} aria-hidden />
 }
 
-export default SannLoader
+export default BrandLoader

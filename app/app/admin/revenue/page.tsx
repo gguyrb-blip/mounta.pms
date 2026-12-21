@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import { useAdminProperty, PropertySwitcher, AdminTopbar } from '../admin-shell'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 import { otaBrand } from '@/lib/ota-brand'
 
 interface RevenueData {
@@ -59,7 +59,7 @@ export default function RevenuePage() {
         </div>
 
       {loading || !data ? (
-        <SannLoader />
+        <BrandLoader />
       ) : (
         <>
           {/* Top stats */}
@@ -101,12 +101,12 @@ export default function RevenuePage() {
                     <div style={{
                       width: '100%',
                       height: `${Math.max(heightPct, 1)}%`,
-                      background: isToday ? 'var(--sann-terracotta)' : value > 0 ? 'var(--sann-ink)' : 'var(--sann-line)',
+                      background: isToday ? 'var(--mt-terracotta)' : value > 0 ? 'var(--mt-ink)' : 'var(--mt-line)',
                       borderRadius: '4px 4px 0 0',
                       transition: 'all .2s',
                       opacity: value === 0 ? .25 : 1,
                     }} />
-                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', fontFamily: 'var(--ff-mono)' }}>
+                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', fontFamily: 'var(--ff-mono)' }}>
                       {d.getDate()}
                     </div>
                   </div>
@@ -119,7 +119,7 @@ export default function RevenuePage() {
           <div className="admin-card">
             <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500, marginBottom: 20 }}>Revenue by source · last 90 days</div>
             {sources.length === 0 ? (
-              <div style={{ padding: 40, textAlign: 'center', color: 'var(--sann-muted)' }}>No revenue data yet</div>
+              <div style={{ padding: 40, textAlign: 'center', color: 'var(--mt-muted)' }}>No revenue data yet</div>
             ) : (
               <>
                 {/* Stacked bar */}
@@ -140,7 +140,7 @@ export default function RevenuePage() {
                         <div style={{ width: 10, height: 10, borderRadius: 2, background: sourceColor(src) }} />
                         <div style={{ flex: 1 }}>
                           <div style={{ fontSize: 'var(--fs-small)', fontWeight: 500, textTransform: 'capitalize' }}>{src.replace('_',' ')}</div>
-                          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{pct}%</div>
+                          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{pct}%</div>
                         </div>
                         <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-body)', fontWeight: 500 }}>{fmtMoneyShort(v)}</div>
                       </div>

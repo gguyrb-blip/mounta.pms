@@ -9,7 +9,7 @@ type Action =
   | { type: 'SET_LOCKER';    locker: Locker }
   | { type: 'RESET' }
 
-const STORAGE_KEY = 'sann_checkin_state'
+const STORAGE_KEY = 'mt_checkin_state'
 
 const initial: CheckInState = {
   bookingRef: '',

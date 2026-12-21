@@ -13,7 +13,7 @@
 // to tell.
 import { useCallback, useEffect, useState } from 'react'
 import { AdminTopbar } from '../admin-shell'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -104,7 +104,7 @@ export default function MarketingPage() {
   if (err) return (
     <><AdminTopbar title="Marketing" /><div className="admin-content"><p style={{ color: '#B91C1C' }}>{err}</p></div></>
   )
-  if (!data) return (<><AdminTopbar title="Marketing" /><div className="admin-content"><SannLoader /></div></>)
+  if (!data) return (<><AdminTopbar title="Marketing" /><div className="admin-content"><BrandLoader /></div></>)
 
   const counts = data.counts ?? {}
 
@@ -121,9 +121,9 @@ export default function MarketingPage() {
         </div>
 
         {/* ── who ── */}
-        <section className="sann-card" style={{ padding: 18, marginBottom: 16 }}>
+        <section className="mt-card" style={{ padding: 18, marginBottom: 16 }}>
           <h2 style={{ fontSize: 'var(--fs-body)', fontWeight: 700, margin: '0 0 4px' }}>สร้างการส่งใหม่</h2>
-          <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', margin: '0 0 14px' }}>
+          <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', margin: '0 0 14px' }}>
             เลือกกลุ่มแล้วกดสร้าง — รายชื่อจะถูกบันทึกไว้ทันที <b>ยังไม่ส่ง</b> จนกว่าจะกดปุ่มส่ง
           </p>
 
@@ -131,15 +131,15 @@ export default function MarketingPage() {
             {(data.segments ?? []).map((s: any) => (
               <label key={s.key} style={{
                 display: 'flex', alignItems: 'flex-start', gap: 10, padding: '11px 13px',
-                border: `1px solid ${segment === s.key ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-                background: segment === s.key ? 'var(--sann-bg-2)' : 'var(--sann-card)',
+                border: `1px solid ${segment === s.key ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+                background: segment === s.key ? 'var(--mt-bg-2)' : 'var(--mt-card)',
                 borderRadius: 10, cursor: 'pointer',
               }}>
                 <input type="radio" name="seg" checked={segment === s.key}
                   onChange={() => setSegment(s.key)} style={{ marginTop: 3 }} />
                 <span style={{ flex: 1 }}>
                   <b style={{ fontSize: 'var(--fs-small)' }}>{s.th}</b>
-                  <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                  <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                     {s.en} · {s.why}
                   </span>
                 </span>
@@ -154,7 +154,7 @@ export default function MarketingPage() {
           <input value={name} onChange={e => setName(e.target.value)} style={input} />
           <label style={{ ...lbl, marginTop: 10 }}>หัวข้ออีเมล</label>
           <input value={subject} onChange={e => setSubject(e.target.value)} style={input} />
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4 }}>
             {subject.length} ตัวอักษร · เกิน 70 จะถูกตัดในรายการอีเมลของมือถือ
           </div>
 
@@ -162,7 +162,7 @@ export default function MarketingPage() {
               browser is not the email: Gmail strips the style block, Outlook
               renders tables through Word, and both hide images until asked. */}
           <div style={{
-            marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--sann-line)',
+            marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--mt-line)',
             display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap',
           }}>
             <label style={{ flex: '1 1 220px' }}>
@@ -170,11 +170,11 @@ export default function MarketingPage() {
               <input style={input} type="email" value={testTo} placeholder="you@example.com"
                 onChange={e => setTestTo(e.target.value)} />
             </label>
-            <button className="sann-btn secondary" disabled={busy || !mailOk(testTo)} onClick={sendTest}>
+            <button className="mt-btn secondary" disabled={busy || !mailOk(testTo)} onClick={sendTest}>
               {busy ? 'กำลังส่ง…' : 'ส่งทดสอบ 1 ฉบับ'}
             </button>
             <p style={{
-              fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)',
+              fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)',
               margin: 0, flex: '1 1 100%', lineHeight: 1.6,
             }}>
               ไม่สร้างแคมเปญและไม่นับสถิติ — เปิดในมือถือด้วย แล้วลองปิดการโหลดรูป
@@ -182,11 +182,11 @@ export default function MarketingPage() {
             </p>
           </div>
 
-          <button className="sann-btn" disabled={busy} onClick={create} style={{ marginTop: 16 }}>
+          <button className="mt-btn" disabled={busy} onClick={create} style={{ marginTop: 16 }}>
             {busy ? 'กำลังสร้าง…' : `สร้างการส่ง — ${th(counts[segment] ?? 0)} คน`}
           </button>
 
-          <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 10, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 10, lineHeight: 1.6 }}>
             ระบบหักคนที่กดยกเลิกรับข่าวสาร อีเมลที่เคยตีกลับ และที่อยู่ตัวกลางของ OTA ออกให้อัตโนมัติ
             {data.optoutCount > 0 && <> · ตอนนี้มี {th(data.optoutCount)} คนที่ยกเลิกรับข่าวสารแล้ว</>}
           </p>
@@ -195,34 +195,34 @@ export default function MarketingPage() {
         {msg && (
           <p style={{
             fontSize: 'var(--fs-small)', padding: '10px 13px', borderRadius: 9,
-            background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', marginBottom: 16,
+            background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', marginBottom: 16,
           }}>{msg}</p>
         )}
 
         {/* ── sends ── */}
         <h2 style={{ fontSize: 'var(--fs-body)', fontWeight: 700, margin: '0 0 10px' }}>การส่งที่ผ่านมา</h2>
         {!(data.campaigns ?? []).length && (
-          <p style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>ยังไม่มีการส่ง</p>
+          <p style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>ยังไม่มีการส่ง</p>
         )}
 
         {(data.campaigns ?? []).map((c: any) => (
-          <div key={c.id} className="sann-card" style={{ padding: 16, marginBottom: 12 }}>
+          <div key={c.id} className="mt-card" style={{ padding: 16, marginBottom: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
               <div>
                 <b style={{ fontSize: 'var(--fs-small)' }}>{c.name}</b>
                 <span className={`admin-pill ${c.status === 'sent' ? 'checked_out' : c.status === 'sending' ? 'partial' : 'pending'}`}
                   style={{ marginLeft: 8 }}>{c.status}</span>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>
                   {c.subject}
                 </div>
               </div>
-              <button className="sann-btn secondary" onClick={() => open === c.id ? setOpen(null) : openCampaign(c.id)}>
+              <button className="mt-btn secondary" onClick={() => open === c.id ? setOpen(null) : openCampaign(c.id)}>
                 {open === c.id ? 'ปิด' : 'ดูรายละเอียด'}
               </button>
             </div>
 
             {open === c.id && (
-              !detail ? <div style={{ marginTop: 14 }}><SannLoader /></div> : (
+              !detail ? <div style={{ marginTop: 14 }}><BrandLoader /></div> : (
                 <div style={{ marginTop: 16 }}>
                   {/* Money first, then behaviour, then delivery. Opens come
                       last and carry a warning, because they are the one number
@@ -238,11 +238,11 @@ export default function MarketingPage() {
                     <Stat n={detail.stats.total}   l="ผู้รับทั้งหมด" />
                   </div>
 
-                  <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 10, lineHeight: 1.6 }}>
+                  <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 10, lineHeight: 1.6 }}>
                     <b>สั่งซื้อ</b> คือกดซื้อแล้วแต่ยังไม่รู้ว่าจ่ายหรือเปล่า · <b>ชำระแล้ว</b> คือเงินเข้าแล้วจริง
                     {detail.stats.skipped > 0 && <> · ข้าม {th(detail.stats.skipped)} (ยกเลิกรับข่าวสารก่อนถึงคิว)</>}
                   </p>
-                  <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 6, lineHeight: 1.6 }}>
+                  <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 6, lineHeight: 1.6 }}>
                     เปิดอ่าน {th(detail.stats.opened)} — <b>ตัวเลขนี้เชื่อไม่ได้</b> Apple Mail
                     ดาวน์โหลดรูปติดตามให้ทุกฉบับโดยอัตโนมัติไม่ว่าคนจะเปิดจริงหรือไม่ ให้ดู <b>กดลิงก์</b> แทน
                   </p>
@@ -260,9 +260,9 @@ export default function MarketingPage() {
                         <p style={{
                           fontSize: 'var(--fs-caption)', margin: '0 0 10px', lineHeight: 1.65,
                           padding: '10px 13px', borderRadius: 9,
-                          background: room > 0 ? 'var(--sann-bg-2)' : 'var(--sann-warning-soft)',
-                          color: room > 0 ? 'var(--sann-muted)' : 'var(--sann-warning-ink)',
-                          border: '1px solid var(--sann-line)',
+                          background: room > 0 ? 'var(--mt-bg-2)' : 'var(--mt-warning-soft)',
+                          color: room > 0 ? 'var(--mt-muted)' : 'var(--mt-warning-ink)',
+                          border: '1px solid var(--mt-line)',
                         }}>
                           วันนี้ส่งไปแล้ว <b>{th(detail.sentToday ?? 0)}</b> จากโควตา {th(data.dailyCap)} ฉบับ/วัน
                           {' · '}เหลือส่งได้อีก <b>{th(room)}</b>
@@ -270,7 +270,7 @@ export default function MarketingPage() {
                             โควตานี้นับรวมทุกอีเมลที่ระบบส่ง <b>รวมอีเมลยืนยันการจองและรหัสประตูของแขก</b> — เผื่อไว้ด้วย
                           </span>
                           {dup > 0 && (
-                            <span style={{ display: 'block', marginTop: 6, color: 'var(--sann-warning-ink)' }}>
+                            <span style={{ display: 'block', marginTop: 6, color: 'var(--mt-warning-ink)' }}>
                               ⚠ มี <b>{th(dup)}</b> คนในคิวที่เพิ่งได้รับอีเมลจากแคมเปญอื่นภายใน {detail.recentDays ?? 7} วัน
                               — ระบบจะข้ามให้อัตโนมัติ ไม่ส่งซ้ำ
                             </span>
@@ -289,11 +289,11 @@ export default function MarketingPage() {
                                 onChange={e => setBatch(Number(e.target.value))}
                                 style={{ ...input, width: 110 }} />
                             </label>
-                            <button className="sann-btn" disabled={busy} onClick={() => sendBatch(c.id, n)}>
+                            <button className="mt-btn" disabled={busy} onClick={() => sendBatch(c.id, n)}>
                               {busy ? 'กำลังส่ง…' : `ส่ง ${th(n)} ฉบับเดี๋ยวนี้`}
                             </button>
                             <p style={{
-                              fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)',
+                              fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)',
                               margin: 0, flex: '1 1 200px', lineHeight: 1.6,
                             }}>
                               {detail.stats.queued > n
@@ -307,7 +307,7 @@ export default function MarketingPage() {
                   })()}
 
                   <details style={{ marginTop: 14 }}>
-                    <summary style={{ cursor: 'pointer', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                    <summary style={{ cursor: 'pointer', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                       รายชื่อผู้รับ ({th(detail.recipients.length)})
                     </summary>
                     <table className="admin-table" style={{ marginTop: 10 }}>
@@ -317,7 +317,7 @@ export default function MarketingPage() {
                           <tr key={r.id}>
                             <td style={{ fontSize: 'var(--fs-caption)' }}>
                               {r.email}
-                              {r.name && <span style={{ color: 'var(--sann-muted)' }}> · {r.name}</span>}
+                              {r.name && <span style={{ color: 'var(--mt-muted)' }}> · {r.name}</span>}
                             </td>
                             <td><span className={`admin-pill ${
                               r.status === 'bounced' || r.status === 'complained' || r.status === 'failed' ? 'cancelled'
@@ -337,7 +337,7 @@ export default function MarketingPage() {
                       </tbody>
                     </table>
                     {detail.recipients.length > 200 && (
-                      <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 8 }}>
+                      <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 8 }}>
                         แสดง 200 รายแรกจาก {th(detail.recipients.length)}
                       </p>
                     )}
@@ -357,14 +357,14 @@ function Stat({ n, l, good, bad, baht }: {
 }) {
   return (
     <div style={{
-      padding: '11px 12px', borderRadius: 10, background: 'var(--sann-bg-2)',
-      border: '1px solid var(--sann-line)',
+      padding: '11px 12px', borderRadius: 10, background: 'var(--mt-bg-2)',
+      border: '1px solid var(--mt-line)',
     }}>
       <div style={{
         fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-title)', fontWeight: 600,
-        color: bad ? '#B91C1C' : good && n > 0 ? '#15803D' : 'var(--sann-ink)',
+        color: bad ? '#B91C1C' : good && n > 0 ? '#15803D' : 'var(--mt-ink)',
       }}>{baht ? `฿${th(n)}` : th(n)}</div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{l}</div>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{l}</div>
     </div>
   )
 }
@@ -373,7 +373,7 @@ const lbl: React.CSSProperties = {
   display: 'block', fontSize: 'var(--fs-caption)', fontWeight: 600, marginBottom: 5,
 }
 const input: React.CSSProperties = {
-  width: '100%', padding: '9px 12px', border: '1px solid var(--sann-line)',
+  width: '100%', padding: '9px 12px', border: '1px solid var(--mt-line)',
   borderRadius: 8, fontSize: 'var(--fs-small)', fontFamily: 'inherit',
-  background: 'var(--sann-card)', color: 'var(--sann-ink)',
+  background: 'var(--mt-card)', color: 'var(--mt-ink)',
 }

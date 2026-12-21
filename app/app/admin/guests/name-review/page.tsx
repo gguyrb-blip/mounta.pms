@@ -21,12 +21,12 @@ interface Item {
 }
 
 const card: React.CSSProperties = {
-  background: 'var(--sann-card)', border: '1px solid var(--sann-line)',
+  background: 'var(--mt-card)', border: '1px solid var(--mt-line)',
   borderRadius: 14, padding: 18, display: 'flex', flexDirection: 'column', gap: 14,
 }
 const btn: React.CSSProperties = {
   padding: '9px 16px', borderRadius: 999, fontSize: 'var(--fs-small)', fontWeight: 600,
-  cursor: 'pointer', border: '1px solid var(--sann-line)', background: 'var(--sann-card)',
+  cursor: 'pointer', border: '1px solid var(--mt-line)', background: 'var(--mt-card)',
 }
 
 export default function NameReviewPage() {
@@ -68,7 +68,7 @@ export default function NameReviewPage() {
   return (
     <div style={{ padding: 24, maxWidth: 860, margin: '0 auto' }}>
       <h1 style={{ fontSize: 'var(--fs-title)', fontWeight: 700, margin: 0 }}>ตรวจชื่อที่ไม่ตรงกับบัตร</h1>
-      <p style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', lineHeight: 1.7, margin: '8px 0 20px' }}>
+      <p style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', lineHeight: 1.7, margin: '8px 0 20px' }}>
         ชื่อในบัตร/พาสปอร์ตไม่ตรงกับชื่อใน Guest information และระบบตัดสินเองไม่ได้ —
         รายการที่ตัดสินได้แล้วถูกแก้ไปโดยอัตโนมัติ เหลือเฉพาะที่ต้องใช้สายตา
         <br />
@@ -76,31 +76,31 @@ export default function NameReviewPage() {
       </p>
 
       {toast && (
-        <div style={{ position: 'sticky', top: 12, zIndex: 5, marginBottom: 14, padding: '10px 14px', borderRadius: 10, background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', fontSize: 'var(--fs-small)' }}>
+        <div style={{ position: 'sticky', top: 12, zIndex: 5, marginBottom: 14, padding: '10px 14px', borderRadius: 10, background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', fontSize: 'var(--fs-small)' }}>
           {toast}
         </div>
       )}
 
-      {loading ? <div style={{ color: 'var(--sann-muted)' }}>กำลังโหลด…</div>
+      {loading ? <div style={{ color: 'var(--mt-muted)' }}>กำลังโหลด…</div>
         : !left.length ? (
-          <div style={{ ...card, alignItems: 'center', textAlign: 'center', color: 'var(--sann-muted)' }}>
+          <div style={{ ...card, alignItems: 'center', textAlign: 'center', color: 'var(--mt-muted)' }}>
             <div style={{ fontSize: 30 }}>✓</div>
             <div>ไม่มีรายการค้างแล้ว</div>
           </div>
         ) : (
           <>
-            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginBottom: 12 }}>
+            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginBottom: 12 }}>
               เหลือ {left.length} รายการ
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {left.map(it => (
                 <div key={it.bookingId} style={card}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                    <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>
-                      <a href={`/admin/bookings/${it.bookingId}`} style={{ color: 'var(--sann-terracotta)', fontWeight: 600 }}>{it.bookingRef}</a>
+                    <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>
+                      <a href={`/admin/bookings/${it.bookingId}`} style={{ color: 'var(--mt-terracotta)', fontWeight: 600 }}>{it.bookingRef}</a>
                       {' · '}{it.status}{it.source ? ` · ${it.source}` : ''}{' · '}เข้าพัก {it.checkIn}
                     </div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: it.idMatch ? 'var(--sann-success)' : 'var(--sann-muted)' }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: it.idMatch ? 'var(--mt-success)' : 'var(--mt-muted)' }}>
                       {it.idMatch ? 'เลขบัตรตรงกัน' : 'เลขบัตรไม่ตรง/ไม่มี'}
                     </div>
                   </div>
@@ -111,21 +111,21 @@ export default function NameReviewPage() {
                     </div>
                   )}
                   {it.sharedBookings > 1 && (
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                       ℹ ผู้เข้าพักรายนี้ผูกกับ {it.sharedBookings} การจอง — การแก้ชื่อจะมีผลกับทุกใบ
                     </div>
                   )}
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                    <div style={{ background: 'var(--sann-bg-2)', borderRadius: 10, padding: 12 }}>
-                      <div style={{ fontSize: 'var(--fs-caption)', letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--sann-muted)' }}>ชื่อตามบัตร</div>
+                    <div style={{ background: 'var(--mt-bg-2)', borderRadius: 10, padding: 12 }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--mt-muted)' }}>ชื่อตามบัตร</div>
                       <div style={{ fontSize: 'var(--fs-body)', fontWeight: 600, marginTop: 4 }}>{it.cardName}</div>
-                      {it.cardId && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontFamily: 'var(--ff-mono)', marginTop: 2 }}>{it.cardId}</div>}
+                      {it.cardId && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontFamily: 'var(--ff-mono)', marginTop: 2 }}>{it.cardId}</div>}
                     </div>
-                    <div style={{ background: 'var(--sann-bg-2)', borderRadius: 10, padding: 12 }}>
-                      <div style={{ fontSize: 'var(--fs-caption)', letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--sann-muted)' }}>ชื่อในระบบตอนนี้</div>
+                    <div style={{ background: 'var(--mt-bg-2)', borderRadius: 10, padding: 12 }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--mt-muted)' }}>ชื่อในระบบตอนนี้</div>
                       <div style={{ fontSize: 'var(--fs-body)', fontWeight: 600, marginTop: 4 }}>{it.recordName}</div>
-                      {it.recordId && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontFamily: 'var(--ff-mono)', marginTop: 2 }}>{it.recordId}</div>}
+                      {it.recordId && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontFamily: 'var(--ff-mono)', marginTop: 2 }}>{it.recordId}</div>}
                     </div>
                   </div>
 
@@ -133,19 +133,19 @@ export default function NameReviewPage() {
                       rather than one click away on the booking. */}
                   {it.photo && (
                     <details>
-                      <summary style={{ cursor: 'pointer', fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)', fontWeight: 600 }}>
+                      <summary style={{ cursor: 'pointer', fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)', fontWeight: 600 }}>
                         ดูรูปบัตร ▾
                       </summary>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={it.photo} alt="ID document"
-                        style={{ marginTop: 10, maxWidth: '100%', borderRadius: 10, border: '1px solid var(--sann-line)' }} />
+                        style={{ marginTop: 10, maxWidth: '100%', borderRadius: 10, border: '1px solid var(--mt-line)' }} />
                     </details>
                   )}
 
                   <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                     <button disabled={busy === it.bookingId}
                       onClick={() => settle(it, 'use_card')}
-                      style={{ ...btn, background: 'var(--sann-terracotta)', color: '#fff', borderColor: 'transparent' }}>
+                      style={{ ...btn, background: 'var(--mt-terracotta)', color: '#fff', borderColor: 'transparent' }}>
                       {busy === it.bookingId ? '…' : 'ใช้ชื่อตามบัตร'}
                     </button>
                     <button disabled={busy === it.bookingId}
@@ -153,7 +153,7 @@ export default function NameReviewPage() {
                       คงชื่อเดิม
                     </button>
                     <a href={`/admin/bookings/${it.bookingId}`} target="_blank" rel="noreferrer"
-                      style={{ ...btn, textDecoration: 'none', color: 'var(--sann-ink)', display: 'inline-block' }}>
+                      style={{ ...btn, textDecoration: 'none', color: 'var(--mt-ink)', display: 'inline-block' }}>
                       เปิดการจอง ↗
                     </a>
                   </div>

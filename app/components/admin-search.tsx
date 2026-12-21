@@ -80,7 +80,7 @@ export function AdminSearch({ propertyId }: { propertyId: string | null }) {
   return (
     <div style={{ position: 'relative' }}>
       <div className="admin-search">
-        <span style={{ color: 'var(--sann-muted)', display: 'inline-flex' }}>
+        <span style={{ color: 'var(--mt-muted)', display: 'inline-flex' }}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg>
         </span>
         <input
@@ -100,7 +100,7 @@ export function AdminSearch({ propertyId }: { propertyId: string | null }) {
           <div style={{
             position: 'absolute', top: 'calc(100% + 6px)', right: 0, zIndex: 51,
             width: 420, maxWidth: 'calc(100vw - 24px)', maxHeight: '64vh', overflowY: 'auto',
-            background: 'var(--sann-card)', border: '1px solid var(--sann-line)',
+            background: 'var(--mt-card)', border: '1px solid var(--mt-line)',
             borderRadius: 12, boxShadow: '0 8px 28px rgba(0,0,0,.10)',
           }}>
             {busy && !hits && <Note>กำลังค้นหา…</Note>}
@@ -113,19 +113,19 @@ export function AdminSearch({ propertyId }: { propertyId: string | null }) {
                 onMouseEnter={() => setCursor(i)}
                 style={{
                   display: 'flex', gap: 10, padding: '10px 13px', cursor: 'pointer',
-                  borderTop: i === 0 ? 0 : '1px solid var(--sann-line)',
-                  background: i === cursor ? 'var(--sann-bg-2, #F6F3EE)' : 'transparent',
+                  borderTop: i === 0 ? 0 : '1px solid var(--mt-line)',
+                  background: i === cursor ? 'var(--mt-bg-2, #F6F3EE)' : 'transparent',
                 }}>
                 <span style={{ fontSize: 'var(--fs-body)', lineHeight: 1.3, flexShrink: 0 }}>{KIND_ICON[h.kind]}</span>
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, lineHeight: 1.4 }}>{h.title}</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2, lineHeight: 1.45 }}>{h.sub}</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2, lineHeight: 1.45 }}>{h.sub}</div>
                 </div>
                 {h.badge && (
                   <span style={{
                     flexShrink: 0, alignSelf: 'center', fontSize: 'var(--fs-micro)', fontWeight: 700,
                     padding: '2px 7px', borderRadius: 999,
-                    background: 'var(--sann-bg-2, #F1EEE9)', color: 'var(--sann-muted)',
+                    background: 'var(--mt-bg-2, #F1EEE9)', color: 'var(--mt-muted)',
                   }}>{STATUS_TH[h.badge] ?? h.badge}</span>
                 )}
               </div>
@@ -138,5 +138,5 @@ export function AdminSearch({ propertyId }: { propertyId: string | null }) {
 }
 
 const Note = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ padding: '14px 13px', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>{children}</div>
+  <div style={{ padding: '14px 13px', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>{children}</div>
 )

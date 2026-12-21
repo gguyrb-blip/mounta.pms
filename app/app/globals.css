@@ -5,35 +5,35 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600&display=swap');
 
 :root {
-  --sann-bg: #F8F6F2;
-  --sann-bg-2: #FAEEE1;
-  --sann-card: #FFFFFF;
-  --sann-ink: #4A342E;
-  --sann-ink-2: #4A342E;
+  --mt-bg: #F8F6F2;
+  --mt-bg-2: #FAEEE1;
+  --mt-card: #FFFFFF;
+  --mt-ink: #4A342E;
+  --mt-ink-2: #4A342E;
   /* Darkened from #8B8178 on 2026-10-05. The old value measured 3.53:1 on
-     --sann-bg and 3.81:1 on white — below the 4.5:1 WCAG AA needs for normal
+     --mt-bg and 3.81:1 on white — below the 4.5:1 WCAG AA needs for normal
      text — and it is the colour of every caption, field label and Thai gloss
      in the app, 762 of them. This value clears 4.5:1 on all three surfaces
-     (--sann-bg, --sann-card, --sann-bg-2). */
-  --sann-muted: #696057;
+     (--mt-bg, --mt-card, --mt-bg-2). */
+  --mt-muted: #696057;
   /* The old muted, kept for genuinely decorative marks that carry no
      information: hairline separators, a disabled chevron, a watermark. */
-  --sann-muted-soft: #8B8178;
-  --sann-line: #ECDFCF;
-  --sann-line-2: #F4E5D3;
-  --sann-beige: #ECDFCF;
-  --sann-terracotta: #B23D1D;
-  --sann-terracotta-2: #8E2F12;
-  --sann-terracotta-soft: #F8D9C8;
-  --sann-success: #5C7A4F;
+  --mt-muted-soft: #8B8178;
+  --mt-line: #ECDFCF;
+  --mt-line-2: #F4E5D3;
+  --mt-beige: #ECDFCF;
+  --mt-terracotta: #B23D1D;
+  --mt-terracotta-2: #8E2F12;
+  --mt-terracotta-soft: #F8D9C8;
+  --mt-success: #5C7A4F;
   /* #C68F3E measures 2.84:1 against white in BOTH directions — it fails as
      text and it fails as a background behind white text, so there was no
      legible way to use it. It stays as the fill; text goes in -ink.
      admin.css had already worked around this by hand at .admin-pill. */
-  --sann-warning: #C68F3E;
-  --sann-warning-soft: #F6E9D4;
-  --sann-warning-ink: #845D1E;
-  --sann-danger: #A8453B;
+  --mt-warning: #C68F3E;
+  --mt-warning-soft: #F6E9D4;
+  --mt-warning-ink: #845D1E;
+  --mt-danger: #A8453B;
 
   /* ── Type scale ──────────────────────────────────────────────────────
      Nine steps. New work uses these; existing inline sizes are migrated
@@ -113,9 +113,9 @@ html, body {
   padding: 0;
   width: 100%;
   height: 100%;
-  background: var(--sann-bg);
+  background: var(--mt-bg);
   font-family: var(--ff-sans);
-  color: var(--sann-ink);
+  color: var(--mt-ink);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -128,11 +128,11 @@ body { overflow-wrap: anywhere; word-break: normal; line-break: normal; }
 
 /* One focus ring for the whole app.
    :focus-visible rather than :focus, so it appears for keyboard and switch
-   users and not on every mouse click. Two rules below (.sann-field input,
+   users and not on every mouse click. Two rules below (.mt-field input,
    .admin-search input) switch the outline off to style a wrapper instead;
    they now light the wrapper up with :focus-within. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--sann-terracotta);
+  outline: 2px solid var(--mt-terracotta);
   outline-offset: 2px;
   border-radius: 3px;
 }
@@ -145,124 +145,124 @@ body { overflow-wrap: anywhere; word-break: normal; line-break: normal; }
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: var(--sann-bg);
+  background: var(--mt-bg);
 }
 
 .kiosk-frame {
   width: 1280px;
   height: 800px;
   position: relative;
-  background: var(--sann-bg);
+  background: var(--mt-bg);
   overflow: hidden;
   flex-shrink: 0;
   transform-origin: center center;
 }
 
 /* Animated welcome background */
-@keyframes sann-bg-shift {
+@keyframes mt-bg-shift {
   0%   { background-position: 0% 0%; }
   50%  { background-position: 100% 100%; }
   100% { background-position: 0% 0%; }
 }
-.sann-welcome-bg {
+.mt-welcome-bg {
   background:
     radial-gradient(60% 50% at 80% 20%, rgba(178,61,29,.18), transparent 60%),
     radial-gradient(50% 50% at 10% 90%, rgba(250,238,225,.6), transparent 60%),
     linear-gradient(180deg, #F8F6F2 0%, #FAEEE1 100%);
   background-size: 200% 200%;
-  animation: sann-bg-shift 18s ease-in-out infinite;
+  animation: mt-bg-shift 18s ease-in-out infinite;
 }
 
-@keyframes sann-spin { to { transform: rotate(360deg); } }
-@keyframes sann-pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.06);opacity:.85} }
-@keyframes sann-rise { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes mt-spin { to { transform: rotate(360deg); } }
+@keyframes mt-pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.06);opacity:.85} }
+@keyframes mt-rise { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
 
 /* ── SANN loader ───────────────────────────────────────────────────────────
    The logo is a wide wordmark, so rotating it just renders the brand upside
    down. Instead the wordmark breathes while the wave that the mark is built
    from draws itself underneath — same motif, still legible as SANN.        */
-@keyframes sann-load-breathe {
+@keyframes mt-load-breathe {
   0%, 100% { opacity: .45; }
   50%      { opacity: 1; }
 }
 /* 136 = getTotalLength() of the wave path in components/sann-loader.tsx.
    The dash must match the path exactly or the stroke never fully clears. */
-@keyframes sann-load-draw {
+@keyframes mt-load-draw {
   0%   { stroke-dashoffset: 136; }
   50%  { stroke-dashoffset: 0; }
   100% { stroke-dashoffset: -136; }
 }
-@keyframes sann-load-track {
+@keyframes mt-load-track {
   0%   { transform: translateX(-100%); }
   100% { transform: translateX(300%); }
 }
 
-.sann-loader { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.sann-loader .mark {
+.mt-loader { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.mt-loader .mark {
   height: 30px; width: auto; display: block;
-  animation: sann-load-breathe 1.8s ease-in-out infinite;
+  animation: mt-load-breathe 1.8s ease-in-out infinite;
 }
-.sann-loader .wave path {
+.mt-loader .wave path {
   stroke-dasharray: 136;
-  animation: sann-load-draw 2.2s cubic-bezier(.65,0,.35,1) infinite;
+  animation: mt-load-draw 2.2s cubic-bezier(.65,0,.35,1) infinite;
 }
-.sann-loader .label {
-  font-size: 12.5px; color: var(--sann-muted); letter-spacing: .04em;
+.mt-loader .label {
+  font-size: 12.5px; color: var(--mt-muted); letter-spacing: .04em;
 }
 
 /* Inline spinner for buttons and table cells */
-.sann-spin-ring {
+.mt-spin-ring {
   display: inline-block; border-radius: 50%;
-  border: 2px solid var(--sann-line);
-  border-top-color: var(--sann-terracotta);
-  animation: sann-spin .7s linear infinite;
+  border: 2px solid var(--mt-line);
+  border-top-color: var(--mt-terracotta);
+  animation: mt-spin .7s linear infinite;
 }
 /* On a filled terracotta/ink button the default ring disappears into it */
-.sann-spin-ring.light {
+.mt-spin-ring.light {
   border-color: rgba(255,255,255,.35);
   border-top-color: #fff;
 }
 
 /* Compact variant — guest screens on a phone, where the full-size mark and a
    220px block would push the actual content off the fold. */
-.sann-loader.compact { gap: 9px; }
-.sann-loader.compact .mark { height: 19px; }
-.sann-loader.compact .label { font-size: 11.5px; }
+.mt-loader.compact { gap: 9px; }
+.mt-loader.compact .mark { height: 19px; }
+.mt-loader.compact .label { font-size: 11.5px; }
 
 /* Skeleton shimmer for content that has a known shape */
-.sann-skeleton {
+.mt-skeleton {
   position: relative; overflow: hidden;
-  background: var(--sann-bg-2); border-radius: 8px;
+  background: var(--mt-bg-2); border-radius: 8px;
 }
-.sann-skeleton::after {
+.mt-skeleton::after {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);
-  animation: sann-load-track 1.4s ease-in-out infinite;
+  animation: mt-load-track 1.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sann-loader .mark,
-  .sann-loader .wave path,
-  .sann-spin-ring,
-  .sann-skeleton::after { animation: none; }
-  .sann-loader .mark { opacity: 1; }
+  .mt-loader .mark,
+  .mt-loader .wave path,
+  .mt-spin-ring,
+  .mt-skeleton::after { animation: none; }
+  .mt-loader .mark { opacity: 1; }
 }
 
-.sann-chip {
+.mt-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: var(--sann-bg-2);
-  border: 1px solid var(--sann-line);
+  background: var(--mt-bg-2);
+  border: 1px solid var(--mt-line);
   font-size: 12px;
-  color: var(--sann-ink-2);
+  color: var(--mt-ink-2);
   font-weight: 500;
   font-family: var(--ff-sans);
 }
 
-.sann-chip.dot::before {
+.mt-chip.dot::before {
   content: "";
   width: 6px;
   height: 6px;
@@ -270,27 +270,27 @@ body { overflow-wrap: anywhere; word-break: normal; line-break: normal; }
   background: currentColor;
 }
 
-.sann-field {
+.mt-field {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 18px 20px;
   border-radius: var(--r-md);
-  background: var(--sann-card);
-  border: 1px solid var(--sann-line);
+  background: var(--mt-card);
+  border: 1px solid var(--mt-line);
   font-size: 18px;
   font-family: var(--ff-sans);
 }
 
-.sann-field:focus-within {
-  border-color: var(--sann-terracotta);
+.mt-field:focus-within {
+  border-color: var(--mt-terracotta);
   box-shadow: 0 0 0 3px rgba(178, 61, 29, .18);
 }
 
-.sann-field input {
+.mt-field input {
   border: 0;
   background: transparent;
-  /* The ring is drawn on .sann-field above, where the visible border is. */
+  /* The ring is drawn on .mt-field above, where the visible border is. */
   outline: none;
   font-family: inherit;
   font-size: inherit;
@@ -299,7 +299,7 @@ body { overflow-wrap: anywhere; word-break: normal; line-break: normal; }
   min-width: 0;
 }
 
-.sann-btn {
+.mt-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -315,24 +315,24 @@ body { overflow-wrap: anywhere; word-break: normal; line-break: normal; }
   user-select: none;
   text-decoration: none;
 }
-.sann-btn:active { transform: translateY(1px); }
-.sann-btn.primary {
-  background: var(--sann-terracotta);
+.mt-btn:active { transform: translateY(1px); }
+.mt-btn.primary {
+  background: var(--mt-terracotta);
   color: #fff;
   box-shadow: 0 6px 18px -6px rgba(178,61,29,.6);
 }
-.sann-btn.primary:hover { background: var(--sann-terracotta-2); }
-.sann-btn.secondary {
-  background: var(--sann-card);
-  color: var(--sann-ink);
-  border-color: var(--sann-line);
+.mt-btn.primary:hover { background: var(--mt-terracotta-2); }
+.mt-btn.secondary {
+  background: var(--mt-card);
+  color: var(--mt-ink);
+  border-color: var(--mt-line);
 }
-.sann-btn.ghost {
+.mt-btn.ghost {
   background: transparent;
-  color: var(--sann-ink);
+  color: var(--mt-ink);
   border-color: transparent;
 }
-.sann-btn:disabled {
+.mt-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;

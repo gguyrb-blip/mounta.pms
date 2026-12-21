@@ -158,9 +158,9 @@ export function StayChat({ token, lang, channel, initialUnread, initialLatest = 
         position: 'fixed', right: 16, bottom: 'calc(16px + env(safe-area-inset-bottom))', zIndex: 60,
         display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 52, padding: '0 20px 0 16px',
         borderRadius: 999, border: 0, cursor: 'pointer', fontFamily: 'inherit',
-        background: 'var(--sann-terracotta, #B23D1D)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 600,
+        background: 'var(--mt-terracotta, #B23D1D)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 600,
         boxShadow: '0 8px 24px rgba(58,42,34,.28)', overflow: 'visible',
-        animation: unread > 0 ? 'sannPulse 1.8s ease-out infinite' : undefined,
+        animation: unread > 0 ? 'mtPulse 1.8s ease-out infinite' : undefined,
       }}>
       <ChatGlyph />
       {t('แชทกับเจ้าหน้าที่', 'Chat with us', '联系我们')}
@@ -185,10 +185,10 @@ export function StayChat({ token, lang, channel, initialUnread, initialLatest = 
     }}>
       <div style={{
         pointerEvents: 'auto', position: 'relative', maxWidth: 340, width: '100%',
-        background: 'var(--sann-card, #fff)', border: '2px solid var(--sann-terracotta, #B23D1D)', borderRadius: 18,
-        boxShadow: '0 10px 30px rgba(58,42,34,.28)', animation: 'sannPop .28s cubic-bezier(.2,.8,.2,1)',
+        background: 'var(--mt-card, #fff)', border: '2px solid var(--mt-terracotta, #B23D1D)', borderRadius: 18,
+        boxShadow: '0 10px 30px rgba(58,42,34,.28)', animation: 'mtPop .28s cubic-bezier(.2,.8,.2,1)',
       }}>
-        <style>{'@keyframes sannPop{from{transform:translateY(12px) scale(.96);opacity:0}to{transform:none;opacity:1}}@keyframes sannPulse{0%{box-shadow:0 0 0 0 rgba(178,61,29,.45)}70%{box-shadow:0 0 0 14px rgba(178,61,29,0)}100%{box-shadow:0 0 0 0 rgba(178,61,29,0)}}'}</style>
+        <style>{'@keyframes mtPop{from{transform:translateY(12px) scale(.96);opacity:0}to{transform:none;opacity:1}}@keyframes mtPulse{0%{box-shadow:0 0 0 0 rgba(178,61,29,.45)}70%{box-shadow:0 0 0 14px rgba(178,61,29,0)}100%{box-shadow:0 0 0 0 rgba(178,61,29,0)}}'}</style>
         <button type="button" onClick={() => setOpen(true)}
           style={{ display: 'flex', gap: 12, alignItems: 'flex-start', width: '100%', textAlign: 'left', padding: '14px 44px 14px 14px', border: 0, background: 'transparent', cursor: 'pointer', fontFamily: 'inherit', color: 'inherit' }}>
           <span aria-hidden style={{
@@ -197,23 +197,23 @@ export function StayChat({ token, lang, channel, initialUnread, initialLatest = 
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 3px 10px rgba(229,51,42,.35)',
           }}>{unread > 99 ? '99+' : unread}</span>
           <span style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 'var(--fs-body)', fontWeight: 800, color: 'var(--sann-terracotta, #B23D1D)', lineHeight: 1.3 }}>
+          <div style={{ fontSize: 'var(--fs-body)', fontWeight: 800, color: 'var(--mt-terracotta, #B23D1D)', lineHeight: 1.3 }}>
             {t(`ข้อความใหม่ ${unread} ข้อความ`, unread > 1 ? `${unread} new messages` : '1 new message', `${unread} 条新消息`)}
           </div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted, #8A7A6D)', marginTop: 1 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted, #8A7A6D)', marginTop: 1 }}>
             {t('จากเจ้าหน้าที่ SANN', 'from the SANN team', '来自 SANN 工作人员')}
           </div>
           <div style={{
-            marginTop: 6, fontSize: 'var(--fs-body)', lineHeight: 1.45, color: 'var(--sann-ink, #3A2A22)',
+            marginTop: 6, fontSize: 'var(--fs-body)', lineHeight: 1.45, color: 'var(--mt-ink, #3A2A22)',
             display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', overflowWrap: 'anywhere',
           }}>{latest!.body}</div>
-          <div style={{ marginTop: 6, fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--sann-terracotta, #B23D1D)' }}>
+          <div style={{ marginTop: 6, fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--mt-terracotta, #B23D1D)' }}>
             {t('แตะเพื่ออ่านและตอบกลับ', 'Tap to read and reply', '点击查看并回复')} →
           </div>
           </span>
         </button>
         <button type="button" onClick={() => setHiddenId(latest!.id)} aria-label={t('ซ่อน', 'Hide', '隐藏')}
-          style={{ position: 'absolute', top: 6, right: 6, width: 36, height: 36, borderRadius: 999, border: 0, background: 'transparent', cursor: 'pointer', fontSize: 14, color: 'var(--sann-muted, #8A7A6D)' }}>✕</button>
+          style={{ position: 'absolute', top: 6, right: 6, width: 36, height: 36, borderRadius: 999, border: 0, background: 'transparent', cursor: 'pointer', fontSize: 14, color: 'var(--mt-muted, #8A7A6D)' }}>✕</button>
       </div>
     </div>
   )
@@ -225,31 +225,31 @@ export function StayChat({ token, lang, channel, initialUnread, initialLatest = 
     <div role="dialog" aria-modal="true" aria-label={t('แชทกับเจ้าหน้าที่', 'Chat with our team', '联系工作人员')}
       style={{
         position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', flexDirection: 'column',
-        background: 'var(--sann-bg, #FAF7F3)', color: 'var(--sann-ink, #3A2A22)',
+        background: 'var(--mt-bg, #FAF7F3)', color: 'var(--mt-ink, #3A2A22)',
       }}>
       <div style={{
         display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px',
         paddingTop: 'calc(12px + env(safe-area-inset-top))',
-        background: 'var(--sann-card, #fff)', borderBottom: '1px solid var(--sann-line, #E7DDD3)',
+        background: 'var(--mt-card, #fff)', borderBottom: '1px solid var(--mt-line, #E7DDD3)',
       }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 'var(--fs-body)', fontWeight: 700 }}>{t('แชทกับเจ้าหน้าที่ SANN', 'Chat with the SANN team', '联系 SANN 工作人员')}</div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted, #8A7A6D)' }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted, #8A7A6D)' }}>
             {t(`ตอบในเวลาทำการ ${chatHoursText()} น.`, `We reply during desk hours, ${chatHoursText()}`, `工作时间 ${chatHoursText()} 内回复`)}
           </div>
         </div>
         <button type="button" onClick={() => setOpen(false)} aria-label={t('ปิด', 'Close', '关闭')}
-          style={{ width: 44, height: 44, borderRadius: 999, border: '1px solid var(--sann-line, #E7DDD3)', background: 'transparent', cursor: 'pointer', fontSize: 18, color: 'inherit' }}>
+          style={{ width: 44, height: 44, borderRadius: 999, border: '1px solid var(--mt-line, #E7DDD3)', background: 'transparent', cursor: 'pointer', fontSize: 18, color: 'inherit' }}>
           ✕
         </button>
       </div>
 
       <div ref={listRef} style={{ flex: 1, overflowY: 'auto', padding: '16px 14px', display: 'flex', flexDirection: 'column', gap: 8 }}>
         {msgs === null && !err && (
-          <div style={{ textAlign: 'center', color: 'var(--sann-muted, #8A7A6D)', fontSize: 'var(--fs-small)', marginTop: 24 }}>{t('กำลังโหลด…', 'Loading…', '加载中…')}</div>
+          <div style={{ textAlign: 'center', color: 'var(--mt-muted, #8A7A6D)', fontSize: 'var(--fs-small)', marginTop: 24 }}>{t('กำลังโหลด…', 'Loading…', '加载中…')}</div>
         )}
         {msgs?.length === 0 && (
-          <div style={{ textAlign: 'center', color: 'var(--sann-muted, #8A7A6D)', fontSize: 'var(--fs-small)', lineHeight: 1.7, margin: '24px 12px' }}>
+          <div style={{ textAlign: 'center', color: 'var(--mt-muted, #8A7A6D)', fontSize: 'var(--fs-small)', lineHeight: 1.7, margin: '24px 12px' }}>
             {t('มีอะไรให้ช่วย พิมพ์บอกเราได้เลยครับ เช่น ขอผ้าห่มเพิ่ม หรือสอบถามการเดินทาง ส่งรูปหรือวิดีโอได้ด้วยปุ่ม',
                'Anything you need? Type it here — an extra blanket, directions, anything. Photos and videos too, with the',
                '需要什么帮助？请在这里留言，例如加一条毯子或询问交通。也可以用')}
@@ -264,17 +264,17 @@ export function StayChat({ token, lang, channel, initialUnread, initialLatest = 
           const mine = m.sender === 'guest'
           return (
             <React.Fragment key={m.id}>
-              {showDay && <div style={{ alignSelf: 'center', fontSize: 'var(--fs-micro)', color: 'var(--sann-muted, #8A7A6D)', margin: '6px 0' }}>{d}</div>}
+              {showDay && <div style={{ alignSelf: 'center', fontSize: 'var(--fs-micro)', color: 'var(--mt-muted, #8A7A6D)', margin: '6px 0' }}>{d}</div>}
               <div style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '82%' }}>
                 {m.sender === 'auto' && (
-                  <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted, #8A7A6D)', marginBottom: 3 }}>{t('ข้อความอัตโนมัติ', 'Automatic reply', '自动回复')}</div>
+                  <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted, #8A7A6D)', marginBottom: 3 }}>{t('ข้อความอัตโนมัติ', 'Automatic reply', '自动回复')}</div>
                 )}
                 <div style={{
                   padding: m.media ? 4 : '10px 13px', borderRadius: 16, fontSize: 'var(--fs-body)', lineHeight: 1.5,
                   whiteSpace: 'pre-wrap', overflowWrap: 'anywhere',
-                  background: mine ? 'var(--sann-terracotta, #B23D1D)' : 'var(--sann-card, #fff)',
-                  color: mine ? '#fff' : m.sender === 'auto' ? 'var(--sann-muted, #8A7A6D)' : 'inherit',
-                  border: mine ? 0 : '1px solid var(--sann-line, #E7DDD3)',
+                  background: mine ? 'var(--mt-terracotta, #B23D1D)' : 'var(--mt-card, #fff)',
+                  color: mine ? '#fff' : m.sender === 'auto' ? 'var(--mt-muted, #8A7A6D)' : 'inherit',
+                  border: mine ? 0 : '1px solid var(--mt-line, #E7DDD3)',
                   borderBottomRightRadius: mine ? 4 : 16, borderBottomLeftRadius: mine ? 16 : 4,
                 }}>
                   {m.media && <MediaView media={m.media} onOpen={setViewer} onLoad={toEnd} />}
@@ -282,13 +282,13 @@ export function StayChat({ token, lang, channel, initialUnread, initialLatest = 
                   {m.body && m.translation ? (
                     <div style={m.media ? { padding: '6px 9px 4px' } : undefined}>
                       {m.translation}
-                      <div style={{ marginTop: 6, paddingTop: 6, borderTop: '1px solid var(--sann-line, #E7DDD3)', fontSize: 'var(--fs-small)', opacity: 0.7 }}>
+                      <div style={{ marginTop: 6, paddingTop: 6, borderTop: '1px solid var(--mt-line, #E7DDD3)', fontSize: 'var(--fs-small)', opacity: 0.7 }}>
                         <span style={{ fontSize: 'var(--fs-micro)' }}>{t('ต้นฉบับ', 'Original', '原文')} · </span>{m.body}
                       </div>
                     </div>
                   ) : m.body && <div style={m.media ? { padding: '6px 9px 4px' } : undefined}>{m.body}</div>}
                 </div>
-                <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted, #8A7A6D)', marginTop: 3, textAlign: mine ? 'right' : 'left' }}>{time(m.at)}</div>
+                <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted, #8A7A6D)', marginTop: 3, textAlign: mine ? 'right' : 'left' }}>{time(m.at)}</div>
               </div>
             </React.Fragment>
           )
@@ -304,7 +304,7 @@ export function StayChat({ token, lang, channel, initialUnread, initialLatest = 
         style={{
           display: 'flex', alignItems: 'flex-end', gap: 8, padding: '10px 12px',
           paddingBottom: 'calc(10px + env(safe-area-inset-bottom))',
-          background: 'var(--sann-card, #fff)', borderTop: '1px solid var(--sann-line, #E7DDD3)',
+          background: 'var(--mt-card, #fff)', borderTop: '1px solid var(--mt-line, #E7DDD3)',
         }}>
         <AttachButton onPick={f => void sendFile(f)} disabled={!!upload}
           label={t('ส่งรูปหรือวิดีโอ', 'Send a photo or video', '发送照片或视频')} />
@@ -313,14 +313,14 @@ export function StayChat({ token, lang, channel, initialUnread, initialLatest = 
           aria-label={t('ข้อความ', 'Message', '消息')}
           style={{
             flex: 1, resize: 'none', maxHeight: 120, minHeight: 44, padding: '11px 14px', borderRadius: 22,
-            border: '1px solid var(--sann-line, #E7DDD3)', background: 'var(--sann-bg, #FAF7F3)',
+            border: '1px solid var(--mt-line, #E7DDD3)', background: 'var(--mt-bg, #FAF7F3)',
             font: 'inherit', fontSize: 16, color: 'inherit', lineHeight: 1.4, fieldSizing: 'content',
           } as React.CSSProperties} />
         <button type="submit" disabled={busy || !text.trim()}
           style={{
             minHeight: 44, padding: '0 18px', borderRadius: 22, border: 0, fontFamily: 'inherit',
             fontSize: 'var(--fs-body)', fontWeight: 600, cursor: busy || !text.trim() ? 'default' : 'pointer',
-            background: 'var(--sann-terracotta, #B23D1D)', color: '#fff', opacity: busy || !text.trim() ? 0.5 : 1,
+            background: 'var(--mt-terracotta, #B23D1D)', color: '#fff', opacity: busy || !text.trim() ? 0.5 : 1,
           }}>
           {busy ? '…' : t('ส่ง', 'Send', '发送')}
         </button>

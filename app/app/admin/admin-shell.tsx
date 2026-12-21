@@ -42,7 +42,7 @@ interface PropertyContextValue {
  * until the owner calls it ready — see admin-v2.css for what it changes.
  */
 type AdminUi = 'v1' | 'v2'
-const UI_KEY = 'sann_admin_ui'
+const UI_KEY = 'mt_admin_ui'
 
 const PropertyContext = createContext<PropertyContextValue>({
   properties: [],
@@ -175,12 +175,12 @@ function NoAccess({ perm }: { perm: PermissionKey }) {
     <div style={{ padding: '48px 24px', maxWidth: 460, margin: '0 auto', textAlign: 'center' }}>
       <div style={{ fontSize: 34, marginBottom: 10 }}>🔒</div>
       <h1 style={{ fontSize: 'var(--fs-heading)', margin: '0 0 8px' }}>ไม่มีสิทธิ์เข้าถึงหน้านี้</h1>
-      <p style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', lineHeight: 1.7, margin: 0 }}>
+      <p style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', lineHeight: 1.7, margin: 0 }}>
         บัญชีของคุณไม่ได้เปิดสิทธิ์ <code style={{ fontFamily: 'var(--ff-mono)' }}>{perm}</code> ไว้
         <br />
         ติดต่อเจ้าของกิจการเพื่อเปิดสิทธิ์ใน Staff &amp; access
       </p>
-      <Link href="/admin" style={{ display: 'inline-block', marginTop: 18, fontSize: 'var(--fs-small)', color: 'var(--sann-terracotta)' }}>
+      <Link href="/admin" style={{ display: 'inline-block', marginTop: 18, fontSize: 'var(--fs-small)', color: 'var(--mt-terracotta)' }}>
         ← กลับหน้า Overview
       </Link>
     </div>
@@ -294,7 +294,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const active = isActive(item.href)
     return (
       <Link key={item.href} href={item.href} className={`admin-nav-item ${active ? 'active' : ''}`}>
-        <Ico size={16} color={active ? 'var(--sann-ink)' : 'var(--sann-muted)'} />
+        <Ico size={16} color={active ? 'var(--mt-ink)' : 'var(--mt-muted)'} />
         <span className="label">{item.label}</span>
         {item.pro && <span className="pro">BETA</span>}
         {item.href === '/admin/chat' && chatUnread > 0 && (
@@ -331,25 +331,25 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <div className="meta">{propMeta}</div>
               </div>
               <span style={{ transition: 'transform .15s', transform: propMenuOpen ? 'rotate(180deg)' : 'none', display: 'inline-flex' }}>
-                <DownIcon size={14} color="var(--sann-muted)" />
+                <DownIcon size={14} color="var(--mt-muted)" />
               </span>
             </div>
 
             {propMenuOpen && (
               <>
                 <div onClick={() => setPropMenuOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 40 }} />
-                <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, marginTop: 6, background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 12, boxShadow: '0 10px 28px rgba(0,0,0,.14)', zIndex: 50, overflow: 'hidden' }}>
+                <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, marginTop: 6, background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 12, boxShadow: '0 10px 28px rgba(0,0,0,.14)', zIndex: 50, overflow: 'hidden' }}>
                   {properties.map(p => {
                     const on = p.id === activeId
                     return (
                       <button key={p.id} onClick={() => { setActiveId(p.id); setPropMenuOpen(false) }}
-                        style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '10px 12px', border: 'none', borderBottom: '1px solid var(--sann-line)', background: on ? 'var(--sann-bg-2)' : 'transparent', cursor: 'pointer', textAlign: 'left' }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '10px 12px', border: 'none', borderBottom: '1px solid var(--mt-line)', background: on ? 'var(--mt-bg-2)' : 'transparent', cursor: 'pointer', textAlign: 'left' }}>
                         <div className="badge" style={{ width: 30, height: 30, fontSize: 11, flexShrink: 0 }}>{initials(p.name).toUpperCase()}</div>
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--sann-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name.replace('SANN ', '').split(' - ')[0]}</div>
-                          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{p.property_type === 'house' ? '4BR · House' : 'Hostel'}</div>
+                          <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--mt-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name.replace('SANN ', '').split(' - ')[0]}</div>
+                          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{p.property_type === 'house' ? '4BR · House' : 'Hostel'}</div>
                         </div>
-                        {on && <span style={{ color: 'var(--sann-terracotta)', fontSize: 14, fontWeight: 700 }}>✓</span>}
+                        {on && <span style={{ color: 'var(--mt-terracotta)', fontSize: 14, fontWeight: 700 }}>✓</span>}
                       </button>
                     )
                   })}
@@ -423,7 +423,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 className={`admin-tab ${active ? 'active' : ''}`}
                 aria-current={active ? 'page' : undefined}>
                 <span style={{ position: 'relative', display: 'inline-flex' }}>
-                  <Ico size={21} color={active ? 'var(--sann-terracotta)' : 'var(--sann-muted)'} />
+                  <Ico size={21} color={active ? 'var(--mt-terracotta)' : 'var(--mt-muted)'} />
                   {t.href === '/admin/chat' && chatUnread > 0 && (
                     <span className="admin-tab-badge" aria-label={`${chatUnread} unread`}>{chatUnread > 99 ? '99+' : chatUnread}</span>
                   )}
@@ -434,7 +434,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           })}
           <button type="button" className={`admin-tab ${mobileNavOpen ? 'active' : ''}`}
             onClick={() => setMobileNavOpen(true)} aria-label="More">
-            <MenuIcon size={21} color={mobileNavOpen ? 'var(--sann-terracotta)' : 'var(--sann-muted)'} />
+            <MenuIcon size={21} color={mobileNavOpen ? 'var(--mt-terracotta)' : 'var(--mt-muted)'} />
             <span>More</span>
           </button>
         </nav>
@@ -528,17 +528,17 @@ export function AdminTopbar({ breadcrumb, title, right, search = true }: {
               top: 'calc(100% + 6px)',
               right: 0,
               minWidth: 220,
-              background: 'var(--sann-card)',
-              border: '1px solid var(--sann-line)',
+              background: 'var(--mt-card)',
+              border: '1px solid var(--mt-line)',
               borderRadius: 10,
               padding: 6,
               boxShadow: '0 4px 16px rgba(0,0,0,.06)',
               zIndex: 51,
             }}>
-              <div style={{ padding: '10px 12px', borderBottom: '1px solid var(--sann-line)', marginBottom: 4 }}>
+              <div style={{ padding: '10px 12px', borderBottom: '1px solid var(--mt-line)', marginBottom: 4 }}>
                 <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600 }}>{me?.full_name}</div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontFamily: 'var(--ff-mono)' }}>{me?.email}</div>
-                <div style={{ marginTop: 4, fontSize: 'var(--fs-micro)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--sann-terracotta)' }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontFamily: 'var(--ff-mono)' }}>{me?.email}</div>
+                <div style={{ marginTop: 4, fontSize: 'var(--fs-micro)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--mt-terracotta)' }}>
                   {me?.role}
                 </div>
               </div>
@@ -547,9 +547,9 @@ export function AdminTopbar({ breadcrumb, title, right, search = true }: {
                 style={{
                   width: '100%', textAlign: 'left', padding: '9px 12px',
                   background: 'none', border: 'none', cursor: 'pointer',
-                  borderRadius: 6, fontSize: 'var(--fs-small)', color: 'var(--sann-ink)',
+                  borderRadius: 6, fontSize: 'var(--fs-small)', color: 'var(--mt-ink)',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.background = 'var(--sann-bg-2)')}
+                onMouseEnter={e => (e.currentTarget.style.background = 'var(--mt-bg-2)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'none')}
               >
                 การแจ้งเตือนบนเครื่องนี้
@@ -560,16 +560,16 @@ export function AdminTopbar({ breadcrumb, title, right, search = true }: {
                 style={{
                   width: '100%', textAlign: 'left', padding: '9px 12px',
                   background: 'none', border: 'none', cursor: 'pointer',
-                  borderRadius: 6, fontSize: 'var(--fs-small)', color: 'var(--sann-ink)',
+                  borderRadius: 6, fontSize: 'var(--fs-small)', color: 'var(--mt-ink)',
                   display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
                 }}
-                onMouseEnter={e => (e.currentTarget.style.background = 'var(--sann-bg-2)')}
+                onMouseEnter={e => (e.currentTarget.style.background = 'var(--mt-bg-2)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'none')}
               >
                 หน้าตาใหม่ (ทดลอง)
                 <span aria-hidden style={{
                   width: 34, height: 20, borderRadius: 10, flexShrink: 0, position: 'relative',
-                  background: ui === 'v2' ? 'var(--sann-terracotta)' : 'var(--sann-line)', transition: 'background .15s',
+                  background: ui === 'v2' ? 'var(--mt-terracotta)' : 'var(--mt-line)', transition: 'background .15s',
                 }}>
                   <span style={{
                     position: 'absolute', top: 2, left: ui === 'v2' ? 16 : 2, width: 16, height: 16,
@@ -582,9 +582,9 @@ export function AdminTopbar({ breadcrumb, title, right, search = true }: {
                 style={{
                   width: '100%', textAlign: 'left', padding: '9px 12px',
                   background: 'none', border: 'none', cursor: 'pointer',
-                  borderRadius: 6, fontSize: 'var(--fs-small)', color: 'var(--sann-ink)',
+                  borderRadius: 6, fontSize: 'var(--fs-small)', color: 'var(--mt-ink)',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.background = 'var(--sann-bg-2)')}
+                onMouseEnter={e => (e.currentTarget.style.background = 'var(--mt-bg-2)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'none')}
               >
                 Sign out
@@ -627,7 +627,7 @@ export function Stat({ label, value, sub, tone, icon: Icon }: {
     <div className="admin-stat">
       <div className="row">
         <div className="label">{label}</div>
-        <div className="icon"><Icon size={14} color="var(--sann-ink-2)" /></div>
+        <div className="icon"><Icon size={14} color="var(--mt-ink-2)" /></div>
       </div>
       <div className="value">{value}</div>
       {sub && <div className={`sub ${tone ?? ''}`}>{tone === 'up' && '▲ '}{tone === 'down' && '▼ '}{sub}</div>}

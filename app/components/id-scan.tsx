@@ -59,20 +59,20 @@ const COPY: Record<IdScanState, Record<L, { title: string; body: (doc: string) =
 // looping top to bottom: a reset to the top reads as a glitch on a slow phone.
 // Reduced motion keeps the marks and the words and drops the movement.
 const CSS = `
-@keyframes sann-scan-sweep { 0% { top: 6% } 50% { top: 90% } 100% { top: 6% } }
-@keyframes sann-scan-dots { 0% { width: 0 } 100% { width: 1.25em } }
-.sann-scan-line { position: absolute; left: 5%; right: 5%; height: 2px; border-radius: 2px;
-  background: var(--sann-terracotta, #B5452A); box-shadow: 0 0 10px 1px rgba(181,69,42,.55);
-  animation: sann-scan-sweep 2.2s ease-in-out infinite; }
-.sann-scan-dots { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap;
-  animation: sann-scan-dots 1.4s steps(4, end) infinite; }
+@keyframes mt-scan-sweep { 0% { top: 6% } 50% { top: 90% } 100% { top: 6% } }
+@keyframes mt-scan-dots { 0% { width: 0 } 100% { width: 1.25em } }
+.mt-scan-line { position: absolute; left: 5%; right: 5%; height: 2px; border-radius: 2px;
+  background: var(--mt-terracotta, #B5452A); box-shadow: 0 0 10px 1px rgba(181,69,42,.55);
+  animation: mt-scan-sweep 2.2s ease-in-out infinite; }
+.mt-scan-dots { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap;
+  animation: mt-scan-dots 1.4s steps(4, end) infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .sann-scan-line { animation: none; top: 50%; }
-  .sann-scan-dots { animation: none; width: 1.25em; }
+  .mt-scan-line { animation: none; top: 50%; }
+  .mt-scan-dots { animation: none; width: 1.25em; }
 }`
 
 const corner = (pos: React.CSSProperties): React.CSSProperties => ({
-  position: 'absolute', width: 18, height: 18, border: '2.5px solid var(--sann-terracotta, #B5452A)', ...pos,
+  position: 'absolute', width: 18, height: 18, border: '2.5px solid var(--mt-terracotta, #B5452A)', ...pos,
 })
 
 /**
@@ -87,7 +87,7 @@ export function IdScanOverlay() {
       <span style={corner({ right: 8, top: 8, borderLeft: 'none', borderBottom: 'none', borderTopRightRadius: 5 })} />
       <span style={corner({ left: 8, bottom: 8, borderRight: 'none', borderTop: 'none', borderBottomLeftRadius: 5 })} />
       <span style={corner({ right: 8, bottom: 8, borderLeft: 'none', borderTop: 'none', borderBottomRightRadius: 5 })} />
-      <span className="sann-scan-line" />
+      <span className="mt-scan-line" />
     </div>
   )
 }
@@ -97,11 +97,11 @@ export function IdScanOverlay() {
  * photo without keeping a preview to lay the overlay on.
  */
 export function IdScanCard({ height = 132 }: { height?: number }) {
-  const bar = (s: React.CSSProperties): React.CSSProperties => ({ position: 'absolute', borderRadius: 4, background: 'var(--sann-line, #E6DED4)', ...s })
+  const bar = (s: React.CSSProperties): React.CSSProperties => ({ position: 'absolute', borderRadius: 4, background: 'var(--mt-line, #E6DED4)', ...s })
   return (
     <div aria-hidden="true" style={{
       position: 'relative', height, borderRadius: 'var(--r-md, 12px)', overflow: 'hidden',
-      background: 'var(--sann-card, #fff)', border: '1px solid var(--sann-terracotta, #B5452A)',
+      background: 'var(--mt-card, #fff)', border: '1px solid var(--mt-terracotta, #B5452A)',
     }}>
       <span style={bar({ left: '8%', top: '22%', width: '24%', height: '54%', borderRadius: 6 })} />
       <span style={bar({ left: '40%', top: '24%', width: '46%', height: '9%' })} />
@@ -114,7 +114,7 @@ export function IdScanCard({ height = 132 }: { height?: number }) {
 }
 
 const TONE: Record<IdScanState, { bg: string; border: string; fg: string }> = {
-  scanning: { bg: 'var(--sann-bg-2, #FAF7F3)', border: 'var(--sann-terracotta, #B5452A)', fg: 'var(--sann-ink, #3A2A22)' },
+  scanning: { bg: 'var(--mt-bg-2, #FAF7F3)', border: 'var(--mt-terracotta, #B5452A)', fg: 'var(--mt-ink, #3A2A22)' },
   filled:   { bg: '#F0FDF4', border: '#86EFAC', fg: '#166534' },
   failed:   { bg: '#FFFBEB', border: '#FCD34D', fg: '#92400E' },
 }
@@ -147,7 +147,7 @@ export function IdScanStatus({ state, lang, doc = 'any', style }: {
       ...style,
     }}>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"
-        stroke={state === 'scanning' ? 'var(--sann-terracotta, #B5452A)' : 'currentColor'}
+        stroke={state === 'scanning' ? 'var(--mt-terracotta, #B5452A)' : 'currentColor'}
         strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 1 }}>
         {ICON[state]}
       </svg>
@@ -155,7 +155,7 @@ export function IdScanStatus({ state, lang, doc = 'any', style }: {
         <div style={{ fontSize: 'var(--fs-heading, 16px)', fontWeight: 600, lineHeight: 1.35 }}>{c.title}</div>
         <div style={{ fontSize: 'var(--fs-body, 14px)', lineHeight: 1.5, marginTop: 2 }}>
           {c.body(DOC[doc][l])}
-          {state === 'scanning' && <span className="sann-scan-dots" aria-hidden="true">…</span>}
+          {state === 'scanning' && <span className="mt-scan-dots" aria-hidden="true">…</span>}
         </div>
         <div style={{ fontSize: 'var(--fs-caption, 12px)', lineHeight: 1.5, marginTop: 5, opacity: state === 'scanning' ? .72 : .9 }}>{c.hint}</div>
       </div>

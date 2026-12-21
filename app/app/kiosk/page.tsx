@@ -15,9 +15,9 @@ function ActionTile({ icon: Icon, title, sub, primary, onClick }: {
 }) {
   return (
     <button onClick={onClick} style={{
-      background: primary ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-      color: primary ? '#fff' : 'var(--sann-ink)',
-      border: '1px solid ' + (primary ? 'transparent' : 'var(--sann-line)'),
+      background: primary ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+      color: primary ? '#fff' : 'var(--mt-ink)',
+      border: '1px solid ' + (primary ? 'transparent' : 'var(--mt-line)'),
       borderRadius: 'var(--r-lg)', padding: '22px 22px', minHeight: 120,
       display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14,
       boxShadow: primary ? '0 10px 30px -10px rgba(178,61,29,.5)' : 'var(--shadow-sm)',
@@ -29,14 +29,14 @@ function ActionTile({ icon: Icon, title, sub, primary, onClick }: {
     >
       <div style={{
         width: 44, height: 44, borderRadius: 12,
-        background: primary ? 'rgba(255,255,255,.18)' : 'var(--sann-bg-2)',
+        background: primary ? 'rgba(255,255,255,.18)' : 'var(--mt-bg-2)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
-        <Icon size={22} color={primary ? '#fff' : 'var(--sann-ink)'} />
+        <Icon size={22} color={primary ? '#fff' : 'var(--mt-ink)'} />
       </div>
       <div>
         <div style={{ fontSize: 'var(--fs-title)', fontWeight: 500, marginBottom: 4 }}>{title}</div>
-        <div style={{ fontSize: 'var(--fs-small)', opacity: primary ? .85 : .65, color: primary ? '#fff' : 'var(--sann-muted)' }}>{sub}</div>
+        <div style={{ fontSize: 'var(--fs-small)', opacity: primary ? .85 : .65, color: primary ? '#fff' : 'var(--mt-muted)' }}>{sub}</div>
       </div>
     </button>
   )
@@ -72,24 +72,24 @@ export default function WelcomePage() {
   if (hostelActive === false) {
     return (
       <KioskFrame>
-        <div className="sann-welcome-bg" style={{ position: 'absolute', inset: 0 }} />
+        <div className="mt-welcome-bg" style={{ position: 'absolute', inset: 0 }} />
         <KioskTopBar lang={lang} onLangChange={setLang} />
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 80 }}>
           <div style={{ textAlign: 'center', maxWidth: 600 }}>
-            <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', letterSpacing: '.16em', textTransform: 'uppercase', marginBottom: 16 }}>
+            <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.16em', textTransform: 'uppercase', marginBottom: 16 }}>
               ◐ SANN Thungsao Hostel
             </div>
             <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 64, lineHeight: 1.05, marginBottom: 24 }}>
               Opening <em>soon</em>.
             </div>
-            <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)', lineHeight: 1.6, marginBottom: 32 }}>
+            <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', lineHeight: 1.6, marginBottom: 32 }}>
               The kiosk will go live when SANN Thungsao Hostel opens.<br />
               For now, our SANN Stay Hatyai 4BR house is welcoming guests.
             </div>
             <a href="/admin" style={{
               display: 'inline-flex', alignItems: 'center', gap: 10,
               padding: '14px 28px', borderRadius: 12,
-              background: 'var(--sann-terracotta)', color: '#fff',
+              background: 'var(--mt-terracotta)', color: '#fff',
               fontSize: 'var(--fs-body)', fontWeight: 500, textDecoration: 'none',
               boxShadow: '0 10px 30px -10px rgba(178,61,29,.5)',
             }}>
@@ -103,7 +103,7 @@ export default function WelcomePage() {
 
   return (
     <KioskFrame>
-      <div className="sann-welcome-bg" style={{ position: 'absolute', inset: 0 }} />
+      <div className="mt-welcome-bg" style={{ position: 'absolute', inset: 0 }} />
       <KioskTopBar lang={lang} onLangChange={setLang} />
 
       {/* Hero image — right strip */}
@@ -122,11 +122,11 @@ export default function WelcomePage() {
       {/* Left content */}
       <div style={{ position: 'absolute', top: 120, left: 64, width: 580, display: 'flex', flexDirection: 'column', gap: 36 }}>
         <div>
-          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', letterSpacing: '.16em', textTransform: 'uppercase', marginBottom: 18, display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ display: 'inline-block', width: 24, height: 1, background: 'var(--sann-muted)', verticalAlign: 'middle' }} />
+          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.16em', textTransform: 'uppercase', marginBottom: 18, display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{ display: 'inline-block', width: 24, height: 1, background: 'var(--mt-muted)', verticalAlign: 'middle' }} />
             Sawadee · Welcome
           </div>
-          <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 68, lineHeight: 1.05, color: 'var(--sann-ink)', fontWeight: 400 }}>
+          <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 68, lineHeight: 1.05, color: 'var(--mt-ink)', fontWeight: 400 }}>
             Welcome to <em>Sann</em>,<br />
             where every stay<br />feels like home.
           </div>
@@ -140,7 +140,7 @@ export default function WelcomePage() {
             `onClick={() => {}}`. Neither was ever wired to anything, and a
             tile that answers a press with nothing is worse than no tile.
             Bring them back when they lead somewhere. */}
-        <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)', maxWidth: 480 }}>
+        <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', maxWidth: 480 }}>
           To extend a stay or ask for anything else, speak to the front desk — the number is at
           the bottom of this screen.
         </div>
@@ -149,8 +149,8 @@ export default function WelcomePage() {
       <KioskFooter
         left={
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <span className="sann-chip"><WifiIcon size={13} color="var(--sann-muted)" />sann_guest</span>
-            <span className="sann-chip">Front desk · 24/7 · +66 65 634 6834</span>
+            <span className="mt-chip"><WifiIcon size={13} color="var(--mt-muted)" />mt_guest</span>
+            <span className="mt-chip">Front desk · 24/7 · +66 65 634 6834</span>
           </div>
         }
       />

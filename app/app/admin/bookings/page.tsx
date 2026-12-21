@@ -12,7 +12,7 @@ import { useAdminProperty, AdminTopbar } from '../admin-shell'
 import { guestDisplayName } from '@/lib/guest-name'
 import { RateBreakdownEditor } from '@/components/rate-breakdown-editor'
 import { ExtraFeesEditor, type ExtraFee, defaultExtraFees } from '@/components/extra-fees-editor'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 import { SasaniTag } from '@/components/sasani-tag'
 
 interface BookingRow {
@@ -161,7 +161,7 @@ export default function AdminBookingsPage() {
   const [restored, setRestored] = useState(false)
   useEffect(() => {
     try {
-      const raw = sessionStorage.getItem('sann.bookings.view')
+      const raw = sessionStorage.getItem('mt.bookings.view')
       if (raw) {
         const v = JSON.parse(raw) as { from?: string; to?: string; field?: string; status?: string }
         if (v.from) setDateFrom(v.from)
@@ -175,7 +175,7 @@ export default function AdminBookingsPage() {
   useEffect(() => {
     if (!restored) return
     try {
-      sessionStorage.setItem('sann.bookings.view',
+      sessionStorage.setItem('mt.bookings.view',
         JSON.stringify({ from: dateFrom, to: dateTo, field: dateField, status: statusFilter }))
     } catch { /* ignore */ }
   }, [restored, dateFrom, dateTo, dateField, statusFilter])
@@ -282,13 +282,13 @@ export default function AdminBookingsPage() {
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <label className="sann-btn secondary" style={{ cursor: importing ? 'progress' : 'pointer', margin: 0 }}
+            <label className="mt-btn secondary" style={{ cursor: importing ? 'progress' : 'pointer', margin: 0 }}
               title="บันทึกหน้ารายละเอียดการจองจาก OTA เป็น PDF แล้วเลือกไฟล์ที่นี่ — ระบบจะดูเองว่าเป็นของช่องทางไหน">
               {importing ? '⏳ กำลังอ่านไฟล์…' : '📄 นำเข้า PDF'}
               <input type="file" accept="application/pdf,.pdf" disabled={importing} style={{ display: 'none' }}
                 onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void importPdf(f) }} />
             </label>
-            <button className="sann-btn" onClick={() => setShowCreate(true)}>+ New booking</button>
+            <button className="mt-btn" onClick={() => setShowCreate(true)}>+ New booking</button>
           </div>
         </div>
 
@@ -301,16 +301,16 @@ export default function AdminBookingsPage() {
             <button key={k} onClick={() => toggleQuick(k)}
               style={{
                 padding: '9px 16px', borderRadius: 999, cursor: 'pointer', fontSize: 'var(--fs-small)', fontWeight: 600,
-                border: `1px solid ${on ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-                background: on ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-                color: on ? '#fff' : 'var(--sann-ink)',
+                border: `1px solid ${on ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+                background: on ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+                color: on ? '#fff' : 'var(--mt-ink)',
               }}>
               {label}{on ? '  ✕' : ''}
             </button>
           )
         })}
         {quick && (
-          <span style={{ alignSelf: 'center', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+          <span style={{ alignSelf: 'center', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
             {bookings.length} shown · {todayStr}
           </span>
         )}
@@ -382,12 +382,12 @@ export default function AdminBookingsPage() {
 
         {/* Date range — on the same axis as the sort above */}
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', width: '100%' }}>
-          <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600 }}>
+          <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }}>
             {dateField === 'booked' ? 'Booked between' : dateField === 'check_out' ? 'Check-out between' : 'Check-in between'}
           </span>
           <input type="date" className="admin-input" style={{ width: 160 }} value={dateFrom}
             max={dateTo || undefined} onChange={e => setDateFrom(e.target.value)} />
-          <span style={{ color: 'var(--sann-muted)' }}>→</span>
+          <span style={{ color: 'var(--mt-muted)' }}>→</span>
           <input type="date" className="admin-input" style={{ width: 160 }} value={dateTo}
             min={dateFrom || undefined} onChange={e => setDateTo(e.target.value)} />
           {DATE_PRESETS.map(p => (
@@ -397,7 +397,7 @@ export default function AdminBookingsPage() {
             </button>
           ))}
           {(dateFrom || dateTo) && (
-            <button className="admin-select" style={{ width: 'auto', padding: '0 12px', cursor: 'pointer', fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)' }}
+            <button className="admin-select" style={{ width: 'auto', padding: '0 12px', cursor: 'pointer', fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)' }}
               onClick={() => { setDateFrom(''); setDateTo('') }}>
               ✕ ล้างช่วงวันที่
             </button>
@@ -407,7 +407,7 @@ export default function AdminBookingsPage() {
 
       <div className="admin-card" style={{ padding: 0, overflowX: 'auto' }}>
         {loading ? (
-          <SannLoader label="กำลังโหลดการจอง…" />
+          <BrandLoader label="กำลังโหลดการจอง…" />
         ) : bookings.length === 0 ? (
           <div className="admin-table"><div className="empty" style={{ padding: 60 }}>No bookings match filters</div></div>
         ) : (
@@ -435,7 +435,7 @@ export default function AdminBookingsPage() {
                     <td data-label="" style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}>
                       {b.booking_ref}
                       {b.ota_reservation_number && (
-                        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-terracotta)', marginTop: 2 }}>
+                        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-terracotta)', marginTop: 2 }}>
                           {b.ota_reservation_number}
                         </div>
                       )}
@@ -464,15 +464,15 @@ export default function AdminBookingsPage() {
                           style={{
                             display: 'inline-flex', alignItems: 'center', gap: 5, marginTop: 3,
                             fontSize: 'var(--fs-micro)', padding: '1px 7px',
-                            borderRadius: 5, background: 'var(--sann-warning-soft, #F6E9D4)',
-                            color: 'var(--sann-warning-ink, #845D1E)', fontWeight: 700, whiteSpace: 'nowrap',
+                            borderRadius: 5, background: 'var(--mt-warning-soft, #F6E9D4)',
+                            color: 'var(--mt-warning-ink, #845D1E)', fontWeight: 700, whiteSpace: 'nowrap',
                           }}><span aria-hidden>👥</span>มาด้วยกัน {b.group.index}/{b.group.size} · {b.group.units.join(' · ')}</div>
                       )}
-                      {b.guests?.phone && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{b.guests.phone}</div>}
+                      {b.guests?.phone && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{b.guests.phone}</div>}
                     </td>
                     <td data-label="Stay">
                       <div style={{ fontSize: 'var(--fs-small)' }}>{fmtStay(b.check_in_date, b.check_out_date)}</div>
-                      {b.booked_at && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>booked {fmtDateY(b.booked_at)}</div>}
+                      {b.booked_at && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>booked {fmtDateY(b.booked_at)}</div>}
                     </td>
                     <td data-label="Room / bed">
                       {(() => {
@@ -483,7 +483,7 @@ export default function AdminBookingsPage() {
                               {b.beds?.bed_code ? '🛏 ' : ''}{u.main}
                             </div>
                             {u.sub && (
-                              <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', maxWidth: 150, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                              <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', maxWidth: 150, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                 {u.sub}
                               </div>
                             )}
@@ -503,26 +503,26 @@ export default function AdminBookingsPage() {
                     <td data-label="Status">
                       <span className={`admin-pill ${b.status}`}>{b.status.replace('_',' ')}</span>
                       {b.door_code && (
-                        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4, fontFamily: 'var(--ff-mono)', letterSpacing: '.12em', whiteSpace: 'nowrap' }}>
+                        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4, fontFamily: 'var(--ff-mono)', letterSpacing: '.12em', whiteSpace: 'nowrap' }}>
                           🔑 {b.door_code}
                         </div>
                       )}
                     </td>
                     <td data-label="Form">
-                      {formStatus === 'completed' && <span style={{ color: 'var(--sann-success)', fontSize: 'var(--fs-caption)' }}>✓ Filled</span>}
-                      {formStatus === 'sent' && <span style={{ color: 'var(--sann-warning)', fontSize: 'var(--fs-caption)' }}>⋯ Sent</span>}
-                      {formStatus === 'not_sent' && <span style={{ color: 'var(--sann-muted)', fontSize: 12 }}>—</span>}
+                      {formStatus === 'completed' && <span style={{ color: 'var(--mt-success)', fontSize: 'var(--fs-caption)' }}>✓ Filled</span>}
+                      {formStatus === 'sent' && <span style={{ color: 'var(--mt-warning)', fontSize: 'var(--fs-caption)' }}>⋯ Sent</span>}
+                      {formStatus === 'not_sent' && <span style={{ color: 'var(--mt-muted)', fontSize: 12 }}>—</span>}
                     </td>
                     <td data-label="Paid" style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-small)' }}>
                       {fmtMoney(b.paid_amount)}
                       {b.paid_amount < b.total_amount && (
-                        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-warning)' }}>of {fmtMoney(b.total_amount)}</div>
+                        <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-warning)' }}>of {fmtMoney(b.total_amount)}</div>
                       )}
                       {/* The amount alone never said whether the money is ours
                           yet, nor how it arrived. */}
-                      <div style={{ fontSize: 'var(--fs-micro)', marginTop: 3, fontFamily: 'var(--ff-sans)', color: PAY_TONE[b.payment_status] ?? 'var(--sann-muted)' }}>
+                      <div style={{ fontSize: 'var(--fs-micro)', marginTop: 3, fontFamily: 'var(--ff-sans)', color: PAY_TONE[b.payment_status] ?? 'var(--mt-muted)' }}>
                         ● {PAY_TEXT[b.payment_status] ?? b.payment_status}
-                        {b.paid_via_beam && <span style={{ marginLeft: 4, color: 'var(--sann-muted)' }}>· Beam</span>}
+                        {b.paid_via_beam && <span style={{ marginLeft: 4, color: 'var(--mt-muted)' }}>· Beam</span>}
                       </div>
                     </td>
                     <td data-label="" style={{ textAlign: 'right' }}>
@@ -861,7 +861,7 @@ function CreateBookingModal({
     <div {...dialog} aria-label="New booking" onClick={onClose} style={overlay}>
       <div onClick={e => e.stopPropagation()} style={modal}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 18 }}>
-          <h2 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-sm)', color: 'var(--sann-terracotta)', margin: 0 }}>
+          <h2 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-sm)', color: 'var(--mt-terracotta)', margin: 0 }}>
             New reservation
           </h2>
           <button onClick={onClose} style={closeBtn}>×</button>
@@ -879,9 +879,9 @@ function CreateBookingModal({
                 style={{
                   padding: '7px 12px',
                   borderRadius: 18,
-                  border: '1px solid ' + (form.booking_source === s.v ? s.c : 'var(--sann-line)'),
-                  background: form.booking_source === s.v ? s.c + '15' : 'var(--sann-bg)',
-                  color: form.booking_source === s.v ? s.c : 'var(--sann-ink)',
+                  border: '1px solid ' + (form.booking_source === s.v ? s.c : 'var(--mt-line)'),
+                  background: form.booking_source === s.v ? s.c + '15' : 'var(--mt-bg)',
+                  color: form.booking_source === s.v ? s.c : 'var(--mt-ink)',
                   cursor: 'pointer',
                   fontSize: 'var(--fs-caption)',
                   fontWeight: 600,
@@ -896,16 +896,16 @@ function CreateBookingModal({
         {true && (
           <div style={{
             padding: '8px 12px',
-            background: 'var(--sann-bg-2)',
-            border: '1px dashed var(--sann-line)',
+            background: 'var(--mt-bg-2)',
+            border: '1px dashed var(--mt-line)',
             borderRadius: 8,
             fontSize: 'var(--fs-caption)',
-            color: 'var(--sann-muted)',
+            color: 'var(--mt-muted)',
             marginBottom: 12,
             lineHeight: 1.5,
           }}>
             🔢 Reservation # will be auto-generated:
-            <strong style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-ink)', marginLeft: 4 }}>
+            <strong style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-ink)', marginLeft: 4 }}>
               SANN#####
             </strong>
             &nbsp;(next sequential number)
@@ -935,7 +935,7 @@ function CreateBookingModal({
             </div>
 
             {agents.length === 0 ? (
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', padding: '8px 0' }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', padding: '8px 0' }}>
                 No active agents yet. <a href="/admin/agents" target="_blank" style={{ color: '#0891B2', fontWeight: 600 }}>Add agent profile →</a>
               </div>
             ) : (
@@ -960,8 +960,8 @@ function CreateBookingModal({
                       onChange={e => update('agent_commission_amount', e.target.value)} />
                   </Section>
                 </div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
-                  Net to hotel: <strong style={{ color: 'var(--sann-ink)', fontFamily: 'var(--ff-mono)' }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
+                  Net to hotel: <strong style={{ color: 'var(--mt-ink)', fontFamily: 'var(--ff-mono)' }}>
                     ฿{(effectiveTotal - (form.agent_commission_amount ? Number(form.agent_commission_amount) : suggestedCommission)).toLocaleString()}
                   </strong>
                 </div>
@@ -980,12 +980,12 @@ function CreateBookingModal({
           <Section label="Book window (lead time)">
             <div style={{
               padding: '9px 12px',
-              border: '1px solid var(--sann-line)',
+              border: '1px solid var(--mt-line)',
               borderRadius: 8,
               fontSize: 'var(--fs-small)',
-              background: 'var(--sann-bg-2)',
+              background: 'var(--mt-bg-2)',
               fontFamily: 'var(--ff-mono)',
-              color: 'var(--sann-ink)',
+              color: 'var(--mt-ink)',
             }}>
               {(() => {
                 const ba = new Date(form.booked_at + 'T00:00:00Z').getTime()
@@ -1018,12 +1018,12 @@ function CreateBookingModal({
 
         {/* Room / bed selection */}
         <div style={{ marginTop: 4 }}>
-          <div style={{ marginBottom: 6, fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+          <div style={{ marginBottom: 6, fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
             เลือกห้อง / เตียง <span style={{ fontWeight: 400, textTransform: 'none' }}>· เลือกได้มากกว่า 1</span>
             {availLoading && <span style={{ fontWeight: 400, textTransform: 'none' }}> · กำลังเช็คว่าง…</span>}
           </div>
           {units.length > 0 && (
-            <div style={{ background: '#FEF3F0', border: '1px solid var(--sann-terracotta)', borderRadius: 8, padding: '9px 12px', marginBottom: 8, fontSize: 'var(--fs-caption)', lineHeight: 1.6 }}>
+            <div style={{ background: '#FEF3F0', border: '1px solid var(--mt-terracotta)', borderRadius: 8, padding: '9px 12px', marginBottom: 8, fontSize: 'var(--fs-caption)', lineHeight: 1.6 }}>
               <b>เลือกไว้ {units.length} ห้อง/เตียง:</b> {units.map(u => u.label).join(' · ')}
               {units.length > 1 && (
                 <><br />ระบบจะสร้าง <b>{units.length} การจอง</b> (เลข SANN คนละเลข) ·
@@ -1032,14 +1032,14 @@ function CreateBookingModal({
             </div>
           )}
           {avail.length === 0 ? (
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>เลือกวันเข้าพักก่อน แล้วห้องว่างจะแสดงที่นี่</div>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>เลือกวันเข้าพักก่อน แล้วห้องว่างจะแสดงที่นี่</div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {avail.map(room => {
                 if (room.kind === 'dorm') {
                   const picked = form.room_id === room.id
                   return (
-                    <div key={room.id} style={{ border: '1px solid var(--sann-line)', borderRadius: 8, padding: 10 }}>
+                    <div key={room.id} style={{ border: '1px solid var(--mt-line)', borderRadius: 8, padding: 10 }}>
                       <div style={{ fontSize: 'var(--fs-small)' }}>
                         <b>Dorm</b> · {ROOM_TYPE_LABEL[room.type] ?? room.type} · <span style={{ color: (room.beds_free ?? 0) > 0 ? '#15803D' : '#B91C1C' }}>{room.beds_free}/{room.beds_total} เตียงว่าง</span>
                       </div>
@@ -1053,9 +1053,9 @@ function CreateBookingModal({
                               style={{
                                 minWidth: 40, padding: '6px 10px', borderRadius: 8, fontSize: 'var(--fs-caption)',
                                 cursor: bed.free ? 'pointer' : 'not-allowed',
-                                border: sel ? '2px solid var(--sann-terracotta)' : '1px solid var(--sann-line)',
+                                border: sel ? '2px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
                                 background: sel ? '#FEF3F0' : bed.free ? '#fff' : '#F3F4F6',
-                                color: bed.free ? 'var(--sann-ink)' : '#9CA3AF',
+                                color: bed.free ? 'var(--mt-ink)' : '#9CA3AF',
                                 textDecoration: bed.free ? 'none' : 'line-through',
                               }}>
                               {bed.bed_code}
@@ -1074,7 +1074,7 @@ function CreateBookingModal({
                     style={{
                       display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', width: '100%',
                       padding: '10px 12px', borderRadius: 8, cursor: room.free ? 'pointer' : 'not-allowed',
-                      border: sel ? '2px solid var(--sann-terracotta)' : '1px solid var(--sann-line)',
+                      border: sel ? '2px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
                       background: sel ? '#FEF3F0' : room.free ? '#fff' : '#F9FAFB',
                     }}>
                     <span style={{ fontSize: 'var(--fs-small)', flex: 1 }}>
@@ -1091,7 +1091,7 @@ function CreateBookingModal({
         </div>
 
         {/* Guest info */}
-        <div style={{ marginTop: 8, marginBottom: 4, fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+        <div style={{ marginTop: 8, marginBottom: 4, fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
           Guest information
         </div>
         {/* Has this guest stayed before?
@@ -1105,17 +1105,17 @@ function CreateBookingModal({
             {guestHits.length > 0 && (
               <div style={{
                 position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 40, marginTop: 4,
-                maxHeight: 280, overflowY: 'auto', background: 'var(--sann-card)',
-                border: '1px solid var(--sann-line)', borderRadius: 10, boxShadow: '0 12px 32px rgba(0,0,0,.16)',
+                maxHeight: 280, overflowY: 'auto', background: 'var(--mt-card)',
+                border: '1px solid var(--mt-line)', borderRadius: 10, boxShadow: '0 12px 32px rgba(0,0,0,.16)',
               }}>
                 {guestHits.map(g => (
                   <button key={g.id} type="button" onClick={() => pickGuest(g)}
                     style={{
                       display: 'block', width: '100%', textAlign: 'left', padding: '9px 12px',
-                      border: 0, borderBottom: '1px solid var(--sann-line-2)', background: 'transparent',
+                      border: 0, borderBottom: '1px solid var(--mt-line-2)', background: 'transparent',
                       cursor: 'pointer', font: 'inherit',
                     }}>
-                    <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-ink)' }}>
+                    <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-ink)' }}>
                       {g.is_vip && <span title="ลูกค้าคนสำคัญ" style={{ color: '#B23D1D', marginRight: 5 }}>★</span>}
                       {g.full_name}
                       {g.stays > 0 && (
@@ -1124,7 +1124,7 @@ function CreateBookingModal({
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                       {[g.passport_number, g.phone, g.nationality].filter(Boolean).join(' · ') || 'ไม่มีข้อมูลติดต่อ'}
                       {g.lastStay && ` · ล่าสุด ${g.lastStay}`}
                     </div>
@@ -1133,9 +1133,9 @@ function CreateBookingModal({
                 ))}
               </div>
             )}
-            {searching && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4 }}>กำลังค้นหา…</div>}
+            {searching && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4 }}>กำลังค้นหา…</div>}
             {!searching && guestQ.trim().length >= 2 && guestHits.length === 0 && (
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4 }}>
                 ไม่พบผู้เข้าพักเดิม — กรอกข้อมูลด้านล่างเพื่อสร้างใหม่
               </div>
             )}
@@ -1161,7 +1161,7 @@ function CreateBookingModal({
                   pickedGuest.registration.has_photo ? 'รูปเอกสาร' : null,
                 ].filter(Boolean)
                 return (
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                     จะคัดลอกบัตรทะเบียนครั้งก่อนมาด้วย{carried.length ? ` (${carried.join(' · ')})` : ''}
                   </div>
                 )
@@ -1171,7 +1171,7 @@ function CreateBookingModal({
               )}
             </span>
             <button type="button" onClick={() => setPickedGuest(null)}
-              style={{ border: 0, background: 'none', color: 'var(--sann-terracotta)', cursor: 'pointer', fontSize: 'var(--fs-caption)' }}>
+              style={{ border: 0, background: 'none', color: 'var(--mt-terracotta)', cursor: 'pointer', fontSize: 'var(--fs-caption)' }}>
               ยกเลิกการผูก
             </button>
           </div>
@@ -1211,7 +1211,7 @@ function CreateBookingModal({
 
         {/* Rate breakdown — per night */}
         <div style={{ marginTop: 8, marginBottom: 4, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+          <span style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
             Rate breakdown · per night
           </span>
           {rateLines.length > 0 && (
@@ -1222,10 +1222,10 @@ function CreateBookingModal({
                 padding: '3px 8px',
                 fontSize: 'var(--fs-caption)',
                 background: 'none',
-                border: '1px solid var(--sann-line)',
+                border: '1px solid var(--mt-line)',
                 borderRadius: 6,
                 cursor: 'pointer',
-                color: 'var(--sann-muted)',
+                color: 'var(--mt-muted)',
               }}>
               ↻ Reset to channel rate ฿{channelRate.toLocaleString()}
             </button>
@@ -1247,7 +1247,7 @@ function CreateBookingModal({
           <div style={{
             marginTop: 12,
             padding: '12px 16px',
-            background: 'var(--sann-ink)',
+            background: 'var(--mt-ink)',
             color: '#fff',
             borderRadius: 10,
             display: 'flex',
@@ -1303,9 +1303,9 @@ function CreateBookingModal({
                   style={{
                     padding: '7px 13px', borderRadius: 999, cursor: 'pointer',
                     fontSize: 'var(--fs-caption)', fontWeight: 700, fontFamily: 'inherit',
-                    background: on ? r.color : 'var(--sann-card)',
-                    color: on ? '#fff' : 'var(--sann-muted)',
-                    border: `1px solid ${on ? r.color : 'var(--sann-line)'}`,
+                    background: on ? r.color : 'var(--mt-card)',
+                    color: on ? '#fff' : 'var(--mt-muted)',
+                    border: `1px solid ${on ? r.color : 'var(--mt-line)'}`,
                   }}>
                   {on ? '✓ ' : ''}{r.label}
                 </button>
@@ -1325,7 +1325,7 @@ function CreateBookingModal({
           </div>
         )}
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--sann-line)' }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--mt-line)' }}>
           <button onClick={onClose} style={btnGhost} disabled={saving}>Cancel</button>
           <button onClick={() => submit(false)} style={btnGhost} disabled={saving || nights === 0}>
             {saving ? 'Saving…' : 'Save & close'}
@@ -1342,7 +1342,7 @@ function CreateBookingModal({
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 5, marginBottom: 12 }}>
-      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.04em' }}>{label}</span>
+      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.04em' }}>{label}</span>
       {children}
     </label>
   )
@@ -1350,8 +1350,8 @@ function Section({ label, children }: { label: string; children: React.ReactNode
 
 
 const overlay: React.CSSProperties = { position: 'fixed', inset: 0, background: 'rgba(0,0,0,.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 20 }
-const modal: React.CSSProperties = { width: '100%', maxWidth: 600, maxHeight: '92vh', overflowY: 'auto', background: 'var(--sann-card)', borderRadius: 14, padding: 26, border: '1px solid var(--sann-line)' }
-const input: React.CSSProperties = { padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--sann-bg)', color: 'var(--sann-ink)', width: '100%' }
-const btnPrimary: React.CSSProperties = { padding: '9px 16px', background: 'var(--sann-terracotta)', color: '#fff', border: 'none', borderRadius: 8, fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer' }
-const btnGhost: React.CSSProperties = { padding: '9px 16px', background: 'none', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-small)', fontWeight: 500, cursor: 'pointer', color: 'var(--sann-ink)' }
-const closeBtn: React.CSSProperties = { width: 32, height: 32, borderRadius: '50%', background: 'transparent', border: 'none', fontSize: 24, cursor: 'pointer', color: 'var(--sann-muted)', lineHeight: 1 }
+const modal: React.CSSProperties = { width: '100%', maxWidth: 600, maxHeight: '92vh', overflowY: 'auto', background: 'var(--mt-card)', borderRadius: 14, padding: 26, border: '1px solid var(--mt-line)' }
+const input: React.CSSProperties = { padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)', width: '100%' }
+const btnPrimary: React.CSSProperties = { padding: '9px 16px', background: 'var(--mt-terracotta)', color: '#fff', border: 'none', borderRadius: 8, fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer' }
+const btnGhost: React.CSSProperties = { padding: '9px 16px', background: 'none', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-small)', fontWeight: 500, cursor: 'pointer', color: 'var(--mt-ink)' }
+const closeBtn: React.CSSProperties = { width: 32, height: 32, borderRadius: '50%', background: 'transparent', border: 'none', fontSize: 24, cursor: 'pointer', color: 'var(--mt-muted)', lineHeight: 1 }

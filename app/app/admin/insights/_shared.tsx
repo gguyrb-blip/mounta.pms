@@ -24,7 +24,7 @@ export const daysIn = (m: string) => { const [y, o] = m.split('-').map(Number); 
 /** English with the Thai beneath, so one screen serves whoever opens it. */
 export const Bi = ({ en, th, block }: { en: string; th?: string; block?: boolean }) => (
   <>{en}{th ? <span style={{
-    color: 'var(--sann-muted)', fontWeight: 400, letterSpacing: 0, textTransform: 'none',
+    color: 'var(--mt-muted)', fontWeight: 400, letterSpacing: 0, textTransform: 'none',
     fontSize: block ? 11 : '.92em', display: block ? 'block' : undefined,
     lineHeight: block ? 1.35 : undefined, marginTop: block ? 1 : undefined,
   }}>{block ? th : ' ' + th}</span> : null}</>
@@ -122,17 +122,17 @@ export function merge(props: PropertyInsights[], field: 'sources' | 'nats' | 'lo
 
 /* ── presentational ─────────────────────────────────────────────────────── */
 export const card: React.CSSProperties = {
-  background: 'var(--sann-card)', border: '1px solid var(--sann-line)',
+  background: 'var(--mt-card)', border: '1px solid var(--mt-line)',
   borderRadius: 12, padding: 15, minWidth: 0,
 }
 export const eb: React.CSSProperties = {
   fontSize: 'var(--fs-micro)', letterSpacing: '.1em', textTransform: 'uppercase',
-  color: 'var(--sann-muted)', fontWeight: 600,
+  color: 'var(--mt-muted)', fontWeight: 600,
 }
 export const mono: React.CSSProperties = { fontVariantNumeric: 'tabular-nums' }
-export const sub: React.CSSProperties = { color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', marginTop: 3, lineHeight: 1.5 }
-export const good = { color: 'var(--sann-success)' }
-export const bad = { color: 'var(--sann-danger)' }
+export const sub: React.CSSProperties = { color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', marginTop: 3, lineHeight: 1.5 }
+export const good = { color: 'var(--mt-success)' }
+export const bad = { color: 'var(--mt-danger)' }
 export const tone = (v: number) => v >= 0 ? good : bad
 
 export function Kpi({ label, th, value, detail, valueStyle }: {
@@ -142,13 +142,13 @@ export function Kpi({ label, th, value, detail, valueStyle }: {
     <div style={card}>
       <div style={eb}><Bi en={label} th={th} /></div>
       <div style={{ ...mono, fontSize: 'var(--fs-display-sm)', fontWeight: 600, lineHeight: 1.1, marginTop: 5, ...valueStyle }}>{value}</div>
-      {detail ? <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4, lineHeight: 1.45 }}>{detail}</div> : null}
+      {detail ? <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4, lineHeight: 1.45 }}>{detail}</div> : null}
     </div>
   )
 }
 
 export function Flag({ icon, children, ok }: { icon: string; children: React.ReactNode; ok?: boolean }) {
-  const hue = ok ? 'var(--sann-success)' : '#a9761c'
+  const hue = ok ? 'var(--mt-success)' : '#a9761c'
   return (
     <div style={{
       display: 'flex', gap: 10, alignItems: 'flex-start',
@@ -172,22 +172,22 @@ export function Panel({ title, th, note, items, fmt, colour = 'terracotta', scro
   rowNote?: (i: { k: string; v: number }) => string
 }) {
   const max = Math.max(...items.map(i => i.v), 1)
-  const fill = colour === 'danger' ? 'var(--sann-danger)'
-    : colour === 'success' ? 'var(--sann-success)'
-    : colour === 'ink' ? 'var(--sann-ink)' : 'var(--sann-terracotta)'
+  const fill = colour === 'danger' ? 'var(--mt-danger)'
+    : colour === 'success' ? 'var(--mt-success)'
+    : colour === 'ink' ? 'var(--mt-ink)' : 'var(--mt-terracotta)'
   const scroll = scrollAfter != null && items.length > scrollAfter
   return (
     <div style={card}>
       <div style={eb}><Bi en={title} th={th} /></div>
       {note ? <div style={sub}>{note}</div> : null}
       <div style={{ marginTop: 8, maxHeight: scroll ? 262 : undefined, overflowY: scroll ? 'auto' : undefined }}>
-        {items.length === 0 ? <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)', padding: 16 }}>No data</div> : items.map(i => (
+        {items.length === 0 ? <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)', padding: 16 }}>No data</div> : items.map(i => (
           <div key={i.k} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '5px 8px', alignItems: 'center', padding: '5px 4px' }}>
             <span style={{ fontSize: 'var(--fs-caption)', minWidth: 0, overflow: 'hidden', lineHeight: 1.35 }}>{i.k}</span>
-            <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+            <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
               {rowNote ? rowNote(i) + ' · ' : ''}{fmt(i.v)}{i.pct != null ? ' · ' + i.pct.toFixed(1) + '%' : ''}
             </span>
-            <span style={{ gridColumn: '1/-1', height: 4, borderRadius: 3, background: 'var(--sann-bg)', overflow: 'hidden' }}>
+            <span style={{ gridColumn: '1/-1', height: 4, borderRadius: 3, background: 'var(--mt-bg)', overflow: 'hidden' }}>
               <span style={{ display: 'block', height: '100%', width: `${i.v / max * 100}%`, background: fill, borderRadius: 3 }} />
             </span>
           </div>
@@ -216,8 +216,8 @@ export function Bars({ months, value, fmt, labelOf, kindOf, onPick, picked }: {
         const h = Math.max(v > 0 ? 3 : 1, v / max * CHART_H)
         const kind = kindOf?.(m) ?? 'closed'
         const bg = kind === 'future'
-          ? 'repeating-linear-gradient(135deg, var(--sann-terracotta) 0 4px, transparent 4px 8px)'
-          : 'var(--sann-terracotta)'
+          ? 'repeating-linear-gradient(135deg, var(--mt-terracotta) 0 4px, transparent 4px 8px)'
+          : 'var(--mt-terracotta)'
         const Tag = onPick ? 'button' : 'div'
         return (
           <Tag key={m} onClick={onPick ? () => onPick(m) : undefined}
@@ -227,14 +227,14 @@ export function Bars({ months, value, fmt, labelOf, kindOf, onPick, picked }: {
               justifyContent: 'flex-end', height: '100%', gap: 4, font: 'inherit', color: 'inherit',
               background: 'none', border: 0, padding: 0, cursor: onPick ? 'pointer' : 'default',
             }}>
-            <span style={{ ...mono, fontSize: 'var(--fs-micro)', textAlign: 'center', color: 'var(--sann-muted)' }}>{v ? fmt(v) : '–'}</span>
+            <span style={{ ...mono, fontSize: 'var(--fs-micro)', textAlign: 'center', color: 'var(--mt-muted)' }}>{v ? fmt(v) : '–'}</span>
             <span style={{
               width: '100%', borderRadius: '3px 3px 0 0', background: bg, height: h,
               opacity: kind === 'current' ? .5 : 1,
-              border: kind === 'future' ? '1px solid var(--sann-terracotta)' : undefined,
-              outline: picked === m ? '2px solid var(--sann-ink)' : undefined, outlineOffset: 1,
+              border: kind === 'future' ? '1px solid var(--mt-terracotta)' : undefined,
+              outline: picked === m ? '2px solid var(--mt-ink)' : undefined, outlineOffset: 1,
             }} />
-            <span style={{ ...mono, fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', textAlign: 'center' }}>
+            <span style={{ ...mono, fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', textAlign: 'center' }}>
               {labelOf?.(m) ?? monthName(m)}
             </span>
           </Tag>
@@ -245,7 +245,7 @@ export function Bars({ months, value, fmt, labelOf, kindOf, onPick, picked }: {
 }
 
 export const Legend = ({ items }: { items: { c: string; en: string; th?: string }[] }) => (
-  <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 9 }}>
+  <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 9 }}>
     {items.map(i => (
       <span key={i.en}>
         <i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 2, verticalAlign: -1, marginRight: 5, background: i.c }} />
@@ -257,29 +257,29 @@ export const Legend = ({ items }: { items: { c: string; en: string; th?: string 
 
 export const th: React.CSSProperties = {
   textAlign: 'left', fontSize: 'var(--fs-micro)', letterSpacing: '.07em', textTransform: 'uppercase',
-  color: 'var(--sann-muted)', fontWeight: 600, padding: '7px 9px',
-  borderBottom: '1px solid var(--sann-line)', whiteSpace: 'nowrap',
+  color: 'var(--mt-muted)', fontWeight: 600, padding: '7px 9px',
+  borderBottom: '1px solid var(--mt-line)', whiteSpace: 'nowrap',
 }
-export const td: React.CSSProperties = { padding: '7px 9px', borderBottom: '1px solid var(--sann-line)', fontSize: 'var(--fs-caption)' }
+export const td: React.CSSProperties = { padding: '7px 9px', borderBottom: '1px solid var(--mt-line)', fontSize: 'var(--fs-caption)' }
 export const tdR: React.CSSProperties = { ...td, textAlign: 'right', ...mono, whiteSpace: 'nowrap' }
 export const table: React.CSSProperties = { borderCollapse: 'collapse', width: '100%' }
 export const scrollX: React.CSSProperties = { overflowX: 'auto', marginTop: 10 }
 
 export const Loading = () => (
-  <div style={{ ...card, textAlign: 'center', color: 'var(--sann-muted)', padding: 40 }}>Loading…</div>
+  <div style={{ ...card, textAlign: 'center', color: 'var(--mt-muted)', padding: 40 }}>Loading…</div>
 )
 
 export const ErrorBox = ({ message, onRetry }: { message: string; onRetry: () => void }) => (
   <div style={{
-    ...card, border: '1px solid var(--sann-danger)',
-    background: 'color-mix(in srgb, var(--sann-danger) 8%, transparent)',
+    ...card, border: '1px solid var(--mt-danger)',
+    background: 'color-mix(in srgb, var(--mt-danger) 8%, transparent)',
   }}>
     <div style={{ fontWeight: 600, marginBottom: 6 }}>Could not load the figures</div>
-    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10 }}>{message}</div>
+    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10 }}>{message}</div>
     <button onClick={onRetry} style={{
       font: 'inherit', fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', padding: '8px 16px',
-      borderRadius: 8, border: '1px solid var(--sann-terracotta)',
-      background: 'var(--sann-terracotta)', color: '#fff',
+      borderRadius: 8, border: '1px solid var(--mt-terracotta)',
+      background: 'var(--mt-terracotta)', color: '#fff',
     }}>Try again</button>
   </div>
 )
@@ -295,9 +295,9 @@ export function ScopePills({ data, scope, setScope }: {
       {items.map(i => (
         <button key={i.id} onClick={() => setScope(i.id)} aria-pressed={scope === i.id} style={{
           font: 'inherit', fontWeight: 600, fontSize: 'var(--fs-small)', cursor: 'pointer', padding: '9px 15px',
-          borderRadius: 999, border: '1px solid ' + (scope === i.id ? 'var(--sann-terracotta)' : 'var(--sann-line)'),
-          background: scope === i.id ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-          color: scope === i.id ? '#fff' : 'var(--sann-ink)',
+          borderRadius: 999, border: '1px solid ' + (scope === i.id ? 'var(--mt-terracotta)' : 'var(--mt-line)'),
+          background: scope === i.id ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+          color: scope === i.id ? '#fff' : 'var(--mt-ink)',
         }}>{i.name}</button>
       ))}
     </div>

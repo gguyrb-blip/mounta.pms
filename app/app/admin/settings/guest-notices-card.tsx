@@ -29,13 +29,13 @@ const TONES: { v: Notice['tone']; label: string }[] = [
   { v: 'info', label: 'ℹ️ แจ้งให้ทราบ' }, { v: 'warning', label: '⚠️ คำเตือน' }, { v: 'lock', label: '🔒 ทรัพย์สิน / ล็อกเกอร์' },
 ]
 
-const titleStyle: React.CSSProperties = { fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 4, color: 'var(--sann-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }
-const inputStyle: React.CSSProperties = { padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--sann-bg)', color: 'var(--sann-ink)', width: '100%', fontFamily: 'inherit' }
-const labelStyle: React.CSSProperties = { fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600, marginBottom: 4, display: 'block' }
+const titleStyle: React.CSSProperties = { fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 4, color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }
+const inputStyle: React.CSSProperties = { padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)', width: '100%', fontFamily: 'inherit' }
+const labelStyle: React.CSSProperties = { fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600, marginBottom: 4, display: 'block' }
 const chip = (on: boolean): React.CSSProperties => ({
   padding: '6px 11px', borderRadius: 999, fontSize: 'var(--fs-caption)', cursor: 'pointer', fontFamily: 'inherit',
-  border: `1px solid ${on ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-  background: on ? 'var(--sann-terracotta)' : 'var(--sann-card)', color: on ? '#fff' : 'var(--sann-ink)',
+  border: `1px solid ${on ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+  background: on ? 'var(--mt-terracotta)' : 'var(--mt-card)', color: on ? '#fff' : 'var(--mt-ink)',
 })
 
 export function GuestNoticesCard({ propertyId }: { propertyId: string | null }) {
@@ -119,9 +119,9 @@ export function GuestNoticesCard({ propertyId }: { propertyId: string | null }) 
   })
 
   return (
-    <div className="sann-card" style={{ padding: '20px 24px' }}>
+    <div className="mt-card" style={{ padding: '20px 24px' }}>
       <div style={titleStyle}>ป๊อปอัปแจ้งเตือนแขก · Stay Pass</div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 14, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 14, lineHeight: 1.6 }}>
         ข้อความที่แขกต้องกด “รับทราบ” เมื่อเปิด Stay Pass เลือกได้ว่าจะแจ้งแขกทุกคน, ประเภทห้อง หรือห้อง/เตียงที่ระบุ
         แขกเห็นครั้งเดียว — ถ้าแก้ข้อความ แขกจะเห็นใหม่อีกครั้ง
       </div>
@@ -132,26 +132,26 @@ export function GuestNoticesCard({ propertyId }: { propertyId: string | null }) 
           ⚠ รัน migration 100_guest_notices.sql ใน Supabase ก่อน
         </div>
       )}
-      {migrated && notices === null && !err && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>กำลังโหลด…</div>}
+      {migrated && notices === null && !err && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>กำลังโหลด…</div>}
 
       {migrated && notices && !draft && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {notices.length === 0 && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>ยังไม่มีป๊อปอัป</div>}
+          {notices.length === 0 && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>ยังไม่มีป๊อปอัป</div>}
           {notices.map(n => (
-            <div key={n.id} style={{ border: '1px solid var(--sann-line)', borderRadius: 10, padding: '10px 12px', display: 'flex', gap: 10, alignItems: 'flex-start', opacity: n.active ? 1 : .55 }}>
+            <div key={n.id} style={{ border: '1px solid var(--mt-line)', borderRadius: 10, padding: '10px 12px', display: 'flex', gap: 10, alignItems: 'flex-start', opacity: n.active ? 1 : .55 }}>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontWeight: 600, fontSize: 'var(--fs-small)' }}>{TONES.find(t => t.v === n.tone)?.label.split(' ')[0]} {n.title_th}</div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                   แจ้ง: {targetText(n)}
                   {(n.starts_on || n.ends_on) && <> · {n.starts_on ?? '…'} → {n.ends_on ?? '…'}</>}
                   {!n.active && <> · ปิดอยู่</>}
                 </div>
               </div>
-              <button type="button" className="sann-btn secondary" style={{ fontSize: 'var(--fs-caption)' }} onClick={() => toggle(n)}>{n.active ? 'ปิด' : 'เปิด'}</button>
-              <button type="button" className="sann-btn secondary" style={{ fontSize: 'var(--fs-caption)' }} onClick={() => setDraft({ ...n, title_en: n.title_en ?? '', body_en: n.body_en ?? '', title_zh: n.title_zh ?? '', body_zh: n.body_zh ?? '' })}>แก้ไข</button>
+              <button type="button" className="mt-btn secondary" style={{ fontSize: 'var(--fs-caption)' }} onClick={() => toggle(n)}>{n.active ? 'ปิด' : 'เปิด'}</button>
+              <button type="button" className="mt-btn secondary" style={{ fontSize: 'var(--fs-caption)' }} onClick={() => setDraft({ ...n, title_en: n.title_en ?? '', body_en: n.body_en ?? '', title_zh: n.title_zh ?? '', body_zh: n.body_zh ?? '' })}>แก้ไข</button>
             </div>
           ))}
-          <div><button type="button" className="sann-btn" style={{ fontSize: 'var(--fs-caption)', marginTop: 4 }} onClick={() => setDraft({ ...EMPTY })}>+ เพิ่มป๊อปอัป</button></div>
+          <div><button type="button" className="mt-btn" style={{ fontSize: 'var(--fs-caption)', marginTop: 4 }} onClick={() => setDraft({ ...EMPTY })}>+ เพิ่มป๊อปอัป</button></div>
         </div>
       )}
 
@@ -166,13 +166,13 @@ export function GuestNoticesCard({ propertyId }: { propertyId: string | null }) 
             <textarea style={{ ...inputStyle, resize: 'vertical', lineHeight: 1.55 }} rows={4} maxLength={4000} value={draft.body_th} onChange={e => set('body_th', e.target.value)} />
           </div>
 
-          <div style={{ border: '1px dashed var(--sann-line)', borderRadius: 10, padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ border: '1px dashed var(--mt-line)', borderRadius: 10, padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span style={{ ...labelStyle, marginBottom: 0 }}>English / 中文</span>
-              <button type="button" className="sann-btn secondary" style={{ fontSize: 'var(--fs-caption)' }} disabled={!!busy || (!draft.title_th && !draft.body_th)} onClick={translate}>
+              <button type="button" className="mt-btn secondary" style={{ fontSize: 'var(--fs-caption)' }} disabled={!!busy || (!draft.title_th && !draft.body_th)} onClick={translate}>
                 {busy === 'translate' ? 'กำลังแปล…' : '✨ แปลจากภาษาไทย'}
               </button>
-              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>แก้คำแปลได้ก่อนบันทึก · เว้นว่างไว้จะแสดงภาษาไทย</span>
+              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>แก้คำแปลได้ก่อนบันทึก · เว้นว่างไว้จะแสดงภาษาไทย</span>
             </div>
             <input style={inputStyle} placeholder="Title (English)" value={draft.title_en ?? ''} onChange={e => set('title_en', e.target.value)} />
             <textarea style={{ ...inputStyle, resize: 'vertical' }} rows={3} placeholder="Message (English)" value={draft.body_en ?? ''} onChange={e => set('body_en', e.target.value)} />
@@ -222,9 +222,9 @@ export function GuestNoticesCard({ propertyId }: { propertyId: string | null }) 
           </label>
 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" className="sann-btn" disabled={!!busy || !draft.title_th.trim() || !draft.body_th.trim()} onClick={save}>{busy === 'save' ? 'กำลังบันทึก…' : 'บันทึก'}</button>
-            <button type="button" className="sann-btn secondary" disabled={!!busy} onClick={() => setDraft(null)}>ยกเลิก</button>
-            {draft.id && <button type="button" className="sann-btn secondary" style={{ marginLeft: 'auto', color: '#B91C1C' }} disabled={!!busy} onClick={() => remove(draft.id!)}>ลบ</button>}
+            <button type="button" className="mt-btn" disabled={!!busy || !draft.title_th.trim() || !draft.body_th.trim()} onClick={save}>{busy === 'save' ? 'กำลังบันทึก…' : 'บันทึก'}</button>
+            <button type="button" className="mt-btn secondary" disabled={!!busy} onClick={() => setDraft(null)}>ยกเลิก</button>
+            {draft.id && <button type="button" className="mt-btn secondary" style={{ marginLeft: 'auto', color: '#B91C1C' }} disabled={!!busy} onClick={() => remove(draft.id!)}>ลบ</button>}
           </div>
         </div>
       )}

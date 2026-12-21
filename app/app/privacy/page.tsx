@@ -13,21 +13,21 @@ export const metadata: Metadata = {
 // (TM.30) · Hotel Act B.E. 2547 (Ror.Ror.3 / Ror.Ror.4).
 
 const S = {
-  h2: { fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)', margin: '34px 0 10px', color: 'var(--sann-terracotta)' } as React.CSSProperties,
+  h2: { fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)', margin: '34px 0 10px', color: 'var(--mt-terracotta)' } as React.CSSProperties,
   h3: { fontSize: 'var(--fs-body)', fontWeight: 700, margin: '22px 0 8px' } as React.CSSProperties,
-  p: { fontSize: 'var(--fs-body)', lineHeight: 1.75, margin: '8px 0', color: 'var(--sann-ink)' } as React.CSSProperties,
+  p: { fontSize: 'var(--fs-body)', lineHeight: 1.75, margin: '8px 0', color: 'var(--mt-ink)' } as React.CSSProperties,
   li: { fontSize: 'var(--fs-body)', lineHeight: 1.75, margin: '4px 0' } as React.CSSProperties,
-  small: { fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 } as React.CSSProperties,
+  small: { fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 } as React.CSSProperties,
 }
 
 export default function PrivacyPage() {
   return (
-    <div style={{ minHeight: '100dvh', background: 'var(--sann-bg)', color: 'var(--sann-ink)', fontFamily: 'var(--ff-sans)' }}>
+    <div style={{ minHeight: '100dvh', background: 'var(--mt-bg)', color: 'var(--mt-ink)', fontFamily: 'var(--ff-sans)' }}>
       <div style={{ maxWidth: 720, margin: '0 auto', padding: '40px 22px 80px' }}>
         <div style={{ textAlign: 'center', marginBottom: 8 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo.png" alt="SANN" style={{ height: 26, width: 'auto', display: 'block', margin: '0 auto' }} />
-          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-micro)', letterSpacing: '.22em', color: 'var(--sann-muted)', marginTop: 8 }}>
+          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-micro)', letterSpacing: '.22em', color: 'var(--mt-muted)', marginTop: 8 }}>
             SANN STAY HATYAI · SANN THUNGSAO HOSTEL
           </div>
         </div>
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
           ประกาศความเป็นส่วนตัว
         </h1>
         <div style={{ textAlign: 'center', ...S.small }}>
-          Privacy Notice · <a href="#en" style={{ color: 'var(--sann-terracotta)' }}>English version below ↓</a>
+          Privacy Notice · <a href="#en" style={{ color: 'var(--mt-terracotta)' }}>English version below ↓</a>
         </div>
 
         {/* ════════ THAI ════════ */}
@@ -97,7 +97,7 @@ export default function PrivacyPage() {
         </p>
 
         {/* ════════ ENGLISH ════════ */}
-        <div id="en" style={{ borderTop: '2px solid var(--sann-line)', marginTop: 48, paddingTop: 36 }}>
+        <div id="en" style={{ borderTop: '2px solid var(--mt-line)', marginTop: 48, paddingTop: 36 }}>
           <h1 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', textAlign: 'center', margin: '0 0 4px' }}>
             Privacy Notice
           </h1>

@@ -70,13 +70,13 @@ function TopBar({ url, busy, busyLabel }: { url: string; busy?: boolean; busyLab
     <>
       {busy && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 60, background: 'rgba(250,246,238,.92)', display: 'flex', alignItems: 'center', justifyContent: 'center', backdropFilter: 'blur(2px)' }}>
-          <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)' }}>{busyLabel ?? 'กำลังบันทึก…'}</div>
+          <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)' }}>{busyLabel ?? 'กำลังบันทึก…'}</div>
         </div>
       )}
-      <div style={{ flexShrink: 0, height: 52, display: 'flex', alignItems: 'center', gap: 8, padding: '0 12px', background: 'var(--sann-card)', borderBottom: '1px solid var(--sann-line)', position: 'sticky', top: 0, zIndex: 20 }}>
-        <div style={{ flex: 1, height: 34, display: 'flex', alignItems: 'center', gap: 7, padding: '0 12px', borderRadius: 999, background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', minWidth: 0 }}>
-          <Ico.Lock size={13} color="var(--sann-success)" />
-          <span style={{ ...mono, fontSize: 'var(--fs-small)', color: 'var(--sann-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{url}</span>
+      <div style={{ flexShrink: 0, height: 52, display: 'flex', alignItems: 'center', gap: 8, padding: '0 12px', background: 'var(--mt-card)', borderBottom: '1px solid var(--mt-line)', position: 'sticky', top: 0, zIndex: 20 }}>
+        <div style={{ flex: 1, height: 34, display: 'flex', alignItems: 'center', gap: 7, padding: '0 12px', borderRadius: 999, background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', minWidth: 0 }}>
+          <Ico.Lock size={13} color="var(--mt-success)" />
+          <span style={{ ...mono, fontSize: 'var(--fs-small)', color: 'var(--mt-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{url}</span>
         </div>
       </div>
     </>
@@ -85,14 +85,14 @@ function TopBar({ url, busy, busyLabel }: { url: string; busy?: boolean; busyLab
 
 function Progress({ flow, step, total }: { flow: string; step: number; total: number }) {
   return (
-    <div style={{ flexShrink: 0, padding: '14px 20px 12px', background: 'var(--sann-card)', borderBottom: '1px solid var(--sann-line-2)' }}>
+    <div style={{ flexShrink: 0, padding: '14px 20px 12px', background: 'var(--mt-card)', borderBottom: '1px solid var(--mt-line-2)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 9 }}>
         <span style={{ fontSize: 'var(--fs-small)', fontWeight: 500 }}>{flow}</span>
-        <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>ขั้น {step}/{total}</span>
+        <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>ขั้น {step}/{total}</span>
       </div>
       <div style={{ display: 'flex', gap: 5 }}>
         {Array.from({ length: total }).map((_, i) => (
-          <div key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i < step ? 'var(--sann-terracotta)' : 'var(--sann-line)' }} />
+          <div key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i < step ? 'var(--mt-terracotta)' : 'var(--mt-line)' }} />
         ))}
       </div>
     </div>
@@ -104,10 +104,10 @@ const Body = ({ children, style }: { children: React.ReactNode; style?: React.CS
 
 function CTA({ children, note }: { children: React.ReactNode; note?: string }) {
   return (
-    <div style={{ flexShrink: 0, padding: '14px 20px 22px', background: 'var(--sann-card)', borderTop: '1px solid var(--sann-line)', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 -8px 24px -16px rgba(74,52,46,.2)', position: 'sticky', bottom: 0, zIndex: 20 }}>
-      {note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textAlign: 'center' }}>{note}</div>}
+    <div style={{ flexShrink: 0, padding: '14px 20px 22px', background: 'var(--mt-card)', borderTop: '1px solid var(--mt-line)', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 -8px 24px -16px rgba(74,52,46,.2)', position: 'sticky', bottom: 0, zIndex: 20 }}>
+      {note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'center' }}>{note}</div>}
       <div style={{ display: 'flex', gap: 10 }}>{children}</div>
-      <div style={{ height: 4, width: 120, borderRadius: 2, background: 'var(--sann-line)', alignSelf: 'center', marginTop: 2 }} />
+      <div style={{ height: 4, width: 120, borderRadius: 2, background: 'var(--mt-line)', alignSelf: 'center', marginTop: 2 }} />
     </div>
   )
 }
@@ -122,19 +122,19 @@ function Btn({ children, primary, ghost, flex = 1, small, disabled, onClick }: {
     cursor: disabled ? 'default' : 'pointer', border: '1px solid transparent',
     opacity: disabled ? 0.55 : 1, whiteSpace: 'nowrap',
   }
-  if (primary) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--sann-terracotta)', color: '#fff', boxShadow: '0 8px 20px -8px rgba(178,61,29,.6)' }}>{children}</button>
+  if (primary) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-terracotta)', color: '#fff', boxShadow: '0 8px 20px -8px rgba(178,61,29,.6)' }}>{children}</button>
   // Outlined rather than bare: a secondary action still has to look like an
   // action. Next to a filled primary, borderless text reads as a caption.
-  if (ghost) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--sann-card)', color: 'var(--sann-muted)', border: '1px solid var(--sann-line)' }}>{children}</button>
-  return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--sann-card)', color: 'var(--sann-ink)', border: '1px solid var(--sann-line)' }}>{children}</button>
+  if (ghost) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-card)', color: 'var(--mt-muted)', border: '1px solid var(--mt-line)' }}>{children}</button>
+  return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-card)', color: 'var(--mt-ink)', border: '1px solid var(--mt-line)' }}>{children}</button>
 }
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) =>
-  <div style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', letterSpacing: '.14em', textTransform: 'uppercase' }}>{children}</div>
+  <div style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.14em', textTransform: 'uppercase' }}>{children}</div>
 const Title = ({ children, size = 28 }: { children: React.ReactNode; size?: number }) =>
   <div style={{ ...serif, fontSize: size, lineHeight: 1.1 }}>{children}</div>
 const Sub = ({ children }: { children: React.ReactNode }) =>
-  <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)', marginTop: 8 }}>{children}</div>
+  <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', marginTop: 8 }}>{children}</div>
 
 function Field({ label, value, onChange, placeholder, icon: I, ok, type = 'text' }: {
   label?: string; value: string; onChange: (v: string) => void; placeholder?: string
@@ -143,11 +143,11 @@ function Field({ label, value, onChange, placeholder, icon: I, ok, type = 'text'
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
       {label && <Eyebrow>{label}</Eyebrow>}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--sann-card)', border: '1px solid var(--sann-line)' }}>
-        {I && <I size={18} color="var(--sann-muted)" />}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--mt-card)', border: '1px solid var(--mt-line)' }}>
+        {I && <I size={18} color="var(--mt-muted)" />}
         <input type={type} value={value} placeholder={placeholder} onChange={e => onChange(e.target.value)}
-          style={{ flex: 1, fontSize: 'var(--fs-heading)', color: 'var(--sann-ink)', border: 'none', outline: 'none', background: 'transparent', minWidth: 0, fontFamily: 'var(--ff-sans)' }} />
-        {ok && <Ico.Check size={16} color="var(--sann-success)" />}
+          style={{ flex: 1, fontSize: 'var(--fs-heading)', color: 'var(--mt-ink)', border: 'none', outline: 'none', background: 'transparent', minWidth: 0, fontFamily: 'var(--ff-sans)' }} />
+        {ok && <Ico.Check size={16} color="var(--mt-success)" />}
       </div>
     </div>
   )
@@ -155,9 +155,9 @@ function Field({ label, value, onChange, placeholder, icon: I, ok, type = 'text'
 
 /** key: value, the same line the check-in review screen uses. */
 const Row = ({ k, v, accent }: { k: string; v: React.ReactNode; accent?: boolean }) => (
-  <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 14, padding: '9px 0', borderBottom: '1px solid var(--sann-line-2)' }}>
-    <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', flexShrink: 0 }}>{k}</span>
-    <span style={{ fontSize: 'var(--fs-body)', color: accent ? 'var(--sann-terracotta)' : 'var(--sann-ink)', fontWeight: accent ? 600 : 400, textAlign: 'right' }}>{v}</span>
+  <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 14, padding: '9px 0', borderBottom: '1px solid var(--mt-line-2)' }}>
+    <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', flexShrink: 0 }}>{k}</span>
+    <span style={{ fontSize: 'var(--fs-body)', color: accent ? 'var(--mt-terracotta)' : 'var(--mt-ink)', fontWeight: accent ? 600 : 400, textAlign: 'right' }}>{v}</span>
   </div>
 )
 
@@ -219,18 +219,18 @@ function SignPad({ name, onChange }: { name: string; onChange: (d: string | null
     <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
         <Eyebrow>ลายเซ็น {name || ''}</Eyebrow>
-        {!empty && <button onClick={clear} style={{ border: 0, background: 'none', color: 'var(--sann-terracotta)', fontSize: 'var(--fs-caption)', cursor: 'pointer', padding: 0 }}>ล้าง</button>}
+        {!empty && <button onClick={clear} style={{ border: 0, background: 'none', color: 'var(--mt-terracotta)', fontSize: 'var(--fs-caption)', cursor: 'pointer', padding: 0 }}>ล้าง</button>}
       </div>
       <div style={{ position: 'relative' }}>
         <canvas ref={setup} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up}
           style={{
             width: '100%', height: 170, display: 'block', borderRadius: 'var(--r-md)',
-            background: 'var(--sann-card)', touchAction: 'none', cursor: 'crosshair',
-            border: `1px ${empty ? 'dashed' : 'solid'} var(--sann-line)`,
+            background: 'var(--mt-card)', touchAction: 'none', cursor: 'crosshair',
+            border: `1px ${empty ? 'dashed' : 'solid'} var(--mt-line)`,
           }} />
         {empty && (
-          <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', color: 'var(--sann-muted)' }}>
-            <Ico.Pen size={20} color="var(--sann-muted)" />
+          <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', color: 'var(--mt-muted)' }}>
+            <Ico.Pen size={20} color="var(--mt-muted)" />
             <span style={{ fontSize: 'var(--fs-small)' }}>เซ็นชื่อตรงนี้ด้วยนิ้ว</span>
           </div>
         )}
@@ -251,7 +251,7 @@ interface Batch {
 }
 
 const SHELL: React.CSSProperties = {
-  minHeight: '100dvh', display: 'flex', flexDirection: 'column', background: 'var(--sann-bg)',
+  minHeight: '100dvh', display: 'flex', flexDirection: 'column', background: 'var(--mt-bg)',
   maxWidth: 520, margin: '0 auto',
 }
 
@@ -305,16 +305,16 @@ function Inner() {
                 style={{
                   display: 'flex', alignItems: 'center', gap: 14, width: '100%', textAlign: 'left',
                   padding: '18px', borderRadius: 'var(--r-lg)', cursor: 'pointer', font: 'inherit',
-                  background: 'var(--sann-card)', border: '1px solid var(--sann-line)', boxShadow: 'var(--shadow-sm)',
+                  background: 'var(--mt-card)', border: '1px solid var(--mt-line)', boxShadow: 'var(--shadow-sm)',
                 }}>
-                <span style={{ width: 44, height: 44, borderRadius: 14, background: 'var(--sann-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Ico.Home size={21} color="var(--sann-terracotta)" />
+                <span style={{ width: 44, height: 44, borderRadius: 14, background: 'var(--mt-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Ico.Home size={21} color="var(--mt-terracotta)" />
                 </span>
                 <span style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ display: 'block', fontSize: 'var(--fs-heading)', color: 'var(--sann-ink)' }}>{propertyTh(p)}</span>
-                  <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>แตะเพื่อบันทึกผ้าซัก</span>
+                  <span style={{ display: 'block', fontSize: 'var(--fs-heading)', color: 'var(--mt-ink)' }}>{propertyTh(p)}</span>
+                  <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>แตะเพื่อบันทึกผ้าซัก</span>
                 </span>
-                <Ico.ArrowR size={18} color="var(--sann-muted)" />
+                <Ico.ArrowR size={18} color="var(--mt-muted)" />
               </button>
             ))}
           </div>
@@ -356,11 +356,11 @@ function Inner() {
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 7, marginBottom: 12,
               padding: '8px 15px', borderRadius: 999, cursor: 'pointer', font: 'inherit',
-              fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--sann-ink)',
-              background: 'var(--sann-card)', border: '1px solid var(--sann-line)',
+              fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--mt-ink)',
+              background: 'var(--mt-card)', border: '1px solid var(--mt-line)',
               boxShadow: 'var(--shadow-sm)',
             }}>
-            <Ico.Home size={15} color="var(--sann-terracotta)" /> เปลี่ยนที่พัก
+            <Ico.Home size={15} color="var(--mt-terracotta)" /> เปลี่ยนที่พัก
           </button>
           <Title>{property ? propertyTh(property) : ''}</Title>
           <Sub>บันทึกส่งผ้าซัก · วันนี้ {today}</Sub>
@@ -388,7 +388,7 @@ function Inner() {
                 // to ring the laundry rather than wait another day.
                 const out = daysOut(b.sent_date, today)
                 return (
-                  <div key={b.id} style={{ background: 'var(--sann-card)', border: `1px solid ${out >= 2 ? '#FCA5A5' : 'var(--sann-line)'}`, borderRadius: 'var(--r-lg)', padding: 15, boxShadow: 'var(--shadow-sm)' }}>
+                  <div key={b.id} style={{ background: 'var(--mt-card)', border: `1px solid ${out >= 2 ? '#FCA5A5' : 'var(--mt-line)'}`, borderRadius: 'var(--r-lg)', padding: 15, boxShadow: 'var(--shadow-sm)' }}>
                     <BatchLines b={b} today={today} />
                     {out >= 2 && (
                       <div style={{ display: 'flex', gap: 7, alignItems: 'center', fontSize: 'var(--fs-caption)', color: '#B91C1C', fontWeight: 600, marginTop: 8 }}>
@@ -412,7 +412,7 @@ function Inner() {
             <Eyebrow>ประวัติล่าสุด</Eyebrow>
             <div style={{ display: 'grid', gap: 10, marginTop: 9 }}>
               {done.map(b => (
-                <div key={b.id} style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 15, boxShadow: 'var(--shadow-sm)' }}>
+                <div key={b.id} style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 15, boxShadow: 'var(--shadow-sm)' }}>
                   <BatchLines b={b} today={today} />
                 </div>
               ))}
@@ -427,7 +427,7 @@ function Inner() {
             say the second step exists rather than let it be discovered by
             accident. */}
         {!loading && !batches.length && (
-          <div style={{ background: 'var(--sann-card)', border: '1px dashed var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 18 }}>
+          <div style={{ background: 'var(--mt-card)', border: '1px dashed var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 18 }}>
             <Sub>ยังไม่มีประวัติการส่งผ้า</Sub>
             <div style={{ display: 'grid', gap: 11, marginTop: 14 }}>
               {[
@@ -438,11 +438,11 @@ function Inner() {
                   <span style={{
                     ...mono, flexShrink: 0, width: 22, height: 22, borderRadius: 999, fontSize: 11.5,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    background: 'var(--sann-terracotta)', color: '#fff', fontWeight: 700,
+                    background: 'var(--mt-terracotta)', color: '#fff', fontWeight: 700,
                   }}>{n}</span>
                   <div>
                     <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600 }}>{head}</div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>{sub}</div>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>{sub}</div>
                   </div>
                 </div>
               ))}
@@ -513,11 +513,11 @@ function SendFlow({ property, today, onDone, onCancel }: {
               <Sub>{ONE_VENDOR ? 'ใส่วันที่และชื่อผู้ส่ง' : 'เลือกโรงซัก แล้วใส่วันที่และชื่อผู้ส่ง'}</Sub>
             </div>
             {ONE_VENDOR ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)' }}>
-                <Ico.Basket size={19} color="var(--sann-terracotta)" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)' }}>
+                <Ico.Basket size={19} color="var(--mt-terracotta)" />
                 <span>
-                  <span style={{ display: 'block', fontSize: 'var(--fs-body)', color: 'var(--sann-ink)', fontWeight: 600 }}>{LAUNDRY_VENDORS[0].th}</span>
-                  {LAUNDRY_VENDORS[0].sub && <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 1 }}>{LAUNDRY_VENDORS[0].sub}</span>}
+                  <span style={{ display: 'block', fontSize: 'var(--fs-body)', color: 'var(--mt-ink)', fontWeight: 600 }}>{LAUNDRY_VENDORS[0].th}</span>
+                  {LAUNDRY_VENDORS[0].sub && <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 1 }}>{LAUNDRY_VENDORS[0].sub}</span>}
                 </span>
               </div>
             ) : (
@@ -527,13 +527,13 @@ function SendFlow({ property, today, onDone, onCancel }: {
                   style={{
                     display: 'flex', alignItems: 'center', gap: 12, padding: '15px 16px', borderRadius: 'var(--r-md)',
                     cursor: 'pointer', textAlign: 'left', font: 'inherit',
-                    border: `1.5px solid ${vendor === v.key ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-                    background: vendor === v.key ? 'var(--sann-bg-2)' : 'var(--sann-card)',
+                    border: `1.5px solid ${vendor === v.key ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+                    background: vendor === v.key ? 'var(--mt-bg-2)' : 'var(--mt-card)',
                   }}>
-                  <span style={{ width: 19, height: 19, borderRadius: 10, flexShrink: 0, background: 'var(--sann-card)', border: `5.5px solid ${vendor === v.key ? 'var(--sann-terracotta)' : 'var(--sann-line)'}` }} />
+                  <span style={{ width: 19, height: 19, borderRadius: 10, flexShrink: 0, background: 'var(--mt-card)', border: `5.5px solid ${vendor === v.key ? 'var(--mt-terracotta)' : 'var(--mt-line)'}` }} />
                   <span>
-                    <span style={{ display: 'block', fontSize: 'var(--fs-body)', color: 'var(--sann-ink)' }}>{v.th}</span>
-                    {v.sub && <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 1 }}>{v.sub}</span>}
+                    <span style={{ display: 'block', fontSize: 'var(--fs-body)', color: 'var(--mt-ink)' }}>{v.th}</span>
+                    {v.sub && <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 1 }}>{v.sub}</span>}
                   </span>
                 </button>
               ))}
@@ -577,7 +577,7 @@ function SendFlow({ property, today, onDone, onCancel }: {
         <>
           <Body>
             <div><Title>ตรวจทานก่อนยืนยัน</Title><Sub>ตรวจให้ตรงกับผ้าที่อยู่ตรงหน้า แก้ได้ก่อนเซ็นชื่อ</Sub></div>
-            <div style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: '4px 16px 10px', boxShadow: 'var(--shadow-sm)' }}>
+            <div style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: '4px 16px 10px', boxShadow: 'var(--shadow-sm)' }}>
               <Row k="ที่พัก" v={propertyTh(property)} />
               <Row k="โรงซัก" v={vendorLabel(vendor)} />
               <Row k="วันที่ส่ง" v={date} />
@@ -586,11 +586,11 @@ function SendFlow({ property, today, onDone, onCancel }: {
             </div>
             <div>
               <Eyebrow>รายการผ้าที่ส่ง</Eyebrow>
-              <div style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: '4px 16px 10px', marginTop: 8, boxShadow: 'var(--shadow-sm)' }}>
+              <div style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: '4px 16px 10px', marginTop: 8, boxShadow: 'var(--shadow-sm)' }}>
                 {filled.map(i => <Row key={i.key} k={i.th} v={`${Number(counts[i.key])} ชิ้น`} />)}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', paddingTop: 12 }}>
-                  <span style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-ink)' }}>รวมทั้งหมด</span>
-                  <span style={{ ...serif, fontSize: 'var(--fs-display-sm)', color: 'var(--sann-terracotta)' }}>{total} <span style={{ fontSize: 'var(--fs-body)', fontFamily: 'var(--ff-sans)', color: 'var(--sann-muted)' }}>ชิ้น</span></span>
+                  <span style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-ink)' }}>รวมทั้งหมด</span>
+                  <span style={{ ...serif, fontSize: 'var(--fs-display-sm)', color: 'var(--mt-terracotta)' }}>{total} <span style={{ fontSize: 'var(--fs-body)', fontFamily: 'var(--ff-sans)', color: 'var(--mt-muted)' }}>ชิ้น</span></span>
                 </div>
               </div>
             </div>
@@ -688,8 +688,8 @@ function BillTile({ batchId, path, onPath }: {
 
   return (
     <div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 6 }}>
-        รูปบิลจากโรงซัก <span style={{ color: 'var(--sann-muted)' }}>· ไม่บังคับ</span>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 6 }}>
+        รูปบิลจากโรงซัก <span style={{ color: 'var(--mt-muted)' }}>· ไม่บังคับ</span>
       </div>
       <input ref={inputRef} type="file" accept="image/*,application/pdf" capture="environment"
         style={{ display: 'none' }}
@@ -711,13 +711,13 @@ function BillTile({ batchId, path, onPath }: {
           style={{
             width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
             padding: '20px 14px', borderRadius: 'var(--r-md)', cursor: busy ? 'default' : 'pointer',
-            font: 'inherit', background: 'var(--sann-bg-2)', border: '1.5px dashed var(--sann-line)',
+            font: 'inherit', background: 'var(--mt-bg-2)', border: '1.5px dashed var(--mt-line)',
           }}>
-          <Ico.Camera size={24} color="var(--sann-terracotta)" />
-          <span style={{ fontSize: 'var(--fs-body)', fontWeight: 600, color: 'var(--sann-ink)' }}>
+          <Ico.Camera size={24} color="var(--mt-terracotta)" />
+          <span style={{ fontSize: 'var(--fs-body)', fontWeight: 600, color: 'var(--mt-ink)' }}>
             {busy ? 'กำลังอัปโหลด…' : 'ถ่ายรูปบิล หรือเลือกไฟล์'}
           </span>
-          <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>เก็บไว้เป็นหลักฐานคู่กับยอดที่นับได้</span>
+          <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>เก็บไว้เป็นหลักฐานคู่กับยอดที่นับได้</span>
         </button>
       )}
       {err && <div style={{ fontSize: 'var(--fs-caption)', color: '#B91C1C', marginTop: 6 }}>{err}</div>}
@@ -821,10 +821,10 @@ function ReturnFlow({ batch, today, onDone, onCancel }: {
               <div style={{ ...serif, fontSize: 'var(--fs-display-sm)', color: short > 0 ? '#991B1B' : short < 0 ? '#9A3412' : '#3F5A34' }}>
                 {short > 0 ? `ผ้าขาด ${short} ชิ้น` : short < 0 ? `เกินมา ${-short} ชิ้น` : 'ผ้าครบทุกชิ้น'}
               </div>
-              <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginTop: 5 }}>ส่งไป {sentTotal} · ได้กลับ {backTotal}</div>
+              <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginTop: 5 }}>ส่งไป {sentTotal} · ได้กลับ {backTotal}</div>
             </div>
 
-            <div style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: '4px 16px 10px', boxShadow: 'var(--shadow-sm)' }}>
+            <div style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: '4px 16px 10px', boxShadow: 'var(--shadow-sm)' }}>
               <Row k="โรงซัก" v={vendorLabel(batch.vendor)} />
               <Row k="ส่งเมื่อ" v={`${batch.sent_date} · ${batch.sent_by}`} />
               <Row k="รับกลับ" v={date} />
@@ -835,7 +835,7 @@ function ReturnFlow({ batch, today, onDone, onCancel }: {
             {off.length > 0 && (
               <div>
                 <Eyebrow>รายการที่ไม่ตรง</Eyebrow>
-                <div style={{ background: 'var(--sann-card)', border: '1px solid #FECACA', borderRadius: 'var(--r-lg)', padding: '4px 16px 10px', marginTop: 8 }}>
+                <div style={{ background: 'var(--mt-card)', border: '1px solid #FECACA', borderRadius: 'var(--r-lg)', padding: '4px 16px 10px', marginTop: 8 }}>
                   {off.map(o => (
                     <Row key={o.th} k={o.th} accent
                       v={`ส่ง ${o.sent} → กลับ ${o.back} · ${o.sent > o.back ? `ขาด ${o.sent - o.back}` : `เกิน ${o.back - o.sent}`}`} />
@@ -881,7 +881,7 @@ function CountGrid({ values, onChange, sentRef }: {
   sentRef?: Record<string, { sent?: number }>
 }) {
   return (
-    <div style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
+    <div style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
       {LAUNDRY_ITEMS.map((it, i) => {
         const sent = sentRef ? (Number(sentRef[it.key]?.sent) || 0) : null
         const now = Number(values[it.key]) || 0
@@ -889,16 +889,16 @@ function CountGrid({ values, onChange, sentRef }: {
         return (
           <div key={it.key} style={{
             display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px',
-            borderTop: i ? '1px solid var(--sann-line-2)' : 0,
+            borderTop: i ? '1px solid var(--mt-line-2)' : 0,
             // Rows that were not sent stay quiet: on the return screen twenty of
             // the twenty-four lines are usually zero.
             opacity: sentRef && !sent ? 0.4 : 1,
             background: off ? '#FEF2F2' : 'transparent',
           }}>
-            <span style={{ ...mono, width: 20, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{it.no}</span>
-            <span style={{ flex: 1, fontSize: 'var(--fs-body)', color: 'var(--sann-ink)' }}>
+            <span style={{ ...mono, width: 20, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{it.no}</span>
+            <span style={{ flex: 1, fontSize: 'var(--fs-body)', color: 'var(--mt-ink)' }}>
               {it.th}
-              {sent !== null && sent > 0 && <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}> · ส่งไป {sent}</span>}
+              {sent !== null && sent > 0 && <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}> · ส่งไป {sent}</span>}
             </span>
             <input type="number" inputMode="numeric" min={0} max={9999}
               value={values[it.key] ?? ''} placeholder="0"
@@ -906,9 +906,9 @@ function CountGrid({ values, onChange, sentRef }: {
               onFocus={e => e.currentTarget.select()}
               style={{
                 width: 64, padding: '9px 8px', textAlign: 'center', fontSize: 'var(--fs-heading)',
-                borderRadius: 'var(--r-sm, 12px)', background: 'var(--sann-bg-2)',
-                border: `1px solid ${off ? '#FCA5A5' : 'var(--sann-line)'}`,
-                color: 'var(--sann-ink)', fontFamily: 'var(--ff-sans)', outline: 'none',
+                borderRadius: 'var(--r-sm, 12px)', background: 'var(--mt-bg-2)',
+                border: `1px solid ${off ? '#FCA5A5' : 'var(--mt-line)'}`,
+                color: 'var(--mt-ink)', fontFamily: 'var(--ff-sans)', outline: 'none',
               }} />
           </div>
         )
@@ -925,16 +925,16 @@ function BatchLines({ b, today }: { b: Batch; today: string }) {
     <>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 7 }}>
         <span style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, padding: '3px 9px', borderRadius: 999, background: st.bg, color: st.fg }}>{st.th}</span>
-        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{vendorLabel(b.vendor)}</span>
+        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{vendorLabel(b.vendor)}</span>
         <span style={{ flex: 1 }} />
-        <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{b.sent_date}</span>
+        <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{b.sent_date}</span>
       </div>
-      <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-ink)' }}>
+      <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-ink)' }}>
         ส่ง <b>{t.sent}</b> ชิ้น
         {b.status !== 'sent' && <> · กลับ <b>{t.returned}</b> ชิ้น</>}
         {b.status !== 'sent' && t.short > 0 && <span style={{ color: '#B91C1C', fontWeight: 700 }}> · ขาด {t.short}</span>}
       </div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4, lineHeight: 1.6 }}>
         ผู้ส่ง {b.sent_by}
         {b.received_by && <> · ผู้รับ {b.received_by} ({b.returned_date})</>}
         {b.verified_by && <> · ✓ ตรวจโดย {b.verified_by}</>}
@@ -946,7 +946,7 @@ function BatchLines({ b, today }: { b: Batch; today: string }) {
         </div>
       )}
       {b.verify_note && (
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4, fontStyle: 'italic' }}>ผู้ตรวจ: {b.verify_note}</div>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4, fontStyle: 'italic' }}>ผู้ตรวจ: {b.verify_note}</div>
       )}
     </>
   )

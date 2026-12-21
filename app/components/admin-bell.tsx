@@ -158,13 +158,13 @@ export function AdminBell({ propertyId }: { propertyId: string | null }) {
           <div className="admin-bell-panel" style={{
             position: 'absolute', top: 'calc(100% + 6px)', right: 0, zIndex: 51,
             width: 380, maxWidth: 'calc(100vw - 24px)', maxHeight: '70vh', overflowY: 'auto',
-            background: 'var(--sann-card)', border: '1px solid var(--sann-line)',
+            background: 'var(--mt-card)', border: '1px solid var(--mt-line)',
             borderRadius: 12, boxShadow: '0 8px 28px rgba(0,0,0,.10)',
           }}>
             <div style={{
               display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8,
-              padding: '12px 14px', borderBottom: '1px solid var(--sann-line)',
-              position: 'sticky', top: 0, background: 'var(--sann-card)',
+              padding: '12px 14px', borderBottom: '1px solid var(--mt-line)',
+              position: 'sticky', top: 0, background: 'var(--mt-card)',
             }}>
               <span style={{ fontSize: 'var(--fs-small)', fontWeight: 700 }}>การแจ้งเตือน</span>
               <span style={{ display: 'flex', gap: 12 }}>
@@ -178,7 +178,7 @@ export function AdminBell({ propertyId }: { propertyId: string | null }) {
             {!feed && <Empty>กำลังโหลด…</Empty>}
 
             {feed && feed.alerts.length === 0 && (
-              <div style={{ padding: '18px 14px', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>
+              <div style={{ padding: '18px 14px', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
                 ✓ ไม่มีอะไรต้องจัดการตอนนี้
               </div>
             )}
@@ -190,7 +190,7 @@ export function AdminBell({ propertyId }: { propertyId: string | null }) {
                     onClear={() => clear([a])}
                     accent={a.severity === 'urgent' ? '#B91C1C' : '#B45309'}>
                     <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, lineHeight: 1.45 }}>{a.title}</div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2, lineHeight: 1.5 }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2, lineHeight: 1.5 }}>
                       {a.detail}{a.at ? ` · ${timeAgo(a.at)}` : ''}
                     </div>
                   </Row>
@@ -210,7 +210,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
     <div>
       <div style={{
         padding: '9px 14px 5px', fontSize: 'var(--fs-micro)', fontWeight: 700, letterSpacing: '.09em',
-        textTransform: 'uppercase', color: 'var(--sann-muted)',
+        textTransform: 'uppercase', color: 'var(--mt-muted)',
       }}>{title}</div>
       {children}
     </div>
@@ -218,7 +218,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 const headerBtn: React.CSSProperties = {
-  background: 'none', border: 0, padding: 0, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)',
+  background: 'none', border: 0, padding: 0, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)',
   cursor: 'pointer', fontFamily: 'inherit',
 }
 
@@ -233,12 +233,12 @@ function Row({ href, onGo, onClear, accent, children }: {
   )
   // The ✕ sits beside the link, not inside it, so clearing never navigates.
   return (
-    <div style={{ display: 'flex', alignItems: 'flex-start', borderTop: '1px solid var(--sann-line)' }}>
+    <div style={{ display: 'flex', alignItems: 'flex-start', borderTop: '1px solid var(--mt-line)' }}>
       {href
         ? <Link href={href} onClick={onGo} style={{ textDecoration: 'none', color: 'inherit', display: 'flex', minWidth: 0, flex: 1 }}>{inner}</Link>
         : inner}
       <button onClick={onClear} aria-label="เคลียร์การแจ้งเตือนนี้" title="เคลียร์" style={{
-        background: 'none', border: 0, cursor: 'pointer', color: 'var(--sann-muted)',
+        background: 'none', border: 0, cursor: 'pointer', color: 'var(--mt-muted)',
         fontSize: 16, lineHeight: 1, padding: '10px 14px 10px 10px', flexShrink: 0, fontFamily: 'inherit',
       }}>✕</button>
     </div>
@@ -246,5 +246,5 @@ function Row({ href, onGo, onClear, accent, children }: {
 }
 
 const Empty = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ padding: '18px 14px', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{children}</div>
+  <div style={{ padding: '18px 14px', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{children}</div>
 )

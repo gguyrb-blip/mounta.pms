@@ -96,18 +96,18 @@ export default function CashierModal({
         role="dialog" aria-modal="true" aria-label="Cashier"
         onClick={e => e.stopPropagation()}
         style={{
-          width: '100%', maxWidth: 720, background: 'var(--sann-cream, #fff)',
+          width: '100%', maxWidth: 720, background: 'var(--mt-cream, #fff)',
           borderRadius: 16, boxShadow: '0 24px 60px rgba(0,0,0,.28)', overflow: 'hidden',
         }}
       >
         {/* Header — sticky, because the folio can run long */}
         <div style={{
           position: 'sticky', top: 0, zIndex: 1, background: '#fff',
-          borderBottom: '1px solid var(--sann-line)', padding: '13px 18px',
+          borderBottom: '1px solid var(--mt-line)', padding: '13px 18px',
           display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap',
         }}>
           <div style={{ flex: 1, minWidth: 200 }}>
-            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--sann-muted)' }}>
+            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mt-muted)' }}>
               Cashier
             </div>
             <div style={{ display: 'flex', gap: 10, alignItems: 'baseline', flexWrap: 'wrap' }}>
@@ -116,22 +116,22 @@ export default function CashierModal({
               </span>
               <span style={{ fontSize: 'var(--fs-small)' }}>{guest}</span>
               {b && (
-                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                   {fmtDate(b.check_in_date)} → {fmtDate(b.check_out_date)} · {b.nights} night{b.nights > 1 ? 's' : ''} · {b.num_guests} guest{b.num_guests > 1 ? 's' : ''}
                 </span>
               )}
             </div>
           </div>
           <button onClick={close} aria-label="Close" style={{
-            border: '1px solid var(--sann-line)', background: '#fff', borderRadius: 9,
+            border: '1px solid var(--mt-line)', background: '#fff', borderRadius: 9,
             width: 32, height: 32, cursor: 'pointer', fontSize: 16, lineHeight: 1,
-            color: 'var(--sann-muted)',
+            color: 'var(--mt-muted)',
           }}>✕</button>
         </div>
 
         <div style={{ padding: 16 }}>
           {loading ? (
-            <div style={{ padding: 40, textAlign: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-body)' }}>
+            <div style={{ padding: 40, textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-body)' }}>
               Loading folio…
             </div>
           ) : !b ? (
@@ -163,12 +163,12 @@ export default function CashierModal({
                   padding: 15, marginTop: 14, display: 'flex', alignItems: 'center',
                   justifyContent: 'space-between', gap: 12, flexWrap: 'wrap',
                 }}>
-                  <div style={{ fontSize: 'var(--fs-small)', color: settled ? '#16A34A' : 'var(--sann-muted)' }}>
+                  <div style={{ fontSize: 'var(--fs-small)', color: settled ? '#16A34A' : 'var(--mt-muted)' }}>
                     {balance === null ? 'Loading balance…'
                       : settled ? 'Balance is 0 — ready to check out'
                       : 'Settle the folio to 0 before checking out'}
                   </div>
-                  <button className="sann-btn" disabled={!settled || checkingOut}
+                  <button className="mt-btn" disabled={!settled || checkingOut}
                     style={{
                       background: settled ? '#16A34A' : '#9CA3AF', color: '#fff', border: 'none',
                       cursor: settled && !checkingOut ? 'pointer' : 'not-allowed',
@@ -189,7 +189,7 @@ export default function CashierModal({
 
               <div style={{ marginTop: 14, textAlign: 'center' }}>
                 <Link href={`/admin/bookings/${b.id}`} style={{
-                  fontSize: 'var(--fs-small)', color: 'var(--sann-terracotta)', textDecoration: 'none', fontWeight: 600,
+                  fontSize: 'var(--fs-small)', color: 'var(--mt-terracotta)', textDecoration: 'none', fontWeight: 600,
                 }}>Open the full booking →</Link>
               </div>
             </>

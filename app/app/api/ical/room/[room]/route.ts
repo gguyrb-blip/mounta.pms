@@ -157,7 +157,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ roo
     status: 200,
     headers: {
       'Content-Type': 'text/calendar; charset=utf-8',
-      'Content-Disposition': `inline; filename="sann-room-${roomId}.ics"`,
+      'Content-Disposition': `inline; filename="mt-room-${roomId}.ics"`,
       'Cache-Control': 'public, max-age=300',
     },
   })

@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import { AdminTopbar, useAdminProperty } from '../admin-shell'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 
 interface Housekeeper {
   id: string
@@ -111,7 +111,7 @@ export default function HousekeepersPage() {
             <h1>Housekeepers</h1>
             <div className="sub">Manage cleaning staff PINs · {activeProperty?.name?.replace('SANN ', '') ?? '—'}</div>
           </div>
-          <button className="sann-btn dark" onClick={openAdd}>+ Add housekeeper</button>
+          <button className="mt-btn dark" onClick={openAdd}>+ Add housekeeper</button>
         </div>
 
         {/* Info banner */}
@@ -123,22 +123,22 @@ export default function HousekeepersPage() {
         </div>
 
         {loading ? (
-          <SannLoader />
+          <BrandLoader />
         ) : hks.length === 0 ? (
-          <div className="sann-card" style={{ padding: 40, textAlign: 'center', color: 'var(--sann-muted)' }}>
+          <div className="mt-card" style={{ padding: 40, textAlign: 'center', color: 'var(--mt-muted)' }}>
             No housekeepers yet. Add one to get started.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {hks.map(hk => (
-              <div key={hk.id} className="sann-card" style={{
+              <div key={hk.id} className="mt-card" style={{
                 padding: '16px 20px',
                 display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap',
                 opacity: hk.active ? 1 : 0.6,
               }}>
                 <div style={{
                   width: 44, height: 44, borderRadius: '50%',
-                  background: 'var(--sann-terracotta)', color: '#fff',
+                  background: 'var(--mt-terracotta)', color: '#fff',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontWeight: 700, fontSize: 'var(--fs-heading)',
                 }}>
@@ -149,27 +149,27 @@ export default function HousekeepersPage() {
                     {hk.name}
                     {!hk.active && <span style={{ marginLeft: 8, fontSize: 'var(--fs-micro)', padding: '2px 8px', background: '#FEE2E2', color: '#B91C1C', borderRadius: 10 }}>INACTIVE</span>}
                   </div>
-                  {hk.phone && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>📱 {hk.phone}</div>}
+                  {hk.phone && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>📱 {hk.phone}</div>}
                 </div>
                 <div style={{ flex: '0 0 auto' }}>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 2 }}>PIN</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 2 }}>PIN</div>
                   <div style={{
                     fontFamily: 'monospace', fontSize: 'var(--fs-title)', fontWeight: 700,
                     letterSpacing: '.2em', display: 'flex', alignItems: 'center', gap: 8,
                   }}>
                     {revealedPin[hk.id] ? hk.pin : '••••'}
                     <button onClick={() => setRevealedPin(p => ({ ...p, [hk.id]: !p[hk.id] }))}
-                      style={{ background: 'transparent', border: 0, color: 'var(--sann-terracotta)', cursor: 'pointer', fontSize: 'var(--fs-caption)' }}>
+                      style={{ background: 'transparent', border: 0, color: 'var(--mt-terracotta)', cursor: 'pointer', fontSize: 'var(--fs-caption)' }}>
                       {revealedPin[hk.id] ? 'hide' : 'show'}
                     </button>
                   </div>
                 </div>
                 <div style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
-                  <button className="sann-btn secondary" onClick={() => toggleActive(hk)}>
+                  <button className="mt-btn secondary" onClick={() => toggleActive(hk)}>
                     {hk.active ? 'Disable' : 'Enable'}
                   </button>
-                  <button className="sann-btn secondary" onClick={() => openEdit(hk)}>Edit</button>
-                  <button className="sann-btn secondary" onClick={() => deleteHk(hk)}
+                  <button className="mt-btn secondary" onClick={() => openEdit(hk)}>Edit</button>
+                  <button className="mt-btn secondary" onClick={() => deleteHk(hk)}
                     style={{ color: '#B91C1C' }}>Delete</button>
                 </div>
               </div>
@@ -205,7 +205,7 @@ export default function HousekeepersPage() {
                     <input type="text" maxLength={4} placeholder="0000" value={form.pin}
                       onChange={e => setForm({ ...form, pin: e.target.value.replace(/\D/g, '').slice(0, 4) })}
                       style={{ ...inputStyle, fontFamily: 'monospace', fontSize: 'var(--fs-heading)', letterSpacing: '.3em', textAlign: 'center' }} />
-                    <button className="sann-btn secondary" onClick={() => setForm({ ...form, pin: randomPin() })}>🎲 Random</button>
+                    <button className="mt-btn secondary" onClick={() => setForm({ ...form, pin: randomPin() })}>🎲 Random</button>
                   </div>
                 </Field>
 
@@ -227,9 +227,9 @@ export default function HousekeepersPage() {
                             }))
                           }} style={{
                             padding: '6px 12px',
-                            border: sel ? '2px solid var(--sann-terracotta)' : '1px solid var(--sann-line)',
-                            background: sel ? 'var(--sann-terracotta)' : '#fff',
-                            color: sel ? '#fff' : 'var(--sann-ink)',
+                            border: sel ? '2px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
+                            background: sel ? 'var(--mt-terracotta)' : '#fff',
+                            color: sel ? '#fff' : 'var(--mt-ink)',
                             borderRadius: 16, fontSize: 'var(--fs-caption)', cursor: 'pointer',
                           }}>
                             {p.name.replace('SANN ', '')}
@@ -242,8 +242,8 @@ export default function HousekeepersPage() {
               </div>
 
               <div style={{ display: 'flex', gap: 10, marginTop: 22, justifyContent: 'flex-end' }}>
-                <button className="sann-btn secondary" onClick={() => setShowAdd(false)}>Cancel</button>
-                <button className="sann-btn dark" onClick={save}>
+                <button className="mt-btn secondary" onClick={() => setShowAdd(false)}>Cancel</button>
+                <button className="mt-btn dark" onClick={save}>
                   {editId ? 'Save changes' : 'Create housekeeper'}
                 </button>
               </div>
@@ -258,7 +258,7 @@ export default function HousekeepersPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 6 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 6 }}>
         {label}
       </div>
       {children}
@@ -267,6 +267,6 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '10px 12px', border: '1px solid var(--sann-line)',
+  width: '100%', padding: '10px 12px', border: '1px solid var(--mt-line)',
   borderRadius: 8, fontSize: 'var(--fs-body)', fontFamily: 'inherit',
 }

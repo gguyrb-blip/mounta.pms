@@ -72,8 +72,8 @@ export default function Rr3Page() {
   }, [id])
   useEffect(() => { load() }, [load])
 
-  if (error) return <Shell><p style={{ padding: 40, textAlign: 'center', color: 'var(--sann-muted)' }}>{error}</p></Shell>
-  if (!data) return <Shell><p style={{ padding: 40, textAlign: 'center', color: 'var(--sann-muted)' }}>กำลังโหลด…</p></Shell>
+  if (error) return <Shell><p style={{ padding: 40, textAlign: 'center', color: 'var(--mt-muted)' }}>{error}</p></Shell>
+  if (!data) return <Shell><p style={{ padding: 40, textAlign: 'center', color: 'var(--mt-muted)' }}>กำลังโหลด…</p></Shell>
 
   return (
     <Shell>
@@ -84,7 +84,7 @@ export default function Rr3Page() {
       }}>
         <button onClick={() => router.push(`/admin/bookings/${id}`)} style={btn}>← กลับไปหน้าการจอง</button>
         <div style={{ display: 'flex', gap: 8 }}>
-          <button onClick={() => window.print()} style={{ ...btn, background: 'var(--sann-terracotta)', color: '#fff', border: 0 }}>
+          <button onClick={() => window.print()} style={{ ...btn, background: 'var(--mt-terracotta)', color: '#fff', border: 0 }}>
             🖨 พิมพ์ / บันทึกเป็น PDF
           </button>
         </div>
@@ -237,10 +237,10 @@ function Row({ label, value, big, mono }: { label: string; value: string | null;
 }
 
 const btn: React.CSSProperties = {
-  background: '#fff', border: '1px solid var(--sann-line)', borderRadius: 8,
+  background: '#fff', border: '1px solid var(--mt-line)', borderRadius: 8,
   padding: '7px 13px', fontSize: 'var(--fs-small)', cursor: 'pointer', fontFamily: 'inherit',
 }
 
 const Shell = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ minHeight: '100vh', background: 'var(--sann-bg)', paddingBottom: 40 }}>{children}</div>
+  <div style={{ minHeight: '100vh', background: 'var(--mt-bg)', paddingBottom: 40 }}>{children}</div>
 )

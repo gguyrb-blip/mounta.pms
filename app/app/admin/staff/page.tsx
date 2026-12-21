@@ -3,7 +3,7 @@ import { useModal } from '@/lib/use-modal'
 import React, { useEffect, useState } from 'react'
 import { AdminTopbar } from '../admin-shell'
 import { PERMISSION_KEYS, ROLE_DEFAULT_PERMISSIONS, type PermissionKey, type StaffRole } from '@/lib/auth-types'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 
 interface StaffRow {
   id: string
@@ -96,16 +96,16 @@ export default function StaffPage() {
             <h1>Staff & permissions</h1>
             <div className="sub">Manage who can access this admin panel and what they can see</div>
           </div>
-          <button className="sann-btn" onClick={() => { setError(null); setShowCreate(true) }}>+ Add staff</button>
+          <button className="mt-btn" onClick={() => { setError(null); setShowCreate(true) }}>+ Add staff</button>
         </div>
 
         {loading ? (
-          <SannLoader />
+          <BrandLoader />
         ) : (
           <div className="admin-card" style={{ padding: 0, overflow: 'auto' }}>
             <table className="admin-table--cards" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
               <thead>
-                <tr style={{ background: 'var(--sann-bg-2)', textAlign: 'left' }}>
+                <tr style={{ background: 'var(--mt-bg-2)', textAlign: 'left' }}>
                   <th style={th}>Name</th>
                   <th style={th}>Email</th>
                   <th style={th}>Role</th>
@@ -116,10 +116,10 @@ export default function StaffPage() {
               </thead>
               <tbody>
                 {rows.map(s => (
-                  <tr key={s.id} style={{ borderTop: '1px solid var(--sann-line)' }}>
+                  <tr key={s.id} style={{ borderTop: '1px solid var(--mt-line)' }}>
                     <td style={td} data-label="">
                       <div style={{ fontWeight: 600 }}>{s.full_name}</div>
-                      {s.phone && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{s.phone}</div>}
+                      {s.phone && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{s.phone}</div>}
                     </td>
                     <td style={{ ...td, fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }} data-label="Email">{s.email}</td>
                     <td style={td} data-label="Role">
@@ -136,7 +136,7 @@ export default function StaffPage() {
                         {ROLE_LABELS[s.role].label}
                       </span>
                     </td>
-                    <td style={{ ...td, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }} data-label="Last login">
+                    <td style={{ ...td, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }} data-label="Last login">
                       {s.last_login_at ? new Date(s.last_login_at).toLocaleString() : '—'}
                     </td>
                     <td style={td} data-label="Status">
@@ -152,7 +152,7 @@ export default function StaffPage() {
                   </tr>
                 ))}
                 {rows.length === 0 && (
-                  <tr><td colSpan={6} style={{ ...td, textAlign: 'center', color: 'var(--sann-muted)', padding: 30 }}>
+                  <tr><td colSpan={6} style={{ ...td, textAlign: 'center', color: 'var(--mt-muted)', padding: 30 }}>
                     No staff yet. Click "Add staff" to create the first owner account.
                   </td></tr>
                 )}
@@ -172,7 +172,7 @@ export default function StaffPage() {
                 textTransform: 'uppercase',
                 letterSpacing: '.06em',
               }}>{ROLE_LABELS[r].label}</div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>{ROLE_LABELS[r].desc}</div>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>{ROLE_LABELS[r].desc}</div>
             </div>
           ))}
         </div>
@@ -280,16 +280,16 @@ function EditModal({ staff, onClose, onSaved }: { staff: StaffRow; onClose: () =
             <option key={r} value={r}>{ROLE_LABELS[r].label}</option>
           ))}
         </select>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4 }}>
           Changing role resets permissions to defaults. You can fine-tune below.
         </div>
       </Field>
 
       <div style={{ marginTop: 14 }}>
-        <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, marginBottom: 8, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
+        <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, marginBottom: 8, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
           Page permissions
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, border: '1px solid var(--sann-line)', borderRadius: 8, padding: 12 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, border: '1px solid var(--mt-line)', borderRadius: 8, padding: 12 }}>
           {PERMISSION_KEYS.map(k => (
             <label key={k} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--fs-small)', padding: '4px 6px', cursor: 'pointer' }}>
               <input type="checkbox" checked={!!perms[k]} onChange={() => togglePerm(k)} />
@@ -324,10 +324,10 @@ function Modal({ title, children, onClose }: { title: string; children: React.Re
     }}>
       <div onClick={e => e.stopPropagation()} style={{
         width: '100%', maxWidth: 520, maxHeight: '90vh', overflowY: 'auto',
-        background: 'var(--sann-card)', borderRadius: 14, padding: 26,
-        border: '1px solid var(--sann-line)',
+        background: 'var(--mt-card)', borderRadius: 14, padding: 26,
+        border: '1px solid var(--mt-line)',
       }}>
-        <h2 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)', color: 'var(--sann-terracotta)', margin: 0, marginBottom: 18 }}>{title}</h2>
+        <h2 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)', color: 'var(--mt-terracotta)', margin: 0, marginBottom: 18 }}>{title}</h2>
         {children}
       </div>
     </div>
@@ -337,7 +337,7 @@ function Modal({ title, children, onClose }: { title: string; children: React.Re
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 5, marginBottom: 12 }}>
-      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600 }}>{label}</span>
+      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }}>{label}</span>
       {children}
     </label>
   )
@@ -350,9 +350,9 @@ function ErrorBox({ children }: { children: React.ReactNode }) {
 }
 
 // ─── Inline styles ────────────────────────────────────────────────────
-const th: React.CSSProperties = { padding: '12px 14px', fontSize: 'var(--fs-caption)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--sann-muted)' }
+const th: React.CSSProperties = { padding: '12px 14px', fontSize: 'var(--fs-caption)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--mt-muted)' }
 const td: React.CSSProperties = { padding: '12px 14px', verticalAlign: 'middle' }
-const input: React.CSSProperties = { padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--sann-bg)', color: 'var(--sann-ink)', width: '100%' }
-const btnSmall: React.CSSProperties = { padding: '5px 10px', fontSize: 'var(--fs-caption)', background: 'none', border: '1px solid var(--sann-line)', borderRadius: 6, marginLeft: 6, cursor: 'pointer', color: 'var(--sann-ink)' }
-const btnPrimary: React.CSSProperties = { padding: '11px 22px', background: 'var(--sann-terracotta)', color: '#fff', border: 'none', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 700, cursor: 'pointer', boxShadow: '0 2px 6px rgba(178,61,29,.22)' }
-const btnGhost: React.CSSProperties = { padding: '11px 20px', background: '#fff', border: '1.5px solid var(--sann-line)', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', color: 'var(--sann-ink)' }
+const input: React.CSSProperties = { padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)', width: '100%' }
+const btnSmall: React.CSSProperties = { padding: '5px 10px', fontSize: 'var(--fs-caption)', background: 'none', border: '1px solid var(--mt-line)', borderRadius: 6, marginLeft: 6, cursor: 'pointer', color: 'var(--mt-ink)' }
+const btnPrimary: React.CSSProperties = { padding: '11px 22px', background: 'var(--mt-terracotta)', color: '#fff', border: 'none', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 700, cursor: 'pointer', boxShadow: '0 2px 6px rgba(178,61,29,.22)' }
+const btnGhost: React.CSSProperties = { padding: '11px 20px', background: '#fff', border: '1.5px solid var(--mt-line)', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', color: 'var(--mt-ink)' }

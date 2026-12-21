@@ -16,7 +16,7 @@ import { useRouter } from 'next/navigation'
 
 type Lang = 'en' | 'th'
 
-const LANG_KEY = 'sann_checkin_lang'
+const LANG_KEY = 'mt_checkin_lang'
 
 export default function CheckinFinder() {
   const router = useRouter()
@@ -73,16 +73,16 @@ export default function CheckinFinder() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--sann-bg)' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--mt-bg)' }}>
       <div style={{ maxWidth: 540, margin: '0 auto', padding: '16px 16px 48px' }}>
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <div style={{ display: 'inline-flex', border: '1px solid var(--sann-line)', borderRadius: 999, overflow: 'hidden', background: '#fff' }}>
+          <div style={{ display: 'inline-flex', border: '1px solid var(--mt-line)', borderRadius: 999, overflow: 'hidden', background: '#fff' }}>
             {(['en', 'th'] as const).map(l => (
               <button key={l} type="button" onClick={() => pickLang(l)}
                 style={{
                   padding: '5px 14px', fontSize: 'var(--fs-caption)', fontWeight: 600, cursor: 'pointer', border: 'none', fontFamily: 'inherit',
-                  background: lang === l ? 'var(--sann-terracotta)' : 'transparent',
-                  color: lang === l ? '#fff' : 'var(--sann-muted)',
+                  background: lang === l ? 'var(--mt-terracotta)' : 'transparent',
+                  color: lang === l ? '#fff' : 'var(--mt-muted)',
                 }}>
                 {l === 'en' ? 'EN' : 'ไทย'}
               </button>
@@ -91,17 +91,17 @@ export default function CheckinFinder() {
         </div>
 
         <header style={{ textAlign: 'center', padding: '20px 4px 4px' }}>
-          <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', fontStyle: 'italic', color: 'var(--sann-terracotta)' }}>SANN</div>
+          <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', fontStyle: 'italic', color: 'var(--mt-terracotta)' }}>SANN</div>
           <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-sm)', lineHeight: 1.2, marginTop: 14 }}>
             {t('Find your booking', 'ค้นหาการจองของท่าน')}
           </div>
-          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', lineHeight: 1.6, marginTop: 8 }}>
+          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', lineHeight: 1.6, marginTop: 8 }}>
             {t('Enter your booking number — or find it with your name and arrival date.',
                'กรอกหมายเลขการจอง — หรือค้นหาด้วยชื่อและวันที่เข้าพัก')}
           </div>
         </header>
 
-        <form onSubmit={find} style={{ background: '#fff', borderRadius: 16, padding: 18, border: '1px solid var(--sann-line)', marginTop: 18 }}>
+        <form onSubmit={find} style={{ background: '#fff', borderRadius: 16, padding: 18, border: '1px solid var(--mt-line)', marginTop: 18 }}>
           {/* The booking number leads, because most guests have one and it
               finds exactly one stay. The name sits with it rather than under
               the fork below: it is required either way — a reservation number
@@ -111,7 +111,7 @@ export default function CheckinFinder() {
             <input className="form-input" value={ref} onChange={e => setRef(e.target.value)}
               style={{ fontFamily: 'var(--ff-mono)' }} placeholder="SANN00123 / 1622929617316379" />
           </Field>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.55, margin: '-6px 0 14px' }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.55, margin: '-6px 0 14px' }}>
             {t('Our SANN number, or the confirmation code from Booking.com / Airbnb.',
                'เลข SANN ของเรา หรือรหัสยืนยันจาก Booking.com / Airbnb')}
           </div>
@@ -122,12 +122,12 @@ export default function CheckinFinder() {
           </Field>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '0 0 12px' }}>
-            <div style={{ flex: 1, height: 1, background: 'var(--sann-line)' }} />
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', letterSpacing: '.08em', textTransform: 'uppercase' }}>{t('or', 'หรือ')}</div>
-            <div style={{ flex: 1, height: 1, background: 'var(--sann-line)' }} />
+            <div style={{ flex: 1, height: 1, background: 'var(--mt-line)' }} />
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.08em', textTransform: 'uppercase' }}>{t('or', 'หรือ')}</div>
+            <div style={{ flex: 1, height: 1, background: 'var(--mt-line)' }} />
           </div>
 
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.55, marginBottom: 10 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.55, marginBottom: 10 }}>
             {t('No booking number? Booked on Trip.com or Agoda? Their number is different from ours — find your stay with the name above and your arrival date.',
                'ไม่มีหมายเลขการจอง หรือจองผ่าน Trip.com / Agoda? เลขของเขาคนละเลขกับของเรา ใช้ชื่อด้านบนคู่กับวันที่เข้าพักได้เลย')}
           </div>
@@ -150,7 +150,7 @@ export default function CheckinFinder() {
                   onChange={e => setPhone(e.target.value)}
                   style={{ fontFamily: 'var(--ff-mono)' }} placeholder="081 234 5678 / +60 12 345 6789" />
               </Field>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.5 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.5 }}>
                 {t('With or without the country code — either works.', 'ใส่รหัสประเทศหรือไม่ใส่ก็ได้')}
               </div>
             </div>
@@ -165,7 +165,7 @@ export default function CheckinFinder() {
           <button type="submit" disabled={busy}
             style={{
               width: '100%', padding: '14px 12px', borderRadius: 12, border: 0,
-              background: 'var(--sann-terracotta)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 600,
+              background: 'var(--mt-terracotta)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 600,
               fontFamily: 'inherit', cursor: busy ? 'progress' : 'pointer',
             }}>
             {busy ? t('Searching…', 'กำลังค้นหา…') : t('Continue', 'ดำเนินการต่อ')}
@@ -173,7 +173,7 @@ export default function CheckinFinder() {
         </form>
 
         <div style={{ textAlign: 'center', marginTop: 20 }}>
-          <a href="https://wa.me/66656346834" style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-terracotta)', textDecoration: 'none', fontWeight: 600 }}>
+          <a href="https://wa.me/66656346834" style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-terracotta)', textDecoration: 'none', fontWeight: 600 }}>
             💬 {t('Can’t find it? Message us', 'หาไม่เจอ? ทักหาเราได้เลย')} · +66 65 634 6834
           </a>
         </div>
@@ -185,7 +185,7 @@ export default function CheckinFinder() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 14 }}>
-      <label style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.1em', marginBottom: 6, fontFamily: 'var(--ff-mono)' }}>{label}</label>
+      <label style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.1em', marginBottom: 6, fontFamily: 'var(--ff-mono)' }}>{label}</label>
       {children}
     </div>
   )

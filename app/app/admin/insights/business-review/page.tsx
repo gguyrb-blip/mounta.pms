@@ -180,9 +180,9 @@ export default function BusinessReviewPage() {
         <Bars months={months} value={mv} fmt={METRICS.find(m => m.k === metric)!.fmt}
           kindOf={kindOf} onPick={m => setFMonth(fMonth === m ? null : m)} picked={fMonth} />
         <Legend items={[
-          { c: 'var(--sann-terracotta)', en: 'Closed month', th: 'เดือนที่ปิดงบแล้ว' },
-          { c: 'color-mix(in srgb, var(--sann-terracotta) 50%, transparent)', en: 'This month', th: 'เดือนปัจจุบัน' },
-          { c: 'repeating-linear-gradient(135deg, var(--sann-terracotta) 0 3px, transparent 3px 6px)', en: 'On the books', th: 'ยอดจองล่วงหน้า' },
+          { c: 'var(--mt-terracotta)', en: 'Closed month', th: 'เดือนที่ปิดงบแล้ว' },
+          { c: 'color-mix(in srgb, var(--mt-terracotta) 50%, transparent)', en: 'This month', th: 'เดือนปัจจุบัน' },
+          { c: 'repeating-linear-gradient(135deg, var(--mt-terracotta) 0 3px, transparent 3px 6px)', en: 'On the books', th: 'ยอดจองล่วงหน้า' },
         ]} />
       </section>
 
@@ -192,8 +192,8 @@ export default function BusinessReviewPage() {
         <PLBars months={months.filter(m => !isFuture(props, m))} props={props}
           onPick={m => setFMonth(fMonth === m ? null : m)} picked={fMonth} isCur={m => isCurrent(props, m)} />
         <Legend items={[
-          { c: 'var(--sann-success)', en: 'Revenue', th: 'รายได้' },
-          { c: 'var(--sann-danger)', en: 'Expenses', th: 'ค่าใช้จ่าย' },
+          { c: 'var(--mt-success)', en: 'Revenue', th: 'รายได้' },
+          { c: 'var(--mt-danger)', en: 'Expenses', th: 'ค่าใช้จ่าย' },
         ]} />
       </section>
 
@@ -229,7 +229,7 @@ export default function BusinessReviewPage() {
                   <td style={tdR}>{r.share.toFixed(1)}%</td>
                 </tr>
               ))}
-              {rooms.length === 0 && <tr><td colSpan={7} style={{ ...td, textAlign: 'center', color: 'var(--sann-muted)' }}>No bookings in this view</td></tr>}
+              {rooms.length === 0 && <tr><td colSpan={7} style={{ ...td, textAlign: 'center', color: 'var(--mt-muted)' }}>No bookings in this view</td></tr>}
             </tbody>
           </table>
         </div>
@@ -279,7 +279,7 @@ export default function BusinessReviewPage() {
                 {data.directors.map(d => (
                   <tr key={d.k}><td style={td}>Owed to {d.k} <span style={tagStyle}>Liability</span></td><td style={tdR}>{B(d.owed)}</td></tr>
                 ))}
-                {data.directors.length === 0 && <tr><td style={{ ...td, color: 'var(--sann-muted)' }}>No director advances outstanding</td><td style={tdR}>{B(0)}</td></tr>}
+                {data.directors.length === 0 && <tr><td style={{ ...td, color: 'var(--mt-muted)' }}>No director advances outstanding</td><td style={tdR}>{B(0)}</td></tr>}
               </tbody></table>
             </div>
           </div>
@@ -296,12 +296,12 @@ export default function BusinessReviewPage() {
             {chips.map(([k, label, clear]) => (
               <span key={k} style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-caption)', padding: '4px 9px',
-                borderRadius: 999, background: 'color-mix(in srgb, var(--sann-terracotta) 13%, transparent)',
-                border: '1px solid color-mix(in srgb, var(--sann-terracotta) 38%, transparent)',
+                borderRadius: 999, background: 'color-mix(in srgb, var(--mt-terracotta) 13%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--mt-terracotta) 38%, transparent)',
               }}>{label}
                 <button onClick={clear} aria-label={`Clear ${label}`} style={{
                   font: 'inherit', cursor: 'pointer', background: 'none', border: 0,
-                  color: 'var(--sann-terracotta)', fontWeight: 700, padding: 0, lineHeight: 1,
+                  color: 'var(--mt-terracotta)', fontWeight: 700, padding: 0, lineHeight: 1,
                 }}>×</button>
               </span>
             ))}
@@ -320,10 +320,10 @@ export default function BusinessReviewPage() {
                   <td style={{ ...td, whiteSpace: 'nowrap' }}>{r.cat}</td>
                   <td style={{ ...td, whiteSpace: 'nowrap' }}>{r.by}</td>
                   <td style={tdR}>{B(r.amt)}</td>
-                  <td style={{ ...td, color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', maxWidth: 320 }}>{r.note || r.vendor || '—'}</td>
+                  <td style={{ ...td, color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', maxWidth: 320 }}>{r.note || r.vendor || '—'}</td>
                 </tr>
               ))}
-              {rows.length === 0 && <tr><td colSpan={6} style={{ ...td, textAlign: 'center', color: 'var(--sann-muted)', padding: 26 }}>Nothing matches these filters</td></tr>}
+              {rows.length === 0 && <tr><td colSpan={6} style={{ ...td, textAlign: 'center', color: 'var(--mt-muted)', padding: 26 }}>Nothing matches these filters</td></tr>}
             </tbody>
           </table>
         </div>
@@ -352,14 +352,14 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 const segStyle = (on: boolean): React.CSSProperties => ({
   font: 'inherit', fontSize: 'var(--fs-caption)', cursor: 'pointer', padding: '5px 10px', borderRadius: 7,
-  border: '1px solid ' + (on ? 'var(--sann-ink)' : 'var(--sann-line)'),
-  background: on ? 'var(--sann-ink)' : 'transparent',
-  color: on ? 'var(--sann-card)' : 'var(--sann-muted)',
+  border: '1px solid ' + (on ? 'var(--mt-ink)' : 'var(--mt-line)'),
+  background: on ? 'var(--mt-ink)' : 'transparent',
+  color: on ? 'var(--mt-card)' : 'var(--mt-muted)',
 })
 
 const tagStyle: React.CSSProperties = {
   fontSize: 'var(--fs-micro)', padding: '2px 7px', borderRadius: 999, marginLeft: 6,
-  border: '1px solid var(--sann-line)', color: 'var(--sann-muted)', whiteSpace: 'nowrap',
+  border: '1px solid var(--mt-line)', color: 'var(--mt-muted)', whiteSpace: 'nowrap',
 }
 
 /** Revenue and expenses side by side, with net profit written above the pair. */
@@ -383,11 +383,11 @@ function PLBars({ months, props, onPick, picked, isCur }: {
             <span style={{ ...mono, fontSize: 'var(--fs-micro)', textAlign: 'center', ...tone(s.net) }}>{K(s.net)}</span>
             <span style={{ display: 'flex', alignItems: 'flex-end', gap: 2, width: '100%', height: '100%' }}>
               <span style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '100%' }}>
-                <span style={{ background: 'var(--sann-success)', height: hr, borderRadius: '2px 2px 0 0' }} /></span>
+                <span style={{ background: 'var(--mt-success)', height: hr, borderRadius: '2px 2px 0 0' }} /></span>
               <span style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '100%' }}>
-                <span style={{ background: 'var(--sann-danger)', opacity: .82, height: he, borderRadius: '2px 2px 0 0' }} /></span>
+                <span style={{ background: 'var(--mt-danger)', opacity: .82, height: he, borderRadius: '2px 2px 0 0' }} /></span>
             </span>
-            <span style={{ ...mono, fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', textAlign: 'center' }}>
+            <span style={{ ...mono, fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', textAlign: 'center' }}>
               {monthName(m)}{isCur(m) ? ' *' : ''}
             </span>
           </button>
@@ -482,7 +482,7 @@ function ReturningSection({ props, today, scope }: {
                     ? <span style={tagStyle}>commission saved</span> : null}</td>
                   <td style={tdR}>{N(f.v)}</td></tr>
               ))}
-              {R.flow.length === 0 && <tr><td style={{ ...td, color: 'var(--sann-muted)' }}>No returns yet</td></tr>}
+              {R.flow.length === 0 && <tr><td style={{ ...td, color: 'var(--mt-muted)' }}>No returns yet</td></tr>}
             </tbody></table>
           </div>
         </div>
@@ -527,7 +527,7 @@ function ReturningSection({ props, today, scope }: {
                 <td style={{ ...td, whiteSpace: 'nowrap' }}>{t.srcs.map(s => <span key={s} style={tagStyle}>{s}</span>)}</td>
               </tr>
             ))}
-            {R.top.length === 0 && <tr><td colSpan={7} style={{ ...td, textAlign: 'center', color: 'var(--sann-muted)' }}>No returning guests yet</td></tr>}
+            {R.top.length === 0 && <tr><td colSpan={7} style={{ ...td, textAlign: 'center', color: 'var(--mt-muted)' }}>No returning guests yet</td></tr>}
           </tbody>
         </table>
       </div>

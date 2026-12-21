@@ -54,7 +54,7 @@ function isStaleChunk(e: Error): boolean {
 }
 
 /** One reload, ever, per tab per minute — a guest must never be put in a loop. */
-const RELOAD_KEY = 'sann_chunk_reload_at'
+const RELOAD_KEY = 'mt_chunk_reload_at'
 function mayReload(): boolean {
   try {
     const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? 0)

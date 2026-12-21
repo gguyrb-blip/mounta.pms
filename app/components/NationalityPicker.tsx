@@ -148,7 +148,7 @@ export default function NationalityPicker({
             padding: 4,
             listStyle: 'none',
             background: '#fff',
-            border: '1px solid var(--sann-line, #E5DED4)',
+            border: '1px solid var(--mt-line, #E5DED4)',
             borderRadius: 10,
             boxShadow: '0 12px 32px rgba(0,0,0,.16)',
             zIndex: 1000,
@@ -156,7 +156,7 @@ export default function NationalityPicker({
           }}
         >
           {results.length === 0 && (
-            <li style={{ padding: '8px 10px', color: 'var(--sann-muted, #8B8178)' }}>ไม่พบ / no match</li>
+            <li style={{ padding: '8px 10px', color: 'var(--mt-muted, #8B8178)' }}>ไม่พบ / no match</li>
           )}
           {results.map((n, i) => (
             <li
@@ -170,15 +170,15 @@ export default function NationalityPicker({
                 padding: '7px 10px',
                 borderRadius: 6,
                 cursor: 'pointer',
-                background: i === active ? 'var(--sann-cream, #F4EFE8)' : 'transparent',
+                background: i === active ? 'var(--mt-cream, #F4EFE8)' : 'transparent',
                 display: 'flex',
                 gap: 8,
                 alignItems: 'baseline',
               }}
             >
-              <span style={{ fontWeight: 700, minWidth: 34, color: 'var(--sann-red, #B23D1D)' }}>{n.code}</span>
+              <span style={{ fontWeight: 700, minWidth: 34, color: 'var(--mt-red, #B23D1D)' }}>{n.code}</span>
               <span style={{ flex: 1 }}>{n.en}</span>
-              <span style={{ color: 'var(--sann-muted, #8B8178)', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}>{n.th}</span>
+              <span style={{ color: 'var(--mt-muted, #8B8178)', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}>{n.th}</span>
             </li>
           ))}
         </ul>

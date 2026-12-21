@@ -13,10 +13,10 @@
 // protects her when a guest says they left a watch.
 //
 // Furniture is the admin's own — admin-page-header, admin-table, admin-pill,
-// sann-btn — so this reads as another page of the same product.
+// mt-btn — so this reads as another page of the same product.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AdminTopbar, useAdminProperty } from '../admin-shell'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 import { shrinkForUpload, tooBig } from '@/lib/photo-shrink'
 import { STATUS_TH, STALE_DAYS, type LostStatus } from '@/lib/lost-found'
 
@@ -90,18 +90,18 @@ export default function LostFoundPage() {
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 14 }}>
           {(['stored', 'claimed', 'all'] as Filter[]).map(f => (
             <button key={f} type="button" onClick={() => setFilter(f)}
-              className={`sann-chip${filter === f ? ' is-active' : ''}`}>
+              className={`mt-chip${filter === f ? ' is-active' : ''}`}>
               {f === 'stored' ? 'ยังเก็บไว้' : f === 'claimed' ? 'รับกลับแล้ว' : 'ทั้งหมด'}
             </button>
           ))}
           <div style={{ flex: 1 }} />
-          <button type="button" className="sann-btn" onClick={() => setAdding(true)}>+ บันทึกของที่พบ</button>
+          <button type="button" className="mt-btn" onClick={() => setAdding(true)}>+ บันทึกของที่พบ</button>
         </div>
 
         {stale > 0 && filter !== 'claimed' && (
           <div role="status" style={{
             padding: '12px 14px', borderRadius: 14, marginBottom: 14,
-            background: 'var(--sann-warning-soft)', color: 'var(--sann-warning-ink)',
+            background: 'var(--mt-warning-soft)', color: 'var(--mt-warning-ink)',
             fontSize: 'var(--fs-small)', lineHeight: 1.6,
           }}>
             มีของค้างเกิน {STALE_DAYS} วัน {stale} ชิ้น — ถึงเวลาตัดสินใจว่าจะเก็บต่อ บริจาค หรือทิ้ง
@@ -113,7 +113,7 @@ export default function LostFoundPage() {
           <div role="status" style={{
             padding: '10px 14px', borderRadius: 12, marginBottom: 12, fontSize: 'var(--fs-small)',
             background: msg.ok ? 'rgba(92,122,79,.12)' : 'rgba(168,69,59,.1)',
-            color: msg.ok ? 'var(--sann-success)' : 'var(--sann-danger)',
+            color: msg.ok ? 'var(--mt-success)' : 'var(--mt-danger)',
           }}>{msg.text}</div>
         )}
 
@@ -126,8 +126,8 @@ export default function LostFoundPage() {
           />
         )}
 
-        {items === null ? <SannLoader /> : items.length === 0 ? (
-          <div style={{ padding: 40, textAlign: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>
+        {items === null ? <BrandLoader /> : items.length === 0 ? (
+          <div style={{ padding: 40, textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>
             ยังไม่มีรายการ
           </div>
         ) : (
@@ -151,18 +151,18 @@ export default function LostFoundPage() {
                       ) : (
                         <span aria-hidden style={{
                           width: 46, height: 46, borderRadius: 8, flexShrink: 0, display: 'grid', placeItems: 'center',
-                          background: 'var(--sann-bg-2)', color: 'var(--sann-muted)', fontSize: 18,
+                          background: 'var(--mt-bg-2)', color: 'var(--mt-muted)', fontSize: 18,
                         }}>🧳</span>
                       )}
                       <span>
                         <span style={{ display: 'block', fontWeight: 600 }}>{r.item}</span>
-                        {r.note && <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{r.note}</span>}
+                        {r.note && <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{r.note}</span>}
                       </span>
                     </div>
                   </td>
                   <td data-label="เจอที่ไหน">
                     <div style={{ fontSize: 'var(--fs-small)' }}>{r.found_place || '—'}</div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                       {thDate(r.found_on)} · เก็บมา {r.days_held} วัน
                     </div>
                   </td>
@@ -170,22 +170,22 @@ export default function LostFoundPage() {
                   <td data-label="ผู้พบ" style={{ fontSize: 'var(--fs-small)' }}>{r.found_by}</td>
                   <td data-label="สถานะ">
                     <span className={`admin-pill ${PILL[r.status as LostStatus]}`}>{STATUS_TH[r.status as LostStatus]}</span>
-                    {r.stale && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-warning-ink)', fontWeight: 700, marginTop: 3 }}>ค้างเกิน {STALE_DAYS} วัน</div>}
+                    {r.stale && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-warning-ink)', fontWeight: 700, marginTop: 3 }}>ค้างเกิน {STALE_DAYS} วัน</div>}
                     {r.status === 'claimed' && r.claimed_by && (
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>{r.claimed_by}</div>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>{r.claimed_by}</div>
                     )}
                   </td>
                   <td data-label="" style={{ whiteSpace: 'nowrap' }}>
                     {r.status === 'stored' ? (
                       <>
-                        <button type="button" className="sann-btn" onClick={() => void claim(r)}>มารับแล้ว</button>
-                        <button type="button" className="sann-chip" style={{ marginLeft: 6 }}
+                        <button type="button" className="mt-btn" onClick={() => void claim(r)}>มารับแล้ว</button>
+                        <button type="button" className="mt-chip" style={{ marginLeft: 6 }}
                           onClick={() => void patch({ id: r.id, status: 'discarded' })}>ทิ้ง/บริจาค</button>
                       </>
                     ) : (
-                      <button type="button" className="sann-chip" onClick={() => void patch({ id: r.id, status: 'stored' })}>ย้อนกลับ</button>
+                      <button type="button" className="mt-chip" onClick={() => void patch({ id: r.id, status: 'stored' })}>ย้อนกลับ</button>
                     )}
-                    <button type="button" className="sann-chip" style={{ marginLeft: 6 }} onClick={() => void remove(r)}>ลบ</button>
+                    <button type="button" className="mt-chip" style={{ marginLeft: 6 }} onClick={() => void remove(r)}>ลบ</button>
                   </td>
                 </tr>
               ))}
@@ -249,17 +249,17 @@ function AddForm({ properties, defaultProperty, onClose, onDone }: {
 
   const field: React.CSSProperties = {
     width: '100%', minHeight: 44, padding: '0 12px', borderRadius: 10,
-    border: '1px solid var(--sann-line)', background: 'var(--sann-card)',
-    color: 'var(--sann-ink)', font: 'inherit', fontSize: 'var(--fs-body)',
+    border: '1px solid var(--mt-line)', background: 'var(--mt-card)',
+    color: 'var(--mt-ink)', font: 'inherit', fontSize: 'var(--fs-body)',
   }
   const label: React.CSSProperties = {
-    display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 4,
+    display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 4,
   }
 
   return (
     <div style={{
-      border: '1px solid var(--sann-line)', borderRadius: 16, padding: 18, marginBottom: 16,
-      background: 'var(--sann-card)', display: 'grid', gap: 12,
+      border: '1px solid var(--mt-line)', borderRadius: 16, padding: 18, marginBottom: 16,
+      background: 'var(--mt-card)', display: 'grid', gap: 12,
     }}>
       <div style={{ fontSize: 'var(--fs-title)', fontWeight: 700 }}>บันทึกของที่พบ</div>
       <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
@@ -288,20 +288,20 @@ function AddForm({ properties, defaultProperty, onClose, onDone }: {
 
       <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
         <input ref={fileRef} type="file" accept="image/*" onChange={pick} style={{ display: 'none' }} />
-        <button type="button" className="sann-chip" onClick={() => fileRef.current?.click()}>📷 แนบรูป</button>
+        <button type="button" className="mt-chip" onClick={() => fileRef.current?.click()}>📷 แนบรูป</button>
         {photo && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photo.url} alt="" style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 8 }} />
         )}
       </div>
 
-      {err && <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-danger)' }}>{err}</div>}
+      {err && <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-danger)' }}>{err}</div>}
 
       <div style={{ display: 'flex', gap: 8 }}>
-        <button type="button" className="sann-btn" disabled={busy} onClick={() => void save()}>
+        <button type="button" className="mt-btn" disabled={busy} onClick={() => void save()}>
           {busy ? 'กำลังบันทึก…' : 'บันทึก'}
         </button>
-        <button type="button" className="sann-chip" onClick={onClose}>ยกเลิก</button>
+        <button type="button" className="mt-chip" onClick={onClose}>ยกเลิก</button>
       </div>
     </div>
   )

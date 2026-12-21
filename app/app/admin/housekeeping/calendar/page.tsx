@@ -149,9 +149,9 @@ export default function HousekeepingCalendarPage() {
             <div className="sub">ทุกสาขาในหน้าเดียว · ห้องที่ต้องทำ ระบบดึงจากการจองให้อัตโนมัติ</div>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <Link href="/admin/housekeeping" className="sann-btn secondary">← สถานะห้อง</Link>
-            <button className="sann-btn secondary" onClick={load}>↻ Refresh</button>
-            <button className="sann-btn" disabled={!days.length}
+            <Link href="/admin/housekeeping" className="mt-btn secondary">← สถานะห้อง</Link>
+            <button className="mt-btn secondary" onClick={load}>↻ Refresh</button>
+            <button className="mt-btn" disabled={!days.length}
               onClick={() => void copy('today', dayMessage(days.find(d => d.day === now) ?? days[0], props))}>
               {copied === 'today' ? '✓ คัดลอกแล้ว' : 'คัดลอกงานวันนี้'}
             </button>
@@ -159,10 +159,10 @@ export default function HousekeepingCalendarPage() {
         </div>
 
         {/* Range controls */}
-        <div className="sann-card" style={{ padding: 12, marginBottom: 16, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-          <button className="sann-btn secondary" onClick={() => setFrom(shift(from, -span))}>‹ ก่อนหน้า</button>
-          <button className="sann-btn secondary" onClick={() => setFrom(now)}>วันนี้</button>
-          <button className="sann-btn secondary" onClick={() => setFrom(shift(from, span))}>ถัดไป ›</button>
+        <div className="mt-card" style={{ padding: 12, marginBottom: 16, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+          <button className="mt-btn secondary" onClick={() => setFrom(shift(from, -span))}>‹ ก่อนหน้า</button>
+          <button className="mt-btn secondary" onClick={() => setFrom(now)}>วันนี้</button>
+          <button className="mt-btn secondary" onClick={() => setFrom(shift(from, span))}>ถัดไป ›</button>
           <input type="date" className="form-input" value={from} onChange={e => setFrom(e.target.value)}
             style={{ width: 165, padding: '7px 10px' }} />
           <select className="form-input" value={span} onChange={e => setSpan(Number(e.target.value))}
@@ -171,13 +171,13 @@ export default function HousekeepingCalendarPage() {
             <option value={14}>14 วัน</option>
             <option value={30}>30 วัน</option>
           </select>
-          <span style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>{from} → {to}</span>
+          <span style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>{from} → {to}</span>
         </div>
 
         {loading ? (
-          <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)' }}>กำลังโหลด…</div>
+          <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)' }}>กำลังโหลด…</div>
         ) : (
-          <div className="sann-card" style={{ padding: 0, overflowX: 'auto' }}>
+          <div className="mt-card" style={{ padding: 0, overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)', minWidth: 1020 }}>
               <thead>
                 <tr style={{ background: '#F9FAFB', borderBottom: '2px solid #E5E7EB' }}>
@@ -202,7 +202,7 @@ export default function HousekeepingCalendarPage() {
                         {pi === 0 && (
                           <td rowSpan={d.properties.length} style={{ ...td, textAlign: 'center', verticalAlign: 'middle', borderRight: '1px solid #E5E7EB', fontWeight: 600 }}>
                             <div style={{ color: isToday ? '#B23D1D' : '#1F2937' }}>{fmtDay(d.day)}</div>
-                            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 400 }}>{d.day.slice(0, 4)}</div>
+                            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 400 }}>{d.day.slice(0, 4)}</div>
                             {isToday && <div style={{ fontSize: 'var(--fs-micro)', color: '#B23D1D', fontWeight: 700 }}>วันนี้</div>}
                             <button type="button" onClick={() => void copy(d.day, dayMessage(d, props))}
                               style={{
@@ -271,7 +271,7 @@ export default function HousekeepingCalendarPage() {
           </div>
         )}
 
-        <div style={{ marginTop: 12, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+        <div style={{ marginTop: 12, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
           เลขที่แสดงคือเลขเตียง / เลขกล่องกุญแจ ดึงจากการจองอัตโนมัติ · OUT = ห้องที่ต้องทำความสะอาดหลังแขกออก · STAY = แขกพักต่อ (ยังอยู่ในห้อง) · IN = ห้องที่ต้องพร้อมรับแขกเข้า — ถ้าย้ายห้องหรือแก้การจอง ตารางนี้จะเปลี่ยนตามเอง ·
           ช่องแม่บ้าน / ผ้า / โน้ต บันทึกทันทีที่พิมพ์เสร็จ · กด "คัดลอก" ใต้วันที่ แล้ววางใน LINE ส่งแม่บ้านได้เลย ไม่ต้องแคปหน้าจอ
         </div>
@@ -291,7 +291,7 @@ const TONE = {
 /** The room numbers in one column — out, staying over, or in — or a dash. */
 function Units({ list, tone }: { list: Unit[]; tone: keyof typeof TONE }) {
   if (!list.length) {
-    return <span style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>—</span>
+    return <span style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>—</span>
   }
   const t = TONE[tone]
   return (

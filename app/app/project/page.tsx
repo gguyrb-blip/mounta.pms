@@ -17,12 +17,12 @@ export default async function ProjectPage() {
   const staff = await getCurrentStaff()
   if (!can(staff, 'accounting')) {
     return (
-      <main style={{ maxWidth: 520, margin: '15vh auto', padding: 'var(--sp-5)', textAlign: 'center', color: 'var(--sann-ink)' }}>
+      <main style={{ maxWidth: 520, margin: '15vh auto', padding: 'var(--sp-5)', textAlign: 'center', color: 'var(--mt-ink)' }}>
         <h1 style={{ fontSize: 'var(--fs-title)', fontWeight: 600, margin: 0 }}>ไม่มีสิทธิ์เข้าหน้านี้</h1>
-        <p style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)' }}>
+        <p style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)' }}>
           หน้านี้ต้องมีสิทธิ์ Accounting — ขอให้เจ้าของเปิดสิทธิ์ให้ที่หน้า Staff
         </p>
-        <Link href="/login?next=/project" style={{ color: 'var(--sann-terracotta)', fontSize: 'var(--fs-body)' }}>เข้าสู่ระบบด้วยบัญชีอื่น</Link>
+        <Link href="/login?next=/project" style={{ color: 'var(--mt-terracotta)', fontSize: 'var(--fs-body)' }}>เข้าสู่ระบบด้วยบัญชีอื่น</Link>
       </main>
     )
   }

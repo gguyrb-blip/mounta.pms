@@ -485,22 +485,22 @@ export default function GuidePage() {
             <div className="sub">ระบบทำงานยังไง ตั้งแต่ลูกค้าจองเข้ามา จนเช็คเอาต์</div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button className="sann-btn secondary"
+            <button className="mt-btn secondary"
               onClick={() => setOpen(allOpen ? [] : STAGES.map(s => s.no))}>
               {allOpen ? 'ย่อทั้งหมด' : 'เปิดทั้งหมด'}
             </button>
-            <Link href="/admin/help" className="sann-btn secondary">คำถามที่พบบ่อย</Link>
+            <Link href="/admin/help" className="mt-btn secondary">คำถามที่พบบ่อย</Link>
           </div>
         </div>
 
         {/* Legend — the whole point of the page is knowing which is which. */}
-        <div className="sann-card" style={{ padding: 12, marginBottom: 16, display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', fontSize: 'var(--fs-small)' }}>
+        <div className="mt-card" style={{ padding: 12, marginBottom: 16, display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', fontSize: 'var(--fs-small)' }}>
           {(['auto', 'manual'] as Actor[]).map(a => (
             <span key={a} style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
               <span style={{ ...pill, background: ACTOR_META[a].bg, color: ACTOR_META[a].fg }}>
                 {ACTOR_META[a].label}
               </span>
-              <span style={{ color: 'var(--sann-muted)' }}>
+              <span style={{ color: 'var(--mt-muted)' }}>
                 {a === 'auto' ? 'ไม่ต้องทำอะไร เกิดขึ้นเอง' : 'มีคนต้องกดปุ่มหรือคีย์ข้อมูล'}
               </span>
             </span>
@@ -513,7 +513,7 @@ export default function GuidePage() {
             <button key={s.no} onClick={() => { setOpen(o => o.includes(s.no) ? o : [...o, s.no]); document.getElementById(`stage-${s.no}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
               style={{
                 padding: '6px 12px', borderRadius: 999, cursor: 'pointer', fontSize: 'var(--fs-caption)',
-                border: '1px solid var(--sann-line)', background: 'var(--sann-card)', color: 'var(--sann-ink)',
+                border: '1px solid var(--mt-line)', background: 'var(--mt-card)', color: 'var(--mt-ink)',
               }}>
               {s.emoji} {s.no}. {s.title}
             </button>
@@ -524,37 +524,37 @@ export default function GuidePage() {
           {STAGES.map(stage => {
             const isOpen = open.includes(stage.no)
             return (
-              <div key={stage.no} id={`stage-${stage.no}`} className="sann-card" style={{ padding: 0, overflow: 'hidden' }}>
+              <div key={stage.no} id={`stage-${stage.no}`} className="mt-card" style={{ padding: 0, overflow: 'hidden' }}>
                 <button onClick={() => toggle(stage.no)}
                   style={{
                     width: '100%', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left',
                     padding: '14px 16px', border: 0, background: 'transparent', cursor: 'pointer',
                   }}>
                   <span style={{
-                    width: 34, height: 34, borderRadius: 10, background: 'var(--sann-bg-2)',
+                    width: 34, height: 34, borderRadius: 10, background: 'var(--mt-bg-2)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--fs-heading)', flexShrink: 0,
                   }}>{stage.emoji}</span>
                   <span style={{ flex: 1 }}>
-                    <span style={{ display: 'block', fontSize: 'var(--fs-body)', fontWeight: 700, color: 'var(--sann-ink)' }}>
+                    <span style={{ display: 'block', fontSize: 'var(--fs-body)', fontWeight: 700, color: 'var(--mt-ink)' }}>
                       {stage.no}. {stage.title}
                     </span>
-                    <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                    <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                       {stage.sub}
                     </span>
                   </span>
-                  <span style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>{isOpen ? '▲' : '▼'}</span>
+                  <span style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>{isOpen ? '▲' : '▼'}</span>
                 </button>
 
                 {isOpen && (
-                  <div style={{ padding: '0 16px 16px', borderTop: '1px solid var(--sann-line)' }}>
+                  <div style={{ padding: '0 16px 16px', borderTop: '1px solid var(--mt-line)' }}>
                     {stage.steps.map((s, i) => (
                       <div key={i} style={{
                         display: 'flex', gap: 12, padding: '14px 0',
-                        borderBottom: i === stage.steps.length - 1 ? 0 : '1px solid var(--sann-line)',
+                        borderBottom: i === stage.steps.length - 1 ? 0 : '1px solid var(--mt-line)',
                       }}>
                         <span style={{
                           width: 22, height: 22, borderRadius: '50%', flexShrink: 0, marginTop: 2,
-                          background: 'var(--sann-bg-2)', color: 'var(--sann-muted)',
+                          background: 'var(--mt-bg-2)', color: 'var(--mt-muted)',
                           display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--fs-caption)', fontWeight: 700,
                         }}>{i + 1}</span>
                         <div style={{ flex: 1, minWidth: 0 }}>
@@ -564,12 +564,12 @@ export default function GuidePage() {
                               {ACTOR_META[s.actor].label}
                             </span>
                           </div>
-                          <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.65, color: 'var(--sann-ink)' }}>{s.how}</div>
+                          <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.65, color: 'var(--mt-ink)' }}>{s.how}</div>
 
                           {s.do?.length ? (
                             <ol style={{ margin: '10px 0 0', paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 5 }}>
                               {s.do.map((d, n) => (
-                                <li key={n} style={{ fontSize: 'var(--fs-small)', lineHeight: 1.6, color: 'var(--sann-muted)' }}>{d}</li>
+                                <li key={n} style={{ fontSize: 'var(--fs-small)', lineHeight: 1.6, color: 'var(--mt-muted)' }}>{d}</li>
                               ))}
                             </ol>
                           ) : null}
@@ -579,7 +579,7 @@ export default function GuidePage() {
                               {...(s.where.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                               style={{
                                 display: 'inline-block', marginTop: 9, fontSize: 'var(--fs-caption)', fontWeight: 600,
-                                color: 'var(--sann-terracotta)', textDecoration: 'none',
+                                color: 'var(--mt-terracotta)', textDecoration: 'none',
                               }}>→ {s.where.label}{s.where.external ? ' ↗' : ''}</Link>
                           )}
                         </div>
@@ -589,10 +589,10 @@ export default function GuidePage() {
                     {stage.notes?.length ? (
                       <div style={{
                         marginTop: 4, padding: '11px 13px', borderRadius: 10,
-                        background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)',
+                        background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)',
                       }}>
                         {stage.notes.map((n, i) => (
-                          <div key={i} style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.65, color: 'var(--sann-muted)', marginTop: i ? 6 : 0 }}>
+                          <div key={i} style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.65, color: 'var(--mt-muted)', marginTop: i ? 6 : 0 }}>
                             ⚠ {n}
                           </div>
                         ))}

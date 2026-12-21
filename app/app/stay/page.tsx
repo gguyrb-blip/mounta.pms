@@ -10,7 +10,7 @@ import { segments } from '@/lib/rich-text'
 import { shrinkForUpload } from '@/lib/photo-shrink'
 import { DoorGuide } from '@/components/door-guide'
 import { NATIONALITIES, NATIONALITY_ZH, POPULAR_NATIONALITIES, POPULAR_NATIONALITY_CODES, resolveNationality } from '@/lib/tm30/nationalities'
-import { SannLoader, SannSpinner } from '@/components/sann-loader'
+import { BrandLoader, BrandSpinner } from '@/components/brand-loader'
 import { STAY_ZH } from '@/lib/stay-zh'
 import { IdScanOverlay, IdScanStatus, idScanGotSomething } from '@/components/id-scan'
 import { useSasani, SasaniChat } from '@/components/sasani-chat'
@@ -55,7 +55,7 @@ const WA = 'https://wa.me/66656346834'
 // ── Shared frame primitives (mobile-kit) ───────────────────────────────
 const serif: React.CSSProperties = { fontFamily: 'var(--ff-serif)' }
 const mono: React.CSSProperties = { fontFamily: 'var(--ff-mono)', letterSpacing: '-.01em' }
-const cardS: React.CSSProperties = { background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', boxShadow: 'var(--shadow-sm)' }
+const cardS: React.CSSProperties = { background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', boxShadow: 'var(--shadow-sm)' }
 // fontSize stays a literal 16 here, and on the three inputs written inline:
 // iOS Safari zooms the page when a focused input's text is under 16px, and a
 // guest filling this form one-handed on a phone then has to pinch back out.
@@ -63,8 +63,8 @@ const cardS: React.CSSProperties = { background: 'var(--sann-card)', border: '1p
 // somebody may retune to 15, which would break the form silently.
 const inputS: React.CSSProperties = {
   width: '100%', padding: '12px 14px', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-heading)',
-  border: '1px solid var(--sann-line)', background: 'var(--sann-bg-2)',
-  color: 'var(--sann-ink)', fontFamily: 'var(--ff-sans)', outline: 'none', boxSizing: 'border-box',
+  border: '1px solid var(--mt-line)', background: 'var(--mt-bg-2)',
+  color: 'var(--mt-ink)', fontFamily: 'var(--ff-sans)', outline: 'none', boxSizing: 'border-box',
 }
 
 type Lang = 'TH' | 'EN' | 'ZH'
@@ -106,19 +106,19 @@ function TopBar({ url, lang, onLang, busy, busyLabel }: {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         backdropFilter: 'blur(2px)',
       }}>
-        <SannLoader label={busyLabel ?? (lang === 'TH' ? 'กำลังดำเนินการ…' : 'Just a moment…')} />
+        <BrandLoader label={busyLabel ?? (lang === 'TH' ? 'กำลังดำเนินการ…' : 'Just a moment…')} />
       </div>
     )}
-    <div style={{ flexShrink: 0, height: 52, display: 'flex', alignItems: 'center', gap: 8, padding: '0 12px', background: 'var(--sann-card)', borderBottom: '1px solid var(--sann-line)', position: 'sticky', top: 0, zIndex: 20 }}>
-      <div style={{ flex: 1, height: 34, display: 'flex', alignItems: 'center', gap: 7, padding: '0 12px', borderRadius: 999, background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', minWidth: 0 }}>
-        <Ico.Lock size={13} color="var(--sann-success)" />
-        <span style={{ ...mono, fontSize: 'var(--fs-small)', color: 'var(--sann-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{url}</span>
+    <div style={{ flexShrink: 0, height: 52, display: 'flex', alignItems: 'center', gap: 8, padding: '0 12px', background: 'var(--mt-card)', borderBottom: '1px solid var(--mt-line)', position: 'sticky', top: 0, zIndex: 20 }}>
+      <div style={{ flex: 1, height: 34, display: 'flex', alignItems: 'center', gap: 7, padding: '0 12px', borderRadius: 999, background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', minWidth: 0 }}>
+        <Ico.Lock size={13} color="var(--mt-success)" />
+        <span style={{ ...mono, fontSize: 'var(--fs-small)', color: 'var(--mt-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{url}</span>
       </div>
-      <div style={{ display: 'inline-flex', background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', borderRadius: 999, padding: 2, flexShrink: 0 }}>
+      <div style={{ display: 'inline-flex', background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', borderRadius: 999, padding: 2, flexShrink: 0 }}>
         {(['EN', 'TH', 'ZH'] as Lang[]).map(l => {
           const active = lang === l
           return (
-            <button key={l} onClick={() => onLang(l)} style={{ padding: '6px 9px', borderRadius: 999, fontSize: 'var(--fs-caption)', fontWeight: 500, border: 'none', cursor: 'pointer', background: active ? 'var(--sann-ink)' : 'transparent', color: active ? '#fff' : 'var(--sann-muted)' }}>
+            <button key={l} onClick={() => onLang(l)} style={{ padding: '6px 9px', borderRadius: 999, fontSize: 'var(--fs-caption)', fontWeight: 500, border: 'none', cursor: 'pointer', background: active ? 'var(--mt-ink)' : 'transparent', color: active ? '#fff' : 'var(--mt-muted)' }}>
               {l === 'EN' ? 'EN' : l === 'TH' ? 'ไทย' : '中文'}
             </button>
           )
@@ -132,14 +132,14 @@ function TopBar({ url, lang, onLang, busy, busyLabel }: {
 function Progress({ flow, step, total, lang }: { flow: string; step: number; total: number; lang: Lang }) {
   const t = tt(lang)
   return (
-    <div style={{ flexShrink: 0, padding: '14px 20px 12px', background: 'var(--sann-card)', borderBottom: '1px solid var(--sann-line-2)' }}>
+    <div style={{ flexShrink: 0, padding: '14px 20px 12px', background: 'var(--mt-card)', borderBottom: '1px solid var(--mt-line-2)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 9 }}>
         <span style={{ fontSize: 'var(--fs-small)', fontWeight: 500 }}>{flow}</span>
-        <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{t('Step', 'ขั้น')} {step}/{total}</span>
+        <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{t('Step', 'ขั้น')} {step}/{total}</span>
       </div>
       <div style={{ display: 'flex', gap: 5 }}>
         {Array.from({ length: total }).map((_, i) => (
-          <div key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i < step ? 'var(--sann-terracotta)' : 'var(--sann-line)' }} />
+          <div key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i < step ? 'var(--mt-terracotta)' : 'var(--mt-line)' }} />
         ))}
       </div>
     </div>
@@ -152,10 +152,10 @@ function Body({ children, style }: { children: React.ReactNode; style?: React.CS
 
 function CTA({ children, note }: { children: React.ReactNode; note?: string }) {
   return (
-    <div style={{ flexShrink: 0, padding: '14px 20px 22px', background: 'var(--sann-card)', borderTop: '1px solid var(--sann-line)', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 -8px 24px -16px rgba(74,52,46,.2)', position: 'sticky', bottom: 0, zIndex: 20 }}>
-      {note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textAlign: 'center' }}>{note}</div>}
+    <div style={{ flexShrink: 0, padding: '14px 20px 22px', background: 'var(--mt-card)', borderTop: '1px solid var(--mt-line)', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 -8px 24px -16px rgba(74,52,46,.2)', position: 'sticky', bottom: 0, zIndex: 20 }}>
+      {note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'center' }}>{note}</div>}
       <div style={{ display: 'flex', gap: 10 }}>{children}</div>
-      <div style={{ height: 4, width: 120, borderRadius: 2, background: 'var(--sann-line)', alignSelf: 'center', marginTop: 2 }} />
+      <div style={{ height: 4, width: 120, borderRadius: 2, background: 'var(--mt-line)', alignSelf: 'center', marginTop: 2 }} />
     </div>
   )
 }
@@ -170,14 +170,14 @@ function Btn({ children, primary, dark, ghost, flex = 1, small, disabled, onClic
     cursor: disabled ? 'default' : 'pointer', border: '1px solid transparent', opacity: disabled ? 0.55 : 1,
     whiteSpace: 'nowrap',
   }
-  if (primary) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--sann-terracotta)', color: '#fff', boxShadow: '0 8px 20px -8px rgba(178,61,29,.6)' }}>{children}</button>
-  if (dark) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--sann-ink)', color: '#fff' }}>{children}</button>
-  if (ghost) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'transparent', color: 'var(--sann-muted)' }}>{children}</button>
-  return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--sann-card)', color: 'var(--sann-ink)', border: '1px solid var(--sann-line)' }}>{children}</button>
+  if (primary) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-terracotta)', color: '#fff', boxShadow: '0 8px 20px -8px rgba(178,61,29,.6)' }}>{children}</button>
+  if (dark) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-ink)', color: '#fff' }}>{children}</button>
+  if (ghost) return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'transparent', color: 'var(--mt-muted)' }}>{children}</button>
+  return <button disabled={disabled} onClick={onClick} style={{ ...base, background: 'var(--mt-card)', color: 'var(--mt-ink)', border: '1px solid var(--mt-line)' }}>{children}</button>
 }
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <div style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', letterSpacing: '.14em', textTransform: 'uppercase' }}>{children}</div>
+  return <div style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.14em', textTransform: 'uppercase' }}>{children}</div>
 }
 /** Round −/+ button, sized for a thumb on the wall-mounted tablet. */
 function Stepper({ sign, onClick, disabled }: { sign: '−' | '+'; onClick: () => void; disabled?: boolean }) {
@@ -186,9 +186,9 @@ function Stepper({ sign, onClick, disabled }: { sign: '−' | '+'; onClick: () =
     <button onClick={onClick} disabled={disabled} aria-label={plus ? 'increase' : 'decrease'}
       style={{
         width: 42, height: 42, borderRadius: 12, fontSize: 22, cursor: disabled ? 'default' : 'pointer',
-        border: plus ? 'none' : '1px solid var(--sann-line)',
-        background: plus ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-        color: plus ? '#fff' : 'var(--sann-muted)',
+        border: plus ? 'none' : '1px solid var(--mt-line)',
+        background: plus ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+        color: plus ? '#fff' : 'var(--mt-muted)',
         opacity: disabled ? .35 : 1, fontFamily: 'inherit', lineHeight: 1,
       }}>{sign}</button>
   )
@@ -208,16 +208,16 @@ function QtyRow({ label, value, unit, note, onDec, onInc, canDec, canInc }: {
   return (
     <div onClick={e => e.stopPropagation()}
       style={{
-        marginTop: 14, paddingTop: 14, borderTop: '1px dashed var(--sann-line)',
+        marginTop: 14, paddingTop: 14, borderTop: '1px dashed var(--mt-line)',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
       }}>
       <div style={{ minWidth: 0 }}>
         <Eyebrow>{label}</Eyebrow>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 7, marginTop: 3 }}>
           <span style={{ ...mono, fontSize: 'var(--fs-display-sm)', fontWeight: 600 }}>{value}</span>
-          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>{unit}</span>
+          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>{unit}</span>
         </div>
-        {note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>{note}</div>}
+        {note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>{note}</div>}
       </div>
       <div style={{ display: 'flex', gap: 9, flexShrink: 0 }}>
         <Stepper sign="−" onClick={onDec} disabled={!canDec} />
@@ -243,17 +243,17 @@ function StayStrip({ inLabel, inDate, inTime, outLabel, outDate, outTime, middle
     <div style={{ minWidth: 0, textAlign: right ? 'right' : 'left' }}>
       <Eyebrow>{label}</Eyebrow>
       <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500, marginTop: 3 }}>{date}</div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{time}</div>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{time}</div>
     </div>
   )
   return (
-    <div style={{ ...cardS, padding: 14, background: 'var(--sann-bg-2)' }}>
+    <div style={{ ...cardS, padding: 14, background: 'var(--mt-bg-2)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <Leg label={inLabel} date={inDate} time={inTime} />
-        <div style={{ flex: 1, textAlign: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>
+        <div style={{ flex: 1, textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>
           {middle.map((line, i) => (
             <React.Fragment key={i}>
-              {i > 0 && <div style={{ height: 1, background: 'var(--sann-line)', margin: '5px 0' }} />}
+              {i > 0 && <div style={{ height: 1, background: 'var(--mt-line)', margin: '5px 0' }} />}
               <div>{line}</div>
             </React.Fragment>
           ))}
@@ -319,18 +319,18 @@ function IdNotice({ lang }: { lang: Lang }) {
   const paras = th ? TH : zh ? ZH : EN
 
   return (
-    <div style={{ ...cardS, padding: 0, background: 'var(--sann-bg-2)', overflow: 'hidden' }}>
-      <div style={{ padding: '12px 15px', fontSize: 'var(--fs-caption)', lineHeight: 1.7, color: 'var(--sann-ink)' }}>{lead}</div>
+    <div style={{ ...cardS, padding: 0, background: 'var(--mt-bg-2)', overflow: 'hidden' }}>
+      <div style={{ padding: '12px 15px', fontSize: 'var(--fs-caption)', lineHeight: 1.7, color: 'var(--mt-ink)' }}>{lead}</div>
       <details>
-        <summary style={{ cursor: 'pointer', listStyle: 'none', padding: '9px 15px', borderTop: '1px solid var(--sann-line)', fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)', fontWeight: 500 }}>
+        <summary style={{ cursor: 'pointer', listStyle: 'none', padding: '9px 15px', borderTop: '1px solid var(--mt-line)', fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)', fontWeight: 500 }}>
           {summary} ▾
         </summary>
         <div style={{ padding: '4px 15px 14px' }}>
           {paras.map((p, i) => (
-            <p key={i} style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.75, color: 'var(--sann-muted)', margin: '10px 0 0' }}>{p}</p>
+            <p key={i} style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.75, color: 'var(--mt-muted)', margin: '10px 0 0' }}>{p}</p>
           ))}
           {!th && (
-            <p style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.7, color: 'var(--sann-muted)', margin: '12px 0 0', fontStyle: 'italic' }}>
+            <p style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.7, color: 'var(--mt-muted)', margin: '12px 0 0', fontStyle: 'italic' }}>
               {zh ? '本声明为泰文原文的译本，以泰文版本为准。' : 'This is a translation; the Thai text is the authoritative version.'}
             </p>
           )}
@@ -343,7 +343,7 @@ function Title({ children, size = 28 }: { children: React.ReactNode; size?: numb
   return <div style={{ ...serif, fontSize: size, lineHeight: 1.1 }}>{children}</div>
 }
 function Sub({ children }: { children: React.ReactNode }) {
-  return <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)', marginTop: 8 }}>{children}</div>
+  return <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', marginTop: 8 }}>{children}</div>
 }
 
 function Field({ label, value, onChange, placeholder, icon: I, ok, isMono, type = 'text', inputMode }: {
@@ -354,11 +354,11 @@ function Field({ label, value, onChange, placeholder, icon: I, ok, isMono, type 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
       {label && <Eyebrow>{label}</Eyebrow>}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--sann-card)', border: '1px solid var(--sann-line)' }}>
-        {I && <I size={18} color="var(--sann-muted)" />}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--mt-card)', border: '1px solid var(--mt-line)' }}>
+        {I && <I size={18} color="var(--mt-muted)" />}
         <input type={type} inputMode={inputMode} value={value} placeholder={placeholder} onChange={e => onChange(e.target.value)}
-          style={{ flex: 1, fontSize: 'var(--fs-heading)' /* iOS zooms a focused input under 16px */, color: 'var(--sann-ink)', border: 'none', outline: 'none', background: 'transparent', minWidth: 0, fontFamily: isMono ? 'var(--ff-mono)' : 'var(--ff-sans)' }} />
-        {ok && <Ico.Check size={16} color="var(--sann-success)" />}
+          style={{ flex: 1, fontSize: 'var(--fs-heading)' /* iOS zooms a focused input under 16px */, color: 'var(--mt-ink)', border: 'none', outline: 'none', background: 'transparent', minWidth: 0, fontFamily: isMono ? 'var(--ff-mono)' : 'var(--ff-sans)' }} />
+        {ok && <Ico.Check size={16} color="var(--mt-success)" />}
       </div>
     </div>
   )
@@ -513,8 +513,8 @@ function NationalitySelect({ label, value, onChange, lang }: { label: string; va
     <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }} ref={wrapRef}>
       <Eyebrow>{label}</Eyebrow>
       <div style={{ position: 'relative' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--sann-card)', border: `1px solid ${open ? 'var(--sann-red, #B23D1D)' : 'var(--sann-line)'}` }}>
-          <Ico.Globe size={18} color="var(--sann-muted)" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--mt-card)', border: `1px solid ${open ? 'var(--mt-red, #B23D1D)' : 'var(--mt-line)'}` }}>
+          <Ico.Globe size={18} color="var(--mt-muted)" />
           <input
             ref={inputRef}
             value={open ? query : (selected ? natLabel(selected, lang) : '')}
@@ -531,23 +531,23 @@ function NationalitySelect({ label, value, onChange, lang }: { label: string; va
               else if (e.key === 'Escape') { setOpen(false); setQuery('') }
             }}
             autoComplete="off" autoCorrect="off" spellCheck={false}
-            style={{ flex: 1, fontSize: 'var(--fs-heading)' /* iOS zooms a focused input under 16px */, color: 'var(--sann-ink)', border: 'none', outline: 'none', background: 'transparent', fontFamily: 'var(--ff-sans)', minWidth: 0 }}
+            style={{ flex: 1, fontSize: 'var(--fs-heading)' /* iOS zooms a focused input under 16px */, color: 'var(--mt-ink)', border: 'none', outline: 'none', background: 'transparent', fontFamily: 'var(--ff-sans)', minWidth: 0 }}
           />
           {value && !open
-            ? <Ico.Check size={16} color="var(--sann-success)" />
-            : <span style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>{open ? '⌕' : '▾'}</span>}
+            ? <Ico.Check size={16} color="var(--mt-success)" />
+            : <span style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>{open ? '⌕' : '▾'}</span>}
         </div>
 
         {open && (
           <ul style={{
             position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 60,
             maxHeight: 260, overflowY: 'auto', margin: 0, padding: 4, listStyle: 'none',
-            background: 'var(--sann-card, #fff)', border: '1px solid var(--sann-line)',
+            background: 'var(--mt-card, #fff)', border: '1px solid var(--mt-line)',
             borderRadius: 'var(--r-md)', boxShadow: '0 12px 32px rgba(0,0,0,.16)',
             WebkitOverflowScrolling: 'touch',
           }}>
             {results.length === 0 && (
-              <li style={{ padding: '12px 12px', color: 'var(--sann-muted)', fontSize: 'var(--fs-body)' }}>
+              <li style={{ padding: '12px 12px', color: 'var(--mt-muted)', fontSize: 'var(--fs-body)' }}>
                 {t('No match — try the 3-letter code', 'ไม่พบ — ลองพิมพ์รหัส 3 ตัวอักษร')}
               </li>
             )}
@@ -558,10 +558,10 @@ function NationalitySelect({ label, value, onChange, lang }: { label: string; va
                   display: 'flex', gap: 10, alignItems: 'baseline',
                   // 44px of tappable height: this is a phone form.
                   padding: '12px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 'var(--fs-body)',
-                  background: n.code === value ? 'var(--sann-cream, #F4EFE8)' : 'transparent',
+                  background: n.code === value ? 'var(--mt-cream, #F4EFE8)' : 'transparent',
                 }}>
-                <span style={{ fontWeight: 700, minWidth: 36, fontSize: 'var(--fs-caption)', color: 'var(--sann-red, #B23D1D)' }}>{n.code}</span>
-                <span style={{ flex: 1, color: 'var(--sann-ink)' }}>{natLabel(n, lang)}</span>
+                <span style={{ fontWeight: 700, minWidth: 36, fontSize: 'var(--fs-caption)', color: 'var(--mt-red, #B23D1D)' }}>{n.code}</span>
+                <span style={{ flex: 1, color: 'var(--mt-ink)' }}>{natLabel(n, lang)}</span>
               </li>
             ))}
           </ul>
@@ -574,10 +574,10 @@ function NationalitySelect({ label, value, onChange, lang }: { label: string; va
 function Row({ k, v, isMono, accent }: { k: string; v: React.ReactNode; isMono?: boolean; accent?: boolean }) {
   return (
     <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
-      <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>{k}</span>
+      <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>{k}</span>
       {/* An amount never wraps: "฿" alone on one line and the digits on the
           next reads as two numbers. The label gives up the width instead. */}
-      <span style={{ ...(isMono ? mono : {}), fontSize: 'var(--fs-body)', fontWeight: 500, color: accent ? 'var(--sann-terracotta)' : 'var(--sann-ink)', textAlign: 'right', whiteSpace: 'nowrap', flexShrink: 0 }}>{v}</span>
+      <span style={{ ...(isMono ? mono : {}), fontSize: 'var(--fs-body)', fontWeight: 500, color: accent ? 'var(--mt-terracotta)' : 'var(--mt-ink)', textAlign: 'right', whiteSpace: 'nowrap', flexShrink: 0 }}>{v}</span>
     </div>
   )
 }
@@ -597,9 +597,9 @@ function IdTypeSwitch({ value, onChange, lang }: { value: IdType; onChange: (v: 
       <button onClick={() => onChange(v)} style={{
         flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, padding: '13px 8px',
         borderRadius: 'var(--r-md)', cursor: 'pointer',
-        background: on ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-        border: `1.5px solid ${on ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-        color: on ? '#fff' : 'var(--sann-ink)',
+        background: on ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+        border: `1.5px solid ${on ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+        color: on ? '#fff' : 'var(--mt-ink)',
       }}>
         <span style={{ fontSize: 'var(--fs-title)' }}>{flag}</span>
         <span style={{ fontSize: 'var(--fs-body)', fontWeight: 600 }}>{t(labelEn, labelTh)}</span>
@@ -636,21 +636,21 @@ function PassportTile({ preview, onPick, lang, idType, scanning }: {
       {preview ? (
         // No retake while the reader is on it: a second photo sent mid-read
         // races the first, and whichever answers last wins the form.
-        <div onClick={() => { if (!scanning) inputRef.current?.click() }} style={{ position: 'relative', borderRadius: 'var(--r-md)', overflow: 'hidden', border: `1px solid ${scanning ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`, cursor: scanning ? 'progress' : 'pointer' }}>
+        <div onClick={() => { if (!scanning) inputRef.current?.click() }} style={{ position: 'relative', borderRadius: 'var(--r-md)', overflow: 'hidden', border: `1px solid ${scanning ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`, cursor: scanning ? 'progress' : 'pointer' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={preview} alt="document" style={{ width: '100%', height: 150, objectFit: 'cover', display: 'block' }} />
           {/* "Captured ✓" over a photo still being read says the job is done
               when it has only started — so the scan takes its place. */}
           {scanning ? <IdScanOverlay /> : (
-            <div style={{ position: 'absolute', top: 10, right: 10, display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px', borderRadius: 999, background: 'var(--sann-success)', color: '#fff', fontSize: 'var(--fs-caption)', fontWeight: 500 }}>
+            <div style={{ position: 'absolute', top: 10, right: 10, display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px', borderRadius: 999, background: 'var(--mt-success)', color: '#fff', fontSize: 'var(--fs-caption)', fontWeight: 500 }}>
               <Ico.Check size={13} color="#fff" />{t('Captured', 'บันทึกแล้ว')}
             </div>
           )}
         </div>
       ) : (
-        <div onClick={() => inputRef.current?.click()} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, height: 150, borderRadius: 'var(--r-md)', background: 'var(--sann-bg-2)', border: '1.5px dashed var(--sann-line)', cursor: 'pointer' }}>
-          <div style={{ width: 48, height: 48, borderRadius: 14, background: 'var(--sann-card)', border: '1px solid var(--sann-line)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Ico.Camera size={22} color="var(--sann-terracotta)" />
+        <div onClick={() => inputRef.current?.click()} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, height: 150, borderRadius: 'var(--r-md)', background: 'var(--mt-bg-2)', border: '1.5px dashed var(--mt-line)', cursor: 'pointer' }}>
+          <div style={{ width: 48, height: 48, borderRadius: 14, background: 'var(--mt-card)', border: '1px solid var(--mt-line)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Ico.Camera size={22} color="var(--mt-terracotta)" />
           </div>
           {/* Says both ways in, because the picker offers both and the old
               wording only named the camera: a guest who had already
@@ -658,7 +658,7 @@ function PassportTile({ preview, onPick, lang, idType, scanning }: {
               the picture they had. */}
           <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500, textAlign: 'center', padding: '0 12px', lineHeight: 1.45 }}>
             {t(`Tap to photograph your ${docName}`, `แตะเพื่อถ่ายภาพ${docName}`, `拍摄您的${docName}`)}
-            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 400, color: 'var(--sann-muted)', marginTop: 3 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 400, color: 'var(--mt-muted)', marginTop: 3 }}>
               {t('or choose a photo from your gallery', 'หรือเลือกรูปจากคลังภาพ', '或从相册中选择照片')}
             </div>
           </div>
@@ -667,7 +667,7 @@ function PassportTile({ preview, onPick, lang, idType, scanning }: {
               guest register the Hotel Act requires — so citing it to everyone
               was both wrong and the kind of wrong a guest can catch. Each is
               now told the law that actually applies to them. */}
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)', fontWeight: 500, textAlign: 'center', padding: '0 12px', lineHeight: 1.5 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)', fontWeight: 500, textAlign: 'center', padding: '0 12px', lineHeight: 1.5 }}>
             {idType === 'thai'
               ? t('Required · for the guest register (Hotel Act)', 'จำเป็น · สำหรับทะเบียนผู้พัก ตาม พ.ร.บ. โรงแรม', '必填 · 用于《旅馆法》住客登记')
               : t('Required · for the TM.30 immigration notification', 'จำเป็น · สำหรับการแจ้ง ตม.30 ต่อสำนักงานตรวจคนเข้าเมือง', '必填 · 用于向移民局提交 TM.30 通报')}
@@ -697,9 +697,9 @@ function SexSwitch({ value, onChange, lang }: { value: Sex; onChange: (v: Sex) =
       <button type="button" onClick={() => onChange(v)} style={{
         flex: 1, padding: '12px 8px', borderRadius: 'var(--r-md)', cursor: 'pointer',
         fontSize: 'var(--fs-body)', fontWeight: 600, fontFamily: 'var(--ff-sans)',
-        background: on ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-        border: `1.5px solid ${on ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-        color: on ? '#fff' : 'var(--sann-ink)',
+        background: on ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+        border: `1.5px solid ${on ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+        color: on ? '#fff' : 'var(--mt-ink)',
       }}>{t(en, th, zh)}</button>
     )
   }
@@ -773,13 +773,13 @@ function GuestBlock({ index, value, onChange, lang, ocrEnabled, label }: {
       <IdTypeSwitch value={g.idType} onChange={setIdType} lang={lang} />
       <PassportTile preview={g.preview} onPick={pick} lang={lang} idType={g.idType} scanning={g.scanning} />
       {ocrEnabled && !g.preview && !g.scanning && (
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: -6 }}>✨ {t('Take a photo and we’ll fill it in automatically.', 'ถ่ายรูปแล้วระบบจะกรอกให้อัตโนมัติ')}</div>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: -6 }}>✨ {t('Take a photo and we’ll fill it in automatically.', 'ถ่ายรูปแล้วระบบจะกรอกให้อัตโนมัติ')}</div>
       )}
       {g.scanning && <IdScanStatus state="scanning" lang={lang} doc={g.idType === 'thai' ? 'id' : 'passport'} />}
       {g.filled && !g.scanning && !mismatch && <IdScanStatus state="filled" lang={lang} />}
       {g.failed && !g.scanning && <IdScanStatus state="failed" lang={lang} />}
       {!g.scanning && mismatch && (
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-danger)', marginTop: -6, lineHeight: 1.5, padding: '8px 11px', background: 'rgba(168,69,59,.08)', border: '1px solid rgba(168,69,59,.25)', borderRadius: 'var(--r-sm)' }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-danger)', marginTop: -6, lineHeight: 1.5, padding: '8px 11px', background: 'rgba(168,69,59,.08)', border: '1px solid rgba(168,69,59,.25)', borderRadius: 'var(--r-sm)' }}>
           ⚠️ {t('Foreign guests must use a passport (not an ID card). Please photograph your passport.', 'ชาวต่างชาติต้องใช้หนังสือเดินทางเท่านั้น (ไม่ใช่บัตรประชาชน) กรุณาถ่ายรูปหน้าหนังสือเดินทาง')}
         </div>
       )}
@@ -819,11 +819,11 @@ function RuleList({ lang, coTime = '12:00' }: { lang: Lang; coTime?: string }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       {rules.map(([h, b], i) => (
-        <div key={i} style={{ display: 'flex', gap: 12, padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--sann-line-2)' }}>
-          <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', paddingTop: 2, width: 18 }}>0{i + 1}</span>
+        <div key={i} style={{ display: 'flex', gap: 12, padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--mt-line-2)' }}>
+          <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', paddingTop: 2, width: 18 }}>0{i + 1}</span>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>{h}</div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 1 }}>{b}</div>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 1 }}>{b}</div>
           </div>
         </div>
       ))}
@@ -876,17 +876,17 @@ function SignPad({ lang, name, onChange }: { lang: Lang; name: string; onChange:
   }
   const today = new Date().toLocaleDateString(lang === 'TH' ? 'th-TH' : lang === 'ZH' ? 'zh-CN' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
   return (
-    <div style={{ position: 'relative', height: 130, borderRadius: 'var(--r-md)', background: 'var(--sann-bg-2)', border: '1.5px dashed var(--sann-line)', overflow: 'hidden', touchAction: 'none' }}>
+    <div style={{ position: 'relative', height: 130, borderRadius: 'var(--r-md)', background: 'var(--mt-bg-2)', border: '1.5px dashed var(--mt-line)', overflow: 'hidden', touchAction: 'none' }}>
       <canvas ref={ref} style={{ width: '100%', height: '100%', display: 'block' }}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} />
       {!drawn && (
-        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, color: 'var(--sann-muted)', fontSize: 'var(--fs-small)', pointerEvents: 'none' }}>
-          <Ico.Pen size={15} color="var(--sann-muted)" />{t('Please sign here with your finger', 'กรุณาลงลายมือชื่อด้วยนิ้วของท่าน')}
+        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, color: 'var(--mt-muted)', fontSize: 'var(--fs-small)', pointerEvents: 'none' }}>
+          <Ico.Pen size={15} color="var(--mt-muted)" />{t('Please sign here with your finger', 'กรุณาลงลายมือชื่อด้วยนิ้วของท่าน')}
         </div>
       )}
-      <div style={{ ...mono, position: 'absolute', bottom: 10, left: 12, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', pointerEvents: 'none' }}>{name || '—'} · {today}</div>
+      <div style={{ ...mono, position: 'absolute', bottom: 10, left: 12, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', pointerEvents: 'none' }}>{name || '—'} · {today}</div>
       {drawn && (
-        <button onClick={clear} style={{ position: 'absolute', top: 8, right: 8, border: '1px solid var(--sann-line)', background: 'var(--sann-card)', borderRadius: 8, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', padding: '4px 9px', cursor: 'pointer' }}>
+        <button onClick={clear} style={{ position: 'absolute', top: 8, right: 8, border: '1px solid var(--mt-line)', background: 'var(--mt-card)', borderRadius: 8, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', padding: '4px 9px', cursor: 'pointer' }}>
           {t('Clear', 'ล้าง')}
         </button>
       )}
@@ -911,7 +911,7 @@ function CodeDigits({ code }: { code: string }) {
       {digits.map((d, i) => (
         <div key={i} style={{
           ...mono, width: w, height: h, borderRadius: 12, flexShrink: 1,
-          background: 'var(--sann-card)', border: '1px solid var(--sann-line)',
+          background: 'var(--mt-card)', border: '1px solid var(--mt-line)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: fs, fontWeight: 600,
           boxShadow: 'inset 0 1px 0 #fff, 0 6px 16px -10px rgba(74,52,46,.3)',
@@ -1057,7 +1057,7 @@ interface ChatLine { who: 'bot' | 'me'; text: string; /** Room cards Sasani show
 /** "Use the form instead", under the landing's big buttons: a link, not a third button. */
 const FORM_LINK: React.CSSProperties = {
   border: 0, background: 'none', padding: 0, font: 'inherit', cursor: 'pointer',
-  color: 'var(--sann-terracotta)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3,
+  color: 'var(--mt-terracotta)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3,
 }
 
 /**
@@ -1068,7 +1068,7 @@ const FORM_LINK: React.CSSProperties = {
  */
 function track(event: string) {
   try {
-    const k = `sann_sasani_ev_${event}`
+    const k = `mt_sasani_ev_${event}`
     if (sessionStorage.getItem(k)) return
     sessionStorage.setItem(k, '1')
   } catch { /* storage blocked: count it anyway */ }
@@ -1083,7 +1083,7 @@ function track(event: string) {
  * for the money and issuing the codes — not of starting the form over.
  */
 interface ChatResume { at: number; refs: string[]; bookingIds: string[]; flow: 'checkin' | 'walkin'; lang: Lang; log: ChatLine[] }
-const CHAT_KEY = 'sann_stay_chat_v1'
+const CHAT_KEY = 'mt_stay_chat_v1'
 function readChatResume(ref: string): ChatResume | null {
   try {
     const r = JSON.parse(sessionStorage.getItem(CHAT_KEY) ?? 'null') as ChatResume | null
@@ -1375,10 +1375,10 @@ export default function StayPage() {
   }, [lang]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const urlFor = (): string =>
-    screen === 'done' ? 'sann.stay/done'
-    : flow === 'walkin' && screen !== 'landing' && screen !== 'lang' ? 'sann.stay/walk-in'
-    : screen === 'landing' || screen === 'lang' ? 'sann.stay'
-    : 'sann.stay/checkin'
+    screen === 'done' ? 'mt.stay/done'
+    : flow === 'walkin' && screen !== 'landing' && screen !== 'lang' ? 'mt.stay/walk-in'
+    : screen === 'landing' || screen === 'lang' ? 'mt.stay'
+    : 'mt.stay/checkin'
 
   // Total for the current selection (dorm group = beds × per-bed total)
   const bedTotal = pickedUnit?.kind === 'dorm' ? pickedUnit.total * pickedBeds.length : 0
@@ -2043,7 +2043,7 @@ export default function StayPage() {
   // A photo is still being read, and its answer is about to rewrite the form:
   // moving on now would submit whatever was there a moment before it landed.
   const anyScanning = ocrScanning || extraGuests.some(eg => eg.scanning)
-  const readingLabel = <><SannSpinner light size={16} /> {t('Reading your document…', 'กำลังอ่านเอกสาร…')}</>
+  const readingLabel = <><BrandSpinner light size={16} /> {t('Reading your document…', 'กำลังอ่านเอกสาร…')}</>
 
   // ── Shared: guest details fields (Thai / foreigner aware) ──
   const detailFields = (
@@ -2052,7 +2052,7 @@ export default function StayPage() {
       <PassportTile preview={passportPreview} onPick={pickPassport} lang={lang} idType={idType} scanning={ocrScanning} />
       {/* AI reader status */}
       {ocrEnabled && !passportPreview && !ocrScanning && (
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: -6, lineHeight: 1.5 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: -6, lineHeight: 1.5 }}>
           ✨ {t('Take a photo and we’ll fill in your details automatically.', 'ถ่ายรูปแล้วระบบจะกรอกข้อมูลให้อัตโนมัติ')}
         </div>
       )}
@@ -2060,7 +2060,7 @@ export default function StayPage() {
       {ocrFilled && !ocrScanning && !(idType === 'foreign' && ocrDocType && ocrDocType !== 'passport') && <IdScanStatus state="filled" lang={lang} />}
       {ocrFailed && !ocrScanning && <IdScanStatus state="failed" lang={lang} />}
       {!ocrScanning && idType === 'foreign' && ocrDocType && ocrDocType !== 'passport' && (
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-danger)', marginTop: -6, lineHeight: 1.5, padding: '8px 11px', background: 'rgba(168,69,59,.08)', border: '1px solid rgba(168,69,59,.25)', borderRadius: 'var(--r-sm)' }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-danger)', marginTop: -6, lineHeight: 1.5, padding: '8px 11px', background: 'rgba(168,69,59,.08)', border: '1px solid rgba(168,69,59,.25)', borderRadius: 'var(--r-sm)' }}>
           ⚠️ {t('Foreign guests must use a passport (not an ID card). Please photograph your passport.', 'ชาวต่างชาติต้องใช้หนังสือเดินทางเท่านั้น (ไม่ใช่บัตรประชาชน) กรุณาถ่ายรูปหน้าหนังสือเดินทาง')}
         </div>
       )}
@@ -2087,7 +2087,7 @@ export default function StayPage() {
       </div>
       <Field label={t('Phone number *', 'หมายเลขโทรศัพท์ *')} icon={Ico.Phone} value={g.phone} onChange={v => setG({ ...g, phone: v })} type="tel" inputMode="tel" ok={g.phone.replace(/\D/g, '').length >= 8} />
       <Field label={t('Email *', 'อีเมล *')} icon={Ico.Mail} value={g.email} onChange={v => setG({ ...g, email: v })} type="email" inputMode="email" ok={/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g.email.trim())} />
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: -4, lineHeight: 1.55 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: -4, lineHeight: 1.55 }}>
         {t('* Required — your door code and booking confirmation are sent to these.',
            '* จำเป็น — เราจะส่งรหัสเข้าพักและใบยืนยันการจองไปตามช่องทางนี้')}
       </div>
@@ -2313,8 +2313,8 @@ export default function StayPage() {
     : t(`Guest ${k + 1}`, `ผู้เข้าพักคนที่ ${k + 1}`, `客人 ${k + 1}`)
 
   const consentBox = (
-    <label style={{ display: 'flex', gap: 11, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--sann-bg-2)', cursor: 'pointer' }}>
-      <span onClick={() => setAgree(a => !a)} style={{ width: 22, height: 22, borderRadius: 6, background: agree ? 'var(--sann-terracotta)' : 'transparent', border: '1.5px solid ' + (agree ? 'var(--sann-terracotta)' : 'var(--sann-line)'), display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+    <label style={{ display: 'flex', gap: 11, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--mt-bg-2)', cursor: 'pointer' }}>
+      <span onClick={() => setAgree(a => !a)} style={{ width: 22, height: 22, borderRadius: 6, background: agree ? 'var(--mt-terracotta)' : 'transparent', border: '1.5px solid ' + (agree ? 'var(--mt-terracotta)' : 'var(--mt-line)'), display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
         {agree && <Ico.Check size={14} color="#fff" />}
       </span>
       <span style={{ fontSize: 'var(--fs-small)', lineHeight: 1.6 }}>
@@ -2324,7 +2324,7 @@ export default function StayPage() {
              'ข้าพเจ้าได้อ่านและยอมรับระเบียบการเข้าพัก และรับทราบประกาศความเป็นส่วนตัวแล้ว โดยรับทราบว่าข้อมูลและภาพถ่ายเอกสารประจำตัวของข้าพเจ้าจะถูกใช้เพื่อลงทะเบียนผู้พัก (ร.ร.4) และแจ้งที่พักคนต่างด้าว (ตม.30) ต่อหน่วยงานราชการตามที่กฎหมายกำหนด')}
         </span>{' '}
         <a href={lang === 'EN' ? '/privacy#en' : '/privacy'} target="_blank" rel="noopener noreferrer"
-          style={{ color: 'var(--sann-terracotta)', fontWeight: 600, textDecoration: 'underline' }}
+          style={{ color: 'var(--mt-terracotta)', fontWeight: 600, textDecoration: 'underline' }}
           onClick={e => e.stopPropagation()}>
           {t('Read the Privacy Notice', 'อ่านประกาศความเป็นส่วนตัว')}
         </a>
@@ -2500,9 +2500,9 @@ export default function StayPage() {
     const dateRow = (onGo: (d: string) => void, min?: string) => (
       <form onSubmit={e => { e.preventDefault(); if (chatDate) onGo(chatDate) }} style={{ display: 'flex', gap: 8 }}>
         <input type="date" value={chatDate} min={min} onChange={e => setChatDate(e.target.value)} aria-label={t('Another date', 'วันอื่น', '其他日期')}
-          style={{ flex: 1, minWidth: 0, border: '1px solid var(--sann-line)', borderRadius: 999, padding: '10px 16px', fontSize: 16, fontFamily: 'inherit', background: 'var(--sann-card)', color: 'var(--sann-ink)' }} />
+          style={{ flex: 1, minWidth: 0, border: '1px solid var(--mt-line)', borderRadius: 999, padding: '10px 16px', fontSize: 16, fontFamily: 'inherit', background: 'var(--mt-card)', color: 'var(--mt-ink)' }} />
         <button type="submit" disabled={!chatDate || busy}
-          style={{ flexShrink: 0, height: 44, padding: '0 18px', borderRadius: 999, border: 0, background: 'var(--sann-ink)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-small)', cursor: 'pointer', fontFamily: 'inherit', opacity: chatDate ? 1 : .45 }}>
+          style={{ flexShrink: 0, height: 44, padding: '0 18px', borderRadius: 999, border: 0, background: 'var(--mt-ink)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-small)', cursor: 'pointer', fontFamily: 'inherit', opacity: chatDate ? 1 : .45 }}>
           {t('Choose', 'เลือก', '选择')}
         </button>
       </form>
@@ -2835,7 +2835,7 @@ export default function StayPage() {
       case 'check': {
         const x = chatGuest(k)
         const preview = x.preview ? (
-          <div style={{ position: 'relative', borderRadius: 12, overflow: 'hidden', border: '1px solid var(--sann-line)' }}>
+          <div style={{ position: 'relative', borderRadius: 12, overflow: 'hidden', border: '1px solid var(--mt-line)' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={x.preview} alt="" style={{ width: '100%', height: x.scanning ? 150 : 96, objectFit: 'cover', display: 'block' }} />
             {x.scanning && <IdScanOverlay />}
@@ -3011,7 +3011,7 @@ export default function StayPage() {
           card = (
             <Bot err>
               {t('Online payment is unavailable right now — please message us and we’ll help you finish.', 'ระบบชำระเงินออนไลน์ขัดข้องชั่วคราวค่ะ กรุณาติดต่อเจ้าหน้าที่ เราจะช่วยดำเนินการให้นะคะ', '在线付款暂时不可用——请联系我们，我们会协助您完成。')}
-              <div style={{ marginTop: 6 }}><a href={WA} style={{ color: 'var(--sann-terracotta)', fontWeight: 600 }}>WhatsApp →</a></div>
+              <div style={{ marginTop: 6 }}><a href={WA} style={{ color: 'var(--mt-terracotta)', fontWeight: 600 }}>WhatsApp →</a></div>
             </Bot>
           )
         }
@@ -3121,7 +3121,7 @@ export default function StayPage() {
             {/* On the welcome, which is now the landing page: the form is one
                 tap away for whoever prefers it. */}
             {cStep === 'start' && (
-              <div style={{ textAlign: 'center', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 8, lineHeight: 1.6 }}>
+              <div style={{ textAlign: 'center', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 8, lineHeight: 1.6 }}>
                 {t('Prefer a form?', 'ถนัดแบบฟอร์มมากกว่า?', '更喜欢填写表单？')}{' '}
                 <button type="button" style={FORM_LINK}
                   onClick={() => { setError(''); setPreferForm(true); setChatOn(false); setFlow('checkin'); setScreen('find') }}>
@@ -3180,7 +3180,7 @@ export default function StayPage() {
   if (linkRef) {
     return (
       <>
-        <TopBar url="sann.stay" lang={lang} onLang={setLang} />
+        <TopBar url="mt.stay" lang={lang} onLang={setLang} />
         <Body style={{ justifyContent: 'center', alignItems: 'center' }}>
           <Sub>{t('Opening your booking…', 'กำลังเปิดการจองของท่าน…', '正在打开您的预订…')}</Sub>
         </Body>
@@ -3194,39 +3194,39 @@ export default function StayPage() {
   if (screen === 'lang') {
     return (
       <>
-        <TopBar url="sann.stay" lang={lang} onLang={setLang} />
+        <TopBar url="mt.stay" lang={lang} onLang={setLang} />
         <Body style={{ justifyContent: 'center', gap: 20, padding: '32px 24px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/logo.png" alt="SANN" style={{ height: 30, width: 'auto', display: 'block' }} />
-            <div style={{ ...mono, fontSize: 'var(--fs-micro)', letterSpacing: '.28em', color: 'var(--sann-muted)', textAlign: 'center' }}>THUNGSAO&nbsp;HOSTEL</div>
+            <div style={{ ...mono, fontSize: 'var(--fs-micro)', letterSpacing: '.28em', color: 'var(--mt-muted)', textAlign: 'center' }}>THUNGSAO&nbsp;HOSTEL</div>
           </div>
           <div style={{ ...serif, fontSize: 'var(--fs-display)', lineHeight: 1.08, textAlign: 'center', marginTop: 10 }}>
-            เลือกภาษา<br /><span style={{ color: 'var(--sann-muted)' }}>Choose your language</span>
-            <br /><span style={{ color: 'var(--sann-muted)' }}>选择语言</span>
+            เลือกภาษา<br /><span style={{ color: 'var(--mt-muted)' }}>Choose your language</span>
+            <br /><span style={{ color: 'var(--mt-muted)' }}>选择语言</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 12 }}>
             <button onClick={() => { setLang('TH'); setLangPicked(true); setScreen('landing'); setIdType('thai'); setG(prev => ({ ...prev, nationality: 'THA' })) }}
-              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 'var(--r-lg)', background: 'var(--sann-terracotta)', border: 0, cursor: 'pointer', textAlign: 'left', color: '#fff', boxShadow: '0 10px 24px -10px rgba(178,61,29,.6)' }}>
+              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 'var(--r-lg)', background: 'var(--mt-terracotta)', border: 0, cursor: 'pointer', textAlign: 'left', color: '#fff', boxShadow: '0 10px 24px -10px rgba(178,61,29,.6)' }}>
               <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(255,255,255,.18)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🇹🇭</div>
               <div style={{ flex: 1 }}><div style={{ fontSize: 'var(--fs-heading)', fontWeight: 500 }}>ภาษาไทย</div><div style={{ fontSize: 'var(--fs-caption)', opacity: .85 }}>ดำเนินการต่อเป็นภาษาไทย</div></div>
               <Ico.ArrowR size={20} color="#fff" />
             </button>
             <button onClick={() => { setLang('EN'); setLangPicked(true); setScreen('landing'); setIdType('foreign') }}
-              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 'var(--r-lg)', background: 'var(--sann-card)', border: '1px solid var(--sann-line)', cursor: 'pointer', textAlign: 'left' }}>
-              <div style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--sann-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🇬🇧</div>
-              <div style={{ flex: 1 }}><div style={{ fontSize: 'var(--fs-heading)', fontWeight: 500 }}>English</div><div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>Continue in English</div></div>
-              <Ico.ArrowR size={20} color="var(--sann-muted)" />
+              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 'var(--r-lg)', background: 'var(--mt-card)', border: '1px solid var(--mt-line)', cursor: 'pointer', textAlign: 'left' }}>
+              <div style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--mt-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🇬🇧</div>
+              <div style={{ flex: 1 }}><div style={{ fontSize: 'var(--fs-heading)', fontWeight: 500 }}>English</div><div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>Continue in English</div></div>
+              <Ico.ArrowR size={20} color="var(--mt-muted)" />
             </button>
             {/* Chinese sits with English, not under it: a guest arriving from
                 the mainland is choosing a language, not opting out of the
                 default one. Picking it also presets the foreign-passport path,
                 the same way the Thai button presets the ID-card one. */}
             <button onClick={() => { setLang('ZH'); setLangPicked(true); setScreen('landing'); setIdType('foreign') }}
-              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 'var(--r-lg)', background: 'var(--sann-card)', border: '1px solid var(--sann-line)', cursor: 'pointer', textAlign: 'left' }}>
-              <div style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--sann-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🇨🇳</div>
-              <div style={{ flex: 1 }}><div style={{ fontSize: 'var(--fs-heading)', fontWeight: 500 }}>中文</div><div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>以中文继续</div></div>
-              <Ico.ArrowR size={20} color="var(--sann-muted)" />
+              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 'var(--r-lg)', background: 'var(--mt-card)', border: '1px solid var(--mt-line)', cursor: 'pointer', textAlign: 'left' }}>
+              <div style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--mt-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🇨🇳</div>
+              <div style={{ flex: 1 }}><div style={{ fontSize: 'var(--fs-heading)', fontWeight: 500 }}>中文</div><div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>以中文继续</div></div>
+              <Ico.ArrowR size={20} color="var(--mt-muted)" />
             </button>
           </div>
         </Body>
@@ -3248,7 +3248,7 @@ export default function StayPage() {
           <div style={{ ...serif, fontSize: 'var(--fs-display-sm)', lineHeight: 1.05 }}>{label}</div>
         </div>
         <div style={{ position: 'absolute', top: 14, right: 14, width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,255,255,.95)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Ico.ArrowR size={18} color="var(--sann-terracotta)" />
+          <Ico.ArrowR size={18} color="var(--mt-terracotta)" />
         </div>
       </button>
     )
@@ -3271,7 +3271,7 @@ export default function StayPage() {
           {heroBtn('/images/stay/hero-room.jpg', <Ico.Walk size={16} color="#fff" />, t('No booking yet', 'ยังไม่มีการจอง'), t('Walk-in · book now', 'วอล์กอิน · จองเลย'),
             sasani.enabled && !preferForm ? () => startChatWith(t('Book a room', 'จองห้องพัก', '预订房间')) : formWalkin)}
           {sasani.enabled && !preferForm && (
-            <div style={{ textAlign: 'center', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: -6, lineHeight: 1.7 }}>
+            <div style={{ textAlign: 'center', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: -6, lineHeight: 1.7 }}>
               {t('Prefer a form?', 'ถนัดแบบฟอร์มมากกว่า?', '更喜欢填写表单？')}{' '}
               <button type="button" onClick={formCheckin} style={FORM_LINK}>{t('Check in with the form', 'เช็คอินด้วยแบบฟอร์ม', '用表单办理入住')}</button>
               {' · '}
@@ -3289,12 +3289,12 @@ export default function StayPage() {
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center', marginTop: 10 }}>
                 {[t('Check in', 'เช็คอิน', '办理入住'), t('Book a room', 'จองห้องพัก', '预订房间'), t('Is there parking?', 'จอดรถได้ไหม', '可以停车吗？')].map(c => (
                   <button key={c} type="button" onClick={() => startChatWith(c)}
-                    style={{ border: '1px solid var(--sann-line)', background: 'var(--sann-card)', borderRadius: 999, padding: '6px 12px', fontSize: 'var(--fs-caption)', cursor: 'pointer', color: 'var(--sann-ink)', fontFamily: 'inherit' }}>
+                    style={{ border: '1px solid var(--mt-line)', background: 'var(--mt-card)', borderRadius: 999, padding: '6px 12px', fontSize: 'var(--fs-caption)', cursor: 'pointer', color: 'var(--mt-ink)', fontFamily: 'inherit' }}>
                     {c}
                   </button>
                 ))}
               </div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textAlign: 'center', marginTop: 8 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'center', marginTop: 8 }}>
                 {t('Sasani (AI) checks free rooms, checks you in and books — right here.', 'ซาซานิ (AI) เช็คห้องว่าง เช็คอิน และจองให้ในแชทนี้', 'Sasani（AI）可在此查询空房、办理入住和预订。')}
               </div>
             </div>
@@ -3303,11 +3303,11 @@ export default function StayPage() {
             {/* A browser cannot join a network for you — no such API exists —
                 so the next best thing is one tap to copy the password. */}
             <button onClick={() => setWifiOpen(v => !v)}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px', borderRadius: 999, background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', fontSize: 'var(--fs-caption)', fontWeight: 500, color: 'var(--sann-ink)', cursor: 'pointer', fontFamily: 'inherit' }}>
-              <Ico.Wifi size={13} color="var(--sann-muted)" />{wifi?.ssid ?? 'Wi-Fi'}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px', borderRadius: 999, background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', fontSize: 'var(--fs-caption)', fontWeight: 500, color: 'var(--mt-ink)', cursor: 'pointer', fontFamily: 'inherit' }}>
+              <Ico.Wifi size={13} color="var(--mt-muted)" />{wifi?.ssid ?? 'Wi-Fi'}
             </button>
-            <a href={WA} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px', borderRadius: 999, background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', fontSize: 'var(--fs-caption)', fontWeight: 500, color: 'var(--sann-ink)', textDecoration: 'none' }}>
-              <Ico.Help size={13} color="var(--sann-muted)" />{t('Need assistance?', 'ติดต่อเจ้าหน้าที่')}
+            <a href={WA} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px', borderRadius: 999, background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', fontSize: 'var(--fs-caption)', fontWeight: 500, color: 'var(--mt-ink)', textDecoration: 'none' }}>
+              <Ico.Help size={13} color="var(--mt-muted)" />{t('Need assistance?', 'ติดต่อเจ้าหน้าที่')}
             </a>
           </div>
           {wifiOpen && wifi?.ssid && (
@@ -3319,7 +3319,7 @@ export default function StayPage() {
               {wifi.password && (
                 <div>
                   <Eyebrow>{t('Password', 'รหัสผ่าน')}</Eyebrow>
-                  <div style={{ ...mono, fontSize: 'var(--fs-title)', fontWeight: 700, marginTop: 2, color: 'var(--sann-terracotta)', letterSpacing: '.5px' }}>{wifi.password}</div>
+                  <div style={{ ...mono, fontSize: 'var(--fs-title)', fontWeight: 700, marginTop: 2, color: 'var(--mt-terracotta)', letterSpacing: '.5px' }}>{wifi.password}</div>
                 </div>
               )}
               {wifi.password && (
@@ -3332,7 +3332,7 @@ export default function StayPage() {
                     : t('Copy password', 'คัดลอกรหัสผ่าน')}
                 </Btn>
               )}
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
                 {wifi.password
                   ? t('Then open your Wi-Fi settings, choose this network and paste the password.',
                       'จากนั้นเปิดหน้าตั้งค่า Wi-Fi ของเครื่อง เลือกเครือข่ายนี้ แล้ววางรหัสผ่าน')
@@ -3362,7 +3362,7 @@ export default function StayPage() {
           {!byName ? (
             <>
               <Field label={t('Booking number', 'หมายเลขการจอง')} icon={Ico.Ticket} value={findRef} onChange={v => setFindRef(v.toUpperCase())} placeholder="SANN00021 / HMRCXHXC2A" isMono ok={!!findRef.trim()} />
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: -4, lineHeight: 1.5 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: -4, lineHeight: 1.5 }}>
                 {t('Our SANN number, or the confirmation code from Booking.com / Airbnb. Booked on Trip.com or Agoda? Use your name and arrival date below — their number is different from ours.',
                    'เลข SANN ของเรา หรือรหัสยืนยันจาก Booking.com / Airbnb · หากจองผ่าน Trip.com หรือ Agoda กรุณาใช้ชื่อและวันที่เข้าพักด้านล่าง เพราะเลขที่ท่านได้รับเป็นคนละเลขกับที่โรงแรมได้รับ')}
               </div>
@@ -3372,35 +3372,35 @@ export default function StayPage() {
               <Field label={t('Full name', 'ชื่อ-นามสกุล')} icon={Ico.User} value={findName} onChange={setFindName} placeholder={t('Name used for the booking', 'ชื่อที่ใช้ในการจอง')} />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
                 <Eyebrow>{t('Arrival date', 'วันที่เข้าพัก')}</Eyebrow>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--sann-card)', border: '1px solid var(--sann-line)' }}>
-                  <Ico.Calendar size={18} color="var(--sann-muted)" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 'var(--r-md)', background: 'var(--mt-card)', border: '1px solid var(--mt-line)' }}>
+                  <Ico.Calendar size={18} color="var(--mt-muted)" />
                   <input type="date" value={findArrival} onChange={e => setFindArrival(e.target.value)}
-                    style={{ flex: 1, fontSize: 'var(--fs-heading)' /* iOS zooms a focused input under 16px */, border: 'none', outline: 'none', background: 'transparent', fontFamily: 'var(--ff-sans)', color: 'var(--sann-ink)', minWidth: 0 }} />
+                    style={{ flex: 1, fontSize: 'var(--fs-heading)' /* iOS zooms a focused input under 16px */, border: 'none', outline: 'none', background: 'transparent', fontFamily: 'var(--ff-sans)', color: 'var(--mt-ink)', minWidth: 0 }} />
                 </div>
               </div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: -4, lineHeight: 1.5 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: -4, lineHeight: 1.5 }}>
                 {t('The name exactly as it appears on your booking.', 'กรุณากรอกชื่อตามที่ปรากฏในการจองของท่าน')}
               </div>
             </>
           )}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>
-            <div style={{ height: 1, background: 'var(--sann-line)', flex: 1 }} />{t('or', 'หรือ')}<div style={{ height: 1, background: 'var(--sann-line)', flex: 1 }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>
+            <div style={{ height: 1, background: 'var(--mt-line)', flex: 1 }} />{t('or', 'หรือ')}<div style={{ height: 1, background: 'var(--mt-line)', flex: 1 }} />
           </div>
           <button onClick={() => { setByName(!byName); setError('') }}
-            style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 16, borderRadius: 'var(--r-md)', background: 'var(--sann-card)', border: '1px solid var(--sann-line)', cursor: 'pointer', textAlign: 'left' }}>
-            <div style={{ width: 42, height: 42, borderRadius: 11, background: 'var(--sann-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              {byName ? <Ico.Ticket size={20} color="var(--sann-terracotta)" /> : <Ico.User size={20} color="var(--sann-terracotta)" />}
+            style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 16, borderRadius: 'var(--r-md)', background: 'var(--mt-card)', border: '1px solid var(--mt-line)', cursor: 'pointer', textAlign: 'left' }}>
+            <div style={{ width: 42, height: 42, borderRadius: 11, background: 'var(--mt-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              {byName ? <Ico.Ticket size={20} color="var(--mt-terracotta)" /> : <Ico.User size={20} color="var(--mt-terracotta)" />}
             </div>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>{byName ? t('Use booking number', 'ใช้หมายเลขการจอง') : t('Find by name + arrival date', 'ค้นหาด้วยชื่อ + วันที่เข้าพัก')}</div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{byName ? t('e.g. SANN00021', 'เช่น SANN00021') : t('For Trip.com / Agoda bookings', 'สำหรับการจองผ่าน Trip.com / Agoda')}</div>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{byName ? t('e.g. SANN00021', 'เช่น SANN00021') : t('For Trip.com / Agoda bookings', 'สำหรับการจองผ่าน Trip.com / Agoda')}</div>
             </div>
-            <Ico.ArrowR size={18} color="var(--sann-muted)" />
+            <Ico.ArrowR size={18} color="var(--mt-muted)" />
           </button>
         </Body>
         <CTA>
           <Btn ghost flex={0} onClick={() => setScreen('landing')}>{t('Back', 'ย้อนกลับ')}</Btn>
-          <Btn primary flex={2} disabled={busy} onClick={() => void doFind()}>{busy ? <><SannSpinner light size={16} /> {t('Searching…', 'กำลังค้นหา…')}</> : <>{t('Continue', 'ดำเนินการต่อ')} <Ico.ArrowR size={18} color="#fff" /></>}</Btn>
+          <Btn primary flex={2} disabled={busy} onClick={() => void doFind()}>{busy ? <><BrandSpinner light size={16} /> {t('Searching…', 'กำลังค้นหา…')}</> : <>{t('Continue', 'ดำเนินการต่อ')} <Ico.ArrowR size={18} color="#fff" /></>}</Btn>
         </CTA>
       </>
     )
@@ -3423,9 +3423,9 @@ export default function StayPage() {
           </div>
           <ErrBanner msg={error} />
           {found.checkedIn && (
-            <div style={{ ...cardS, padding: 16, display: 'flex', flexDirection: 'column', gap: 12, background: 'var(--sann-bg-2)' }}>
+            <div style={{ ...cardS, padding: 16, display: 'flex', flexDirection: 'column', gap: 12, background: 'var(--mt-bg-2)' }}>
               <div style={{ display: 'flex', gap: 11, alignItems: 'center' }}>
-                <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'var(--sann-success)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'var(--mt-success)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <Ico.Check size={17} color="#fff" />
                 </div>
                 <div style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.6 }}>
@@ -3438,7 +3438,7 @@ export default function StayPage() {
               <Field label={t('Last 4 of your ID / passport', 'เลข 4 ตัวท้ายบัตรประชาชน/พาสปอร์ต')}
                 icon={Ico.Card} value={idLast4} onChange={v => setIdLast4(v.toUpperCase().slice(0, 4))}
                 isMono placeholder="••••" ok={idLast4.trim().length === 4} />
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.55 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.55 }}>
                 {t('The document you uploaded at check-in — this keeps your door code private.',
                    'เอกสารที่ท่านใช้ตอนเช็คอิน — เพื่อความปลอดภัยของรหัสเข้าห้องพักของท่าน')}
               </div>
@@ -3447,30 +3447,30 @@ export default function StayPage() {
           <div style={{ ...cardS, padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <span style={{ ...mono, fontSize: 'var(--fs-heading)' }}>{found.ref}</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px', borderRadius: 999, background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', fontSize: 'var(--fs-caption)', fontWeight: 500, color: paid ? 'var(--sann-success)' : 'var(--sann-warning)' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px', borderRadius: 999, background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', fontSize: 'var(--fs-caption)', fontWeight: 500, color: paid ? 'var(--mt-success)' : 'var(--mt-warning)' }}>
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'currentColor' }} />
                 {paid ? t('Paid', 'ชำระแล้ว') : t('Payment due', 'รอชำระ')}
               </span>
             </div>
-            <div style={{ height: 1, background: 'var(--sann-line)' }} />
+            <div style={{ height: 1, background: 'var(--mt-line)' }} />
             {found.guestName && <Row k={t('Guest name', 'ชื่อผู้จอง')} v={found.guestName} />}
             <Row k={t('Check-in', 'เช็คอิน')} v={`${fmtD(found.checkIn)} · ${t(`from ${ciTime}`, `ตั้งแต่ ${ciTime} น.`, `${ciTime} 起`)}`} />
             <Row k={t('Check-out', 'เช็คเอาต์')} v={`${fmtD(found.checkOut)} · ${t(`by ${coTime}`, `ภายใน ${coTime} น.`, `${coTime} 前`)}`} />
-            <div style={{ height: 1, background: 'var(--sann-line)' }} />
+            <div style={{ height: 1, background: 'var(--mt-line)' }} />
             {/* One OTA confirmation number often covers several beds — show them
                 all, so the guest can see nothing is missing before continuing. */}
             {(found.units?.length ?? 0) > 1 ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                   {t(`This reservation covers ${found.units!.length} units`, `การจองนี้มีทั้งหมด ${found.units!.length} รายการ`, `本次预订包含 ${found.units!.length} 个单元`)}
                 </div>
                 {found.units!.map(u => (
-                  <div key={u.bookingId} style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, padding: '8px 10px', background: 'var(--sann-bg-2)', borderRadius: 'var(--r-sm)' }}>
+                  <div key={u.bookingId} style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, padding: '8px 10px', background: 'var(--mt-bg-2)', borderRadius: 'var(--r-sm)' }}>
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--sann-ink)' }}>{u.guestName ?? '—'}</div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{u.unitLabel}</div>
+                      <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--mt-ink)' }}>{u.guestName ?? '—'}</div>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{u.unitLabel}</div>
                     </div>
-                    <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', flexShrink: 0 }}>{u.ref}</span>
+                    <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', flexShrink: 0 }}>{u.ref}</span>
                   </div>
                 ))}
               </div>
@@ -3488,8 +3488,8 @@ export default function StayPage() {
               <Row k={t('Total', 'ยอดรวม')} v={THB(found.groupTotal ?? found.total)} isMono />
             )}
           </div>
-          <div style={{ ...cardS, padding: 16, display: 'flex', alignItems: 'center', gap: 12, background: 'var(--sann-bg-2)' }}>
-            <div style={{ width: 34, height: 34, borderRadius: 9, background: 'var(--sann-terracotta-soft)', color: 'var(--sann-terracotta)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Ico.Spark size={17} /></div>
+          <div style={{ ...cardS, padding: 16, display: 'flex', alignItems: 'center', gap: 12, background: 'var(--mt-bg-2)' }}>
+            <div style={{ width: 34, height: 34, borderRadius: 9, background: 'var(--mt-terracotta-soft)', color: 'var(--mt-terracotta)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Ico.Spark size={17} /></div>
             <div style={{ flex: 1, fontSize: 'var(--fs-caption)' }}>
               {otaName
                 ? <>{t(`Paid through ${otaName} — nothing to pay on arrival.`, `ชำระผ่าน ${otaName} เรียบร้อยแล้ว — ไม่มียอดต้องชำระที่นี่`, `已通过 ${otaName} 支付 —— 入住时无需付款。`)}</>
@@ -3531,11 +3531,11 @@ export default function StayPage() {
               so the number of registrations is confirmed here — and the forms
               below follow it exactly. Fixed when the units decide it (one dorm
               bed = one person), adjustable when a room can sleep more. */}
-          <div style={{ ...cardS, padding: 16, background: 'var(--sann-bg-2)', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ ...cardS, padding: 16, background: 'var(--mt-bg-2)', display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div style={{ minWidth: 0 }}>
                 <Eyebrow>{t('Guests staying', 'จำนวนผู้เข้าพัก')}</Eyebrow>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3, lineHeight: 1.5 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3, lineHeight: 1.5 }}>
                   {guestMax > guestMin
                     ? t('How many people are staying on this reservation?', 'การจองนี้มีผู้เข้าพักกี่ท่าน')
                     : t('Every guest must be registered.', 'ต้องลงทะเบียนผู้เข้าพักทุกท่าน')}
@@ -3555,8 +3555,8 @@ export default function StayPage() {
                 <div style={{ ...mono, fontSize: 'var(--fs-title)', fontWeight: 700, flexShrink: 0 }}>{guestCount}</div>
               )}
             </div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-              <Ico.Users size={15} color="var(--sann-terracotta)" />
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+              <Ico.Users size={15} color="var(--mt-terracotta)" />
               <span>
                 {t(`Thai immigration (TM-30) requires every guest to be registered — ${guestCount} ${guestCount === 1 ? 'form' : 'forms'} below.`,
                    `ตามข้อกำหนด ตม.30 ต้องลงทะเบียนผู้เข้าพักทุกท่าน — กรอกข้อมูล ${guestCount} ท่านด้านล่าง`, `泰国移民局（TM-30）要求登记每一位客人 —— 下方共 ${guestCount} 份表格。`)}
@@ -3613,8 +3613,8 @@ export default function StayPage() {
               <div style={{ ...mono, fontSize: 'var(--fs-display-md)', fontWeight: 600, marginTop: 4 }}>{nights}</div>
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
-              <button onClick={() => setNights(n => Math.max(1, n - 1))} style={{ width: 48, height: 48, borderRadius: 12, border: '1px solid var(--sann-line)', background: 'var(--sann-card)', fontSize: 24, color: 'var(--sann-muted)', cursor: 'pointer' }}>−</button>
-              <button onClick={() => setNights(n => Math.min(30, n + 1))} style={{ width: 48, height: 48, borderRadius: 12, border: 'none', background: 'var(--sann-terracotta)', color: '#fff', fontSize: 24, cursor: 'pointer' }}>+</button>
+              <button onClick={() => setNights(n => Math.max(1, n - 1))} style={{ width: 48, height: 48, borderRadius: 12, border: '1px solid var(--mt-line)', background: 'var(--mt-card)', fontSize: 24, color: 'var(--mt-muted)', cursor: 'pointer' }}>−</button>
+              <button onClick={() => setNights(n => Math.min(30, n + 1))} style={{ width: 48, height: 48, borderRadius: 12, border: 'none', background: 'var(--mt-terracotta)', color: '#fff', fontSize: 24, cursor: 'pointer' }}>+</button>
             </div>
           </div>
           <div style={{ ...cardS, padding: 18, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -3622,12 +3622,12 @@ export default function StayPage() {
               <Eyebrow>{t('Guests', 'จำนวนผู้เข้าพัก')}</Eyebrow>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 4 }}>
                 <span style={{ ...mono, fontSize: 'var(--fs-display-md)', fontWeight: 600 }}>{guests}</span>
-                <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>{t(guests > 1 ? 'guests' : 'guest', 'ท่าน')}</span>
+                <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>{t(guests > 1 ? 'guests' : 'guest', 'ท่าน')}</span>
               </div>
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
-              <button onClick={() => { setGuests(n => Math.max(1, n - 1)); setPickedUnit(null); setPickedBeds([]); setPickedRooms([]); setBedQty(0) }} style={{ width: 48, height: 48, borderRadius: 12, border: '1px solid var(--sann-line)', background: 'var(--sann-card)', fontSize: 24, color: 'var(--sann-muted)', cursor: 'pointer' }}>−</button>
-              <button onClick={() => { setGuests(n => Math.min(10, n + 1)); setPickedUnit(null); setPickedBeds([]); setPickedRooms([]); setBedQty(0) }} style={{ width: 48, height: 48, borderRadius: 12, border: 'none', background: 'var(--sann-terracotta)', color: '#fff', fontSize: 24, cursor: 'pointer' }}>+</button>
+              <button onClick={() => { setGuests(n => Math.max(1, n - 1)); setPickedUnit(null); setPickedBeds([]); setPickedRooms([]); setBedQty(0) }} style={{ width: 48, height: 48, borderRadius: 12, border: '1px solid var(--mt-line)', background: 'var(--mt-card)', fontSize: 24, color: 'var(--mt-muted)', cursor: 'pointer' }}>−</button>
+              <button onClick={() => { setGuests(n => Math.min(10, n + 1)); setPickedUnit(null); setPickedBeds([]); setPickedRooms([]); setBedQty(0) }} style={{ width: 48, height: 48, borderRadius: 12, border: 'none', background: 'var(--mt-terracotta)', color: '#fff', fontSize: 24, cursor: 'pointer' }}>+</button>
             </div>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
@@ -3643,9 +3643,9 @@ export default function StayPage() {
               <Eyebrow>{t('Check-in', 'เช็คอิน')}</Eyebrow>
               <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500, marginTop: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
                 {fmtD(from)}
-                <Ico.Calendar size={14} color="var(--sann-muted)" />
+                <Ico.Calendar size={14} color="var(--mt-muted)" />
               </div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{t('from 15:00', 'ตั้งแต่ 15:00 น.')}</div>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{t('from 15:00', 'ตั้งแต่ 15:00 น.')}</div>
               <input type="date" value={from} min={todayISO()} onChange={e => setFrom(e.target.value)}
                 aria-label={t('Check-in date', 'วันที่เช็คอิน', '入住日期')}
                 style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', border: 'none', padding: 0, margin: 0 }} />
@@ -3653,11 +3653,11 @@ export default function StayPage() {
             <div style={{ ...cardS, padding: 16 }}>
               <Eyebrow>{t('Check-out', 'เช็คเอาต์')}</Eyebrow>
               <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500, marginTop: 6 }}>{fmtD(to)}</div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{t(`by ${coTime}`, `ภายใน ${coTime} น.`, `${coTime} 前`)}</div>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{t(`by ${coTime}`, `ภายใน ${coTime} น.`, `${coTime} 前`)}</div>
             </div>
           </div>
-          <div style={{ ...cardS, padding: 16, display: 'flex', alignItems: 'center', gap: 12, background: 'var(--sann-bg-2)' }}>
-            <Ico.Users size={18} color="var(--sann-terracotta)" />
+          <div style={{ ...cardS, padding: 16, display: 'flex', alignItems: 'center', gap: 12, background: 'var(--mt-bg-2)' }}>
+            <Ico.Users size={18} color="var(--mt-terracotta)" />
             <div style={{ flex: 1, fontSize: 'var(--fs-small)' }}>
               {t(`${guests} guest${guests > 1 ? 's' : ''} · ${nights} night${nights > 1 ? 's' : ''} · ${fmtD(from)} → ${fmtD(to)}`,
                  `${guests} ท่าน · ${nights} คืน · ${fmtD(from)} → ${fmtD(to)}`, `${guests} 位客人 · ${nights} 晚 · ${fmtD(from)} → ${fmtD(to)}`)}
@@ -3666,7 +3666,7 @@ export default function StayPage() {
         </Body>
         <CTA>
           <Btn ghost flex={0} onClick={() => setScreen('landing')}>{t('Back', 'ย้อนกลับ')}</Btn>
-          <Btn primary flex={2} disabled={busy} onClick={loadUnits}>{busy ? <><SannSpinner light size={16} /> {t('Loading…', 'กำลังโหลด…')}</> : <>{t('Select a room', 'เลือกห้องพัก')} <Ico.ArrowR size={18} color="#fff" /></>}</Btn>
+          <Btn primary flex={2} disabled={busy} onClick={loadUnits}>{busy ? <><BrandSpinner light size={16} /> {t('Loading…', 'กำลังโหลด…')}</> : <>{t('Select a room', 'เลือกห้องพัก')} <Ico.ArrowR size={18} color="#fff" /></>}</Btn>
         </CTA>
         <SasaniChat s={sasani} lang={lang} help={WA} bottom={124} />
       </>
@@ -3726,20 +3726,20 @@ export default function StayPage() {
                 style={{
                   ...cardS, padding: 16, width: '100%', textAlign: 'left', font: 'inherit',
                   cursor: 'pointer', opacity: enough || mine ? 1 : .55,
-                  border: `1.5px solid ${mine ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-                  background: mine ? 'var(--sann-bg-2)' : 'var(--sann-card)',
+                  border: `1.5px solid ${mine ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+                  background: mine ? 'var(--mt-bg-2)' : 'var(--mt-card)',
                 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>
                     {dorm.label}
                     {isMaleOnly(dorm.label) && (
-                      <span style={{ color: 'var(--sann-terracotta)', fontWeight: 600 }}> ({maleOnly})</span>
+                      <span style={{ color: 'var(--mt-terracotta)', fontWeight: 600 }}> ({maleOnly})</span>
                     )}
                   </div>
-                  {dorm.bedInfo && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>{dorm.bedInfo}</div>}
+                  {dorm.bedInfo && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>{dorm.bedInfo}</div>}
                   {!enough ? (
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-danger)', marginTop: 3 }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-danger)', marginTop: 3 }}>
                       {dorm.availableCount < 1
                         ? t('Fully booked', 'เต็มแล้ว', '已订满')
                         : t(`Only ${dorm.availableCount} bed${dorm.availableCount === 1 ? '' : 's'} left`,
@@ -3747,13 +3747,13 @@ export default function StayPage() {
                             `仅剩 ${dorm.availableCount} 个床位`)}
                     </div>
                   ) : nearlyGone ? (
-                    <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--sann-terracotta)', marginTop: 3 }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--mt-terracotta)', marginTop: 3 }}>
                       🔥 {t(`Last ${dorm.availableCount} bed${dorm.availableCount === 1 ? '' : 's'}`,
                              `เหลือ ${dorm.availableCount} เตียงสุดท้าย`,
                              `仅剩最后 ${dorm.availableCount} 个床位`)}
                     </div>
                   ) : (
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-success, #2F6B3F)', marginTop: 3 }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-success, #2F6B3F)', marginTop: 3 }}>
                       {t('Available now · we pick your bed', 'ว่าง · ทางเราจัดเตียงให้', '有空位 · 由我们为您安排床位')}
                     </div>
                   )}
@@ -3763,15 +3763,15 @@ export default function StayPage() {
                       on purpose — the promise is real only while one is free,
                       and claiming otherwise would be a promise we break on a
                       full night. */}
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 5, lineHeight: 1.55 }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 5, lineHeight: 1.55 }}>
                     {t('We always give you a lower bunk first, whenever one is free that night.',
                        'ทางเราจัดเตียงชั้นล่างให้ท่านก่อนเสมอ หากคืนนั้นยังมีเตียงชั้นล่างว่าง',
                        '只要当晚仍有下铺空位，我们都会优先为您安排下铺。')}
                   </div>
                 </div>
                 <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                  <div style={{ ...mono, fontSize: 'var(--fs-heading)', fontWeight: 600, color: 'var(--sann-terracotta)' }}>{THB(dorm.pricePerNight)}</div>
-                  <div style={{ ...mono, fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>{t('night/bed', 'คืน/เตียง', '每晚/床位')}</div>
+                  <div style={{ ...mono, fontSize: 'var(--fs-heading)', fontWeight: 600, color: 'var(--mt-terracotta)' }}>{THB(dorm.pricePerNight)}</div>
+                  <div style={{ ...mono, fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>{t('night/bed', 'คืน/เตียง', '每晚/床位')}</div>
                 </div>
                 </div>
                 {mine && (
@@ -3797,21 +3797,21 @@ export default function StayPage() {
               <div key={gr.key} role="button" tabIndex={soldOut ? -1 : 0}
                 onClick={() => !soldOut && pickRoom(gr)}
                 onKeyDown={e => { if (!soldOut && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickRoom(gr) } }}
-                style={{ ...cardS, padding: 16, width: '100%', textAlign: 'left', cursor: soldOut ? 'default' : 'pointer', opacity: soldOut ? .55 : 1, border: sel ? '1.5px solid var(--sann-terracotta)' : '1px solid var(--sann-line)', background: sel ? '#FDF3EE' : 'var(--sann-card)' }}>
+                style={{ ...cardS, padding: 16, width: '100%', textAlign: 'left', cursor: soldOut ? 'default' : 'pointer', opacity: soldOut ? .55 : 1, border: sel ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)', background: sel ? '#FDF3EE' : 'var(--mt-card)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: 12 }}>
                   <div style={{ minWidth: 0 }}>
                     <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500, display: 'flex', alignItems: 'center', gap: 6 }}>
-                      {sel && <span style={{ color: 'var(--sann-terracotta)' }}>✓</span>}{gr.label}
+                      {sel && <span style={{ color: 'var(--mt-terracotta)' }}>✓</span>}{gr.label}
                     </div>
-                    {u.bedInfo && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>{u.bedInfo}</div>}
-                    <div style={{ fontSize: 'var(--fs-caption)', marginTop: 2, color: soldOut ? 'var(--sann-muted)' : 'var(--sann-success)' }}>
+                    {u.bedInfo && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>{u.bedInfo}</div>}
+                    <div style={{ fontSize: 'var(--fs-caption)', marginTop: 2, color: soldOut ? 'var(--mt-muted)' : 'var(--mt-success)' }}>
                       {soldOut ? t('Fully booked', 'เต็มแล้ว', '已订满')
                         : t(`Available · sleeps up to ${u.capacity} · 3F`, `ว่าง · พักได้สูงสุด ${u.capacity} ท่าน · ชั้น 3`, `可入住 · 最多 ${u.capacity} 人 · 3 楼`)}
                     </div>
                   </div>
                   <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <div style={{ ...mono, fontSize: 'var(--fs-heading)', fontWeight: 600, color: 'var(--sann-terracotta)' }}>{THB(u.total)}</div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{THB(u.pricePerNight)}/{t('night', 'คืน')}</div>
+                    <div style={{ ...mono, fontSize: 'var(--fs-heading)', fontWeight: 600, color: 'var(--mt-terracotta)' }}>{THB(u.total)}</div>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{THB(u.pricePerNight)}/{t('night', 'คืน')}</div>
                   </div>
                 </div>
                 {sel && (
@@ -3870,10 +3870,10 @@ export default function StayPage() {
                 <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>
                   {pickedUnit.label}
                   {isMaleOnly(pickedUnit.label) && (
-                    <span style={{ color: 'var(--sann-terracotta)', fontWeight: 600 }}> ({maleOnly})</span>
+                    <span style={{ color: 'var(--mt-terracotta)', fontWeight: 600 }}> ({maleOnly})</span>
                   )}
                 </div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                   {t(`${pickedBeds.length} bed${pickedBeds.length > 1 ? 's' : ''} · assigned at check-in`,
                      `${pickedBeds.length} เตียง · ทางเราจัดเตียงให้ตอนเช็คอิน`,
                      `${pickedBeds.length} 个床位 · 入住时为您安排`)}
@@ -3886,7 +3886,7 @@ export default function StayPage() {
             <div key={u.key} style={{ ...cardS, padding: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>{u.label}</div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                   {t(`1 room · sleeps up to ${u.capacity}`, `1 ห้อง · พักได้สูงสุด ${u.capacity} ท่าน`, `1 间 · 最多可住 ${u.capacity} 人`)}
                 </div>
               </div>
@@ -3894,12 +3894,12 @@ export default function StayPage() {
             </div>
           ))}
 
-          <div style={{ ...cardS, padding: 16, display: 'flex', flexDirection: 'column', gap: 10, background: 'var(--sann-bg-2)' }}>
+          <div style={{ ...cardS, padding: 16, display: 'flex', flexDirection: 'column', gap: 10, background: 'var(--mt-bg-2)' }}>
             <Eyebrow>{t('Price summary', 'สรุปค่าใช้จ่าย', '费用明细')}</Eyebrow>
             {summaryRows.map((r, i) => <Row key={i} k={r.k} v={THB(r.v)} isMono />)}
-            <div style={{ height: 1, background: 'var(--sann-line)' }} />
+            <div style={{ height: 1, background: 'var(--mt-line)' }} />
             <Row k={t('Total', 'ยอดรวมทั้งสิ้น', '合计')} v={THB(selTotal)} isMono accent />
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
               {t('Payment is taken on the next steps.', 'ชำระเงินในขั้นตอนถัดไป', '将在后续步骤付款')}
             </div>
           </div>
@@ -3939,17 +3939,17 @@ export default function StayPage() {
             <GuestBlock key={i} index={i + 1} value={eg} lang={lang} ocrEnabled={ocrEnabled}
               onChange={patch => setExtraGuests(prev => prev.map((x, idx) => idx === i ? { ...x, ...patch } : x))} />
           ))}
-          <div style={{ ...cardS, padding: 16, display: 'flex', flexDirection: 'column', gap: 10, background: 'var(--sann-bg-2)' }}>
+          <div style={{ ...cardS, padding: 16, display: 'flex', flexDirection: 'column', gap: 10, background: 'var(--mt-bg-2)' }}>
             <Eyebrow>{t('Price summary', 'สรุปค่าใช้จ่าย')}</Eyebrow>
             {summaryRows.map((r, i) => <Row key={i} k={r.k} v={THB(r.v)} isMono />)}
             <Row k={t(`${guests} guest${guests > 1 ? 's' : ''}`, `${guests} ท่าน`, `${guests} 位客人`)} v="" />
-            <div style={{ height: 1, background: 'var(--sann-line)' }} />
+            <div style={{ height: 1, background: 'var(--mt-line)' }} />
             <Row k={t('Total', 'ยอดรวมทั้งสิ้น')} v={THB(selTotal)} isMono accent />
           </div>
         </Body>
         <CTA>
           <Btn ghost flex={0} onClick={() => setScreen('wReview')}>{t('Back', 'ย้อนกลับ')}</Btn>
-          <Btn primary flex={2} disabled={busy || anyScanning} onClick={() => { if (!anyScanning) void createWalkin() }}>{busy ? <><SannSpinner light size={16} /> {t('Processing…', 'กำลังดำเนินการ…')}</> : anyScanning ? readingLabel : <>{`${t('Pay', 'ชำระเงิน')} ${THB(selTotal)}`} <Ico.ArrowR size={18} color="#fff" /></>}</Btn>
+          <Btn primary flex={2} disabled={busy || anyScanning} onClick={() => { if (!anyScanning) void createWalkin() }}>{busy ? <><BrandSpinner light size={16} /> {t('Processing…', 'กำลังดำเนินการ…')}</> : anyScanning ? readingLabel : <>{`${t('Pay', 'ชำระเงิน')} ${THB(selTotal)}`} <Ico.ArrowR size={18} color="#fff" /></>}</Btn>
         </CTA>
       </>
     )
@@ -3983,12 +3983,12 @@ export default function StayPage() {
 
           {paid ? (
             <div style={{ ...cardS, padding: '26px 18px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--sann-success)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 28px -10px rgba(92,122,79,.5)' }}>
+              <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--mt-success)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 28px -10px rgba(92,122,79,.5)' }}>
                 <Ico.Check size={34} color="#fff" />
               </div>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ ...serif, fontSize: 'var(--fs-display-sm)' }}>{t('Payment received', 'รับชำระเงินเรียบร้อย')}</div>
-                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginTop: 4 }}>{amount} · {t('confirmed', 'ยืนยันแล้ว')}</div>
+                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginTop: 4 }}>{amount} · {t('confirmed', 'ยืนยันแล้ว')}</div>
               </div>
             </div>
           ) : gatewayOn ? (
@@ -4004,8 +4004,8 @@ export default function StayPage() {
                   a guess that goes stale silently. Beam's own page is the only
                   thing that knows, and the guest is one tap from reading it. */}
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-                <Ico.Lock size={15} color="var(--sann-success)" />
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>
+                <Ico.Lock size={15} color="var(--mt-success)" />
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
                   {t('You will be taken to our secure payment page. Your access codes appear automatically once the payment clears.',
                      'ระบบจะพาไปหน้าชำระเงินที่ปลอดภัย เมื่อชำระเสร็จจะได้รับรหัสเข้าพักโดยอัตโนมัติ')}
                 </div>
@@ -4014,8 +4014,8 @@ export default function StayPage() {
           ) : (
             // No gateway configured — there is nothing a guest can do alone here.
             <div style={{ ...cardS, padding: 20, display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-              <Ico.Help size={18} color="var(--sann-warning)" />
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>
+              <Ico.Help size={18} color="var(--mt-warning)" />
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
                 {t('Online payment is temporarily unavailable — please contact our staff to complete your check-in.',
                    'ระบบชำระเงินออนไลน์ขัดข้องชั่วคราว กรุณาติดต่อเจ้าหน้าที่เพื่อดำเนินการเช็คอิน')}
               </div>
@@ -4032,7 +4032,7 @@ export default function StayPage() {
               {gatewayOn && (
                 <Btn primary disabled={gatewayBusy || busy} onClick={payWithGateway}>
                   {gatewayBusy
-                    ? <><SannSpinner light size={16} /> {t('Opening the payment page…', 'กำลังเปิดหน้าชำระเงิน…')}</>
+                    ? <><BrandSpinner light size={16} /> {t('Opening the payment page…', 'กำลังเปิดหน้าชำระเงิน…')}</>
                     : <>{t('Pay', 'ชำระเงิน')} {amount} <Ico.ArrowR size={18} color="#fff" /></>}
                 </Btn>
               )}
@@ -4080,7 +4080,7 @@ export default function StayPage() {
         </Body>
         <CTA>
           <Btn primary disabled={busy || !agree || (!noSign && !signature)} onClick={finalizeSign}>
-            {busy ? <><SannSpinner light size={16} /> {t('Processing…', 'กำลังดำเนินการ…')}</> : <>{t('Receive access codes', 'รับรหัสเข้าพัก')} <Ico.ArrowR size={18} color="#fff" /></>}
+            {busy ? <><BrandSpinner light size={16} /> {t('Processing…', 'กำลังดำเนินการ…')}</> : <>{t('Receive access codes', 'รับรหัสเข้าพัก')} <Ico.ArrowR size={18} color="#fff" /></>}
           </Btn>
         </CTA>
       </>
@@ -4096,22 +4096,22 @@ export default function StayPage() {
     const isDormStay = pickedUnit?.kind === 'dorm' || !!found?.units?.some(u => u.isBed)
     return (
       <>
-        <TopBar url="sann.stay/done" lang={lang} onLang={setLang} busy={busy} />
+        <TopBar url="mt.stay/done" lang={lang} onLang={setLang} busy={busy} />
         <Body style={{ gap: 18 }}>
           <div style={{ textAlign: 'center', paddingTop: 6 }}>
-            <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--sann-success)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12, boxShadow: '0 10px 24px -10px rgba(92,122,79,.5)' }}>
+            <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--mt-success)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12, boxShadow: '0 10px 24px -10px rgba(92,122,79,.5)' }}>
               <Ico.Check size={28} color="#fff" />
             </div>
             <Title size={30}>{t('Check-in', 'เช็คอิน')} <i>{t('complete', 'เรียบร้อย')}</i></Title>
-            <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)', marginTop: 6 }}>{stay.unitLabel}</div>
-            <div style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>{doneRef}</div>
+            <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', marginTop: 6 }}>{stay.unitLabel}</div>
+            <div style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>{doneRef}</div>
           </div>
 
           {stay.doorPin ? (
-            <div style={{ ...cardS, padding: '22px 14px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, background: (stay as StayDone).pinPending ? '#FFFBEB' : 'var(--sann-bg-2)', borderColor: (stay as StayDone).pinPending ? '#FDE68A' : undefined }}>
+            <div style={{ ...cardS, padding: '22px 14px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, background: (stay as StayDone).pinPending ? '#FFFBEB' : 'var(--mt-bg-2)', borderColor: (stay as StayDone).pinPending ? '#FDE68A' : undefined }}>
               <Eyebrow>{(stay as StayDone).pinPending ? t('Main door PIN · being activated', 'รหัสประตูหลัก · กำลังเปิดใช้งาน') : t('Main door PIN', 'รหัสประตูหลัก')}</Eyebrow>
               <CodeDigits code={stay.doorPin} />
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)', textAlign: 'center', lineHeight: 1.65, fontWeight: 500 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', textAlign: 'center', lineHeight: 1.65, fontWeight: 500 }}>
                 {(() => {
                   const ci = (stay as StayDone).checkInTime ?? '15:00'
                   return t(`Your main door code starts working from ${ci}, the property's check-in time.`,
@@ -4128,12 +4128,12 @@ export default function StayPage() {
                 <div style={{ fontSize: 'var(--fs-caption)', color: '#B45309', textAlign: 'center', lineHeight: 1.6, borderTop: '1px solid #FDE68A', paddingTop: 12, width: '100%' }}>
                   {t('Our team is activating this code right now. If the door does not open yet, message us and we will enable it immediately.',
                      'ทีมงานกำลังเปิดใช้งานรหัสนี้ให้ท่าน หากกดแล้วประตูยังไม่เปิด กรุณาทักหาเรา ทีมงานจะเปิดให้ทันที')}
-                  <a href={WA} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, marginTop: 10, padding: '9px 18px', borderRadius: 'var(--r-md)', background: 'var(--sann-terracotta)', color: '#fff', fontSize: 'var(--fs-small)', fontWeight: 500, textDecoration: 'none' }}>
+                  <a href={WA} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, marginTop: 10, padding: '9px 18px', borderRadius: 'var(--r-md)', background: 'var(--mt-terracotta)', color: '#fff', fontSize: 'var(--fs-small)', fontWeight: 500, textDecoration: 'none' }}>
                     💬 WhatsApp
                   </a>
                 </div>
               )}
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textAlign: 'center' }}>{t(`Main-door keypad · valid until check-out ${coTime}`, `แป้นประตูหลัก · ใช้ได้ถึงเวลาเช็คเอาต์ ${coTime} น.`, `大门键盘 · 有效至退房时间 ${coTime}`)}</div>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'center' }}>{t(`Main-door keypad · valid until check-out ${coTime}`, `แป้นประตูหลัก · ใช้ได้ถึงเวลาเช็คเอาต์ ${coTime} น.`, `大门键盘 · 有效至退房时间 ${coTime}`)}</div>
             </div>
           ) : (
             (stay as StayDone).pinPending ? (
@@ -4143,19 +4143,19 @@ export default function StayPage() {
             <div style={{ ...cardS, padding: '22px 16px', textAlign: 'center', background: '#FFFBEB', borderColor: '#FDE68A' }}>
               <div style={{ fontSize: 30 /* emoji glyph, not type */, marginBottom: 8 }}>🔔</div>
               <Eyebrow>{t('Door PIN on its way', 'รหัสประตูกำลังจัดส่ง')}</Eyebrow>
-              <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-ink)', marginTop: 8, lineHeight: 1.6 }}>
+              <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-ink)', marginTop: 8, lineHeight: 1.6 }}>
                 {t('Your check-in is complete. The door PIN needs to be issued by our team — we have already been notified and will send it to you right away. Please message us if you are waiting at the door.',
                    'เช็คอินของท่านเรียบร้อยแล้ว เหลือเพียงรหัสประตูที่ทีมงานต้องออกให้ ระบบแจ้งทีมงานแล้ว และจะส่งรหัสให้ท่านทันที หากท่านรออยู่หน้าประตู กรุณาทักหาเราได้เลย')}
               </div>
-              <a href={WA} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 14, padding: '11px 20px', borderRadius: 'var(--r-md)', background: 'var(--sann-terracotta)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 500, textDecoration: 'none' }}>
+              <a href={WA} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 14, padding: '11px 20px', borderRadius: 'var(--r-md)', background: 'var(--mt-terracotta)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 500, textDecoration: 'none' }}>
                 💬 {t('Message us on WhatsApp', 'ทักหาทีมงานทาง WhatsApp')}
               </a>
             </div>
             ) : (
-            <div style={{ ...cardS, padding: '22px 16px', textAlign: 'center', background: 'var(--sann-bg-2)' }}>
+            <div style={{ ...cardS, padding: '22px 16px', textAlign: 'center', background: 'var(--mt-bg-2)' }}>
               <div style={{ fontSize: 30 /* emoji glyph, not type */, marginBottom: 8 }}>📧</div>
               <Eyebrow>{t('Booking confirmed', 'ยืนยันการจองแล้ว')}</Eyebrow>
-              <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-ink)', marginTop: 8, lineHeight: 1.55 }}>
+              <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-ink)', marginTop: 8, lineHeight: 1.55 }}>
                 {emailedConfirm
                   ? t('This is an advance booking — we’ve emailed your confirmation. Your door PIN is issued the day before you arrive.',
                       'เป็นการจองล่วงหน้า เราส่งอีเมลยืนยันให้แล้ว — รหัสประตูจะออกให้ก่อนวันเข้าพัก 1 วัน')
@@ -4169,7 +4169,7 @@ export default function StayPage() {
           {boxes.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {boxes.map((k, i) => (
-                <div key={i} style={{ ...cardS, padding: '14px 16px', background: 'var(--sann-bg-2)' }}>
+                <div key={i} style={{ ...cardS, padding: '14px 16px', background: 'var(--mt-bg-2)' }}>
                   {/* Whose box this is comes first — in a group everyone is
                       looking for their own name, not a box number. */}
 
@@ -4177,18 +4177,18 @@ export default function StayPage() {
                     <div style={{ minWidth: 0 }}>
                       <Eyebrow>{t('Key box no.', 'กล่องกุญแจหมายเลข')}</Eyebrow>
                       <div style={{ ...serif, fontSize: 'var(--fs-display-md)', lineHeight: 1.1, marginTop: 2 }}>{k.number}</div>
-                      {k.unit && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>{k.unit}</div>}
+                      {k.unit && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>{k.unit}</div>}
                     </div>
                     <div style={{ textAlign: 'right', flexShrink: 0 }}>
                       <Eyebrow>{t('Box code', 'รหัสกล่อง')}</Eyebrow>
-                      <div style={{ ...mono, fontSize: 'var(--fs-display-sm)', fontWeight: 600, marginTop: 4, color: 'var(--sann-terracotta)' }}>{k.code ?? '—'}</div>
+                      <div style={{ ...mono, fontSize: 'var(--fs-display-sm)', fontWeight: 600, marginTop: 4, color: 'var(--mt-terracotta)' }}>{k.code ?? '—'}</div>
                     </div>
                   </div>
                 </div>
               ))}
               {/* Said now, while the guest is looking at the box number they
                   will have to find again on the way out. */}
-              <div style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.6, color: 'var(--sann-muted)', padding: '0 4px' }}>
+              <div style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.6, color: 'var(--mt-muted)', padding: '0 4px' }}>
                 {t('🔑 When you check out, please return the key and keycard to the same key box you took them from.',
                    '🔑 เมื่อเช็คเอาต์ กรุณานำกุญแจและคีย์การ์ดกลับไปใส่ในกล่องกุญแจเดิมของท่านด้วยครับ')}
               </div>
@@ -4199,7 +4199,7 @@ export default function StayPage() {
                   part that actually persuades. The charge is stated once, at
                   the end, without dwelling on it. */}
               {isDormStay && (
-                <div style={{ ...cardS, padding: '13px 15px', background: '#FFFBEB', borderColor: '#FDE68A', fontSize: 'var(--fs-caption)', lineHeight: 1.65, color: 'var(--sann-ink)' }}>
+                <div style={{ ...cardS, padding: '13px 15px', background: '#FFFBEB', borderColor: '#FDE68A', fontSize: 'var(--fs-caption)', lineHeight: 1.65, color: 'var(--mt-ink)' }}>
                   {t('This bed is reserved in your name. Please sleep only in the bed shown above — every other bed belongs to another guest who has paid for it. Using a bed that is not yours may be charged for.',
                      'เตียงนี้จัดไว้ให้ท่านโดยเฉพาะ กรุณาพักเฉพาะเตียงหมายเลขของท่านตามด้านบน เตียงอื่นเป็นของผู้เข้าพักท่านอื่นที่ชำระเงินไว้แล้วเช่นกัน หากพักผิดเตียง ทางเราขอสงวนสิทธิ์ในการเรียกเก็บค่าปรับ',
                      '此床位以您的名义预留。请只睡在上方显示的床位——其他床位均属于已付费的其他客人。若使用非本人床位，我们保留收取费用的权利。')}
@@ -4211,18 +4211,18 @@ export default function StayPage() {
           {/* The guest is standing in the building by now — this is the moment
               they actually want the network, so it repeats here as well. */}
           {wifi?.ssid && (
-            <div style={{ ...cardS, padding: '14px 16px', background: 'var(--sann-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+            <div style={{ ...cardS, padding: '14px 16px', background: 'var(--mt-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div style={{ minWidth: 0 }}>
                 <Eyebrow>{t('Wi-Fi', 'ไวไฟ')}</Eyebrow>
                 <div style={{ ...mono, fontSize: 'var(--fs-body)', fontWeight: 600, marginTop: 3, overflowWrap: 'anywhere' }}>{wifi.ssid}</div>
-                {wifi.password && <div style={{ ...mono, fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--sann-terracotta)', marginTop: 2 }}>{wifi.password}</div>}
+                {wifi.password && <div style={{ ...mono, fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--mt-terracotta)', marginTop: 2 }}>{wifi.password}</div>}
               </div>
               {wifi.password && (
                 <button onClick={() => {
                   void navigator.clipboard?.writeText(wifi.password ?? '')
                   setWifiCopied(true); setTimeout(() => setWifiCopied(false), 2000)
                 }}
-                  style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 999, border: '1px solid var(--sann-line)', background: 'var(--sann-card)', color: 'var(--sann-ink)', fontSize: 'var(--fs-caption)', fontWeight: 500, fontFamily: 'inherit', cursor: 'pointer' }}>
+                  style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 999, border: '1px solid var(--mt-line)', background: 'var(--mt-card)', color: 'var(--mt-ink)', fontSize: 'var(--fs-caption)', fontWeight: 500, fontFamily: 'inherit', cursor: 'pointer' }}>
                   {wifiCopied ? t('Copied', 'คัดลอกแล้ว') : t('Copy password', 'คัดลอกรหัสผ่าน')}
                 </button>
               )}
@@ -4234,7 +4234,7 @@ export default function StayPage() {
             <div style={{ ...cardS, padding: 16, marginTop: 10, display: 'flex', flexDirection: 'column', gap: 10 }}>
               {stay.items.map((it, i) => (
                 <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                  <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', width: 18, paddingTop: 2 }}>{i + 1}</span>
+                  <span style={{ ...mono, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', width: 18, paddingTop: 2 }}>{i + 1}</span>
                   <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.55 }}>{segments(it).map((sg, k) => sg.bold
                     ? <b key={k}>{sg.text}</b>
                     : <React.Fragment key={k}>{sg.text}</React.Fragment>)}</div>
@@ -4246,13 +4246,13 @@ export default function StayPage() {
           {/* A link beats a screenshot: re-issue the code or move the guest to
               another bed and this page is right the next time they open it. */}
           {passToken && (
-            <div style={{ ...cardS, padding: 16, display: 'flex', flexDirection: 'column', gap: 10, background: 'var(--sann-bg-2)' }}>
+            <div style={{ ...cardS, padding: 16, display: 'flex', flexDirection: 'column', gap: 10, background: 'var(--mt-bg-2)' }}>
               <Eyebrow>{t('Your stay pass', 'บัตรเข้าพักของท่าน')}</Eyebrow>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
                 {t('Open this link any time during your stay — codes, key box, Wi-Fi and house rules, always up to date.',
                    'เปิดลิงก์นี้ได้ตลอดการเข้าพัก — รหัสประตู กล่องกุญแจ Wi-Fi และกฎการเข้าพัก อัปเดตให้อัตโนมัติเสมอ')}
               </div>
-              <div style={{ ...mono, fontSize: 'var(--fs-caption)', padding: '9px 11px', background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-sm)', overflowWrap: 'anywhere' }}>
+              <div style={{ ...mono, fontSize: 'var(--fs-caption)', padding: '9px 11px', background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-sm)', overflowWrap: 'anywhere' }}>
                 {passUrl(passToken)}
               </div>
               <div style={{ display: 'flex', gap: 8 }}>
@@ -4260,20 +4260,20 @@ export default function StayPage() {
                   {passCopied ? t('Link copied', 'คัดลอกลิงก์แล้ว') : t('Copy link', 'คัดลอกลิงก์')}
                 </Btn>
                 <a href={passUrl(passToken)} target="_blank" rel="noreferrer"
-                  style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 20px', borderRadius: 'var(--r-md)', background: 'var(--sann-terracotta)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 500, textDecoration: 'none' }}>
+                  style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 20px', borderRadius: 'var(--r-md)', background: 'var(--mt-terracotta)', color: '#fff', fontSize: 'var(--fs-body)', fontWeight: 500, textDecoration: 'none' }}>
                   {t('Open', 'เปิดดู')} <Ico.ArrowR size={17} color="#fff" />
                 </a>
               </div>
             </div>
           )}
 
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textAlign: 'center' }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'center' }}>
             💡 {t('Tip: save the slip below or take a screenshot of this page so you don’t lose your codes.', 'แนะนำ: กดบันทึกรูปด้านล่าง หรือแคปหน้าจอนี้เก็บไว้ เพื่อป้องกันการลืมรหัส')}
           </div>
         </Body>
         <CTA>
           <Btn onClick={saveSlip}><Ico.Download size={17} /> {t('Save image', 'บันทึกรูป')}</Btn>
-          <a href={WA} style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 20px', borderRadius: 'var(--r-md)', background: 'var(--sann-terracotta)', color: '#fff', fontSize: 'var(--fs-heading)', fontWeight: 500, textDecoration: 'none', boxShadow: '0 8px 20px -8px rgba(178,61,29,.6)' }}>
+          <a href={WA} style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 20px', borderRadius: 'var(--r-md)', background: 'var(--mt-terracotta)', color: '#fff', fontSize: 'var(--fs-heading)', fontWeight: 500, textDecoration: 'none', boxShadow: '0 8px 20px -8px rgba(178,61,29,.6)' }}>
             💬 WhatsApp
           </a>
         </CTA>
@@ -4284,7 +4284,7 @@ export default function StayPage() {
   // fallback → landing
   return (
     <>
-      <TopBar url="sann.stay" lang={lang} onLang={setLang} />
+      <TopBar url="mt.stay" lang={lang} onLang={setLang} />
       <Body style={{ alignItems: 'center', justifyContent: 'center' }}>
         <Btn primary onClick={() => setScreen(langPicked ? 'landing' : 'lang')}>{t('Start', 'เริ่มต้น')}</Btn>
       </Body>

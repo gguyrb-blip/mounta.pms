@@ -100,7 +100,7 @@ export default function AdminOverview() {
         // month and the year are questions Reports and Accounting already
         // answer properly, and a toggle here quietly changed what every card
         // on the page meant without saying so.
-        right={<span className="mono" style={{ fontSize: 'var(--fs-caption)', letterSpacing: '.08em', color: 'var(--sann-muted)' }}>TODAY</span>}
+        right={<span className="mono" style={{ fontSize: 'var(--fs-caption)', letterSpacing: '.08em', color: 'var(--mt-muted)' }}>TODAY</span>}
       />
 
       <div className="admin-content">
@@ -120,15 +120,15 @@ export default function AdminOverview() {
                 morning. The report is real — lib/daily-report sends it, and
                 Reports has the control that triggers it — so this goes there
                 rather than firing an email from the dashboard by accident. */}
-            <Link href="/admin/reports" className="sann-btn secondary"><PrinterIcon size={16} /> Daily report</Link>
-            <Link href="/admin/bookings" className="sann-btn dark"><PlusIcon size={16} color="#fff" /> New booking</Link>
+            <Link href="/admin/reports" className="mt-btn secondary"><PrinterIcon size={16} /> Daily report</Link>
+            <Link href="/admin/bookings" className="mt-btn dark"><PlusIcon size={16} color="#fff" /> New booking</Link>
           </div>
         </div>
 
         {loading || !data ? (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14 }}>
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="admin-stat" style={{ height: 110, background: 'var(--sann-bg-2)', animation: 'pulse 1.5s ease-in-out infinite' }} />
+              <div key={i} className="admin-stat" style={{ height: 110, background: 'var(--mt-bg-2)', animation: 'pulse 1.5s ease-in-out infinite' }} />
             ))}
           </div>
         ) : (
@@ -158,30 +158,30 @@ export default function AdminOverview() {
 
             {/* Main grid: chart + donut */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 18 }}>
-              <div className="sann-card" style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div className="mt-card" style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                   <div>
                     <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>Revenue · last 14 days</div>
                     <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-display-sm)', fontWeight: 500, marginTop: 6 }}>
                       {fmtMoney((data.revenue_series_14d ?? []).reduce((s, r) => s + r.total, 0))}
                     </div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: revenueDelta !== null && revenueDelta >= 0 ? 'var(--sann-success)' : 'var(--sann-danger)' }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: revenueDelta !== null && revenueDelta >= 0 ? 'var(--mt-success)' : 'var(--mt-danger)' }}>
                       {revenueDelta !== null ? `${revenueDelta >= 0 ? '+' : ''}${revenueDelta}% MTD vs LM` : '— vs prior period'}
                     </div>
                   </div>
                   <div style={{ display: 'flex', gap: 8 }}>
-                    <span className="sann-chip dot" style={{ color: 'var(--sann-terracotta)' }}>Direct</span>
-                    <span className="sann-chip dot" style={{ color: 'var(--sann-ink-2)' }}>OTA</span>
-                    <span className="sann-chip dot" style={{ color: 'var(--sann-warning)' }}>Walk-in</span>
+                    <span className="mt-chip dot" style={{ color: 'var(--mt-terracotta)' }}>Direct</span>
+                    <span className="mt-chip dot" style={{ color: 'var(--mt-ink-2)' }}>OTA</span>
+                    <span className="mt-chip dot" style={{ color: 'var(--mt-warning)' }}>Walk-in</span>
                   </div>
                 </div>
                 <RevenueChart data={data} />
               </div>
 
-              <div className="sann-card" style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div className="mt-card" style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>Room status · live</div>
-                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                     {data.capacity} units
                     {/* OOO is excluded from the denominator, so the figure has
                         to say why it shrank rather than look like a mistake. */}
@@ -192,11 +192,11 @@ export default function AdminOverview() {
                 <DonutStatus pct={data.occupancy_pct} status={data.room_status ?? {}} capacity={data.capacity} occupied={data.in_house} />
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 4 }}>
                   {[
-                    ['Occupied', data.in_house, 'var(--sann-terracotta)'],
-                    ['Vacant', Math.max(0, data.capacity - data.in_house), 'var(--sann-success)'],
+                    ['Occupied', data.in_house, 'var(--mt-terracotta)'],
+                    ['Vacant', Math.max(0, data.capacity - data.in_house), 'var(--mt-success)'],
                     ['Dirty — VD / OD', data.room_status?.dirty ?? 0, '#DC2626'],
-                    ['Cleaning in progress', data.room_status?.cleaning ?? 0, 'var(--sann-warning)'],
-                    ['Out of Order — OOO', data.room_status?.out_of_order ?? 0, 'var(--sann-muted)'],
+                    ['Cleaning in progress', data.room_status?.cleaning ?? 0, 'var(--mt-warning)'],
+                    ['Out of Order — OOO', data.room_status?.out_of_order ?? 0, 'var(--mt-muted)'],
                     ['Out of Service — OOS', data.room_status?.out_of_service ?? 0, '#7E22CE'],
                     // Still to arrive — the ones who already checked in are
                     // counted as Occupied, not as arrivals pending.
@@ -204,8 +204,8 @@ export default function AdminOverview() {
                   ].map(([l, v, c], i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 'var(--fs-small)' }}>
                       <span style={{ width: 8, height: 8, borderRadius: '50%', background: c as string }} />
-                      <span style={{ flex: 1, color: 'var(--sann-ink)' }}>{l}</span>
-                      <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-muted)' }}>{v}</span>
+                      <span style={{ flex: 1, color: 'var(--mt-ink)' }}>{l}</span>
+                      <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-muted)' }}>{v}</span>
                     </div>
                   ))}
                 </div>
@@ -215,36 +215,36 @@ export default function AdminOverview() {
             {/* Bottom grid */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 18 }}>
               {/* OTA mix */}
-              <div className="sann-card" style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div className="mt-card" style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>Bookings by channel</div>
-                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>7d</span>
+                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>7d</span>
                 </div>
                 <ChannelMix channels={data.channels ?? {}} />
               </div>
 
               {/* Activity */}
-              <div className="sann-card" style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div className="mt-card" style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>Recent activity</div>
-                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>Live</span>
+                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>Live</span>
                 </div>
                 <ActivityFeed items={data.activity ?? []} />
               </div>
 
               {/* AI insights */}
-              <div className="sann-card" style={{
+              <div className="mt-card" style={{
                 padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14,
-                background: 'linear-gradient(180deg, var(--sann-card) 0%, var(--sann-bg-2) 100%)',
-                borderColor: 'var(--sann-terracotta-soft)',
+                background: 'linear-gradient(180deg, var(--mt-card) 0%, var(--mt-bg-2) 100%)',
+                borderColor: 'var(--mt-terracotta-soft)',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <div style={{ width: 28, height: 28, borderRadius: 8, background: 'var(--sann-terracotta)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: 28, height: 28, borderRadius: 8, background: 'var(--mt-terracotta)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <SparkIcon size={15} color="#fff" />
                   </div>
                   <div>
                     <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>AI insights</div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{(data.insights ?? []).length} suggestions today</div>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{(data.insights ?? []).length} suggestions today</div>
                   </div>
                 </div>
                 {(data.insights ?? defaultInsights(data)).map((ins, i) => (
@@ -291,7 +291,7 @@ function RevenueChart({ data }: { data: OverviewData }) {
 
   if (days === 0) {
     return (
-      <div style={{ height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>
+      <div style={{ height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>
         No revenue data yet · bookings will populate this chart automatically
       </div>
     )
@@ -341,24 +341,24 @@ function RevenueChart({ data }: { data: OverviewData }) {
         {/* Y grid */}
         {[0, 1, 2, 3, 4].map(i => {
           const y = P + (i / 4) * (H - P * 2)
-          return <line key={i} x1={P} x2={W - P} y1={y} y2={y} stroke="var(--sann-line)" strokeDasharray="2 4" />
+          return <line key={i} x1={P} x2={W - P} y1={y} y2={y} stroke="var(--mt-line)" strokeDasharray="2 4" />
         })}
         {/* Stacked areas */}
         <polygon points={walkin.area} fill="rgba(198,143,62,.22)" />
-        <path d={walkin.line} stroke="var(--sann-warning)" strokeWidth="1.5" fill="none" />
+        <path d={walkin.line} stroke="var(--mt-warning)" strokeWidth="1.5" fill="none" />
         <polygon points={ota.area} fill="rgba(74,52,46,.14)" />
-        <path d={ota.line} stroke="var(--sann-ink-2)" strokeWidth="1.5" fill="none" />
+        <path d={ota.line} stroke="var(--mt-ink-2)" strokeWidth="1.5" fill="none" />
         <polygon points={direct.area} fill="rgba(178,61,29,.26)" />
-        <path d={direct.line} stroke="var(--sann-terracotta)" strokeWidth="2" fill="none" />
+        <path d={direct.line} stroke="var(--mt-terracotta)" strokeWidth="2" fill="none" />
         {/* Today marker */}
-        <line x1={lastX} x2={lastX} y1={lastY} y2={H - P} stroke="var(--sann-terracotta)" strokeDasharray="2 3" />
-        <circle cx={lastX} cy={lastY} r="4" fill="var(--sann-terracotta)" stroke="#fff" strokeWidth="2" />
+        <line x1={lastX} x2={lastX} y1={lastY} y2={H - P} stroke="var(--mt-terracotta)" strokeDasharray="2 3" />
+        <circle cx={lastX} cy={lastY} r="4" fill="var(--mt-terracotta)" stroke="#fff" strokeWidth="2" />
         {/* Hover dots with tooltips */}
         {series.map((s, i) => {
           const total = s.walkin + s.ota + s.direct
           if (total === 0) return null
           return (
-            <circle key={i} cx={xAt(i)} cy={yAt(total)} r="3" fill="var(--sann-terracotta)" opacity={0.0001}>
+            <circle key={i} cx={xAt(i)} cy={yAt(total)} r="3" fill="var(--mt-terracotta)" opacity={0.0001}>
               <title>{`${s.date}\nDirect ฿${s.direct.toLocaleString()}\nOTA ฿${s.ota.toLocaleString()}\nWalk-in ฿${s.walkin.toLocaleString()}\nTotal ฿${total.toLocaleString()}`}</title>
             </circle>
           )
@@ -368,7 +368,7 @@ function RevenueChart({ data }: { data: OverviewData }) {
         {series.filter((_, i) => i % labelStep === 0 || i === lastI).map((s, i) => {
           const d = new Date(s.date + 'T00:00:00Z')
           return (
-            <span key={i} style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>
+            <span key={i} style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>
               {d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
             </span>
           )
@@ -383,10 +383,10 @@ function DonutStatus({ pct, occupied, capacity, status }: {
   pct: number; occupied: number; capacity: number; status: Record<string, number>
 }) {
   const segs = [
-    { v: occupied, c: 'var(--sann-terracotta)' },
-    { v: Math.max(0, capacity - occupied - (status.cleaning ?? 0) - (status.maintenance ?? 0)), c: 'var(--sann-success)' },
-    { v: status.cleaning ?? 0, c: 'var(--sann-warning)' },
-    { v: status.maintenance ?? 0, c: 'var(--sann-muted)' },
+    { v: occupied, c: 'var(--mt-terracotta)' },
+    { v: Math.max(0, capacity - occupied - (status.cleaning ?? 0) - (status.maintenance ?? 0)), c: 'var(--mt-success)' },
+    { v: status.cleaning ?? 0, c: 'var(--mt-warning)' },
+    { v: status.maintenance ?? 0, c: 'var(--mt-muted)' },
   ].filter(s => s.v > 0)
 
   const total = Math.max(1, segs.reduce((a, s) => a + s.v, 0))
@@ -407,8 +407,8 @@ function DonutStatus({ pct, occupied, capacity, status }: {
           acc += ang
           return <path key={i} d={d} fill={s.c} />
         })}
-        <text x="70" y="68" textAnchor="middle" style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-display-sm)', fontWeight: 500, fill: 'var(--sann-ink)' }}>{pct}%</text>
-        <text x="70" y="84" textAnchor="middle" style={{ fontFamily: 'var(--ff-sans)', fontSize: 'var(--fs-micro)', fill: 'var(--sann-muted)' }}>occupied</text>
+        <text x="70" y="68" textAnchor="middle" style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-display-sm)', fontWeight: 500, fill: 'var(--mt-ink)' }}>{pct}%</text>
+        <text x="70" y="84" textAnchor="middle" style={{ fontFamily: 'var(--ff-sans)', fontSize: 'var(--fs-micro)', fill: 'var(--mt-muted)' }}>occupied</text>
       </svg>
     </div>
   )
@@ -446,9 +446,9 @@ function ChannelMix({ channels }: { channels: Record<string, number> }) {
           <div key={l} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-small)' }}>
               <span>{l}</span>
-              <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-muted)' }}>{pct}%</span>
+              <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-muted)' }}>{pct}%</span>
             </div>
-            <div style={{ height: 6, borderRadius: 3, background: 'var(--sann-bg-2)', overflow: 'hidden' }}>
+            <div style={{ height: 6, borderRadius: 3, background: 'var(--mt-bg-2)', overflow: 'hidden' }}>
               <div style={{ width: `${pct}%`, height: '100%', background: c, borderRadius: 3 }} />
             </div>
           </div>
@@ -460,30 +460,30 @@ function ChannelMix({ channels }: { channels: Record<string, number> }) {
 
 // ── Activity feed ─────────────────────────────────────────────────────
 const ACTIVITY_ICON: Record<string, [React.ComponentType<{ size?: number; color?: string }>, string]> = {
-  self_checkin: [QRIcon, 'var(--sann-success)'],
-  walk_in:      [WalkIcon, 'var(--sann-terracotta)'],
-  check_out:    [LogoutIcon, 'var(--sann-muted)'],
-  line_oa:      [PhoneIcon, 'var(--sann-ink-2)'],
-  cleaning:     [CleanIcon, 'var(--sann-warning)'],
+  self_checkin: [QRIcon, 'var(--mt-success)'],
+  walk_in:      [WalkIcon, 'var(--mt-terracotta)'],
+  check_out:    [LogoutIcon, 'var(--mt-muted)'],
+  line_oa:      [PhoneIcon, 'var(--mt-ink-2)'],
+  cleaning:     [CleanIcon, 'var(--mt-warning)'],
 }
 function ActivityFeed({ items }: { items: ActivityItem[] }) {
   if (items.length === 0) {
-    return <div style={{ padding: 32, textAlign: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>No activity yet today</div>
+    return <div style={{ padding: 32, textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>No activity yet today</div>
   }
   return (
     <>
       {items.map((it, i) => {
-        const [I, c] = ACTIVITY_ICON[it.type] ?? [UserIcon, 'var(--sann-muted)']
+        const [I, c] = ACTIVITY_ICON[it.type] ?? [UserIcon, 'var(--mt-muted)']
         return (
-          <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '8px 0', borderTop: i === 0 ? 'none' : '1px solid var(--sann-line-2)' }}>
+          <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '8px 0', borderTop: i === 0 ? 'none' : '1px solid var(--mt-line-2)' }}>
             <div style={{ width: 30, height: 30, borderRadius: 8, background: c + '22', color: c, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <I size={15} color={c} />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 'var(--fs-small)' }}>{it.who}</div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{it.what}</div>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{it.what}</div>
             </div>
-            <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{it.time}</div>
+            <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{it.time}</div>
           </div>
         )
       })}
@@ -494,17 +494,17 @@ function ActivityFeed({ items }: { items: ActivityItem[] }) {
 // ── Insight card ──────────────────────────────────────────────────────
 function InsightCard({ title, body, action, tone }: { title: string; body: string; action: string; tone?: 'warn' }) {
   return (
-    <div style={{ padding: 14, borderRadius: 12, background: 'var(--sann-card)', border: '1px solid var(--sann-line)', display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div style={{ padding: 14, borderRadius: 12, background: 'var(--mt-card)', border: '1px solid var(--mt-line)', display: 'flex', flexDirection: 'column', gap: 8 }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-        <span style={{ width: 6, height: 6, borderRadius: '50%', background: tone === 'warn' ? 'var(--sann-warning)' : 'var(--sann-terracotta)', marginTop: 8, flexShrink: 0 }} />
+        <span style={{ width: 6, height: 6, borderRadius: '50%', background: tone === 'warn' ? 'var(--mt-warning)' : 'var(--mt-terracotta)', marginTop: 8, flexShrink: 0 }} />
         <div style={{ fontSize: 'var(--fs-small)', fontWeight: 500, lineHeight: 1.35 }}>{title}</div>
       </div>
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.5 }}>{body}</div>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.5 }}>{body}</div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 2 }}>
-        <button style={{ background: 'transparent', border: 0, color: 'var(--sann-terracotta)', fontFamily: 'inherit', fontSize: 'var(--fs-caption)', fontWeight: 500, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
-          {action} <ArrowRIcon size={12} color="var(--sann-terracotta)" />
+        <button style={{ background: 'transparent', border: 0, color: 'var(--mt-terracotta)', fontFamily: 'inherit', fontSize: 'var(--fs-caption)', fontWeight: 500, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
+          {action} <ArrowRIcon size={12} color="var(--mt-terracotta)" />
         </button>
-        <span style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', cursor: 'pointer' }}>Dismiss</span>
+        <span style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', cursor: 'pointer' }}>Dismiss</span>
       </div>
     </div>
   )

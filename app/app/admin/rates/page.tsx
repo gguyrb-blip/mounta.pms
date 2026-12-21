@@ -46,8 +46,8 @@ const DOW_OPTS: { v: number; label: string }[] = [
   { v: 5, label: 'ศ' }, { v: 6, label: 'ส' }, { v: 0, label: 'อา' },
 ]
 // List-view table cell styles
-const listCell: React.CSSProperties = { textAlign: 'center', padding: '7px 4px', borderRight: '1px solid var(--sann-line)', borderBottom: '1px solid var(--sann-line)', minWidth: 46, fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }
-const listSticky: React.CSSProperties = { position: 'sticky', left: 0, zIndex: 1, background: 'var(--sann-card)', textAlign: 'left', padding: '7px 12px', borderRight: '2px solid var(--sann-line)', borderBottom: '1px solid var(--sann-line)', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap', minWidth: 150 }
+const listCell: React.CSSProperties = { textAlign: 'center', padding: '7px 4px', borderRight: '1px solid var(--mt-line)', borderBottom: '1px solid var(--mt-line)', minWidth: 46, fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }
+const listSticky: React.CSSProperties = { position: 'sticky', left: 0, zIndex: 1, background: 'var(--mt-card)', textAlign: 'left', padding: '7px 12px', borderRight: '2px solid var(--mt-line)', borderBottom: '1px solid var(--mt-line)', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap', minWidth: 150 }
 
 export default function RatesPage() {
   const { activeId, activeProperty } = useAdminProperty()
@@ -87,14 +87,14 @@ export default function RatesPage() {
   // default, remembered per browser.
   const [yOpen, setYOpen] = useState(false)
   useEffect(() => {
-    try { setYOpen(localStorage.getItem('sann_rates_yield_open') === '1') } catch { /* stays folded */ }
+    try { setYOpen(localStorage.getItem('mt_rates_yield_open') === '1') } catch { /* stays folded */ }
   }, [])
   // Periods that ended before today change nothing any more, so they are not
   // listed (they stay stored, and the calendar still shows the price they set).
   const todayTH = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date())
   const upcoming = (ps?: { from: string; to: string; price: number }[]) => (ps ?? []).filter(p => p.to >= todayTH)
   const toggleYield = () => setYOpen(o => {
-    try { localStorage.setItem('sann_rates_yield_open', o ? '0' : '1') } catch { /* not remembered */ }
+    try { localStorage.setItem('mt_rates_yield_open', o ? '0' : '1') } catch { /* not remembered */ }
     return !o
   })
   // Inline price edit — the date whose price is currently being typed over.
@@ -390,10 +390,10 @@ export default function RatesPage() {
             <h1>Calendar</h1>
             <div className="sub">ปฏิทินการจอง · ราคา · เปิด-ปิดวัน — ทำได้ในที่เดียว · {propName}</div>
           </div>
-          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>
+          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>
             {isHostel
-              ? <>ยูนิต: <b style={{ color: 'var(--sann-ink)' }}>{units.length}</b></>
-              : <>ราคาปกติ: <b style={{ color: 'var(--sann-ink)' }}>{THB(defaultRate)}</b>/คืน</>}
+              ? <>ยูนิต: <b style={{ color: 'var(--mt-ink)' }}>{units.length}</b></>
+              : <>ราคาปกติ: <b style={{ color: 'var(--mt-ink)' }}>{THB(defaultRate)}</b>/คืน</>}
           </div>
         </div>
 
@@ -401,11 +401,11 @@ export default function RatesPage() {
         {isHostel && (
           <div className="admin-card" style={{ padding: 18, marginBottom: 16 }}>
             <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-heading)', marginBottom: 4 }}>ราคาต่อยูนิต (Direct)</div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 14 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 14 }}>
               ราคาต่อคืนของแต่ละยูนิต · Dorm = ราคาต่อเตียง · แก้ได้ตลอดเวลา · 💡 ปิด/เปิดรายเตียง-ห้อง: คลิกช่องวันในตาราง Timeline ด้านล่าง
             </div>
             {units.length === 0 ? (
-              <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>ยังไม่มียูนิต — รัน migration 034 เพื่อสร้างห้อง Thungsao ก่อน</div>
+              <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>ยังไม่มียูนิต — รัน migration 034 เพื่อสร้างห้อง Thungsao ก่อน</div>
             ) : (
               <>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 12 }}>
@@ -418,25 +418,25 @@ export default function RatesPage() {
                     </Field>
                   ))}
                 </div>
-                <button className="sann-btn dark" disabled={savingUnits} onClick={saveUnits} style={{ marginTop: 14 }}>
+                <button className="mt-btn dark" disabled={savingUnits} onClick={saveUnits} style={{ marginTop: 14 }}>
                   {savingUnits ? 'กำลังบันทึก…' : '✓ บันทึกราคายูนิต'}
                 </button>
 
                 {/* ── Yield / per-date rate override ── */}
-                <div style={{ marginTop: 20, borderTop: '1px solid var(--sann-line)', paddingTop: 14 }}>
+                <div style={{ marginTop: 20, borderTop: '1px solid var(--mt-line)', paddingTop: 14 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 2 }}>
                     <div style={{ fontSize: 'var(--fs-body)', fontWeight: 600 }}>💹 ราคาตามช่วง (Yield)</div>
                     {(() => {
                       const n = units.reduce((c, u) => c + upcoming(yieldRates[u.id]).length, 0)
                       return n > 0 && (
                         <button type="button" onClick={toggleYield} aria-expanded={yOpen}
-                          style={{ flexShrink: 0, background: 'none', border: '1px solid var(--sann-line)', borderRadius: 999, cursor: 'pointer', padding: '6px 12px', minHeight: 36, fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)', fontFamily: 'inherit' }}>
+                          style={{ flexShrink: 0, background: 'none', border: '1px solid var(--mt-line)', borderRadius: 999, cursor: 'pointer', padding: '6px 12px', minHeight: 36, fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', fontFamily: 'inherit' }}>
                           {yOpen ? 'ซ่อนรายการ' : `แสดง ${n} ช่วง`}
                         </button>
                       )
                     })()}
                   </div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10 }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10 }}>
                     ตั้งราคาเฉพาะช่วงวัน (เช่น ปีใหม่/วันหยุด) — วันที่ไม่ได้ตั้งจะใช้ราคายูนิตด้านบน
                   </div>
                   {yOpen && units.map(u => {
@@ -448,9 +448,9 @@ export default function RatesPage() {
                         {periods.map((p, i) => (
                           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--fs-caption)', marginTop: 4 }}>
                             <span style={{ fontFamily: 'var(--ff-mono)' }}>{p.from} → {p.to}</span>
-                            <b style={{ color: 'var(--sann-terracotta)' }}>฿{p.price.toLocaleString()}</b>
+                            <b style={{ color: 'var(--mt-terracotta)' }}>฿{p.price.toLocaleString()}</b>
                             <button type="button" onClick={() => removeYield(u.id, p.from, p.to)}
-                              style={{ marginLeft: 'auto', color: '#B91C1C', background: 'none', border: '1px solid var(--sann-line)', borderRadius: 6, cursor: 'pointer', padding: '2px 10px', fontSize: 'var(--fs-caption)' }}>ลบ</button>
+                              style={{ marginLeft: 'auto', color: '#B91C1C', background: 'none', border: '1px solid var(--mt-line)', borderRadius: 6, cursor: 'pointer', padding: '2px 10px', fontSize: 'var(--fs-caption)' }}>ลบ</button>
                           </div>
                         ))}
                       </div>
@@ -464,7 +464,7 @@ export default function RatesPage() {
                     <input type="date" style={{ ...inp, fontSize: 'var(--fs-caption)' }} value={yForm.from} onChange={e => setYForm(f => ({ ...f, from: e.target.value }))} />
                     <input type="date" style={{ ...inp, fontSize: 'var(--fs-caption)' }} value={yForm.to} onChange={e => setYForm(f => ({ ...f, to: e.target.value }))} />
                     <input type="number" step="50" placeholder="฿/คืน" style={{ ...inp, fontSize: 'var(--fs-caption)' }} value={yForm.price} onChange={e => setYForm(f => ({ ...f, price: e.target.value }))} />
-                    <button type="button" className="sann-btn dark" disabled={ySaving} onClick={addYield}>{ySaving ? '…' : '+ ตั้ง'}</button>
+                    <button type="button" className="mt-btn dark" disabled={ySaving} onClick={addYield}>{ySaving ? '…' : '+ ตั้ง'}</button>
                   </div>
                 </div>
               </>
@@ -476,7 +476,7 @@ export default function RatesPage() {
         {view !== 'timeline' && !isHostel && (
         <div className="admin-card" style={{ padding: 18, marginBottom: 16 }}>
           <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-heading)', marginBottom: 4 }}>ราคาเริ่มต้น (Direct)</div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 14 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 14 }}>
             ใช้กับทุกวันที่ยังไม่ได้ตั้งราคาเฉพาะในปฏิทิน · ลำดับ: Peak → Weekend → Weekday
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
@@ -492,20 +492,20 @@ export default function RatesPage() {
           </div>
 
           <div style={{ marginTop: 12 }}>
-            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--sann-muted)', marginBottom: 6 }}>🔥 Peak periods</div>
+            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--mt-muted)', marginBottom: 6 }}>🔥 Peak periods</div>
             {pPeaks.map((p, i) => (
               <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 90px 1fr 28px', gap: 6, marginBottom: 6, alignItems: 'center' }}>
                 <input type="date" style={{ ...inp, fontSize: 'var(--fs-caption)' }} value={p.from} onChange={e => setPPeaks(ps => ps.map((x, j) => j === i ? { ...x, from: e.target.value } : x))} />
                 <input type="date" style={{ ...inp, fontSize: 'var(--fs-caption)' }} value={p.to} onChange={e => setPPeaks(ps => ps.map((x, j) => j === i ? { ...x, to: e.target.value } : x))} />
                 <input type="number" step="100" placeholder="฿" style={{ ...inp, fontSize: 'var(--fs-caption)' }} value={p.rate || ''} onChange={e => setPPeaks(ps => ps.map((x, j) => j === i ? { ...x, rate: Number(e.target.value) } : x))} />
                 <input type="text" placeholder="ชื่อ" style={{ ...inp, fontSize: 'var(--fs-caption)' }} value={p.label ?? ''} onChange={e => setPPeaks(ps => ps.map((x, j) => j === i ? { ...x, label: e.target.value } : x))} />
-                <button type="button" onClick={() => setPPeaks(ps => ps.filter((_, j) => j !== i))} style={{ background: 'none', border: '1px solid var(--sann-line)', borderRadius: 8, color: '#B91C1C', cursor: 'pointer', padding: '6px 0' }}>✕</button>
+                <button type="button" onClick={() => setPPeaks(ps => ps.filter((_, j) => j !== i))} style={{ background: 'none', border: '1px solid var(--mt-line)', borderRadius: 8, color: '#B91C1C', cursor: 'pointer', padding: '6px 0' }}>✕</button>
               </div>
             ))}
-            <button type="button" onClick={() => setPPeaks(ps => [...ps, { from: '', to: '', rate: 0, label: '' }])} className="sann-btn secondary" style={{ fontSize: 'var(--fs-caption)', marginTop: 2 }}>+ เพิ่มช่วง Peak</button>
+            <button type="button" onClick={() => setPPeaks(ps => [...ps, { from: '', to: '', rate: 0, label: '' }])} className="mt-btn secondary" style={{ fontSize: 'var(--fs-caption)', marginTop: 2 }}>+ เพิ่มช่วง Peak</button>
           </div>
 
-          <button className="sann-btn dark" disabled={savingDefaults} onClick={saveDefaults} style={{ marginTop: 14 }}>
+          <button className="mt-btn dark" disabled={savingDefaults} onClick={saveDefaults} style={{ marginTop: 14 }}>
             {savingDefaults ? 'กำลังบันทึก…' : '✓ บันทึกราคาเริ่มต้น'}
           </button>
         </div>
@@ -520,24 +520,24 @@ export default function RatesPage() {
               {isHostel ? (
                 <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-heading)' }}>Timeline</div>
               ) : (
-                <div style={{ display: 'inline-flex', border: '1px solid var(--sann-line)', borderRadius: 9, overflow: 'hidden' }}>
+                <div style={{ display: 'inline-flex', border: '1px solid var(--mt-line)', borderRadius: 9, overflow: 'hidden' }}>
                   {(['timeline', 'month', 'list'] as const).map(v => (
                     <button key={v} onClick={() => setView(v)} style={{
                       padding: '7px 14px', fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', border: 'none',
-                      background: view === v ? 'var(--sann-ink)' : 'transparent',
-                      color: view === v ? '#fff' : 'var(--sann-muted)',
+                      background: view === v ? 'var(--mt-ink)' : 'transparent',
+                      color: view === v ? '#fff' : 'var(--mt-muted)',
                     }}>{v === 'timeline' ? 'Timeline' : v === 'month' ? 'Monthly' : 'List'}</button>
                   ))}
                 </div>
               )}
               {view !== 'timeline' && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <button className="sann-btn secondary" onClick={() => shiftMonth(-1)}>‹</button>
+                  <button className="mt-btn secondary" onClick={() => shiftMonth(-1)}>‹</button>
                   <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-heading)', minWidth: 128, textAlign: 'center' }}>{MONTHS[month]} {year + 543}</div>
-                  <button className="sann-btn secondary" onClick={() => shiftMonth(1)}>›</button>
+                  <button className="mt-btn secondary" onClick={() => shiftMonth(1)}>›</button>
                 </div>
               )}
-              {view !== 'timeline' && <button className="sann-btn dark" onClick={openBulk}>⚙ Bulk edit</button>}
+              {view !== 'timeline' && <button className="mt-btn dark" onClick={openBulk}>⚙ Bulk edit</button>}
             </div>
 
             {/* ── Timeline view (booking Gantt) ── */}
@@ -548,7 +548,7 @@ export default function RatesPage() {
             {/* DOW header */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 6, marginBottom: 6 }}>
               {DOW.map((d, i) => (
-                <div key={d} style={{ textAlign: 'center', fontSize: 'var(--fs-caption)', fontWeight: 700, color: i === 0 || i === 6 ? 'var(--sann-terracotta)' : 'var(--sann-muted)' }}>{d}</div>
+                <div key={d} style={{ textAlign: 'center', fontSize: 'var(--fs-caption)', fontWeight: 700, color: i === 0 || i === 6 ? 'var(--mt-terracotta)' : 'var(--mt-muted)' }}>{d}</div>
               ))}
             </div>
 
@@ -573,7 +573,7 @@ export default function RatesPage() {
                 const priceText = (price / 1000).toFixed(price % 1000 === 0 ? 0 : 1) + 'k'
                 const priceStyle: React.CSSProperties = {
                   fontSize: 'var(--fs-micro)', fontFamily: 'var(--ff-mono)',
-                  color: r?.price != null ? 'var(--sann-terracotta)' : 'var(--sann-muted)',
+                  color: r?.price != null ? 'var(--mt-terracotta)' : 'var(--mt-muted)',
                   fontWeight: r?.price != null ? 700 : 400,
                 }
                 // The cell is a div, not a button, because a button cannot
@@ -588,8 +588,8 @@ export default function RatesPage() {
                       position: 'relative',
                       aspectRatio: '1 / 1',
                       minHeight: 54,
-                      border: sel || editing ? '2px solid var(--sann-terracotta)' : booked ? `1px solid ${src!.color}33` : '1px solid var(--sann-line)',
-                      background: isPast ? 'var(--sann-bg-2)' : booked ? src!.bg : isBcom ? '#EFF6FF' : isClosed ? '#FEF2F2' : isOtaOnly ? '#FFFBEB' : sel ? '#FDF3EE' : 'var(--sann-card)',
+                      border: sel || editing ? '2px solid var(--mt-terracotta)' : booked ? `1px solid ${src!.color}33` : '1px solid var(--mt-line)',
+                      background: isPast ? 'var(--mt-bg-2)' : booked ? src!.bg : isBcom ? '#EFF6FF' : isClosed ? '#FEF2F2' : isOtaOnly ? '#FFFBEB' : sel ? '#FDF3EE' : 'var(--mt-card)',
                       borderRadius: 10,
                       opacity: isPast ? 0.5 : 1,
                     }}
@@ -610,7 +610,7 @@ export default function RatesPage() {
                       position: 'absolute', inset: 0, padding: '5px 4px', pointerEvents: 'none',
                       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2,
                     }}>
-                      <span style={{ fontSize: 'var(--fs-caption)', fontWeight: isToday ? 800 : 500, color: isToday ? 'var(--sann-terracotta)' : 'var(--sann-ink)' }}>{dom}</span>
+                      <span style={{ fontSize: 'var(--fs-caption)', fontWeight: isToday ? 800 : 500, color: isToday ? 'var(--mt-terracotta)' : 'var(--mt-ink)' }}>{dom}</span>
                       {booked
                         ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2, fontSize: 10, fontWeight: 700, color: src!.color, lineHeight: 1.1, textAlign: 'center', padding: '1px 4px', borderRadius: 5, background: '#fff8', whiteSpace: 'nowrap' }}><span style={{ width: 5, height: 5, borderRadius: '50%', background: src!.color, display: 'inline-block' }} />{src!.label}</span>
                         : isClosed
@@ -635,16 +635,16 @@ export default function RatesPage() {
                           </button>
                       }
                     </div>
-                    {!booked && r && r.min_nights > 1 && <span style={{ position: 'absolute', top: 3, right: 4, fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', pointerEvents: 'none' }}>{r.min_nights}n</span>}
+                    {!booked && r && r.min_nights > 1 && <span style={{ position: 'absolute', top: 3, right: 4, fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', pointerEvents: 'none' }}>{r.min_nights}n</span>}
                   </div>
                 )
               })}
             </div>
 
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 12, lineHeight: 1.6 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 12, lineHeight: 1.6 }}>
               💰 <b>คลิกที่ราคาในช่อง</b> เพื่อแก้ราคาเฉพาะวันนั้น · Enter = บันทึก · Esc = ยกเลิก · <b>ลบให้ว่าง = กลับไปใช้ราคาปกติ</b> · คลิกที่ว่างในช่อง = เลือกวัน (ปิด-เปิด / แก้หลายวัน)
             </div>
-            <div style={{ display: 'flex', gap: 14, marginTop: 8, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 14, marginTop: 8, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', flexWrap: 'wrap' }}>
               <span>🔴 ราคาปรับเอง</span>
               <span>⬜ ราคาปกติ</span>
               <span style={{ color: '#B91C1C' }}>ปิด = ปิดเอง</span>
@@ -657,7 +657,7 @@ export default function RatesPage() {
 
             {/* ── List view (Booking.com-style horizontal grid) ── */}
             {view === 'list' && (
-              <div style={{ overflowX: 'auto', border: '1px solid var(--sann-line)', borderRadius: 10 }}>
+              <div style={{ overflowX: 'auto', border: '1px solid var(--mt-line)', borderRadius: 10 }}>
                 <table style={{ borderCollapse: 'collapse', width: '100%' }}>
                   <thead>
                     <tr>
@@ -666,9 +666,9 @@ export default function RatesPage() {
                         const dow = new Date(d + 'T00:00:00Z').getUTCDay()
                         const weekend = dow === 0 || dow === 6
                         return (
-                          <th key={d} style={{ ...listCell, background: d === todayStr ? '#FDF3EE' : undefined, color: weekend ? 'var(--sann-terracotta)' : 'var(--sann-muted)' }}>
+                          <th key={d} style={{ ...listCell, background: d === todayStr ? '#FDF3EE' : undefined, color: weekend ? 'var(--mt-terracotta)' : 'var(--mt-muted)' }}>
                             <div style={{ fontSize: 'var(--fs-micro)' }}>{DOW[dow]}</div>
-                            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--sann-ink)' }}>{Number(d.slice(8, 10))}</div>
+                            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--mt-ink)' }}>{Number(d.slice(8, 10))}</div>
                           </th>
                         )
                       })}
@@ -689,7 +689,7 @@ export default function RatesPage() {
                         const sel = selectedDates.has(d)
                         return (
                           <td key={d} onClick={() => !booked && clickDay(d)}
-                            style={{ ...listCell, background: bg, color, fontWeight: 700, cursor: booked ? 'default' : 'pointer', outline: sel ? '2px solid var(--sann-terracotta)' : undefined, outlineOffset: -2 }}>{label}</td>
+                            style={{ ...listCell, background: bg, color, fontWeight: 700, cursor: booked ? 'default' : 'pointer', outline: sel ? '2px solid var(--mt-terracotta)' : undefined, outlineOffset: -2 }}>{label}</td>
                         )
                       })}
                     </tr>
@@ -698,7 +698,7 @@ export default function RatesPage() {
                       <td style={{ ...listSticky }}>จองแล้ว</td>
                       {monthDays.map(d => (
                         <td key={d} style={{ ...listCell }}>
-                          {bookedMap[d] ? <span style={{ display: 'inline-block', minWidth: 18, padding: '1px 5px', borderRadius: 9, background: 'var(--sann-ink)', color: '#fff', fontSize: 'var(--fs-micro)', fontWeight: 700 }}>1</span> : ''}
+                          {bookedMap[d] ? <span style={{ display: 'inline-block', minWidth: 18, padding: '1px 5px', borderRadius: 9, background: 'var(--mt-ink)', color: '#fff', fontSize: 'var(--fs-micro)', fontWeight: 700 }}>1</span> : ''}
                         </td>
                       ))}
                     </tr>
@@ -707,7 +707,7 @@ export default function RatesPage() {
                       <tr key={u.id}>
                         <td style={{ ...listSticky, fontSize: 'var(--fs-caption)' }}>{unitLabel(u)}</td>
                         {monthDays.map(d => (
-                          <td key={d} style={{ ...listCell, fontFamily: 'var(--ff-mono)', color: 'var(--sann-ink)' }}>
+                          <td key={d} style={{ ...listCell, fontFamily: 'var(--ff-mono)', color: 'var(--mt-ink)' }}>
                             {u.price_per_night != null ? THB(u.price_per_night) : '—'}
                           </td>
                         ))}
@@ -724,7 +724,7 @@ export default function RatesPage() {
                           return (
                             <td key={d} onClick={() => !booked && !editing && clickDay(d)}
                               title={editable ? 'คลิกที่ราคาเพื่อแก้วันนี้' : undefined}
-                              style={{ ...listCell, fontFamily: 'var(--ff-mono)', cursor: booked ? 'default' : 'pointer', color: custom ? 'var(--sann-terracotta)' : 'var(--sann-ink)', fontWeight: custom ? 700 : 400, background: sel ? '#FDF3EE' : undefined }}>
+                              style={{ ...listCell, fontFamily: 'var(--ff-mono)', cursor: booked ? 'default' : 'pointer', color: custom ? 'var(--mt-terracotta)' : 'var(--mt-ink)', fontWeight: custom ? 700 : 400, background: sel ? '#FDF3EE' : undefined }}>
                               {editing
                                 ? <InlinePrice
                                     initial={r?.price != null ? String(r.price) : ''}
@@ -746,10 +746,10 @@ export default function RatesPage() {
                     )}
                     {/* Min-nights */}
                     <tr>
-                      <td style={{ ...listSticky, color: 'var(--sann-muted)' }}>ขั้นต่ำ (คืน)</td>
+                      <td style={{ ...listSticky, color: 'var(--mt-muted)' }}>ขั้นต่ำ (คืน)</td>
                       {monthDays.map(d => {
                         const mn = rateMap[d]?.min_nights ?? 1
-                        return <td key={d} style={{ ...listCell, color: mn > 1 ? 'var(--sann-ink)' : 'var(--sann-line)' }}>{mn > 1 ? mn : '·'}</td>
+                        return <td key={d} style={{ ...listCell, color: mn > 1 ? 'var(--mt-ink)' : 'var(--mt-line)' }}>{mn > 1 ? mn : '·'}</td>
                       })}
                     </tr>
                   </tbody>
@@ -762,7 +762,7 @@ export default function RatesPage() {
           {view !== 'timeline' && (
           <div className="admin-card" style={{ padding: 18 }}>
             {selCount === 0 ? (
-              <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)', textAlign: 'center', padding: '20px 0' }}>
+              <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)', textAlign: 'center', padding: '20px 0' }}>
                 แตะวันในปฏิทินเพื่อเลือก · แตะ 2 วันเพื่อเลือกเป็นช่วง
               </div>
             ) : (
@@ -770,7 +770,7 @@ export default function RatesPage() {
                 <div style={{ fontWeight: 700, marginBottom: 4 }}>
                   เลือก {selCount} วัน
                 </div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 16, fontFamily: 'var(--ff-mono)' }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 16, fontFamily: 'var(--ff-mono)' }}>
                   {rangeFrom} → {rangeTo}
                 </div>
 
@@ -786,14 +786,14 @@ export default function RatesPage() {
                 </div>
 
                 <div style={{ marginTop: 16 }}>
-                  <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--sann-muted)', marginBottom: 7 }}>สถานะการรับจอง</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--mt-muted)', marginBottom: 7 }}>สถานะการรับจอง</div>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     {CLOSE_MODES.map(m => (
                       <button key={m.v} type="button" onClick={() => setCloseMode(m.v)}
                         style={{ flex: '1 1 150px', padding: '10px 8px', borderRadius: 9, fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', lineHeight: 1.3,
-                          border: `1px solid ${closeMode === m.v ? m.color : 'var(--sann-line)'}`,
+                          border: `1px solid ${closeMode === m.v ? m.color : 'var(--mt-line)'}`,
                           background: closeMode === m.v ? m.bg : 'transparent',
-                          color: closeMode === m.v ? m.color : 'var(--sann-muted)' }}>
+                          color: closeMode === m.v ? m.color : 'var(--mt-muted)' }}>
                         {m.label}
                         <div style={{ fontSize: 'var(--fs-micro)', fontWeight: 400, marginTop: 2, opacity: .85 }}>{m.sub}</div>
                       </button>
@@ -802,17 +802,17 @@ export default function RatesPage() {
                 </div>
 
                 <div style={{ display: 'flex', gap: 10, marginTop: 18, flexWrap: 'wrap' }}>
-                  <button className="sann-btn dark" disabled={saving} onClick={() => apply('set')}>
+                  <button className="mt-btn dark" disabled={saving} onClick={() => apply('set')}>
                     {saving ? 'กำลังบันทึก…' : `✓ บันทึก ${selCount} วัน`}
                   </button>
-                  <button className="sann-btn secondary" disabled={saving} onClick={() => apply('reset')}>
+                  <button className="mt-btn secondary" disabled={saving} onClick={() => apply('reset')}>
                     ↺ รีเซ็ตเป็นราคาปกติ
                   </button>
-                  <button className="sann-btn secondary" onClick={() => { setSelStart(null); setSelEnd(null) }}>
+                  <button className="mt-btn secondary" onClick={() => { setSelStart(null); setSelEnd(null) }}>
                     ยกเลิกเลือก
                   </button>
                 </div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 10 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 10 }}>
                   เว้นช่องว่างไว้ = ไม่เปลี่ยนค่านั้น (เช่น ตั้งแค่ราคา ไม่แตะขั้นต่ำคืน)
                 </div>
               </>
@@ -821,25 +821,25 @@ export default function RatesPage() {
           )}
         </div>
 
-        {loading && view !== 'timeline' && <div style={{ marginTop: 12, color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>กำลังโหลด…</div>}
+        {loading && view !== 'timeline' && <div style={{ marginTop: 12, color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>กำลังโหลด…</div>}
       </div>
 
       {/* ── Bulk edit modal ── */}
       {bulkOpen && (
         <div onClick={() => setBulkOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.4)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', zIndex: 200, padding: 20, overflowY: 'auto' }}>
-          <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: 440, background: 'var(--sann-card)', borderRadius: 14, padding: 24, border: '1px solid var(--sann-line)', marginTop: 40 }}>
+          <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: 440, background: 'var(--mt-card)', borderRadius: 14, padding: 24, border: '1px solid var(--mt-line)', marginTop: 40 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
               <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)' }}>Bulk edit</div>
-              <button onClick={() => setBulkOpen(false)} style={{ background: 'none', border: 'none', fontSize: 'var(--fs-title)', cursor: 'pointer', color: 'var(--sann-muted)', lineHeight: 1 }}>×</button>
+              <button onClick={() => setBulkOpen(false)} style={{ background: 'none', border: 'none', fontSize: 'var(--fs-title)', cursor: 'pointer', color: 'var(--mt-muted)', lineHeight: 1 }}>×</button>
             </div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 16 }}>แก้หลายวันพร้อมกัน · {propName}</div>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 16 }}>แก้หลายวันพร้อมกัน · {propName}</div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
               <Field label="จากวันที่"><input type="date" style={inp} value={bFrom} onChange={e => setBFrom(e.target.value)} /></Field>
               <Field label="ถึงวันที่ (รวม)"><input type="date" style={inp} value={bTo} onChange={e => setBTo(e.target.value)} /></Field>
             </div>
 
-            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--sann-muted)', marginBottom: 7 }}>วันในสัปดาห์ที่จะแก้</div>
+            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--mt-muted)', marginBottom: 7 }}>วันในสัปดาห์ที่จะแก้</div>
             <div style={{ display: 'flex', gap: 6, marginBottom: 18, flexWrap: 'wrap' }}>
               {DOW_OPTS.map(o => {
                 const on = bDows.includes(o.v)
@@ -847,8 +847,8 @@ export default function RatesPage() {
                   <button key={o.v} type="button"
                     onClick={() => setBDows(ds => on ? ds.filter(x => x !== o.v) : [...ds, o.v])}
                     style={{ width: 40, height: 38, borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: 'pointer',
-                      border: `1px solid ${on ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-                      background: on ? 'var(--sann-terracotta)' : 'transparent', color: on ? '#fff' : 'var(--sann-muted)' }}>
+                      border: `1px solid ${on ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+                      background: on ? 'var(--mt-terracotta)' : 'transparent', color: on ? '#fff' : 'var(--mt-muted)' }}>
                     {o.label}
                   </button>
                 )
@@ -863,7 +863,7 @@ export default function RatesPage() {
               </div>
             )}
             {isHostel && (
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', borderRadius: 8, padding: '8px 10px', marginBottom: 14 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', borderRadius: 8, padding: '8px 10px', marginBottom: 14 }}>
                 ราคา Thungsao ตั้งต่อยูนิตด้านบน (Dorm/11/12) — Bulk edit ตรงนี้ใช้ปิด-เปิดวัน + ขั้นต่ำคืน
               </div>
             )}
@@ -874,27 +874,27 @@ export default function RatesPage() {
               </Field>
             </div>
 
-            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--sann-muted)', marginBottom: 7 }}>สถานะห้อง</div>
+            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--mt-muted)', marginBottom: 7 }}>สถานะห้อง</div>
             <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
               {([
-                ['none', 'ไม่แก้', 'var(--sann-ink)', 'var(--sann-bg-2)'],
+                ['none', 'ไม่แก้', 'var(--mt-ink)', 'var(--mt-bg-2)'],
                 ['open', 'เปิดรับจอง', '#067647', '#ECFDF3'],
                 ['close_ota', 'ปิดเฉพาะ OTA', '#B45309', '#FFFBEB'],
                 ['close', 'ปิดทุกช่องทาง', '#B91C1C', '#FEF2F2'],
               ] as const).map(([v, label, color, bg]) => (
                 <button key={v} type="button" onClick={() => setBStatus(v)}
                   style={{ flex: 1, padding: '9px 4px', borderRadius: 8, fontSize: 'var(--fs-caption)', fontWeight: 600, cursor: 'pointer', lineHeight: 1.3,
-                    border: `1px solid ${bStatus === v ? color : 'var(--sann-line)'}`,
+                    border: `1px solid ${bStatus === v ? color : 'var(--mt-line)'}`,
                     background: bStatus === v ? bg : 'transparent',
-                    color: bStatus === v ? color : 'var(--sann-muted)' }}>
+                    color: bStatus === v ? color : 'var(--mt-muted)' }}>
                   {label}
                 </button>
               ))}
             </div>
 
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-              <button className="sann-btn secondary" onClick={() => setBulkOpen(false)}>ยกเลิก</button>
-              <button className="sann-btn dark" disabled={bSaving} onClick={applyBulk}>{bSaving ? 'กำลังบันทึก…' : '✓ ใช้กับช่วงนี้'}</button>
+              <button className="mt-btn secondary" onClick={() => setBulkOpen(false)}>ยกเลิก</button>
+              <button className="mt-btn dark" disabled={bSaving} onClick={applyBulk}>{bSaving ? 'กำลังบันทึก…' : '✓ ใช้กับช่วงนี้'}</button>
             </div>
           </div>
         </div>
@@ -944,8 +944,8 @@ function InlinePrice({ initial, placeholder, style, onCommit, onCancel }: {
       title="Enter = บันทึก · Esc = ยกเลิก · ลบให้ว่าง = กลับไปใช้ราคาปกติ"
       style={{
         pointerEvents: 'auto', textAlign: 'center', fontFamily: 'var(--ff-mono)',
-        border: '1.5px solid var(--sann-terracotta)', borderRadius: 5,
-        background: 'var(--sann-card)', color: 'var(--sann-ink)', ...style,
+        border: '1.5px solid var(--mt-terracotta)', borderRadius: 5,
+        background: 'var(--mt-card)', color: 'var(--mt-ink)', ...style,
       }}
     />
   )
@@ -954,12 +954,12 @@ function InlinePrice({ initial, placeholder, style, onCommit, onCancel }: {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--sann-muted)', marginBottom: 5 }}>{label}</div>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--mt-muted)', marginBottom: 5 }}>{label}</div>
       {children}
     </div>
   )
 }
 const inp: React.CSSProperties = {
-  width: '100%', padding: '10px 12px', border: '1px solid var(--sann-line)',
+  width: '100%', padding: '10px 12px', border: '1px solid var(--mt-line)',
   borderRadius: 8, fontSize: 'var(--fs-body)', fontFamily: 'inherit',
 }

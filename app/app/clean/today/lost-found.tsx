@@ -40,7 +40,7 @@ export function LostFoundCard({ properties, defaultProperty }: {
   return (
     <>
       <div style={{
-        border: '1px solid var(--sann-line)', borderRadius: 14, padding: 14,
+        border: '1px solid var(--mt-line)', borderRadius: 14, padding: 14,
         background: '#fff', marginTop: 14,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
@@ -54,7 +54,7 @@ export function LostFoundCard({ properties, defaultProperty }: {
           <div style={{ flex: 1 }} />
           <button type="button" onClick={() => setOpen(true)} style={{
             minHeight: 40, padding: '0 16px', borderRadius: 999, border: 0, cursor: 'pointer',
-            background: 'var(--sann-terracotta)', color: '#fff', font: 'inherit',
+            background: 'var(--mt-terracotta)', color: '#fff', font: 'inherit',
             fontSize: 'var(--fs-small)', fontWeight: 700,
           }}>+ บันทึกของที่พบ</button>
         </div>
@@ -96,7 +96,7 @@ function Row({ r, onChanged }: { r: any; onChanged: () => void }) {
   return (
     <div style={{
       display: 'flex', gap: 10, alignItems: 'center',
-      borderTop: '1px solid var(--sann-line)', paddingTop: 8,
+      borderTop: '1px solid var(--mt-line)', paddingTop: 8,
     }}>
       {r.photo ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -104,7 +104,7 @@ function Row({ r, onChanged }: { r: any; onChanged: () => void }) {
       ) : (
         <span aria-hidden style={{
           width: 40, height: 40, borderRadius: 8, flexShrink: 0, display: 'grid', placeItems: 'center',
-          background: 'var(--sann-bg-2, #F2ECE4)', fontSize: 16,
+          background: 'var(--mt-bg-2, #F2ECE4)', fontSize: 16,
         }}>🧳</span>
       )}
       <span style={{ flex: 1, minWidth: 0 }}>
@@ -116,7 +116,7 @@ function Row({ r, onChanged }: { r: any; onChanged: () => void }) {
       </span>
       <button type="button" disabled={busy} onClick={() => void claim()} style={{
         minHeight: 36, padding: '0 12px', borderRadius: 999, flexShrink: 0, cursor: 'pointer',
-        border: '1px solid var(--sann-line)', background: '#fff', font: 'inherit',
+        border: '1px solid var(--mt-line)', background: '#fff', font: 'inherit',
         fontSize: 'var(--fs-caption)', fontWeight: 600, color: '#3A322C', opacity: busy ? .5 : 1,
       }}>มารับแล้ว</button>
     </div>
@@ -174,7 +174,7 @@ function AddSheet({ properties, defaultProperty, onClose, onDone }: {
 
   const field: React.CSSProperties = {
     width: '100%', minHeight: 48, padding: '0 14px', borderRadius: 12, boxSizing: 'border-box',
-    border: '1px solid var(--sann-line)', background: '#fff', color: '#3A322C',
+    border: '1px solid var(--mt-line)', background: '#fff', color: '#3A322C',
     font: 'inherit', fontSize: 'var(--fs-body)',
   }
   const label: React.CSSProperties = {
@@ -185,7 +185,7 @@ function AddSheet({ properties, defaultProperty, onClose, onDone }: {
     <div role="dialog" aria-modal="true" aria-label="บันทึกของที่พบ" onClick={onClose}
       style={{ position: 'fixed', inset: 0, zIndex: 120, background: 'rgba(27,23,20,.5)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
       <div onClick={e => e.stopPropagation()} style={{
-        width: '100%', maxWidth: 460, maxHeight: '90dvh', overflowY: 'auto', background: 'var(--sann-bg, #FAF7F3)',
+        width: '100%', maxWidth: 460, maxHeight: '90dvh', overflowY: 'auto', background: 'var(--mt-bg, #FAF7F3)',
         borderRadius: '24px 24px 0 0', padding: '20px 18px calc(24px + env(safe-area-inset-bottom, 0px))',
         display: 'grid', gap: 12,
       }}>
@@ -229,11 +229,11 @@ function AddSheet({ properties, defaultProperty, onClose, onDone }: {
           <img src={photo.url} alt="" style={{ width: '100%', maxHeight: 200, objectFit: 'contain', borderRadius: 12, background: '#fff' }} />
         )}
 
-        {err && <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-danger, #A8453B)' }}>{err}</div>}
+        {err && <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-danger, #A8453B)' }}>{err}</div>}
 
         <button type="button" disabled={busy} onClick={() => void save()} style={{
           minHeight: 52, borderRadius: 999, border: 0, cursor: 'pointer',
-          background: 'var(--sann-terracotta)', color: '#fff', font: 'inherit',
+          background: 'var(--mt-terracotta)', color: '#fff', font: 'inherit',
           fontSize: 'var(--fs-body)', fontWeight: 700, opacity: busy ? .6 : 1,
         }}>{busy ? 'กำลังบันทึก…' : 'บันทึก'}</button>
       </div>

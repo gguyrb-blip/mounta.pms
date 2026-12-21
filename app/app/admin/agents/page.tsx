@@ -2,7 +2,7 @@
 import { useModal } from '@/lib/use-modal'
 import React, { useEffect, useState } from 'react'
 import { AdminTopbar } from '../admin-shell'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 
 interface Agent {
   id: string
@@ -91,7 +91,7 @@ export default function AgentsPage() {
             <h1>Travel agents</h1>
             <div className="sub">Manage TA profiles, commission rates & contracted partners</div>
           </div>
-          <button className="sann-btn" onClick={() => setShowCreate(true)}>+ Add agent</button>
+          <button className="mt-btn" onClick={() => setShowCreate(true)}>+ Add agent</button>
         </div>
 
         {/* Stats */}
@@ -113,12 +113,12 @@ export default function AgentsPage() {
         </div>
 
         {loading ? (
-          <SannLoader />
+          <BrandLoader />
         ) : (
           <div className="admin-card" style={{ padding: 0, overflow: 'auto' }}>
             <table className="admin-table--cards" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
               <thead>
-                <tr style={{ background: 'var(--sann-bg-2)', textAlign: 'left' }}>
+                <tr style={{ background: 'var(--mt-bg-2)', textAlign: 'left' }}>
                   <th style={th}>Agent</th>
                   <th style={th}>Contact</th>
                   <th style={th}>Commission</th>
@@ -131,15 +131,15 @@ export default function AgentsPage() {
               </thead>
               <tbody>
                 {filtered.map(a => (
-                  <tr key={a.id} style={{ borderTop: '1px solid var(--sann-line)' }}>
+                  <tr key={a.id} style={{ borderTop: '1px solid var(--mt-line)' }}>
                     <td style={td} data-label="">
                       <div style={{ fontWeight: 600 }}>{a.name}</div>
-                      {a.company_name && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{a.company_name}</div>}
+                      {a.company_name && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{a.company_name}</div>}
                     </td>
                     <td style={td} data-label="Contact">
                       {a.contact_person && <div style={{ fontSize: 'var(--fs-caption)' }}>{a.contact_person}</div>}
-                      {a.phone && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontFamily: 'var(--ff-mono)' }}>{a.phone}</div>}
-                      {a.email && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontFamily: 'var(--ff-mono)' }}>{a.email}</div>}
+                      {a.phone && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontFamily: 'var(--ff-mono)' }}>{a.phone}</div>}
+                      {a.email && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontFamily: 'var(--ff-mono)' }}>{a.email}</div>}
                     </td>
                     <td style={{ ...td, fontFamily: 'var(--ff-mono)', fontWeight: 600 }} data-label="Commission">{Number(a.commission_rate).toFixed(1)}%</td>
                     <td style={{ ...td, fontSize: 'var(--fs-caption)' }} data-label="Payment terms">{a.payment_terms ?? '—'}</td>
@@ -158,7 +158,7 @@ export default function AgentsPage() {
                   </tr>
                 ))}
                 {filtered.length === 0 && (
-                  <tr><td colSpan={8} style={{ ...td, textAlign: 'center', color: 'var(--sann-muted)', padding: 40 }}>
+                  <tr><td colSpan={8} style={{ ...td, textAlign: 'center', color: 'var(--mt-muted)', padding: 40 }}>
                     {search ? 'No agents match search' : 'No agents yet. Click "+ Add agent" to create your first partner.'}
                   </td></tr>
                 )}
@@ -177,7 +177,7 @@ export default function AgentsPage() {
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="admin-card" style={{ padding: '14px 18px' }}>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{label}</div>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{label}</div>
       <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)', marginTop: 4 }}>{value}</div>
     </div>
   )
@@ -239,7 +239,7 @@ function AgentModal({ agent, onClose, onSaved }: { agent?: Agent; onClose: () =>
     <div {...modal} aria-label={editing ? 'Edit agent' : 'Add agent'} onClick={onClose} style={overlay}>
       <div onClick={e => e.stopPropagation()} style={modalBox}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 18 }}>
-          <h2 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)', color: 'var(--sann-terracotta)', margin: 0 }}>
+          <h2 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)', color: 'var(--mt-terracotta)', margin: 0 }}>
             {editing ? `Edit · ${agent!.name}` : 'New travel agent'}
           </h2>
           <button onClick={onClose} style={closeBtn}>×</button>
@@ -283,7 +283,7 @@ function AgentModal({ agent, onClose, onSaved }: { agent?: Agent; onClose: () =>
         </div>
 
         <SectionLabel>🔑 TA Self-Booking Portal</SectionLabel>
-        <div style={{ background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', borderRadius: 10, padding: 14, marginBottom: 12 }}>
+        <div style={{ background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', borderRadius: 10, padding: 14, marginBottom: 12 }}>
           {/* Net rates: weekday + weekend */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <Field label="Net rate · Weekday (จ–พฤ) ฿/คืน">
@@ -298,7 +298,7 @@ function AgentModal({ agent, onClose, onSaved }: { agent?: Agent; onClose: () =>
 
           {/* Peak periods */}
           <div style={{ marginTop: 4 }}>
-            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--sann-muted)', marginBottom: 6 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--mt-muted)', marginBottom: 6 }}>
               🔥 Peak periods (ช่วงราคาพิเศษ — มาก่อน weekday/weekend)
             </div>
             {peaks.map((p, i) => (
@@ -317,7 +317,7 @@ function AgentModal({ agent, onClose, onSaved }: { agent?: Agent; onClose: () =>
             ))}
             <button type="button" onClick={() => setPeaks(ps => [...ps, { from: '', to: '', rate: 0, label: '' }])}
               style={{ ...btnGhost, fontSize: 'var(--fs-caption)', marginTop: 2 }}>+ เพิ่มช่วง Peak</button>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 6 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 6 }}>
               วันที่ = คืนที่เข้าพัก (รวมทั้งวันเริ่มและวันสุดท้าย) · เช่น ปีใหม่ 28 ธ.ค.–1 ม.ค.
             </div>
           </div>
@@ -337,12 +337,12 @@ function AgentModal({ agent, onClose, onSaved }: { agent?: Agent; onClose: () =>
             เปิดให้ agent นี้จองเองผ่าน portal
           </label>
           {form.access_code.trim() && form.net_rate.trim() && (
-            <div style={{ marginTop: 10, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
-              🔗 ลิงก์สำหรับ agent: <b style={{ color: 'var(--sann-ink)' }}>app.sannstay.com/agent</b> · รหัส <b style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-terracotta)' }}>{form.access_code.trim().toUpperCase()}</b>
+            <div style={{ marginTop: 10, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
+              🔗 ลิงก์สำหรับ agent: <b style={{ color: 'var(--mt-ink)' }}>app.sannstay.com/agent</b> · รหัส <b style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-terracotta)' }}>{form.access_code.trim().toUpperCase()}</b>
             </div>
           )}
           {(!form.access_code.trim() || !form.net_rate.trim()) && (
-            <div style={{ marginTop: 10, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+            <div style={{ marginTop: 10, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
               ตั้งทั้ง Net rate + Access code เพื่อเปิดให้ agent จองเอง
             </div>
           )}
@@ -365,7 +365,7 @@ function AgentModal({ agent, onClose, onSaved }: { agent?: Agent; onClose: () =>
           </div>
         )}
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--sann-line)' }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--mt-line)' }}>
           <button onClick={onClose} style={btnGhost} disabled={saving}>Cancel</button>
           <button onClick={submit} style={btnPrimary} disabled={saving || !form.name.trim()}>
             {saving ? 'Saving…' : (editing ? 'Save changes' : 'Create agent')}
@@ -378,7 +378,7 @@ function AgentModal({ agent, onClose, onSaved }: { agent?: Agent; onClose: () =>
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ marginTop: 10, marginBottom: 8, fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+    <div style={{ marginTop: 10, marginBottom: 8, fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
       {children}
     </div>
   )
@@ -387,18 +387,18 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 5, marginBottom: 12 }}>
-      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.04em' }}>{label}</span>
+      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.04em' }}>{label}</span>
       {children}
     </label>
   )
 }
 
-const th: React.CSSProperties = { padding: '12px 14px', fontSize: 'var(--fs-caption)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--sann-muted)' }
+const th: React.CSSProperties = { padding: '12px 14px', fontSize: 'var(--fs-caption)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--mt-muted)' }
 const td: React.CSSProperties = { padding: '12px 14px', verticalAlign: 'middle' }
-const inputStyle: React.CSSProperties = { padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--sann-bg)', color: 'var(--sann-ink)', width: '100%', boxSizing: 'border-box' }
-const btnSmall: React.CSSProperties = { padding: '5px 10px', fontSize: 'var(--fs-caption)', background: 'none', border: '1px solid var(--sann-line)', borderRadius: 6, marginLeft: 6, cursor: 'pointer', color: 'var(--sann-ink)' }
-const btnPrimary: React.CSSProperties = { padding: '11px 22px', background: 'var(--sann-terracotta)', color: '#fff', border: 'none', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 700, cursor: 'pointer', boxShadow: '0 2px 6px rgba(178,61,29,.22)' }
-const btnGhost: React.CSSProperties = { padding: '11px 20px', background: '#fff', border: '1.5px solid var(--sann-line)', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', color: 'var(--sann-ink)' }
+const inputStyle: React.CSSProperties = { padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)', width: '100%', boxSizing: 'border-box' }
+const btnSmall: React.CSSProperties = { padding: '5px 10px', fontSize: 'var(--fs-caption)', background: 'none', border: '1px solid var(--mt-line)', borderRadius: 6, marginLeft: 6, cursor: 'pointer', color: 'var(--mt-ink)' }
+const btnPrimary: React.CSSProperties = { padding: '11px 22px', background: 'var(--mt-terracotta)', color: '#fff', border: 'none', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 700, cursor: 'pointer', boxShadow: '0 2px 6px rgba(178,61,29,.22)' }
+const btnGhost: React.CSSProperties = { padding: '11px 20px', background: '#fff', border: '1.5px solid var(--mt-line)', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', color: 'var(--mt-ink)' }
 const overlay: React.CSSProperties = { position: 'fixed', inset: 0, background: 'rgba(0,0,0,.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 20 }
-const modalBox: React.CSSProperties = { width: '100%', maxWidth: 560, maxHeight: '92vh', overflowY: 'auto', background: 'var(--sann-card)', borderRadius: 14, padding: 26, border: '1px solid var(--sann-line)' }
-const closeBtn: React.CSSProperties = { width: 32, height: 32, borderRadius: '50%', background: 'transparent', border: 'none', fontSize: 24, cursor: 'pointer', color: 'var(--sann-muted)', lineHeight: 1 }
+const modalBox: React.CSSProperties = { width: '100%', maxWidth: 560, maxHeight: '92vh', overflowY: 'auto', background: 'var(--mt-card)', borderRadius: 14, padding: 26, border: '1px solid var(--mt-line)' }
+const closeBtn: React.CSSProperties = { width: 32, height: 32, borderRadius: '50%', background: 'transparent', border: 'none', fontSize: 24, cursor: 'pointer', color: 'var(--mt-muted)', lineHeight: 1 }

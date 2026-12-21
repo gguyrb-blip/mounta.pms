@@ -16,13 +16,13 @@
 // Revenue appears on its own, through the booking a redemption creates, dated
 // to the night of the stay. Nothing on this page is revenue.
 //
-// Furniture is the admin's own — admin-page-header, admin-table, sann-btn —
+// Furniture is the admin's own — admin-page-header, admin-table, mt-btn —
 // so this reads as another page of the same product rather than one somebody
 // styled by hand.
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { AdminTopbar } from '../admin-shell'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 import { CampaignControl } from '@/components/campaign-control'
 import { thDate, thb, type VoucherTotals } from '@/lib/vouchers'
 
@@ -133,7 +133,7 @@ export default function VouchersPage() {
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <button className="sann-btn secondary" onClick={exportCsv} disabled={!shown.length}>
+            <button className="mt-btn secondary" onClick={exportCsv} disabled={!shown.length}>
               ↓ CSV
             </button>
           </div>
@@ -142,9 +142,9 @@ export default function VouchersPage() {
         {msg && (
           <div style={{
             fontSize: 'var(--fs-small)', padding: '11px 14px', borderRadius: 14, marginBottom: 14,
-            color: msg.ok ? 'var(--sann-success)' : 'var(--sann-danger)',
-            background: 'var(--sann-bg-2)',
-            border: `1px solid ${msg.ok ? 'var(--sann-success)' : 'var(--sann-danger)'}`,
+            color: msg.ok ? 'var(--mt-success)' : 'var(--mt-danger)',
+            background: 'var(--mt-bg-2)',
+            border: `1px solid ${msg.ok ? 'var(--mt-success)' : 'var(--mt-danger)'}`,
           }}>{msg.text}</div>
         )}
 
@@ -182,10 +182,10 @@ export default function VouchersPage() {
         </div>
 
         <div style={{
-          background: 'var(--sann-warning-soft)', borderRadius: 'var(--r-md)',
-          borderLeft: '3px solid var(--sann-warning)',
+          background: 'var(--mt-warning-soft)', borderRadius: 'var(--r-md)',
+          borderLeft: '3px solid var(--mt-warning)',
           padding: '12px 15px', fontSize: 'var(--fs-caption)',
-          color: 'var(--sann-warning-ink)', marginTop: 12, lineHeight: 1.65,
+          color: 'var(--mt-warning-ink)', marginTop: 12, lineHeight: 1.65,
         }}>
           <b>⚠ เป็นรายได้รับล่วงหน้า</b> — เงิน {thb(t.liability)} ที่ยังไม่ได้ใช้
           ยังไม่ใช่รายได้ของเดือนนี้ ระบบรับรู้เป็นรายได้ตอนลูกค้าเข้าพักจริง
@@ -193,27 +193,27 @@ export default function VouchersPage() {
         </div>
 
         {d?.pendingCount > 0 && (
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 10 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 10 }}>
             มีอีก {d.pendingCount} รายการที่เริ่มสั่งซื้อแต่ยังไม่ได้ชำระเงิน — ไม่นับเป็นยอดขาย
           </div>
         )}
 
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '20px 0 12px' }}>
-          {/* .sann-chip is the shared pill; the selected one inverts. */}
+          {/* .mt-chip is the shared pill; the selected one inverts. */}
           {FILTERS.map(([k, label]) => (
-            <button key={k} onClick={() => setFilter(k)} className="sann-chip"
+            <button key={k} onClick={() => setFilter(k)} className="mt-chip"
               aria-pressed={filter === k}
               style={{
                 cursor: 'pointer', fontWeight: 600,
                 ...(filter === k
-                  ? { background: 'var(--sann-ink)', borderColor: 'var(--sann-ink)', color: '#fff' }
-                  : { background: 'var(--sann-card)' }),
+                  ? { background: 'var(--mt-ink)', borderColor: 'var(--mt-ink)', color: '#fff' }
+                  : { background: 'var(--mt-card)' }),
               }}>{label} {count(k)}</button>
           ))}
         </div>
 
         {loading ? (
-          <SannLoader label="กำลังโหลด Voucher…" />
+          <BrandLoader label="กำลังโหลด Voucher…" />
         ) : !shown.length ? (
           <div className="admin-table">
             <div className="empty" style={{ padding: 60 }}>ยังไม่มี Voucher ในหมวดนี้</div>
@@ -241,14 +241,14 @@ export default function VouchersPage() {
                       <span style={{ fontFamily: 'var(--ff-mono)', fontWeight: 600, letterSpacing: '.03em' }}>
                         {v.code}
                       </span>
-                      <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>
+                      <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>
                         {v.order_ref}
                       </div>
                     </td>
                     <td data-label="ผู้ซื้อ">
                       <b style={{ fontWeight: 600 }}>{v.buyer_name}</b>
                       <div style={{
-                        fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)',
+                        fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)',
                         maxWidth: 190, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                       }}>
                         {v.buyer_email}{v.buyer_phone ? ` · ${v.buyer_phone}` : ''}
@@ -266,19 +266,19 @@ export default function VouchersPage() {
                       {v.booking ? (
                         <>
                           <Link href={`/admin/bookings/${v.booking_id}`}
-                            style={{ color: 'var(--sann-terracotta)', fontWeight: 600, textDecoration: 'none' }}>
+                            style={{ color: 'var(--mt-terracotta)', fontWeight: 600, textDecoration: 'none' }}>
                             {v.booking.booking_ref}
                           </Link>
-                          <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>
+                          <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>
                             {thDate(v.booking.check_in_date)}
                           </div>
                         </>
                       ) : v.status === 'active' ? (
-                        <span style={{ color: 'var(--sann-muted)' }}>
+                        <span style={{ color: 'var(--mt-muted)' }}>
                           หมดอายุ {thDate(v.expires_on)}
                         </span>
                       ) : (
-                        <span style={{ color: 'var(--sann-muted)' }}>{v.note || '—'}</span>
+                        <span style={{ color: 'var(--mt-muted)' }}>{v.note || '—'}</span>
                       )}
                     </td>
                     <td data-label="">
@@ -310,7 +310,7 @@ export default function VouchersPage() {
            and the tokens, so v2 restyles it along with the rest. */
         .voucher-liability {
           flex-direction: row; align-items: center; gap: 24px; flex-wrap: wrap;
-          border-left: 3px solid var(--sann-terracotta);
+          border-left: 3px solid var(--mt-terracotta);
         }
         /* No size of its own. .admin-stat .value is 28px everywhere in the
            admin; making this one bigger because the number matters more is
@@ -318,9 +318,9 @@ export default function VouchersPage() {
            comes from the width it gets and the rule down its left edge. */
         .voucher-liability__why {
           flex: 1; min-width: 240px; font-size: var(--fs-small);
-          color: var(--sann-muted); line-height: 1.65;
+          color: var(--mt-muted); line-height: 1.65;
         }
-        .voucher-liability__why b { color: var(--sann-ink); }
+        .voucher-liability__why b { color: var(--mt-ink); }
       `}</style>
     </>
   )
@@ -342,10 +342,10 @@ function SmallBtn({ children, onClick, busy, danger }: {
   children: React.ReactNode; onClick: () => void; busy?: boolean; danger?: boolean
 }) {
   return (
-    <button onClick={onClick} disabled={busy} className="sann-chip" style={{
+    <button onClick={onClick} disabled={busy} className="mt-chip" style={{
       cursor: busy ? 'default' : 'pointer', fontWeight: 600,
       background: 'transparent', whiteSpace: 'nowrap', opacity: busy ? .5 : 1,
-      ...(danger ? { color: 'var(--sann-danger)' } : {}),
+      ...(danger ? { color: 'var(--mt-danger)' } : {}),
     }}>{busy ? '…' : children}</button>
   )
 }
@@ -364,7 +364,7 @@ function SmallBtn({ children, onClick, busy, danger }: {
  */
 function PayCell({ p }: { p: any }) {
   const [copied, setCopied] = useState<string | null>(null)
-  if (!p) return <span style={{ color: 'var(--sann-muted)' }}>—</span>
+  if (!p) return <span style={{ color: 'var(--mt-muted)' }}>—</span>
 
   const copy = (label: string, value: string) => {
     navigator.clipboard?.writeText(value)
@@ -374,7 +374,7 @@ function PayCell({ p }: { p: any }) {
   const mono: React.CSSProperties = {
     fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-micro)',
     cursor: 'pointer', border: 0, background: 'transparent', padding: 0,
-    color: 'var(--sann-muted)', display: 'block', maxWidth: 190,
+    color: 'var(--mt-muted)', display: 'block', maxWidth: 190,
     overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left',
   }
   const short = (v: string) => (v.length > 20 ? `${v.slice(0, 10)}…${v.slice(-6)}` : v)
@@ -384,7 +384,7 @@ function PayCell({ p }: { p: any }) {
       <div style={{ fontSize: 'var(--fs-caption)' }}>
         {p.method ?? '—'}
         {p.status && p.status !== 'paid' && (
-          <span style={{ color: 'var(--sann-danger)' }}> · {p.status}</span>
+          <span style={{ color: 'var(--mt-danger)' }}> · {p.status}</span>
         )}
       </div>
       {p.paymentId && (

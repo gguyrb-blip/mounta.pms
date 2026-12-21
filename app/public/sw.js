@@ -34,7 +34,7 @@ self.addEventListener('notificationclick', (event) => {
     for (const c of all) {
       if (new URL(c.url).origin === self.location.origin && 'focus' in c) {
         try { await c.focus() } catch (e) { /* focus refused: still send it there */ }
-        c.postMessage({ type: 'sann-open', url })
+        c.postMessage({ type: 'mt-open', url })
         return
       }
     }

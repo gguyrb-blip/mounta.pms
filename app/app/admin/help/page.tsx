@@ -114,7 +114,7 @@ export default function HelpPage() {
             <>
               {FAQS.map(section => (
                 <div key={section.category} style={{ marginBottom: 28 }}>
-                  <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', letterSpacing: '.1em', textTransform: 'uppercase', marginBottom: 10 }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', letterSpacing: '.1em', textTransform: 'uppercase', marginBottom: 10 }}>
                     {section.category}
                   </div>
                   <div className="admin-card" style={{ overflow: 'hidden', padding: 0 }}>
@@ -122,22 +122,22 @@ export default function HelpPage() {
                       const key = `${section.category}-${i}`
                       const isOpen = open === key
                       return (
-                        <div key={key} style={{ borderBottom: i < section.items.length - 1 ? '1px solid var(--sann-line)' : 'none' }}>
+                        <div key={key} style={{ borderBottom: i < section.items.length - 1 ? '1px solid var(--mt-line)' : 'none' }}>
                           <button
                             onClick={() => setOpen(isOpen ? null : key)}
                             style={{
                               width: '100%', textAlign: 'left', padding: '14px 18px',
                               background: 'none', border: 'none', cursor: 'pointer',
                               display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                              fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--sann-ink)',
+                              fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--mt-ink)',
                             }}>
                             {item.q}
                             <span style={{ transform: isOpen ? 'rotate(90deg)' : 'none', transition: 'transform .2s', flexShrink: 0 }}>
-                              <ArrowRIcon size={14} style={{ color: 'var(--sann-muted)' }} />
+                              <ArrowRIcon size={14} style={{ color: 'var(--mt-muted)' }} />
                             </span>
                           </button>
                           {isOpen && (
-                            <div style={{ padding: '0 18px 16px', fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', lineHeight: 1.7 }}>
+                            <div style={{ padding: '0 18px 16px', fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', lineHeight: 1.7 }}>
                               {item.a}
                             </div>
                           )}
@@ -152,7 +152,7 @@ export default function HelpPage() {
                 <div style={{ fontSize: 28 }}>💬</div>
                 <div>
                   <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)' }}>Need more help?</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                     Contact SANN Stay support via LINE OA <strong>@245qdfzu</strong> or email <strong>sannascent.co@gmail.com</strong>.
                   </div>
                 </div>
@@ -163,13 +163,13 @@ export default function HelpPage() {
           {tab === 'rules' && (
             <>
               <div className="admin-card" style={{ padding: '24px 24px 18px', textAlign: 'center', marginBottom: 20 }}>
-                <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', color: 'var(--sann-terracotta)', letterSpacing: '.06em', fontWeight: 400 }}>
+                <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', color: 'var(--mt-terracotta)', letterSpacing: '.06em', fontWeight: 400 }}>
                   HOUSE RULES
                 </div>
-                <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)', fontStyle: 'italic', marginTop: 4 }}>
+                <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', fontStyle: 'italic', marginTop: 4 }}>
                   Welcome to your home in Hat Yai
                 </div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 12, lineHeight: 1.6 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 12, lineHeight: 1.6 }}>
                   These rules are shown to every guest in the check-in form.<br />
                   Reference for staff & owner.
                 </div>
@@ -180,10 +180,10 @@ export default function HelpPage() {
                   <div key={r.title} className="admin-card" style={{ padding: 18, display: 'flex', gap: 14 }}>
                     <div style={{ fontSize: 'var(--fs-display-md)', lineHeight: 1, flexShrink: 0 }}>{r.icon}</div>
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-terracotta)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-terracotta)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>
                         {r.title}
                       </div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)', lineHeight: 1.55 }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', lineHeight: 1.55 }}>
                         {r.body}
                       </div>
                     </div>
@@ -192,16 +192,16 @@ export default function HelpPage() {
               </div>
 
               <div className="admin-card" style={{ padding: '20px 24px', marginTop: 20 }}>
-                <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-terracotta)', textAlign: 'center', marginBottom: 6 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-terracotta)', textAlign: 'center', marginBottom: 6 }}>
                   💬 NEED ANYTHING? WE&apos;RE HERE 24/7
                 </div>
-                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', textAlign: 'center', lineHeight: 1.7 }}>
+                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', textAlign: 'center', lineHeight: 1.7 }}>
                   LINE <strong>@245qdfzu</strong> · sannascent.co@gmail.com · sannstay.com<br />
                   Instagram <strong>@sannstayhatyai</strong>
                 </div>
               </div>
 
-              <div style={{ marginTop: 16, textAlign: 'center', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontStyle: 'italic' }}>
+              <div style={{ marginTop: 16, textAlign: 'center', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontStyle: 'italic' }}>
                 Where every stay feels like home.
               </div>
             </>

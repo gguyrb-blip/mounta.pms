@@ -117,7 +117,7 @@ export default function LaundryReviewPage() {
             <h1>Laundry</h1>
             <div className="sub">ตรวจสอบผ้าส่งซัก · ป้องกันผ้าหาย</div>
           </div>
-          <button className="sann-btn secondary" onClick={load}>↻ Refresh</button>
+          <button className="mt-btn secondary" onClick={load}>↻ Refresh</button>
         </div>
 
         {msg && (
@@ -147,13 +147,13 @@ export default function LaundryReviewPage() {
           onMsg={(ok, text) => setMsg({ ok, text })} />
 
         {months.length > 0 && (
-          <div style={{ border: '1px solid var(--sann-line)', borderRadius: 12, background: 'var(--sann-card)', marginBottom: 18, overflow: 'hidden' }}>
+          <div style={{ border: '1px solid var(--mt-line)', borderRadius: 12, background: 'var(--mt-card)', marginBottom: 18, overflow: 'hidden' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '12px 14px' }}>
               <span style={{ fontSize: 'var(--fs-small)', fontWeight: 700 }}>ค่าซักรายเดือน</span>
               <select value={month} onChange={e => setMonth(e.target.value)}
                 style={{
                   padding: '7px 11px', borderRadius: 8, fontSize: 'var(--fs-small)', fontFamily: 'inherit',
-                  border: '1px solid var(--sann-line)', background: 'var(--sann-bg-2)', color: 'var(--sann-ink)',
+                  border: '1px solid var(--mt-line)', background: 'var(--mt-bg-2)', color: 'var(--mt-ink)',
                 }}>
                 <option value="">— เลือกเดือน —</option>
                 {months.map(m => <option key={m} value={m}>{m}</option>)}
@@ -161,14 +161,14 @@ export default function LaundryReviewPage() {
               {month && (
                 <>
                   <span style={{ flex: 1 }} />
-                  <span style={{ fontSize: 'var(--fs-title)', fontWeight: 800, color: 'var(--sann-terracotta)' }}>{thb(monthTotal)}</span>
+                  <span style={{ fontSize: 'var(--fs-title)', fontWeight: 800, color: 'var(--mt-terracotta)' }}>{thb(monthTotal)}</span>
                 </>
               )}
             </div>
 
             {month && (
-              <div style={{ borderTop: '1px solid var(--sann-line)', padding: '12px 14px' }}>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10 }}>
+              <div style={{ borderTop: '1px solid var(--mt-line)', padding: '12px 14px' }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10 }}>
                   {monthRows.length} รอบ · นับตามวันที่โรงซักส่งผ้าคืน
                   {' '}· คิดราคาได้ {monthCost.priced} ชิ้น
                   {' '}· ราคาต่อชิ้นตาม{LAUNDRY_QUOTE.ref} ({LAUNDRY_QUOTE.date})
@@ -187,24 +187,24 @@ export default function LaundryReviewPage() {
                   <thead>
                     <tr>
                       {['ชนิดผ้า', 'จำนวน', 'ราคา/ชิ้น', 'รวม'].map((h, i) => (
-                        <th key={h} style={{ textAlign: i ? 'right' : 'left', padding: '0 0 7px', fontSize: 'var(--fs-caption)', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--sann-muted)', borderBottom: '1px solid var(--sann-line)' }}>{h}</th>
+                        <th key={h} style={{ textAlign: i ? 'right' : 'left', padding: '0 0 7px', fontSize: 'var(--fs-caption)', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--mt-muted)', borderBottom: '1px solid var(--mt-line)' }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     {[...monthCost.byItem.values()].sort((a, b) => b.amount - a.amount).map(l => (
                       <tr key={l.th}>
-                        <td style={{ padding: '7px 0', borderBottom: '1px solid var(--sann-line)' }}>{l.th}</td>
-                        <td style={{ padding: '7px 0', textAlign: 'right', borderBottom: '1px solid var(--sann-line)', fontVariantNumeric: 'tabular-nums' }}>{l.qty}</td>
-                        <td style={{ padding: '7px 0', textAlign: 'right', borderBottom: '1px solid var(--sann-line)', color: 'var(--sann-muted)', fontVariantNumeric: 'tabular-nums' }}>{thb(l.unit)}</td>
-                        <td style={{ padding: '7px 0', textAlign: 'right', borderBottom: '1px solid var(--sann-line)', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{thb(l.amount)}</td>
+                        <td style={{ padding: '7px 0', borderBottom: '1px solid var(--mt-line)' }}>{l.th}</td>
+                        <td style={{ padding: '7px 0', textAlign: 'right', borderBottom: '1px solid var(--mt-line)', fontVariantNumeric: 'tabular-nums' }}>{l.qty}</td>
+                        <td style={{ padding: '7px 0', textAlign: 'right', borderBottom: '1px solid var(--mt-line)', color: 'var(--mt-muted)', fontVariantNumeric: 'tabular-nums' }}>{thb(l.unit)}</td>
+                        <td style={{ padding: '7px 0', textAlign: 'right', borderBottom: '1px solid var(--mt-line)', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{thb(l.amount)}</td>
                       </tr>
                     ))}
                     <tr>
                       <td style={{ padding: '9px 0', fontWeight: 700 }}>รวมทั้งเดือน</td>
                       <td style={{ padding: '9px 0', textAlign: 'right', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{monthCost.priced}</td>
                       <td />
-                      <td style={{ padding: '9px 0', textAlign: 'right', fontWeight: 800, fontSize: 'var(--fs-body)', color: 'var(--sann-terracotta)', fontVariantNumeric: 'tabular-nums' }}>{thb(monthTotal)}</td>
+                      <td style={{ padding: '9px 0', textAlign: 'right', fontWeight: 800, fontSize: 'var(--fs-body)', color: 'var(--mt-terracotta)', fontVariantNumeric: 'tabular-nums' }}>{thb(monthTotal)}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -223,7 +223,7 @@ export default function LaundryReviewPage() {
           </div>
         )}
 
-        {loading && <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)' }}>กำลังโหลด…</div>}
+        {loading && <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)' }}>กำลังโหลด…</div>}
 
         {toCheck.length > 0 && (
           <Section title={`รอตรวจสอบ · ${toCheck.length}`}>
@@ -260,7 +260,7 @@ export default function LaundryReviewPage() {
         )}
 
         {!loading && !rows.length && (
-          <div style={{ textAlign: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-body)', padding: '40px 0' }}>
+          <div style={{ textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-body)', padding: '40px 0' }}>
             ยังไม่มีรายการส่งผ้า — แม่บ้านบันทึกได้ที่ <code>app.sannstay.com/laundry</code>
           </div>
         )}
@@ -414,14 +414,14 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
 
   return (
     <div style={{
-      border: `1px solid ${b.totals.short > 0 && b.status !== 'sent' ? '#FCA5A5' : 'var(--sann-line)'}`,
-      borderRadius: 12, padding: 14, background: 'var(--sann-card)', marginBottom: 10,
+      border: `1px solid ${b.totals.short > 0 && b.status !== 'sent' ? '#FCA5A5' : 'var(--mt-line)'}`,
+      borderRadius: 12, padding: 14, background: 'var(--mt-card)', marginBottom: 10,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <span style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, padding: '3px 8px', borderRadius: 999, background: st.bg, color: st.fg }}>{st.th}</span>
-        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{propertyThByName(b.property_name)} · {vendorLabel(b.vendor)}</span>
+        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{propertyThByName(b.property_name)} · {vendorLabel(b.vendor)}</span>
         <span style={{ flex: 1 }} />
-        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{b.sent_date}</span>
+        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{b.sent_date}</span>
       </div>
 
       <div style={{ fontSize: 'var(--fs-body)', marginTop: 7 }}>
@@ -431,14 +431,14 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
         {b.status !== 'sent' && b.totals.short === 0 && <span style={{ color: '#047857', fontWeight: 700 }}> · ครบ</span>}
       </div>
 
-      <div style={{ fontSize: 'var(--fs-small)', marginTop: 4, color: 'var(--sann-muted)' }}>
-        ค่าซัก <b style={{ color: 'var(--sann-ink)' }}>{thb(cost.total)}</b>
+      <div style={{ fontSize: 'var(--fs-small)', marginTop: 4, color: 'var(--mt-muted)' }}>
+        ค่าซัก <b style={{ color: 'var(--mt-ink)' }}>{thb(cost.total)}</b>
         {cost.unpricedPieces > 0 && (
           <span style={{ color: '#B45309' }}> · ยังไม่รวม {cost.unpricedPieces} ชิ้นที่ไม่มีราคา</span>
         )}
       </div>
 
-      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3, lineHeight: 1.6 }}>
         ผู้ส่ง {b.sent_by}
         {b.received_by && <> · ผู้นับกลับ {b.received_by} ({b.returned_date})</>}
         {b.verified_by && <> · ✓ ตรวจโดย {b.verified_by}</>}
@@ -457,8 +457,8 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
         </div>
       )}
 
-      {b.note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4 }}>หมายเหตุผู้ส่ง: {b.note}</div>}
-      {b.verify_note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)', marginTop: 4, fontStyle: 'italic' }}>ผู้ตรวจ: {b.verify_note}</div>}
+      {b.note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4 }}>หมายเหตุผู้ส่ง: {b.note}</div>}
+      {b.verify_note && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', marginTop: 4, fontStyle: 'italic' }}>ผู้ตรวจ: {b.verify_note}</div>}
 
       {lines.length > 0 && b.status !== 'sent' && (
         <div style={{ fontSize: 'var(--fs-caption)', color: '#B91C1C', marginTop: 6, lineHeight: 1.6 }}>
@@ -492,10 +492,10 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
       </div>
 
       {editing && (
-        <div style={{ marginTop: 11, padding: 13, borderRadius: 10, background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)' }}>
+        <div style={{ marginTop: 11, padding: 13, borderRadius: 10, background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)' }}>
           <div style={{ display: 'grid', gap: 10 }}>
             <label style={{ display: 'grid', gap: 4 }}>
-              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>โรงซัก</span>
+              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>โรงซัก</span>
               <select value={eVendor} onChange={e => setEVendor(e.target.value)} style={EDIT_FIELD}>
                 {/* The batch's own vendor stays selectable even after we stop
                     using that laundry, so opening this box cannot silently
@@ -507,22 +507,22 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
               </select>
             </label>
             <label style={{ display: 'grid', gap: 4 }}>
-              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>วันที่ส่ง</span>
+              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>วันที่ส่ง</span>
               <input type="date" value={eSent} onChange={e => setESent(e.target.value)} style={EDIT_FIELD} />
             </label>
             {b.status !== 'sent' && (
               <label style={{ display: 'grid', gap: 4 }}>
-                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>วันที่รับคืน</span>
+                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>วันที่รับคืน</span>
                 <input type="date" value={eBack} onChange={e => setEBack(e.target.value)} style={EDIT_FIELD} />
               </label>
             )}
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
               แก้ได้เฉพาะโรงซักและวันที่ — จำนวนผ้าแก้ที่ &ldquo;ตรวจสอบรายการนี้&rdquo; ซึ่งจะเก็บยอดเดิมที่แม่บ้านนับไว้ด้วย
             </div>
             <button onClick={saveEdit} disabled={busy}
               style={{
                 padding: '9px 16px', borderRadius: 8, border: 0, cursor: busy ? 'default' : 'pointer',
-                background: 'var(--sann-terracotta)', color: '#fff', fontSize: 'var(--fs-small)', fontWeight: 600,
+                background: 'var(--mt-terracotta)', color: '#fff', fontSize: 'var(--fs-small)', fontWeight: 600,
                 fontFamily: 'inherit', justifySelf: 'start', opacity: busy ? .6 : 1,
               }}>
               {busy ? 'กำลังบันทึก…' : 'บันทึกการแก้ไข'}
@@ -533,7 +533,7 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
                 underneath it to correct. But this is the only destructive door
                 into an evidence table, so it asks why, and the whole row goes
                 to the audit log before it goes. */}
-            <div style={{ borderTop: '1px solid var(--sann-line)', paddingTop: 11, marginTop: 3 }}>
+            <div style={{ borderTop: '1px solid var(--mt-line)', paddingTop: 11, marginTop: 3 }}>
               {!killing ? (
                 <button onClick={() => setKilling(true)}
                   style={{
@@ -551,7 +551,7 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
                   </div>
                   <input value={killWhy} onChange={e => setKillWhy(e.target.value)}
                     placeholder="จำเป็น — ลบเพราะอะไร เช่น คีย์ซ้ำ"
-                    style={{ ...EDIT_FIELD, border: `1px solid ${killWhy.trim() ? 'var(--sann-line)' : '#FCA5A5'}` }} />
+                    style={{ ...EDIT_FIELD, border: `1px solid ${killWhy.trim() ? 'var(--mt-line)' : '#FCA5A5'}` }} />
                   <div style={{ display: 'flex', gap: 8 }}>
                     <button onClick={remove} disabled={busy || !killWhy.trim()}
                       style={{
@@ -563,7 +563,7 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
                       {busy ? 'กำลังลบ…' : 'ยืนยันลบ'}
                     </button>
                     <button onClick={() => { setKilling(false); setKillWhy('') }}
-                      style={{ ...EDIT_FIELD, cursor: 'pointer', fontWeight: 600, color: 'var(--sann-muted)' }}>
+                      style={{ ...EDIT_FIELD, cursor: 'pointer', fontWeight: 600, color: 'var(--mt-muted)' }}>
                       ยกเลิก
                     </button>
                   </div>
@@ -575,7 +575,7 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
       )}
 
       {open && (
-        <div style={{ marginTop: 12, borderTop: '1px solid var(--sann-line)', paddingTop: 12 }}>
+        <div style={{ marginTop: 12, borderTop: '1px solid var(--mt-line)', paddingTop: 12 }}>
           <div style={{ display: 'grid', gap: 4 }}>
             {/* While the batch is out, every line of the printed form shows,
                 not just the ones with a number: a housekeeper who missed a
@@ -591,18 +591,18 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
               const sentRep = b.items[i.key]?.sent_reported
               return (
                 <div key={i.key} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--fs-small)', padding: '3px 0' }}>
-                  <span style={{ flex: 1, color: canEditSent && !sent ? 'var(--sann-muted)' : 'var(--sann-ink)' }}>{i.th}</span>
+                  <span style={{ flex: 1, color: canEditSent && !sent ? 'var(--mt-muted)' : 'var(--mt-ink)' }}>{i.th}</span>
                   {canEditSent || editCounts ? (
                     <input type="number" min={0} inputMode="numeric"
                       value={sentCounts[i.key] ?? String(sent)}
                       onChange={e => setSentCounts(c => ({ ...c, [i.key]: e.target.value }))}
                       style={{
                         width: 58, padding: '5px 6px', textAlign: 'center', fontSize: 'var(--fs-small)',
-                        borderRadius: 7, border: '1px solid var(--sann-line)',
-                        background: 'var(--sann-card)', color: 'var(--sann-ink)', fontFamily: 'inherit',
+                        borderRadius: 7, border: '1px solid var(--mt-line)',
+                        background: 'var(--mt-card)', color: 'var(--mt-ink)', fontFamily: 'inherit',
                       }} />
                   ) : (
-                    <span style={{ color: 'var(--sann-muted)', fontVariantNumeric: 'tabular-nums' }}>{sent} →</span>
+                    <span style={{ color: 'var(--mt-muted)', fontVariantNumeric: 'tabular-nums' }}>{sent} →</span>
                   )}
                   {canEditSent && !editCounts ? null : canVerify || editCounts ? (
                     <input type="number" min={0} inputMode="numeric"
@@ -610,23 +610,23 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
                       onChange={e => setCounts(c => ({ ...c, [i.key]: e.target.value }))}
                       style={{
                         width: 58, padding: '5px 6px', textAlign: 'center', fontSize: 'var(--fs-small)',
-                        borderRadius: 7, border: `1px solid ${sent !== back ? '#FCA5A5' : 'var(--sann-line)'}`,
-                        background: 'var(--sann-card)', color: 'var(--sann-ink)', fontFamily: 'inherit',
+                        borderRadius: 7, border: `1px solid ${sent !== back ? '#FCA5A5' : 'var(--mt-line)'}`,
+                        background: 'var(--mt-card)', color: 'var(--mt-ink)', fontFamily: 'inherit',
                       }} />
                   ) : (
-                    <span style={{ width: 58, textAlign: 'center', fontWeight: sent !== back ? 700 : 400, color: sent !== back ? '#B91C1C' : 'var(--sann-ink)', fontVariantNumeric: 'tabular-nums' }}>{back}</span>
+                    <span style={{ width: 58, textAlign: 'center', fontWeight: sent !== back ? 700 : 400, color: sent !== back ? '#B91C1C' : 'var(--mt-ink)', fontVariantNumeric: 'tabular-nums' }}>{back}</span>
                   )}
                   {/* What the housekeeper wrote, when the manager changed it —
                       the pattern of who miscounts is the point. */}
                   {rep !== undefined && rep !== back && (
-                    <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', whiteSpace: 'nowrap' }}>(แจ้ง {rep})</span>
+                    <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', whiteSpace: 'nowrap' }}>(แจ้ง {rep})</span>
                   )}
                   {sentRep !== undefined && sentRep !== sent && (
-                    <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', whiteSpace: 'nowrap' }}>(ส่งแจ้ง {sentRep})</span>
+                    <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', whiteSpace: 'nowrap' }}>(ส่งแจ้ง {sentRep})</span>
                   )}
                   {/* Priced off what left, per line, so the batch total can be
                       checked against the shop's slip without a calculator. */}
-                  <span style={{ width: 82, textAlign: 'right', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', color: LAUNDRY_PRICE[i.key] == null ? '#B45309' : 'var(--sann-muted)' }}>
+                  <span style={{ width: 82, textAlign: 'right', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', color: LAUNDRY_PRICE[i.key] == null ? '#B45309' : 'var(--mt-muted)' }}>
                     {!sent ? '' : LAUNDRY_PRICE[i.key] == null ? 'ไม่มีราคา' : `${sent}×${LAUNDRY_PRICE[i.key]} = ${thb(sent * LAUNDRY_PRICE[i.key])}`}
                   </span>
                 </div>
@@ -640,10 +640,10 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
                 placeholder="หมายเหตุ (ถ้ามี) — แก้เพราะอะไร"
                 style={{
                   width: '100%', marginTop: 12, padding: '10px 12px', fontSize: 'var(--fs-body)', borderRadius: 10,
-                  border: '1px solid var(--sann-line)', background: 'var(--sann-card)',
-                  color: 'var(--sann-ink)', fontFamily: 'inherit',
+                  border: '1px solid var(--mt-line)', background: 'var(--mt-card)',
+                  color: 'var(--mt-ink)', fontFamily: 'inherit',
                 }} />
-              <button onClick={saveSent} disabled={busy || !sentEdited.length} className="sann-btn"
+              <button onClick={saveSent} disabled={busy || !sentEdited.length} className="mt-btn"
                 style={{
                   width: '100%', marginTop: 10, padding: '11px', borderRadius: 10, fontSize: 'var(--fs-body)',
                   fontWeight: 600, cursor: busy || !sentEdited.length ? 'default' : 'pointer',
@@ -653,7 +653,7 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
                   : sentEdited.length ? `บันทึกจำนวนที่ส่ง (แก้ ${sentEdited.length} รายการ)`
                   : 'แก้ตัวเลขด้านบนเพื่อบันทึก'}
               </button>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 7, lineHeight: 1.6 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 7, lineHeight: 1.6 }}>
                 จำนวนเดิมที่แม่บ้านแจ้งจะถูกเก็บไว้ และแสดงคู่กันหลังแก้
               </div>
             </>
@@ -663,8 +663,8 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
               always-on inputs: on a verified row the numbers are a finished
               record, and a text box invites a stray keystroke into one. */}
           {counted && !fixing && (
-            <button onClick={() => setFixing(true)} className="sann-chip"
-              style={{ marginTop: 12, cursor: 'pointer', fontWeight: 600, background: 'var(--sann-card)' }}>
+            <button onClick={() => setFixing(true)} className="mt-chip"
+              style={{ marginTop: 12, cursor: 'pointer', fontWeight: 600, background: 'var(--mt-card)' }}>
               ✎ แก้จำนวนส่ง / รับ
             </button>
           )}
@@ -673,8 +673,8 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
             <>
               <div style={{
                 marginTop: 12, padding: '10px 13px', borderRadius: 'var(--r-md)',
-                background: 'var(--sann-warning-soft)', borderLeft: '3px solid var(--sann-warning)',
-                fontSize: 'var(--fs-caption)', color: 'var(--sann-warning-ink)', lineHeight: 1.6,
+                background: 'var(--mt-warning-soft)', borderLeft: '3px solid var(--mt-warning)',
+                fontSize: 'var(--fs-caption)', color: 'var(--mt-warning-ink)', lineHeight: 1.6,
               }}>
                 {b.status === 'verified'
                   ? 'รอบนี้ตรวจสอบไปแล้ว — การแก้จะถูกบันทึกว่าแก้หลังตรวจ พร้อมเลขเดิมและเหตุผล'
@@ -684,15 +684,15 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
                 placeholder="จำเป็น — แก้เพราะอะไร"
                 style={{
                   width: '100%', marginTop: 10, padding: '10px 12px', fontSize: 'var(--fs-body)', borderRadius: 10,
-                  border: `1px solid ${(sentEdited.length || backEdited.length) && !note.trim() ? 'var(--sann-danger)' : 'var(--sann-line)'}`,
-                  background: 'var(--sann-card)', color: 'var(--sann-ink)', fontFamily: 'inherit',
+                  border: `1px solid ${(sentEdited.length || backEdited.length) && !note.trim() ? 'var(--mt-danger)' : 'var(--mt-line)'}`,
+                  background: 'var(--mt-card)', color: 'var(--mt-ink)', fontFamily: 'inherit',
                 }} />
               <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
                 <button onClick={() => { setFixing(false); setSentCounts({}); setCounts({}); setNote('') }}
-                  className="sann-chip" style={{ cursor: 'pointer', fontWeight: 600, background: 'var(--sann-card)', padding: '10px 16px' }}>
+                  className="mt-chip" style={{ cursor: 'pointer', fontWeight: 600, background: 'var(--mt-card)', padding: '10px 16px' }}>
                   ยกเลิก
                 </button>
-                <button onClick={saveFix} disabled={busy || !(sentEdited.length || backEdited.length)} className="sann-btn"
+                <button onClick={saveFix} disabled={busy || !(sentEdited.length || backEdited.length)} className="mt-btn"
                   style={{
                     flex: 1, padding: '11px', borderRadius: 10, fontSize: 'var(--fs-body)', fontWeight: 600,
                     cursor: busy || !(sentEdited.length || backEdited.length) ? 'default' : 'pointer',
@@ -713,10 +713,10 @@ function Card({ b, today, open, onToggle, onDone, onError }: {
                 placeholder={edited.length ? 'จำเป็น — แก้จำนวนเพราะอะไร' : 'หมายเหตุการตรวจ (ถ้ามี)'}
                 style={{
                   width: '100%', marginTop: 12, padding: '10px 12px', fontSize: 'var(--fs-body)', borderRadius: 10,
-                  border: `1px solid ${edited.length && !note.trim() ? '#FCA5A5' : 'var(--sann-line)'}`,
-                  background: 'var(--sann-card)', color: 'var(--sann-ink)', fontFamily: 'inherit',
+                  border: `1px solid ${edited.length && !note.trim() ? '#FCA5A5' : 'var(--mt-line)'}`,
+                  background: 'var(--mt-card)', color: 'var(--mt-ink)', fontFamily: 'inherit',
                 }} />
-              <button onClick={verify} disabled={busy} className="sann-btn"
+              <button onClick={verify} disabled={busy} className="mt-btn"
                 style={{ width: '100%', marginTop: 10, padding: '11px', borderRadius: 10, fontSize: 'var(--fs-body)', fontWeight: 600, cursor: busy ? 'default' : 'pointer' }}>
                 {busy ? 'กำลังบันทึก…' : edited.length ? `✓ แก้ ${edited.length} รายการ แล้วยืนยัน` : '✓ ยืนยันว่าตรวจแล้ว'}
               </button>
@@ -737,7 +737,7 @@ const Chip = ({ n, label, fg, bg }: { n: number; label: string; fg: string; bg: 
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div style={{ marginBottom: 22 }}>
-    <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', marginBottom: 9 }}>{title}</div>
+    <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', marginBottom: 9 }}>{title}</div>
     {children}
   </div>
 )
@@ -757,8 +757,8 @@ function BillLink({ path }: { path: string }) {
       display: 'inline-flex', alignItems: 'center', gap: 5,
       padding: '5px 11px', borderRadius: 999, cursor: busy ? 'default' : 'pointer',
       fontSize: 'var(--fs-caption)', fontWeight: 600, fontFamily: 'inherit',
-      color: 'var(--sann-ink)', background: 'var(--sann-card)',
-      border: '1px solid var(--sann-line)',
+      color: 'var(--mt-ink)', background: 'var(--mt-card)',
+      border: '1px solid var(--mt-line)',
     }}>
       {busy ? 'กำลังเปิด…' : '📄 ดูบิลจากโรงซัก'}
     </button>
@@ -815,9 +815,9 @@ function BillAttach({ batchId, replacing, onDone, onError }: {
         display: 'inline-flex', alignItems: 'center', gap: 5,
         padding: '5px 11px', borderRadius: 999, cursor: busy ? 'default' : 'pointer',
         fontSize: 'var(--fs-caption)', fontWeight: 600, fontFamily: 'inherit',
-        color: replacing ? 'var(--sann-muted)' : 'var(--sann-ink)',
-        background: replacing ? 'transparent' : 'var(--sann-bg-2)',
-        border: `1px ${replacing ? 'solid' : 'dashed'} var(--sann-line)`,
+        color: replacing ? 'var(--mt-muted)' : 'var(--mt-ink)',
+        background: replacing ? 'transparent' : 'var(--mt-bg-2)',
+        border: `1px ${replacing ? 'solid' : 'dashed'} var(--mt-line)`,
       }}>
         {busy ? 'กำลังอัปโหลด…' : replacing ? 'เปลี่ยนบิล' : '📎 แนบบิล'}
       </button>
@@ -826,8 +826,8 @@ function BillAttach({ batchId, replacing, onDone, onError }: {
 }
 
 const EDIT_FIELD: React.CSSProperties = {
-  padding: '8px 10px', borderRadius: 8, border: '1px solid var(--sann-line)',
-  background: 'var(--sann-card)', color: 'var(--sann-ink)', fontSize: 'var(--fs-small)', fontFamily: 'inherit',
+  padding: '8px 10px', borderRadius: 8, border: '1px solid var(--mt-line)',
+  background: 'var(--mt-card)', color: 'var(--mt-ink)', fontSize: 'var(--fs-small)', fontFamily: 'inherit',
 }
 
 /**
@@ -845,9 +845,9 @@ function CardBtn({ children, onClick, primary, open }: {
       display: 'inline-flex', alignItems: 'center', gap: 6,
       padding: '7px 14px', borderRadius: 999, cursor: 'pointer',
       fontSize: 'var(--fs-small)', fontWeight: 600, fontFamily: 'inherit', lineHeight: 1.4,
-      border: `1px solid ${primary && !open ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
-      background: primary && !open ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-      color: primary && !open ? '#fff' : 'var(--sann-muted)',
+      border: `1px solid ${primary && !open ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
+      background: primary && !open ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+      color: primary && !open ? '#fff' : 'var(--mt-muted)',
     }}>
       {children}
       <span aria-hidden style={{ fontSize: 'var(--fs-caption)', opacity: .8 }}>{open ? '▲' : '▼'}</span>

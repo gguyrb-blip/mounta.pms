@@ -8,7 +8,7 @@
    so v1 is untouched.
 
    Why it works on all 35 pages at once: the pages draw almost everything with
-   inline styles that read the --sann-* tokens, and the rest with the classes
+   inline styles that read the --mt-* tokens, and the rest with the classes
    in admin.css. Re-pointing the tokens here re-themes the inline styles; the
    class rules below re-shape the shared pieces (sidebar, cards, buttons,
    tables, pills). Tokens sit on <html> rather than on .admin-shell so that
@@ -29,27 +29,27 @@
    the same text renders as icons under v2 and as emoji under v1. Flags are
    left alone — a nationality is data, not decoration. */
 @font-face {
-  font-family: "SANN Line Icons";
-  src: url("/fonts/sann-line-icons.woff2") format("woff2");
+  font-family: "MT Line Icons";
+  src: url("/fonts/line-icons.woff2") format("woff2");
   font-display: block;
   unicode-range: U+23F0, U+23F3, U+23F8, U+2615, U+2699, U+26A0, U+26F6, U+2705, U+2708, U+2709, U+270B, U+270D, U+2728, U+2744, U+2795, U+2B07, U+2B1C, U+FE0F, U+1F17F, U+1F195, U+1F30F, U+1F310, U+1F319, U+1F324, U+1F389, U+1F39F, U+1F3A7, U+1F3B2, U+1F3E0, U+1F3E1, U+1F3E6, U+1F3E8, U+1F43E, U+1F454, U+1F455, U+1F464, U+1F465, U+1F476, U+1F47B, U+1F4A1, U+1F4A8, U+1F4AC, U+1F4B0, U+1F4B3, U+1F4B5, U+1F4B8, U+1F4B9, U+1F4BE, U+1F4C4, U+1F4C5, U+1F4CA, U+1F4CB, U+1F4CD, U+1F4CE, U+1F4D1, U+1F4D6, U+1F4DD, U+1F4E4, U+1F4E5, U+1F4E6, U+1F4E7, U+1F4F1, U+1F4F2, U+1F4F6, U+1F4F7, U+1F4F8, U+1F4FA, U+1F504, U+1F50C, U+1F50D, U+1F510, U+1F511, U+1F512, U+1F514, U+1F517, U+1F522, U+1F525, U+1F527, U+1F534, U+1F535, U+1F552, U+1F5A8, U+1F5C2, U+1F5D1, U+1F60A, U+1F64F, U+1F697, U+1F6A7, U+1F6A8, U+1F6AA, U+1F6AB, U+1F6AD, U+1F6B6, U+1F6BB, U+1F6BF, U+1F6C1, U+1F6CF, U+1F6E1, U+1F7E1, U+1F7E2, U+1F7E3, U+1F90D, U+1F9CA, U+1F9F9, U+1F9FA, U+1F9FD, U+1F9FE, U+1FA91, U+1FA9F, U+1FAD6;
 }
 
 html[data-admin-ui="v2"] {
-  --ff-sans: "SANN Line Icons", "Geist", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --ff-mono: "SANN Line Icons", "Geist Mono", "Noto Sans Thai", "SF Mono", ui-monospace, monospace;
-  --sann-bg: #F3F2EF;
-  --sann-bg-2: #F5F4F1;
-  --sann-card: #FFFFFF;
-  --sann-ink: #1B1714;
-  --sann-ink-2: #1B1714;
+  --ff-sans: "MT Line Icons", "Geist", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --ff-mono: "MT Line Icons", "Geist Mono", "Noto Sans Thai", "SF Mono", ui-monospace, monospace;
+  --mt-bg: #F3F2EF;
+  --mt-bg-2: #F5F4F1;
+  --mt-card: #FFFFFF;
+  --mt-ink: #1B1714;
+  --mt-ink-2: #1B1714;
   /* 5.4:1 on white, 4.9:1 on the ground — AA for body text on both. */
-  --sann-muted: #6E6862;
-  --sann-muted-soft: #8C857E;
-  --sann-line: #E9E7E2;
-  --sann-line-2: #F0EEEA;
-  --sann-beige: #E9E7E2;
-  --sann-terracotta-soft: #F8E6DF;
+  --mt-muted: #6E6862;
+  --mt-muted-soft: #8C857E;
+  --mt-line: #E9E7E2;
+  --mt-line-2: #F0EEEA;
+  --mt-beige: #E9E7E2;
+  --mt-terracotta-soft: #F8E6DF;
 
   --r-xs: 10px;
   --r-sm: 14px;
@@ -65,7 +65,7 @@ html[data-admin-ui="v2"] {
   /* Headings drop the serif: the big two-tone sans line carries them now. */
   --ff-serif: var(--ff-sans);
 }
-html[data-admin-ui="v2"] body { background: var(--sann-bg); }
+html[data-admin-ui="v2"] body { background: var(--mt-bg); }
 /* The housekeeping SOP sheet names the system font stack itself, so it never
    reads --ff-sans; under v2 it joins the rest (and gets the line icons). */
 html[data-admin-ui="v2"] .admin-main [style*="-apple-system"] { font-family: var(--ff-sans) !important; }
@@ -74,7 +74,7 @@ html[data-admin-ui="v2"] .admin-main [style*="-apple-system"] { font-family: var
 html[data-admin-ui="v2"] .admin-shell { grid-template-columns: 264px 1fr; }
 
 html[data-admin-ui="v2"] .admin-sidebar {
-  background: var(--sann-card);
+  background: var(--mt-card);
   border: 0;
   border-radius: 28px;
   margin: 16px 0 16px 16px;
@@ -92,7 +92,7 @@ html[data-admin-ui="v2"] .admin-sidebar-logo .tagline {
 }
 
 html[data-admin-ui="v2"] .admin-prop-card {
-  background: var(--sann-bg-2);
+  background: var(--mt-bg-2);
   border: 0;
   border-radius: 22px;
   padding: 10px 14px 10px 10px;
@@ -114,22 +114,22 @@ html[data-admin-ui="v2"] .admin-nav-item {
   padding: 0 14px;
   border-radius: 999px;
   border: 0;
-  color: var(--sann-ink);
+  color: var(--mt-ink);
 }
-html[data-admin-ui="v2"] .admin-nav-item:hover { background: var(--sann-bg-2); }
+html[data-admin-ui="v2"] .admin-nav-item:hover { background: var(--mt-bg-2); }
 html[data-admin-ui="v2"] .admin-nav-item.active {
-  background: var(--sann-ink);
+  background: var(--mt-ink);
   color: #FFFFFF;
   border: 0;
   box-shadow: none;
 }
 /* The icons are drawn with a stroke attribute; CSS outranks it. */
-html[data-admin-ui="v2"] .admin-nav-item svg { stroke: var(--sann-muted); }
+html[data-admin-ui="v2"] .admin-nav-item svg { stroke: var(--mt-muted); }
 html[data-admin-ui="v2"] .admin-nav-item.active svg { stroke: #FFFFFF; }
-html[data-admin-ui="v2"] .admin-nav-divider { background: var(--sann-line-2); margin: 8px 6px; }
+html[data-admin-ui="v2"] .admin-nav-divider { background: var(--mt-line-2); margin: 8px 6px; }
 
 html[data-admin-ui="v2"] .admin-sidebar-status {
-  background: var(--sann-bg-2);
+  background: var(--mt-bg-2);
   border: 0;
   border-radius: 20px;
 }
@@ -147,23 +147,23 @@ html[data-admin-ui="v2"] .admin-burger,
 html[data-admin-ui="v2"] .admin-icon-btn {
   width: 44px; height: 44px;
   border-radius: 50%;
-  border-color: var(--sann-line);
-  background: var(--sann-card);
+  border-color: var(--mt-line);
+  background: var(--mt-card);
 }
 html[data-admin-ui="v2"] .admin-avatar {
   width: 40px; height: 40px;
-  background: var(--sann-ink);
+  background: var(--mt-ink);
   font-size: 13px;
 }
 html[data-admin-ui="v2"] .admin-search {
   height: 44px;
   box-sizing: border-box;
   border-radius: 999px;
-  background: var(--sann-card);
+  background: var(--mt-card);
   padding: 0 18px;
 }
 html[data-admin-ui="v2"] .admin-prop-chip {
-  background: var(--sann-card);
+  background: var(--mt-card);
   padding: 8px 14px 8px 12px;
 }
 
@@ -184,19 +184,19 @@ html[data-admin-ui="v2"] .admin-page-header h1 {
 }
 html[data-admin-ui="v2"] .admin-greeting h1 { font-size: 40px; }
 html[data-admin-ui="v2"] .admin-page-header h1 { font-size: 34px; }
-html[data-admin-ui="v2"] .admin-greeting h1 i { font-style: normal; color: var(--sann-muted-soft); }
+html[data-admin-ui="v2"] .admin-greeting h1 i { font-style: normal; color: var(--mt-muted-soft); }
 html[data-admin-ui="v2"] .admin-greeting .sub,
 html[data-admin-ui="v2"] .admin-page-header .sub { font-size: 15px; }
 
 /* ── Cards ─────────────────────────────────────────────────────────────── */
-html[data-admin-ui="v2"] .sann-card,
+html[data-admin-ui="v2"] .mt-card,
 html[data-admin-ui="v2"] .admin-card {
   border-color: transparent;
   border-radius: 28px;
 }
 /* A card inside a card would vanish white-on-white; it becomes a soft well. */
-html[data-admin-ui="v2"] :is(.sann-card, .admin-card) :is(.sann-card, .admin-card) {
-  background: var(--sann-bg-2);
+html[data-admin-ui="v2"] :is(.mt-card, .admin-card) :is(.mt-card, .admin-card) {
+  background: var(--mt-bg-2);
   border-radius: 20px;
 }
 
@@ -219,14 +219,14 @@ html[data-admin-ui="v2"] .admin-stat .value {
   letter-spacing: -.025em;
 }
 
-html[data-admin-ui="v2"] .sann-chip {
+html[data-admin-ui="v2"] .mt-chip {
   border: 0;
   padding: 6px 12px;
   font-size: 12px;
 }
 
 /* ── Buttons: pills ────────────────────────────────────────────────────── */
-html[data-admin-ui="v2"] :is(.sann-btn, .admin-btn) {
+html[data-admin-ui="v2"] :is(.mt-btn, .admin-btn) {
   border-radius: 999px;
   font-weight: 500;
   font-size: 14px;
@@ -234,23 +234,23 @@ html[data-admin-ui="v2"] :is(.sann-btn, .admin-btn) {
   padding: 0 22px;
   box-shadow: none;
 }
-html[data-admin-ui="v2"] :is(.sann-btn, .admin-btn):hover { transform: none; box-shadow: 0 8px 20px -8px rgba(178, 61, 29, .45); }
-html[data-admin-ui="v2"] :is(.sann-btn, .admin-btn).secondary {
+html[data-admin-ui="v2"] :is(.mt-btn, .admin-btn):hover { transform: none; box-shadow: 0 8px 20px -8px rgba(178, 61, 29, .45); }
+html[data-admin-ui="v2"] :is(.mt-btn, .admin-btn).secondary {
   border: 1px solid #DAD7D1;
-  background: var(--sann-card);
+  background: var(--mt-card);
 }
-html[data-admin-ui="v2"] :is(.sann-btn, .admin-btn).secondary:hover {
-  background: var(--sann-bg-2);
+html[data-admin-ui="v2"] :is(.mt-btn, .admin-btn).secondary:hover {
+  background: var(--mt-bg-2);
   border-color: #C9C5BE;
   box-shadow: none;
 }
-html[data-admin-ui="v2"] :is(.sann-btn, .admin-btn).dark:hover { background: #000000; box-shadow: none; }
-html[data-admin-ui="v2"] .admin-btn.ghost:hover { background: var(--sann-bg-2); }
+html[data-admin-ui="v2"] :is(.mt-btn, .admin-btn).dark:hover { background: #000000; box-shadow: none; }
+html[data-admin-ui="v2"] .admin-btn.ghost:hover { background: var(--mt-bg-2); }
 
 html[data-admin-ui="v2"] .admin-segmented,
 html[data-admin-ui="v2"] .admin-property-switcher {
-  background: var(--sann-card);
-  border: 1px solid var(--sann-line);
+  background: var(--mt-card);
+  border: 1px solid var(--mt-line);
   border-radius: 999px;
   padding: 4px;
 }
@@ -260,11 +260,11 @@ html[data-admin-ui="v2"] .admin-property-switcher button {
   min-height: 36px;
   padding: 0 14px;
   font-size: 13px;
-  color: var(--sann-ink);
+  color: var(--mt-ink);
 }
 html[data-admin-ui="v2"] .admin-segmented button.active,
 html[data-admin-ui="v2"] .admin-property-switcher button.active {
-  background: var(--sann-ink);
+  background: var(--mt-ink);
   color: #FFFFFF;
   box-shadow: none;
 }
@@ -294,23 +294,23 @@ html[data-admin-ui="v2"] .admin-table th {
   letter-spacing: 0;
   text-transform: none;
   background: transparent;
-  border-bottom-color: var(--sann-line-2);
+  border-bottom-color: var(--mt-line-2);
 }
-html[data-admin-ui="v2"] .admin-table td { border-bottom-color: var(--sann-line-2); }
+html[data-admin-ui="v2"] .admin-table td { border-bottom-color: var(--mt-line-2); }
 html[data-admin-ui="v2"] .admin-table tr:hover td { background: #FAFAF8; }
 
 /* Status pills: neutral by default, ink for "done", terracotta for "act". */
 html[data-admin-ui="v2"] .admin-pill { padding: 5px 11px; font-size: 12px; }
-html[data-admin-ui="v2"] .admin-pill.confirmed   { background: var(--sann-bg-2); color: var(--sann-ink); }
-html[data-admin-ui="v2"] .admin-pill.checked_in  { background: var(--sann-ink); color: #FFFFFF; }
-html[data-admin-ui="v2"] .admin-pill.checked_out { background: transparent; color: var(--sann-muted); box-shadow: inset 0 0 0 1px #DAD7D1; }
+html[data-admin-ui="v2"] .admin-pill.confirmed   { background: var(--mt-bg-2); color: var(--mt-ink); }
+html[data-admin-ui="v2"] .admin-pill.checked_in  { background: var(--mt-ink); color: #FFFFFF; }
+html[data-admin-ui="v2"] .admin-pill.checked_out { background: transparent; color: var(--mt-muted); box-shadow: inset 0 0 0 1px #DAD7D1; }
 html[data-admin-ui="v2"] .admin-pill.cancelled,
-html[data-admin-ui="v2"] .admin-pill.no_show     { background: transparent; color: var(--sann-muted); box-shadow: inset 0 0 0 1px #DAD7D1; }
-html[data-admin-ui="v2"] .admin-pill.paid        { background: var(--sann-ink); color: #FFFFFF; }
+html[data-admin-ui="v2"] .admin-pill.no_show     { background: transparent; color: var(--mt-muted); box-shadow: inset 0 0 0 1px #DAD7D1; }
+html[data-admin-ui="v2"] .admin-pill.paid        { background: var(--mt-ink); color: #FFFFFF; }
 html[data-admin-ui="v2"] .admin-pill.pending,
-html[data-admin-ui="v2"] .admin-pill.partial     { background: var(--sann-terracotta-soft); color: var(--sann-terracotta); }
+html[data-admin-ui="v2"] .admin-pill.partial     { background: var(--mt-terracotta-soft); color: var(--mt-terracotta); }
 
-html[data-admin-ui="v2"] .admin-toast { border-radius: 999px; background: var(--sann-ink); }
+html[data-admin-ui="v2"] .admin-toast { border-radius: 999px; background: var(--mt-ink); }
 
 /* ── Phone ─────────────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
@@ -340,9 +340,9 @@ html[data-admin-ui="v2"] .admin-toast { border-radius: 999px; background: var(--
     border-radius: 999px;
     box-shadow: 0 14px 34px -10px rgba(27, 23, 20, .35);
   }
-  html[data-admin-ui="v2"] .admin-tab { border-radius: 999px; color: var(--sann-muted); }
-  html[data-admin-ui="v2"] .admin-tab.active { background: var(--sann-ink); color: #FFFFFF; }
-  html[data-admin-ui="v2"] .admin-tab svg { stroke: var(--sann-muted); }
+  html[data-admin-ui="v2"] .admin-tab { border-radius: 999px; color: var(--mt-muted); }
+  html[data-admin-ui="v2"] .admin-tab.active { background: var(--mt-ink); color: #FFFFFF; }
+  html[data-admin-ui="v2"] .admin-tab svg { stroke: var(--mt-muted); }
   html[data-admin-ui="v2"] .admin-tab.active svg { stroke: #FFFFFF; }
 }
 @media (max-width: 560px) {

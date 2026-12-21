@@ -15,8 +15,8 @@ export default function StayLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="guest-font" style={{ minHeight: '100dvh', background: '#F0EEE9', display: 'flex', justifyContent: 'center' }}>
       <div style={{
-        width: '100%', maxWidth: 430, minHeight: '100dvh', background: 'var(--sann-bg)',
-        color: 'var(--sann-ink)', fontFamily: 'var(--ff-sans)',
+        width: '100%', maxWidth: 430, minHeight: '100dvh', background: 'var(--mt-bg)',
+        color: 'var(--mt-ink)', fontFamily: 'var(--ff-sans)',
         display: 'flex', flexDirection: 'column', position: 'relative',
         boxShadow: '0 0 40px rgba(74,52,46,.08)',
       }}>

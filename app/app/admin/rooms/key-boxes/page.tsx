@@ -87,16 +87,16 @@ export default function KeyBoxesPage() {
             <br /><span style={th}>รหัสกล่องละหนึ่งชุด สุ่มใหม่ทุกเดือน</span>
           </div>
           <div style={{ ...sub, marginTop: 8 }}>
-            <Link href="/admin/rooms" style={{ color: 'var(--sann-terracotta)' }}>← Rooms</Link>
+            <Link href="/admin/rooms" style={{ color: 'var(--mt-terracotta)' }}>← Rooms</Link>
           </div>
         </div>
 
         {error && (
-          <div style={{ ...card, borderColor: 'var(--sann-danger)', fontSize: 'var(--fs-small)' }}>
-            <div style={{ fontWeight: 600, color: 'var(--sann-danger)', marginBottom: 6 }}>Could not load the key boxes</div>
+          <div style={{ ...card, borderColor: 'var(--mt-danger)', fontSize: 'var(--fs-small)' }}>
+            <div style={{ fontWeight: 600, color: 'var(--mt-danger)', marginBottom: 6 }}>Could not load the key boxes</div>
             <div style={{ ...fm, fontSize: 'var(--fs-caption)', marginBottom: /does not exist/i.test(error) ? 10 : 0 }}>{error}</div>
             {/does not exist/i.test(error) && (
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
                 Migration <b>077_key_box_rotations</b> has not been run yet — open Supabase → SQL Editor and run it.
                 <b> Nothing is broken</b>: the boxes still open with the codes they have.
                 <span style={{ ...th, display: 'block', marginTop: 4 }}>
@@ -106,12 +106,12 @@ export default function KeyBoxesPage() {
             )}
           </div>
         )}
-        {loading && <div style={{ ...card, color: 'var(--sann-muted)' }}>Loading…</div>}
+        {loading && <div style={{ ...card, color: 'var(--mt-muted)' }}>Loading…</div>}
 
         {!loading && boxes.length === 0 && (
-          <div style={{ ...card, color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>
+          <div style={{ ...card, color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>
             {activeProperty?.name ?? 'This property'} has no key boxes. Dorm beds use their bed number; a private
-            room needs a box number set in <Link href="/admin/rooms" style={{ color: 'var(--sann-terracotta)' }}>Rooms</Link> first.
+            room needs a box number set in <Link href="/admin/rooms" style={{ color: 'var(--mt-terracotta)' }}>Rooms</Link> first.
           </div>
         )}
 
@@ -196,9 +196,9 @@ export default function KeyBoxesPage() {
                   <div style={{ ...eb, marginTop: 14 }}>Set these on the boxes <span style={th}>ตั้งรหัสตามนี้</span></div>
                   <div style={grid}>
                     {pending.codes.map(c => (
-                      <div key={c.id} style={{ ...boxCard, borderColor: 'var(--sann-terracotta)' }}>
+                      <div key={c.id} style={{ ...boxCard, borderColor: 'var(--mt-terracotta)' }}>
                         <div style={boxLabel}>{c.label}</div>
-                        <div style={{ ...codeText, color: 'var(--sann-terracotta)' }}>{c.code}</div>
+                        <div style={{ ...codeText, color: 'var(--mt-terracotta)' }}>{c.code}</div>
                         <div style={boxName}>{c.name}</div>
                         <div style={{ ...boxName, opacity: .7 }}>was {c.previous ?? '—'}</div>
                       </div>
@@ -253,26 +253,26 @@ export default function KeyBoxesPage() {
 }
 
 const card: React.CSSProperties = {
-  background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 12, padding: 15,
+  background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 12, padding: 15,
 }
 const eb: React.CSSProperties = {
-  fontSize: 'var(--fs-micro)', letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--sann-muted)', fontWeight: 600,
+  fontSize: 'var(--fs-micro)', letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--mt-muted)', fontWeight: 600,
 }
 const th: React.CSSProperties = {
-  color: 'var(--sann-muted)', fontWeight: 400, letterSpacing: 0, textTransform: 'none', fontSize: '.92em',
+  color: 'var(--mt-muted)', fontWeight: 400, letterSpacing: 0, textTransform: 'none', fontSize: '.92em',
 }
-const sub: React.CSSProperties = { color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', marginTop: 3, lineHeight: 1.55 }
+const sub: React.CSSProperties = { color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', marginTop: 3, lineHeight: 1.55 }
 const fm: React.CSSProperties = { fontFamily: 'var(--ff-mono)', fontVariantNumeric: 'tabular-nums' }
 const grid: React.CSSProperties = {
   display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(104px,1fr))', gap: 8, marginTop: 12,
 }
 const boxCard: React.CSSProperties = {
-  border: '1px solid var(--sann-line)', borderRadius: 10, padding: '10px 8px', textAlign: 'center',
+  border: '1px solid var(--mt-line)', borderRadius: 10, padding: '10px 8px', textAlign: 'center',
 }
-const boxLabel: React.CSSProperties = { ...fm, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600 }
+const boxLabel: React.CSSProperties = { ...fm, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }
 // Big enough to read off a phone at arm's length while turning a dial.
 const codeText: React.CSSProperties = { ...fm, fontSize: 'var(--fs-display-sm)', fontWeight: 600, letterSpacing: '.06em', margin: '3px 0 2px' }
-const boxName: React.CSSProperties = { fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', lineHeight: 1.3 }
+const boxName: React.CSSProperties = { fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', lineHeight: 1.3 }
 const warn: React.CSSProperties = {
   display: 'flex', gap: 10, alignItems: 'flex-start', borderRadius: 12, padding: '12px 14px',
   fontSize: 'var(--fs-caption)', lineHeight: 1.55,
@@ -282,6 +282,6 @@ const warn: React.CSSProperties = {
 const btn: React.CSSProperties = {
   font: 'inherit', fontWeight: 600, fontSize: 'var(--fs-small)', cursor: 'pointer', padding: '9px 16px', borderRadius: 9,
 }
-const primary: React.CSSProperties = { ...btn, border: '1px solid var(--sann-terracotta)', background: 'var(--sann-terracotta)', color: '#fff' }
-const danger: React.CSSProperties = { ...btn, border: '1px solid var(--sann-danger)', background: 'var(--sann-danger)', color: '#fff' }
-const ghost: React.CSSProperties = { ...btn, border: '1px solid var(--sann-line)', background: 'transparent', color: 'var(--sann-ink)' }
+const primary: React.CSSProperties = { ...btn, border: '1px solid var(--mt-terracotta)', background: 'var(--mt-terracotta)', color: '#fff' }
+const danger: React.CSSProperties = { ...btn, border: '1px solid var(--mt-danger)', background: 'var(--mt-danger)', color: '#fff' }
+const ghost: React.CSSProperties = { ...btn, border: '1px solid var(--mt-line)', background: 'transparent', color: 'var(--mt-ink)' }

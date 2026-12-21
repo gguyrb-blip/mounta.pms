@@ -58,8 +58,8 @@ export default function WalkPaymentPage() {
 
       <div style={{ position: 'absolute', top: 74, left: 64, right: 64, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span className="sann-chip" style={{ background: 'var(--sann-terracotta-soft)', color: 'var(--sann-terracotta)', borderColor: 'transparent' }}>Walk-in booking</span>
-          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>Step 5 of 5 · Payment</span>
+          <span className="mt-chip" style={{ background: 'var(--mt-terracotta-soft)', color: 'var(--mt-terracotta)', borderColor: 'transparent' }}>Walk-in booking</span>
+          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>Step 5 of 5 · Payment</span>
         </div>
         <StepDots total={5} current={4} labels={STEPS} />
       </div>
@@ -69,11 +69,11 @@ export default function WalkPaymentPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div>
             <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 38, lineHeight: 1.1 }}>Almost there.</div>
-            <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)', marginTop: 6 }}>Settle by card on the terminal, or cash at reception.</div>
+            <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)', marginTop: 6 }}>Settle by card on the terminal, or cash at reception.</div>
           </div>
 
-          <div style={{ background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', letterSpacing: '.12em', textTransform: 'uppercase' }}>Summary</div>
+          <div style={{ background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.12em', textTransform: 'uppercase' }}>Summary</div>
             {[
               [`${state.nights} nights × ${state.selectedRoomType?.replace('_', ' ') ?? 'room'}`, `฿ ${roomRate.toLocaleString()}`],
               ['Linen kit', `฿ ${linen}`],
@@ -83,7 +83,7 @@ export default function WalkPaymentPage() {
                 <span>{l}</span><span style={{ fontFamily: 'var(--ff-mono)' }}>{v}</span>
               </div>
             ))}
-            <div style={{ height: 1, background: 'var(--sann-line)' }} />
+            <div style={{ height: 1, background: 'var(--mt-line)' }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
               <span style={{ fontSize: 'var(--fs-body)' }}>Total due</span>
               <span style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-display-sm)', fontWeight: 500 }}>฿ {total.toLocaleString()}</span>
@@ -97,16 +97,16 @@ export default function WalkPaymentPage() {
             ]).map(({ key, label, sub, Icon }) => (
               <button key={key} onClick={() => { setMethod(key); setPaid(false) }} style={{
                 padding: '16px 14px', borderRadius: 12, cursor: 'pointer', textAlign: 'left',
-                background: method === key ? 'var(--sann-card)' : 'transparent',
-                border: '1.5px solid ' + (method === key ? 'var(--sann-ink)' : 'var(--sann-line)'),
+                background: method === key ? 'var(--mt-card)' : 'transparent',
+                border: '1.5px solid ' + (method === key ? 'var(--mt-ink)' : 'var(--mt-line)'),
                 display: 'flex', flexDirection: 'column', gap: 8,
                 boxShadow: method === key ? '0 0 0 3px rgba(74,52,46,.06)' : 'none',
                 transition: 'all .15s',
               }}>
-                <Icon size={20} color="var(--sann-ink)" />
+                <Icon size={20} color="var(--mt-ink)" />
                 <div>
                   <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>{label}</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{sub}</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{sub}</div>
                 </div>
               </button>
             ))}
@@ -115,33 +115,33 @@ export default function WalkPaymentPage() {
 
         {/* Right: QR pay panel */}
         <div style={{
-          background: paid ? 'rgba(92,122,79,.08)' : 'var(--sann-card)',
-          border: '1px solid ' + (paid ? 'rgba(92,122,79,.4)' : 'var(--sann-line)'),
+          background: paid ? 'rgba(92,122,79,.08)' : 'var(--mt-card)',
+          border: '1px solid ' + (paid ? 'rgba(92,122,79,.4)' : 'var(--mt-line)'),
           borderRadius: 'var(--r-lg)', padding: 28,
           display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18,
         }}>
           {paid ? (
             <>
-              <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--sann-success)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--mt-success)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <CheckIcon size={32} color="#fff" />
               </div>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)' }}>Payment received</div>
-                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginTop: 6 }}>฿ {total.toLocaleString()} via {method === 'card' ? 'card' : 'cash'}</div>
+                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginTop: 6 }}>฿ {total.toLocaleString()} via {method === 'card' ? 'card' : 'cash'}</div>
               </div>
             </>
           ) : method === 'cash' ? (
-            <div style={{ textAlign: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-body)' }}>
+            <div style={{ textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-body)' }}>
               Pay ฿ {total.toLocaleString()} at the front desk after check-in.
             </div>
           ) : (
             <>
-              <div style={{ textAlign: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-body)' }}>
+              <div style={{ textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-body)' }}>
                 Take ฿ {total.toLocaleString()} on the card terminal, then confirm it here.
               </div>
               {/* A person pressing this is stating that the terminal approved
                   the payment. Nothing on this screen can know that by itself. */}
-              <button className="sann-btn" style={{ fontSize: 'var(--fs-body)', padding: '12px 20px' }} onClick={() => setPaid(true)}>
+              <button className="mt-btn" style={{ fontSize: 'var(--fs-body)', padding: '12px 20px' }} onClick={() => setPaid(true)}>
                 Card payment approved
               </button>
             </>
@@ -150,9 +150,9 @@ export default function WalkPaymentPage() {
       </div>
 
       <KioskFooter
-        left={<button className="sann-btn ghost" onClick={() => router.back()}><ArrowLIcon size={18} /> Back</button>}
+        left={<button className="mt-btn ghost" onClick={() => router.back()}><ArrowLIcon size={18} /> Back</button>}
         right={
-          <button className="sann-btn primary" disabled={(!canContinue) || creating} onClick={proceed}>
+          <button className="mt-btn primary" disabled={(!canContinue) || creating} onClick={proceed}>
             {creating ? 'Creating booking…' : 'Continue to rules'} <ArrowRIcon size={18} color="#fff" />
           </button>
         }

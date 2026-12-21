@@ -131,11 +131,11 @@ export function PushSetup({ api }: { api: '/api/admin/push' | '/api/clean/push' 
   }
 
   const box: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 12 }
-  const note: React.CSSProperties = { fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', lineHeight: 1.6 }
+  const note: React.CSSProperties = { fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', lineHeight: 1.6 }
   const btn = (primary?: boolean): React.CSSProperties => ({
     minHeight: 46, padding: '0 18px', borderRadius: 999, font: 'inherit', fontSize: 'var(--fs-body)', fontWeight: 600, cursor: busy ? 'default' : 'pointer',
-    border: primary ? 'none' : '1px solid var(--sann-line)', background: primary ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-    color: primary ? '#fff' : 'var(--sann-ink)', opacity: busy ? 0.6 : 1,
+    border: primary ? 'none' : '1px solid var(--mt-line)', background: primary ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+    color: primary ? '#fff' : 'var(--mt-ink)', opacity: busy ? 0.6 : 1,
   })
 
   if (env === 'in-app') return (
@@ -164,7 +164,7 @@ export function PushSetup({ api }: { api: '/api/admin/push' | '/api/clean/push' 
   return (
     <div style={box}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <span style={{ width: 10, height: 10, borderRadius: '50%', background: on ? 'var(--sann-success)' : 'var(--sann-line)', flexShrink: 0 }} />
+        <span style={{ width: 10, height: 10, borderRadius: '50%', background: on ? 'var(--mt-success)' : 'var(--mt-line)', flexShrink: 0 }} />
         <span style={{ fontWeight: 600 }}>{on ? 'เครื่องนี้รับการแจ้งเตือนอยู่' : 'เครื่องนี้ยังไม่ได้เปิดการแจ้งเตือน'}</span>
       </div>
 
@@ -175,12 +175,12 @@ export function PushSetup({ api }: { api: '/api/admin/push' | '/api/clean/push' 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         <div style={{ ...note, marginBottom: 4 }}>แจ้งเตือนเรื่อง</div>
         {allowed.map(t => (
-          <label key={t} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 0', borderTop: '1px solid var(--sann-line)', cursor: 'pointer' }}>
+          <label key={t} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 0', borderTop: '1px solid var(--mt-line)', cursor: 'pointer' }}>
             <input type="checkbox" checked={topics.includes(t)} onChange={() => void toggleTopic(t)}
-              style={{ width: 20, height: 20, marginTop: 2, accentColor: 'var(--sann-terracotta)', flexShrink: 0 }} />
+              style={{ width: 20, height: 20, marginTop: 2, accentColor: 'var(--mt-terracotta)', flexShrink: 0 }} />
             <span>
               <span style={{ display: 'block', fontWeight: 500 }}>{TOPIC_LABEL[t].th}</span>
-              <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{TOPIC_LABEL[t].sub}</span>
+              <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{TOPIC_LABEL[t].sub}</span>
             </span>
           </label>
         ))}
@@ -206,9 +206,9 @@ export function PushSetup({ api }: { api: '/api/admin/push' | '/api/clean/push' 
 }
 
 function Callout({ tone, children }: { tone: 'ok' | 'warn' | 'bad'; children: React.ReactNode }) {
-  const c = tone === 'ok' ? { bg: 'rgba(92,122,79,.12)', fg: 'var(--sann-success)' }
-    : tone === 'bad' ? { bg: 'rgba(168,69,59,.1)', fg: 'var(--sann-danger, #A8453B)' }
-    : { bg: 'var(--sann-warning-soft, #F6E9D4)', fg: 'var(--sann-warning-ink, #845D1E)' }
+  const c = tone === 'ok' ? { bg: 'rgba(92,122,79,.12)', fg: 'var(--mt-success)' }
+    : tone === 'bad' ? { bg: 'rgba(168,69,59,.1)', fg: 'var(--mt-danger, #A8453B)' }
+    : { bg: 'var(--mt-warning-soft, #F6E9D4)', fg: 'var(--mt-warning-ink, #845D1E)' }
   return <div role="status" style={{ padding: '12px 14px', borderRadius: 14, background: c.bg, color: c.fg, fontSize: 'var(--fs-small)', lineHeight: 1.6 }}>{children}</div>
 }
 
@@ -217,7 +217,7 @@ function Steps({ items }: { items: React.ReactNode[] }) {
     <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 12 }}>
       {items.map((it, i) => (
         <li key={i} style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <span style={{ width: 30, height: 30, borderRadius: '50%', background: 'var(--sann-ink)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 700, flexShrink: 0 }}>{i + 1}</span>
+          <span style={{ width: 30, height: 30, borderRadius: '50%', background: 'var(--mt-ink)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 700, flexShrink: 0 }}>{i + 1}</span>
           <span style={{ fontSize: 'var(--fs-body)', lineHeight: 1.5 }}>{it}</span>
         </li>
       ))}
@@ -242,11 +242,11 @@ export function PushSetupSheet({ api, onClose }: { api: '/api/admin/push' | '/ap
     <div role="dialog" aria-modal="true" aria-labelledby="push-title" onClick={onClose}
       style={{ position: 'fixed', inset: 0, zIndex: 90, background: 'rgba(27,23,20,.5)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
       <div onClick={e => e.stopPropagation()}
-        style={{ width: '100%', maxWidth: 460, maxHeight: '88dvh', overflowY: 'auto', background: 'var(--sann-card)', color: 'var(--sann-ink)', borderRadius: '24px 24px 0 0', padding: '20px 20px calc(24px + env(safe-area-inset-bottom, 0px))', boxShadow: '0 -20px 50px -20px rgba(0,0,0,.35)' }}>
+        style={{ width: '100%', maxWidth: 460, maxHeight: '88dvh', overflowY: 'auto', background: 'var(--mt-card)', color: 'var(--mt-ink)', borderRadius: '24px 24px 0 0', padding: '20px 20px calc(24px + env(safe-area-inset-bottom, 0px))', boxShadow: '0 -20px 50px -20px rgba(0,0,0,.35)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
           <div id="push-title" style={{ fontSize: 'var(--fs-title)', fontWeight: 700 }}>การแจ้งเตือนบนเครื่องนี้</div>
           <button type="button" onClick={onClose} aria-label="ปิด"
-            style={{ width: 44, height: 44, borderRadius: 22, border: 0, background: 'var(--sann-bg-2)', cursor: 'pointer', color: 'var(--sann-ink)', fontSize: 18 }}>✕</button>
+            style={{ width: 44, height: 44, borderRadius: 22, border: 0, background: 'var(--mt-bg-2)', cursor: 'pointer', color: 'var(--mt-ink)', fontSize: 18 }}>✕</button>
         </div>
         <PushSetup api={api} />
       </div>

@@ -69,8 +69,8 @@ export default function RulesPage() {
 
       <div style={{ position: 'absolute', top: 74, left: 64, right: 64, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span className="sann-chip">Self check-in</span>
-          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>Step 3 of 4 · House rules</span>
+          <span className="mt-chip">Self check-in</span>
+          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>Step 3 of 4 · House rules</span>
         </div>
         <StepDots total={4} current={2} labels={STEPS} />
       </div>
@@ -80,16 +80,16 @@ export default function RulesPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div>
             <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 40 }}>A few <em>house notes</em></div>
-            <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)', maxWidth: 480, marginTop: 6 }}>Quick read — these keep the place calm for everyone.</div>
+            <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)', maxWidth: 480, marginTop: 6 }}>Quick read — these keep the place calm for everyone.</div>
           </div>
 
-          <div style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
             {RULES.map(([h, b], i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
-                <div style={{ fontFamily: 'var(--ff-mono)', width: 24, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', paddingTop: 2 }}>0{i + 1}</div>
+                <div style={{ fontFamily: 'var(--ff-mono)', width: 24, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', paddingTop: 2 }}>0{i + 1}</div>
                 <div>
                   <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>{h}</div>
-                  <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginTop: 2 }}>{b}</div>
+                  <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginTop: 2 }}>{b}</div>
                 </div>
               </div>
             ))}
@@ -97,12 +97,12 @@ export default function RulesPage() {
         </div>
 
         {/* Right: signature pad */}
-        <div style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', letterSpacing: '.12em', textTransform: 'uppercase' }}>Digital signature</div>
+        <div style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.12em', textTransform: 'uppercase' }}>Digital signature</div>
 
           <div style={{
             height: 260, borderRadius: 'var(--r-md)',
-            background: 'var(--sann-bg-2)', border: '1.5px dashed var(--sann-line)',
+            background: 'var(--mt-bg-2)', border: '1.5px dashed var(--mt-line)',
             position: 'relative', overflow: 'hidden',
           }}>
             <canvas
@@ -115,26 +115,26 @@ export default function RulesPage() {
               onMouseLeave={endDraw}
             />
             {!hasSig && (
-              <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, color: 'var(--sann-muted)', fontSize: 'var(--fs-small)', pointerEvents: 'none' }}>
-                <PenIcon size={16} color="var(--sann-muted)" /> Sign here with your finger or stylus
+              <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, color: 'var(--mt-muted)', fontSize: 'var(--fs-small)', pointerEvents: 'none' }}>
+                <PenIcon size={16} color="var(--mt-muted)" /> Sign here with your finger or stylus
               </div>
             )}
-            <div style={{ position: 'absolute', bottom: 12, left: 14, fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+            <div style={{ position: 'absolute', bottom: 12, left: 14, fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
               {state.booking?.guests?.full_name} · {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
             </div>
-            <button onClick={clearSig} style={{ position: 'absolute', top: 10, right: 12, fontSize: 'var(--fs-caption)', background: 'transparent', border: 0, color: 'var(--sann-muted)', cursor: 'pointer', fontFamily: 'inherit' }}>
+            <button onClick={clearSig} style={{ position: 'absolute', top: 10, right: 12, fontSize: 'var(--fs-caption)', background: 'transparent', border: 0, color: 'var(--mt-muted)', cursor: 'pointer', fontFamily: 'inherit' }}>
               Clear
             </button>
           </div>
 
           <label
-            style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--sann-bg-2)', cursor: 'pointer' }}
+            style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--mt-bg-2)', cursor: 'pointer' }}
             onClick={() => setAgreed(!agreed)}
           >
             <div style={{
               width: 22, height: 22, borderRadius: 6, flexShrink: 0,
-              background: agreed ? 'var(--sann-terracotta)' : 'transparent',
-              border: '1.5px solid ' + (agreed ? 'var(--sann-terracotta)' : 'var(--sann-line)'),
+              background: agreed ? 'var(--mt-terracotta)' : 'transparent',
+              border: '1.5px solid ' + (agreed ? 'var(--mt-terracotta)' : 'var(--mt-line)'),
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               transition: 'all .15s',
             }}>
@@ -148,9 +148,9 @@ export default function RulesPage() {
       </div>
 
       <KioskFooter
-        left={<button className="sann-btn ghost" onClick={() => router.back()}><ArrowLIcon size={18} /> Back</button>}
+        left={<button className="mt-btn ghost" onClick={() => router.back()}><ArrowLIcon size={18} /> Back</button>}
         right={
-          <button className="sann-btn primary" onClick={proceed} disabled={!canContinue}>
+          <button className="mt-btn primary" onClick={proceed} disabled={!canContinue}>
             Continue to locker <ArrowRIcon size={18} color="#fff" />
           </button>
         }

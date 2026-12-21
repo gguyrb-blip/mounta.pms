@@ -95,8 +95,8 @@ export default function Tm30Page() {
     } finally { setBusy(false) }
   }
 
-  const inp: React.CSSProperties = { width: '100%', border: '1px solid var(--sann-line)', borderRadius: 6, padding: '6px 8px', fontSize: 'var(--fs-small)', background: '#fff' }
-  const th: React.CSSProperties = { textAlign: 'left', fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', padding: '8px 6px', whiteSpace: 'nowrap', position: 'sticky', top: 0, background: 'var(--sann-cream, #FAF7F3)', borderBottom: '1px solid var(--sann-line)' }
+  const inp: React.CSSProperties = { width: '100%', border: '1px solid var(--mt-line)', borderRadius: 6, padding: '6px 8px', fontSize: 'var(--fs-small)', background: '#fff' }
+  const th: React.CSSProperties = { textAlign: 'left', fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', padding: '8px 6px', whiteSpace: 'nowrap', position: 'sticky', top: 0, background: 'var(--mt-cream, #FAF7F3)', borderBottom: '1px solid var(--mt-line)' }
   const td: React.CSSProperties = { padding: '4px 6px', verticalAlign: 'middle' }
 
   return (
@@ -105,40 +105,40 @@ export default function Tm30Page() {
 
       <div style={{ padding: 20, maxWidth: 1280, margin: '0 auto' }}>
         {/* Intro */}
-        <div style={{ background: '#fff', border: '1px solid var(--sann-line)', borderRadius: 14, padding: '16px 18px', marginBottom: 16 }}>
+        <div style={{ background: '#fff', border: '1px solid var(--mt-line)', borderRadius: 14, padding: '16px 18px', marginBottom: 16 }}>
           {/* Which property this report covers, stated where it cannot be missed:
               each one files TM-30 against its own registered address. */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', letterSpacing: '.06em', textTransform: 'uppercase', fontWeight: 700 }}>ที่พัก</span>
-            <span style={{ fontSize: 'var(--fs-body)', fontWeight: 700, color: 'var(--sann-terracotta)' }}>{activeName ?? '—'}</span>
-            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>· เปลี่ยนที่พักได้จากเมนูด้านซ้าย</span>
+            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase', fontWeight: 700 }}>ที่พัก</span>
+            <span style={{ fontSize: 'var(--fs-body)', fontWeight: 700, color: 'var(--mt-terracotta)' }}>{activeName ?? '—'}</span>
+            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>· เปลี่ยนที่พักได้จากเมนูด้านซ้าย</span>
           </div>
-          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>
+          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>
             ดึงข้อมูลแขกที่กรอกผ่าน <strong>Online Check-in</strong> มาสร้างไฟล์ Excel ตามแบบฟอร์มของกรมตรวจคนเข้าเมือง
-            แล้วนำไป import ที่ <a href="https://tm30.immigration.go.th/tm30" target="_blank" rel="noreferrer" style={{ color: 'var(--sann-terracotta)' }}>tm30.immigration.go.th</a>.
+            แล้วนำไป import ที่ <a href="https://tm30.immigration.go.th/tm30" target="_blank" rel="noreferrer" style={{ color: 'var(--mt-terracotta)' }}>tm30.immigration.go.th</a>.
             ตรวจ/แก้ข้อมูลในตารางให้ครบก่อนดาวน์โหลด — ช่องที่ต้องมีคือ <strong>ชื่อ · เพศ · เลขพาสปอร์ต · สัญชาติ</strong>
           </div>
         </div>
 
         {/* Filters */}
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end', marginBottom: 16 }}>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 700 }}>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 700 }}>
             กรองตาม
             <select value={field} onChange={(e) => setField(e.target.value as 'checkin' | 'checkout')} style={{ ...inp, width: 150 }}>
               <option value="checkin">วันเช็กอิน</option>
               <option value="checkout">วันเช็กเอาต์</option>
             </select>
           </label>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 700 }}>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 700 }}>
             ตั้งแต่
             <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} style={{ ...inp, width: 160 }} />
           </label>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 700 }}>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 700 }}>
             ถึง
             <input type="date" value={to} onChange={(e) => setTo(e.target.value)} style={{ ...inp, width: 160 }} />
           </label>
           <button onClick={load} disabled={loading}
-            style={{ background: 'var(--sann-terracotta)', color: '#fff', border: 'none', borderRadius: 8, padding: '9px 20px', fontSize: 'var(--fs-small)', fontWeight: 700, cursor: 'pointer', opacity: loading ? 0.6 : 1 }}>
+            style={{ background: 'var(--mt-terracotta)', color: '#fff', border: 'none', borderRadius: 8, padding: '9px 20px', fontSize: 'var(--fs-small)', fontWeight: 700, cursor: 'pointer', opacity: loading ? 0.6 : 1 }}>
             {loading ? 'กำลังโหลด…' : 'ดึงข้อมูล'}
           </button>
         </div>
@@ -146,7 +146,7 @@ export default function Tm30Page() {
         {/* Summary + download */}
         {loaded && (
           <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', marginBottom: 12 }}>
-            <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-ink, #3F2B22)' }}>
+            <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-ink, #3F2B22)' }}>
               เลือก <strong>{included.length}</strong> รายการ · พร้อมส่ง <strong style={{ color: '#15803D' }}>{readyCount}</strong>
               {included.length - readyCount > 0 && <span style={{ color: '#C0392B' }}> · ข้อมูลไม่ครบ {included.length - readyCount}</span>}
             </span>
@@ -194,13 +194,13 @@ export default function Tm30Page() {
 
         {/* Table */}
         {loaded && rows.length === 0 && (
-          <div style={{ background: '#fff', border: '1px solid var(--sann-line)', borderRadius: 14, padding: 40, textAlign: 'center', color: 'var(--sann-muted)' }}>
+          <div style={{ background: '#fff', border: '1px solid var(--mt-line)', borderRadius: 14, padding: 40, textAlign: 'center', color: 'var(--mt-muted)' }}>
             ไม่พบแขกที่กรอก Online Check-in ในช่วงวันที่นี้
           </div>
         )}
 
         {rows.length > 0 && (
-          <div style={{ background: '#fff', border: '1px solid var(--sann-line)', borderRadius: 14, overflow: 'auto' }}>
+          <div style={{ background: '#fff', border: '1px solid var(--mt-line)', borderRadius: 14, overflow: 'auto' }}>
             <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 1100 }}>
               <thead>
                 <tr>
@@ -221,11 +221,11 @@ export default function Tm30Page() {
                 {rows.map((r, i) => {
                   const bad = r.include && !rowReady(r)
                   return (
-                    <tr key={`${r.booking_ref}-${r.guest_index}`} style={{ background: !r.include ? '#F7F5F2' : bad ? '#FEF3F0' : '#fff', borderBottom: '1px solid var(--sann-line)' }}>
+                    <tr key={`${r.booking_ref}-${r.guest_index}`} style={{ background: !r.include ? '#F7F5F2' : bad ? '#FEF3F0' : '#fff', borderBottom: '1px solid var(--mt-line)' }}>
                       <td style={{ ...td, textAlign: 'center' }}>
                         <input type="checkbox" checked={r.include} onChange={(e) => patch(i, { include: e.target.checked })} />
                       </td>
-                      <td style={{ ...td, fontSize: 'var(--fs-caption)', fontFamily: 'monospace', whiteSpace: 'nowrap', color: 'var(--sann-muted)' }}>
+                      <td style={{ ...td, fontSize: 'var(--fs-caption)', fontFamily: 'monospace', whiteSpace: 'nowrap', color: 'var(--mt-muted)' }}>
                         {r.booking_ref}{!r.is_primary && <span title="ผู้ร่วมเข้าพัก"> ·{r.guest_index + 1}</span>}
                       </td>
                       <td style={{ ...td, minWidth: 130 }}><input value={r.first_name} onChange={(e) => patch(i, { first_name: e.target.value })} style={{ ...inp, ...(bad && !r.first_name.trim() ? { borderColor: '#C0392B' } : {}) }} /></td>
@@ -260,7 +260,7 @@ export default function Tm30Page() {
         )}
 
         {!loaded && !loading && (
-          <div style={{ background: '#fff', border: '1px dashed var(--sann-line)', borderRadius: 14, padding: 40, textAlign: 'center', color: 'var(--sann-muted)' }}>
+          <div style={{ background: '#fff', border: '1px dashed var(--mt-line)', borderRadius: 14, padding: 40, textAlign: 'center', color: 'var(--mt-muted)' }}>
             เลือกช่วงวันที่แล้วกด “ดึงข้อมูล”
           </div>
         )}

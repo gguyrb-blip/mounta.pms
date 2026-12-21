@@ -86,7 +86,7 @@ const doneToday = (u: Unit) =>
 
 const TONE = {
   urgent: { border: '#D9A59A', bg: '#FDF3F1', chipBg: '#F6E0DA', chipFg: '#8C3A28' },
-  plain: { border: 'var(--sann-line)', bg: '#fff', chipBg: '#F1EEE9', chipFg: '#6B635C' },
+  plain: { border: 'var(--mt-line)', bg: '#fff', chipBg: '#F1EEE9', chipFg: '#6B635C' },
   keep: { border: '#BBD3BE', bg: '#F4F8F4', chipBg: '#DFEBE0', chipFg: '#3B6B45' },
 } as const
 
@@ -196,11 +196,11 @@ export default function CleanTodayPage() {
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
           <div style={{ fontSize: 'var(--fs-title)', fontWeight: 600, color: '#3A322C' }}>งานแม่บ้านวันนี้</div>
           <button onClick={load} style={{
-            background: 'none', border: '1px solid var(--sann-line)', borderRadius: 8,
+            background: 'none', border: '1px solid var(--mt-line)', borderRadius: 8,
             padding: '5px 11px', fontSize: 'var(--fs-caption)', color: '#8B8178', fontFamily: 'inherit', cursor: 'pointer',
           }}>↻ รีเฟรช</button>
           <button onClick={() => setPushOpen(true)} style={{
-            background: 'none', border: '1px solid var(--sann-line)', borderRadius: 8,
+            background: 'none', border: '1px solid var(--mt-line)', borderRadius: 8,
             padding: '5px 11px', fontSize: 'var(--fs-caption)', color: '#8B8178', fontFamily: 'inherit', cursor: 'pointer',
           }}>การแจ้งเตือน</button>
         </div>
@@ -215,7 +215,7 @@ export default function CleanTodayPage() {
           </div>
           <button onClick={logout} style={{
             background: 'none', border: 0, padding: '4px 0', flexShrink: 0,
-            fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)', fontFamily: 'inherit',
+            fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)', fontFamily: 'inherit',
             fontWeight: 600, cursor: 'pointer', textDecoration: 'underline',
           }}>ออกจากระบบ</button>
         </div>
@@ -263,7 +263,7 @@ export default function CleanTodayPage() {
               // building before they go looking for them.
               <div key={r.propertyId} style={{
                 background: r.isMine ? '#fff' : 'transparent',
-                border: `1px solid ${r.isMine ? 'var(--sann-line)' : 'transparent'}`,
+                border: `1px solid ${r.isMine ? 'var(--mt-line)' : 'transparent'}`,
                 borderRadius: 11, padding: r.isMine ? '9px 12px' : '2px 12px',
                 fontSize: 'var(--fs-caption)', lineHeight: 1.55, opacity: r.isMine ? 1 : .6,
               }}>
@@ -289,7 +289,7 @@ export default function CleanTodayPage() {
       )}
 
       {data.units.length === 0 && (
-        <div style={{ margin: '8px 16px 24px', padding: '28px 18px', background: '#fff', border: '1px solid var(--sann-line)', borderRadius: 14, textAlign: 'center', color: '#8B8178', fontSize: 'var(--fs-body)', lineHeight: 1.6 }}>
+        <div style={{ margin: '8px 16px 24px', padding: '28px 18px', background: '#fff', border: '1px solid var(--mt-line)', borderRadius: 14, textAlign: 'center', color: '#8B8178', fontSize: 'var(--fs-body)', lineHeight: 1.6 }}>
           วันนี้ไม่มีห้องหรือเตียงที่ต้องจัดการ<br />ไม่มีเช็คอิน เช็คเอาต์ หรือแขกค้างคืน
         </div>
       )}
@@ -314,7 +314,7 @@ export default function CleanTodayPage() {
       })}
 
       <div style={{ padding: '4px 16px 40px', textAlign: 'center' }}>
-        <a href="/clean/sop" style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-terracotta)', textDecoration: 'none', fontWeight: 600 }}>
+        <a href="/clean/sop" style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-terracotta)', textDecoration: 'none', fontWeight: 600 }}>
           📖 เปิดคู่มือการทำความสะอาด
         </a>
       </div>
@@ -412,7 +412,7 @@ function UnitCard({ u, tone, multiProperty, saving, onMark, onServiced }: {
             style={{
               flex: 1, padding: '11px 8px', borderRadius: 10, fontSize: 'var(--fs-body)', fontWeight: 600,
               fontFamily: 'inherit', cursor: saving ? 'progress' : 'pointer',
-              border: isClean ? '1px solid var(--sann-line)' : 0,
+              border: isClean ? '1px solid var(--mt-line)' : 0,
               background: isClean ? '#fff' : '#3B6B45',
               color: isClean ? '#8B8178' : '#fff',
             }}>
@@ -425,7 +425,7 @@ function UnitCard({ u, tone, multiProperty, saving, onMark, onServiced }: {
               style={{
                 padding: '11px 13px', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 600,
                 fontFamily: 'inherit', cursor: saving ? 'progress' : 'pointer',
-                border: '1px solid var(--sann-line)', background: '#fff', color: '#8C3A28',
+                border: '1px solid var(--mt-line)', background: '#fff', color: '#8C3A28',
               }}>
               แจ้งซ่อม
             </button>
@@ -462,7 +462,7 @@ function UnitCard({ u, tone, multiProperty, saving, onMark, onServiced }: {
 
 function Stat({ label, value, accent }: { label: string; value: number; accent?: boolean }) {
   return (
-    <div style={{ background: accent ? '#FDF3F1' : '#fff', border: `1px solid ${accent ? '#D9A59A' : 'var(--sann-line)'}`, borderRadius: 11, padding: '9px 8px', textAlign: 'center' }}>
+    <div style={{ background: accent ? '#FDF3F1' : '#fff', border: `1px solid ${accent ? '#D9A59A' : 'var(--mt-line)'}`, borderRadius: 11, padding: '9px 8px', textAlign: 'center' }}>
       <div style={{ fontSize: 'var(--fs-title)', fontWeight: 800, lineHeight: 1.1, color: accent && value > 0 ? '#8C3A28' : '#3A322C' }}>{value}</div>
       <div style={{ fontSize: 'var(--fs-micro)', color: '#8B8178', marginTop: 3 }}>{label}</div>
     </div>

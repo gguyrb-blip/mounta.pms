@@ -25,11 +25,11 @@
  * touches the DOM; see app/layout.tsx.
  */
 export const TRANSLATE_GUARD = `(function () {
-  if (typeof Node !== 'function' || !Node.prototype || Node.prototype.__sannTranslateGuard) return;
+  if (typeof Node !== 'function' || !Node.prototype || Node.prototype.__mtTranslateGuard) return;
   var proto = Node.prototype;
   var removeChild = proto.removeChild;
   var insertBefore = proto.insertBefore;
-  proto.__sannTranslateGuard = true;
+  proto.__mtTranslateGuard = true;
 
   proto.removeChild = function (child) {
     if (child && child.parentNode !== this) {

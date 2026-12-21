@@ -65,7 +65,7 @@ export function chatClosedReason(b: { status: string; check_in_date: string; che
   return null
 }
 
-const secret = () => process.env.SUPABASE_SERVICE_ROLE_KEY || 'sann-chat'
+const secret = () => process.env.SUPABASE_SERVICE_ROLE_KEY || 'mt-chat'
 const mac = (s: string) => createHmac('sha256', secret()).update(s).digest('hex').slice(0, 32)
 
 /** The Realtime channel a guest's pass listens on. */

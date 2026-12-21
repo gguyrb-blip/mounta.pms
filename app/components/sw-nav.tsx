@@ -13,7 +13,7 @@ export function SwNav() {
     if (!('serviceWorker' in navigator)) return
     const onMsg = (e: MessageEvent) => {
       const d = e.data as { type?: string; url?: string } | null
-      if (d?.type !== 'sann-open' || typeof d.url !== 'string') return
+      if (d?.type !== 'mt-open' || typeof d.url !== 'string') return
       try {
         const to = new URL(d.url, window.location.origin)
         if (to.origin !== window.location.origin) return

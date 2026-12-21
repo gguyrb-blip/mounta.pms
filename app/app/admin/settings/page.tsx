@@ -2,7 +2,7 @@
 import { APP_URL } from '@/lib/app-url'
 import React, { useCallback, useEffect, useState } from 'react'
 import { useAdminProperty, AdminTopbar } from '../admin-shell'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 import { SasaniCard } from './sasani-card'
 import { GuestNoticesCard } from './guest-notices-card'
 import { otaBrand } from '@/lib/ota-brand'
@@ -154,7 +154,7 @@ export default function SettingsPage() {
     <>
       <AdminTopbar title="Settings" />
       <div className="admin-content">
-        <SannLoader />
+        <BrandLoader />
       </div>
     </>
   )
@@ -173,8 +173,8 @@ export default function SettingsPage() {
         <div style={{ maxWidth: 640, display: 'flex', flexDirection: 'column', gap: 20 }}>
 
           {/* Property info */}
-          <div className="sann-card" style={{ padding: '20px 24px' }}>
-            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 14, color: 'var(--sann-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>Property info</div>
+          <div className="mt-card" style={{ padding: '20px 24px' }}>
+            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 14, color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>Property info</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {[
                 { label: 'Property name', key: 'name' as const, type: 'text' },
@@ -186,42 +186,42 @@ export default function SettingsPage() {
                 { label: 'Description', key: 'description' as const, type: 'textarea' },
               ].map(f => (
                 <label key={f.key} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600 }}>{f.label}</span>
+                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }}>{f.label}</span>
                   {f.type === 'textarea' ? (
                     <textarea
                       value={(prop?.[f.key] as string) ?? ''}
                       onChange={e => update(f.key, e.target.value || null)}
                       rows={3}
-                      style={{ padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--sann-bg)', color: 'var(--sann-ink)', resize: 'vertical' }}
+                      style={{ padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)', resize: 'vertical' }}
                     />
                   ) : (
                     <input
                       type={f.type}
                       value={(prop?.[f.key] as string) ?? ''}
                       onChange={e => update(f.key, e.target.value || null)}
-                      style={{ padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--sann-bg)', color: 'var(--sann-ink)' }}
+                      style={{ padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)' }}
                     />
                   )}
                 </label>
               ))}
               <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600 }}>Base price per night (฿)</span>
+                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }}>Base price per night (฿)</span>
                 <input
                   type="number"
                   value={prop?.base_price_per_night ?? ''}
                   onChange={e => update('base_price_per_night', e.target.value ? Number(e.target.value) : null)}
-                  style={{ padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--sann-bg)', color: 'var(--sann-ink)', maxWidth: 160 }}
+                  style={{ padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)', maxWidth: 160 }}
                 />
               </label>
             </div>
           </div>
 
           {/* Channel pricing */}
-          <div className="sann-card" style={{ padding: '20px 24px' }}>
-            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 6, color: 'var(--sann-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>
+          <div className="mt-card" style={{ padding: '20px 24px' }}>
+            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 6, color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>
               Channel pricing · per night
             </div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 14, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 14, lineHeight: 1.5 }}>
               Set different rates for each channel because of commissions & market positioning.
               Empty = use Base price ({prop?.base_price_per_night ? `฿${prop.base_price_per_night.toLocaleString()}` : 'not set'}).
             </div>
@@ -239,7 +239,7 @@ export default function SettingsPage() {
                     gap: 10,
                     padding: '8px 10px',
                     borderRadius: 8,
-                    background: 'var(--sann-bg-2)',
+                    background: 'var(--mt-bg-2)',
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <div style={{ width: 8, height: 8, borderRadius: 2, background: c.color, flexShrink: 0 }} />
@@ -247,31 +247,31 @@ export default function SettingsPage() {
                         <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600 }}>{c.label}</div>
                       </div>
                     </div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{c.note}</div>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{c.note}</div>
                     <input
                       type="number"
                       value={current ?? ''}
                       placeholder={String(base)}
                       onChange={e => updateChannelPrice(c.key, e.target.value)}
-                      style={{ padding: '7px 10px', border: '1px solid var(--sann-line)', borderRadius: 6, fontSize: 'var(--fs-small)', background: 'var(--sann-bg)', color: 'var(--sann-ink)', fontFamily: 'var(--ff-mono)', textAlign: 'right' }}
+                      style={{ padding: '7px 10px', border: '1px solid var(--mt-line)', borderRadius: 6, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)', fontFamily: 'var(--ff-mono)', textAlign: 'right' }}
                     />
                     <div style={{ fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)', textAlign: 'right',
-                      color: diff > 0 ? '#16A34A' : diff < 0 ? '#B91C1C' : 'var(--sann-muted)' }}>
+                      color: diff > 0 ? '#16A34A' : diff < 0 ? '#B91C1C' : 'var(--mt-muted)' }}>
                       {current == null ? '(base)' : (diff === 0 ? '=base' : (diff > 0 ? '+' : '') + diff + '%')}
                     </div>
                   </div>
                 )
               })}
             </div>
-            <div style={{ marginTop: 10, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontStyle: 'italic' }}>
+            <div style={{ marginTop: 10, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontStyle: 'italic' }}>
               💡 Tip: For Booking.com (~15% commission), set rate higher to net the same. <br />
               For TA, enter the <strong>net rate</strong> (after commission).
             </div>
           </div>
 
           {/* Brand contact channels */}
-          <div className="sann-card" style={{ padding: '20px 24px' }}>
-            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 14, color: 'var(--sann-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>Contact channels (shown to guests)</div>
+          <div className="mt-card" style={{ padding: '20px 24px' }}>
+            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 14, color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>Contact channels (shown to guests)</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {[
                 { label: 'LINE OA', key: 'line_id' as const, placeholder: '@245qdfzu' },
@@ -280,13 +280,13 @@ export default function SettingsPage() {
                 { label: 'Instagram', key: 'instagram' as const, placeholder: '@sannstayhatyai' },
               ].map(f => (
                 <label key={f.key} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600 }}>{f.label}</span>
+                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }}>{f.label}</span>
                   <input
                     type="text"
                     value={(prop?.[f.key] as string) ?? ''}
                     onChange={e => update(f.key, e.target.value || null)}
                     placeholder={f.placeholder}
-                    style={{ padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--sann-bg)', color: 'var(--sann-ink)' }}
+                    style={{ padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-small)', background: 'var(--mt-bg)', color: 'var(--mt-ink)' }}
                   />
                 </label>
               ))}
@@ -294,8 +294,8 @@ export default function SettingsPage() {
           </div>
 
           {/* House rules timing */}
-          <div className="sann-card" style={{ padding: '20px 24px' }}>
-            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 14, color: 'var(--sann-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>House rules · timing</div>
+          <div className="mt-card" style={{ padding: '20px 24px' }}>
+            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 14, color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>House rules · timing</div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
               {[
                 { label: 'Check-in time', key: 'check_in_time' as const, placeholder: '15:00' },
@@ -304,13 +304,13 @@ export default function SettingsPage() {
                 { label: 'Quiet hours to', key: 'quiet_hours_to' as const, placeholder: '08:00' },
               ].map(f => (
                 <label key={f.key} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600 }}>{f.label}</span>
+                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }}>{f.label}</span>
                   <input
                     type="text"
                     value={(prop?.[f.key] as string) ?? ''}
                     onChange={e => update(f.key, e.target.value || null)}
                     placeholder={f.placeholder}
-                    style={{ padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-body)', background: 'var(--sann-bg)', color: 'var(--sann-ink)', fontFamily: 'var(--ff-mono)' }}
+                    style={{ padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-body)', background: 'var(--mt-bg)', color: 'var(--mt-ink)', fontFamily: 'var(--ff-mono)' }}
                   />
                 </label>
               ))}
@@ -318,8 +318,8 @@ export default function SettingsPage() {
           </div>
 
           {/* iCal URLs */}
-          <div className="sann-card" style={{ padding: '20px 24px' }}>
-            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 14, color: 'var(--sann-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>iCal / OTA URLs</div>
+          <div className="mt-card" style={{ padding: '20px 24px' }}>
+            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 14, color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>iCal / OTA URLs</div>
             {/* A property-level feed closes the WHOLE property for a blocked
                 night. Correct for a whole-house rental, wrong for a hostel where
                 the OTA lists each room type separately — those belong on the
@@ -338,28 +338,28 @@ export default function SettingsPage() {
                 { label: 'Trip.com iCal URL', key: 'trip_com_ical_url' as const },
               ].map(f => (
                 <label key={f.key} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600 }}>{f.label}</span>
+                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }}>{f.label}</span>
                   <input
                     type="url"
                     value={(prop?.[f.key] as string) ?? ''}
                     onChange={e => update(f.key, e.target.value || null)}
                     placeholder="https://…"
-                    style={{ padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-caption)', background: 'var(--sann-bg)', color: 'var(--sann-ink)', fontFamily: 'var(--ff-mono)' }}
+                    style={{ padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-caption)', background: 'var(--mt-bg)', color: 'var(--mt-ink)', fontFamily: 'var(--ff-mono)' }}
                   />
                 </label>
               ))}
             </div>
             {activeId && (
-              <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--sann-line)' }}>
-                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600 }}>
+              <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--mt-line)' }}>
+                <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600 }}>
                   {prop?.property_type === 'hostel'
                     ? '📤 Whole-property export URL — blocks EVERY room type. Use the per-room URL in Rooms instead.'
                     : '📤 Your calendar export URL — paste into each OTA to block dates when booked elsewhere'}
                 </span>
                 <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
                   <input readOnly value={icalExportUrl} onFocus={e => e.currentTarget.select()}
-                    style={{ flex: 1, padding: '9px 12px', border: '1px solid var(--sann-line)', borderRadius: 8, fontSize: 'var(--fs-caption)', background: 'var(--sann-bg)', color: 'var(--sann-ink)', fontFamily: 'var(--ff-mono)' }} />
-                  <button type="button" className="sann-btn secondary" onClick={copyIcal} style={{ fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}>{icalCopied ? '✓ Copied' : 'Copy'}</button>
+                    style={{ flex: 1, padding: '9px 12px', border: '1px solid var(--mt-line)', borderRadius: 8, fontSize: 'var(--fs-caption)', background: 'var(--mt-bg)', color: 'var(--mt-ink)', fontFamily: 'var(--ff-mono)' }} />
+                  <button type="button" className="mt-btn secondary" onClick={copyIcal} style={{ fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}>{icalCopied ? '✓ Copied' : 'Copy'}</button>
                 </div>
               </div>
             )}
@@ -367,11 +367,11 @@ export default function SettingsPage() {
 
           {/* Door codes — TTLock cleanup. Company-wide, not per property: one
               TTLock account owns both buildings' locks. */}
-          <div className="sann-card" style={{ padding: '20px 24px' }}>
-            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 4, color: 'var(--sann-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>
+          <div className="mt-card" style={{ padding: '20px 24px' }}>
+            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 4, color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>
               รหัสประตู (TTLock)
             </div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 14, lineHeight: 1.6 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 14, lineHeight: 1.6 }}>
               ทุกการเข้าพักสร้างรหัสไว้บนล็อก รหัสหมดอายุเองตอนเช็คเอาต์ แต่ยังค้างอยู่ในลิสต์ของแอป TTLock —
               ระบบจะลบให้อัตโนมัติทุกคืน (ตี 2) เมื่อการจองจบไปแล้วเกิน {doors?.days ?? 3} วัน · <b>ใช้กับทั้ง 2 สาขา</b>
             </div>
@@ -398,13 +398,13 @@ export default function SettingsPage() {
                   <Line label="CRON_SECRET" value={doors.cron_secret ?? '—'} ok={doors.cron_secret?.startsWith('set')} />
                 </div>
 
-                <div style={{ background: 'var(--sann-bg)', border: '1px solid var(--sann-line)', borderRadius: 10, padding: '12px 14px', fontSize: 'var(--fs-small)', marginBottom: 14 }}>
-                  รอลบอยู่ <b style={{ fontSize: 'var(--fs-heading)', fontFamily: 'var(--ff-mono)', color: doors.eligible_total ? 'var(--sann-terracotta)' : 'var(--sann-ink)' }}>{doors.eligible_total ?? 0}</b> รายการ
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>
+                <div style={{ background: 'var(--mt-bg)', border: '1px solid var(--mt-line)', borderRadius: 10, padding: '12px 14px', fontSize: 'var(--fs-small)', marginBottom: 14 }}>
+                  รอลบอยู่ <b style={{ fontSize: 'var(--fs-heading)', fontFamily: 'var(--ff-mono)', color: doors.eligible_total ? 'var(--mt-terracotta)' : 'var(--mt-ink)' }}>{doors.eligible_total ?? 0}</b> รายการ
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>
                     การจองที่เช็คเอาต์ก่อน {doors.cutoff ?? '—'} · แขกที่ยังพักอยู่ไม่ถูกแตะ
                   </div>
                   {!doors.dry && (doors.examined ?? 0) > 0 && (
-                    <div style={{ fontSize: 'var(--fs-caption)', marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--sann-line)' }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--mt-line)' }}>
                       รอบล่าสุด: ลบสำเร็จ <b style={{ color: '#067647' }}>{doors.deleted ?? 0}</b>
                       {(doors.failed ?? 0) > 0 && <> · ไม่สำเร็จ <b style={{ color: '#B91C1C' }}>{doors.failed}</b> (จะลองใหม่คืนถัดไป)</>}
                       {doors.stopped_early && <> · หยุดตามเวลา เหลือไว้รอบหน้า</>}
@@ -413,10 +413,10 @@ export default function SettingsPage() {
                 </div>
 
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                  <button type="button" className="sann-btn secondary" onClick={() => void loadDoors()} disabled={!!doorBusy} style={{ fontSize: 'var(--fs-caption)' }}>
+                  <button type="button" className="mt-btn secondary" onClick={() => void loadDoors()} disabled={!!doorBusy} style={{ fontSize: 'var(--fs-caption)' }}>
                     {doorBusy === 'preview' ? 'กำลังตรวจ…' : '↻ ตรวจดูอีกครั้ง'}
                   </button>
-                  <button type="button" className="sann-btn" onClick={() => void runDoors()}
+                  <button type="button" className="mt-btn" onClick={() => void runDoors()}
                     disabled={!!doorBusy || !doors.ready || !(doors.eligible_total ?? 0)}
                     style={{ fontSize: 'var(--fs-caption)', opacity: (!doors.ready || !(doors.eligible_total ?? 0)) ? .45 : 1 }}
                     title={!doors.ready ? 'ตั้งค่าให้ครบก่อน' : undefined}>
@@ -454,7 +454,7 @@ export default function SettingsPage() {
                 {/* What would go, so a preview is actually a preview. */}
                 {doors.dry && (doors.results?.length ?? 0) > 0 && (
                   <details style={{ marginTop: 12 }}>
-                    <summary style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', cursor: 'pointer' }}>
+                    <summary style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', cursor: 'pointer' }}>
                       ดูรายการที่จะถูกลบ ({doors.results!.length} รายการแรก)
                     </summary>
                     <div style={{ marginTop: 8, maxHeight: 220, overflowY: 'auto', fontSize: 'var(--fs-caption)', fontFamily: 'var(--ff-mono)' }}>
@@ -463,8 +463,8 @@ export default function SettingsPage() {
                           enough to split "checked_out" over three lines. The
                           row wraps instead, so the status drops down whole. */}
                       {doors.results!.map(r => (
-                        <div key={r.ref} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: '3px 0', color: 'var(--sann-muted)' }}>
-                          <span style={{ minWidth: 150, color: 'var(--sann-ink)' }}>{r.ref}</span>
+                        <div key={r.ref} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: '3px 0', color: 'var(--mt-muted)' }}>
+                          <span style={{ minWidth: 150, color: 'var(--mt-ink)' }}>{r.ref}</span>
                           <span style={{ minWidth: 88 }}>{r.check_out}</span>
                           <span style={{ whiteSpace: 'nowrap' }}>{r.status}</span>
                         </div>
@@ -474,7 +474,7 @@ export default function SettingsPage() {
                 )}
               </>
             )}
-            {!doors && !doorErr && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>กำลังตรวจสถานะ…</div>}
+            {!doors && !doorErr && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>กำลังตรวจสถานะ…</div>}
           </div>
 
           {/* Sasani — saves on its own (see sasani-card). */}
@@ -484,18 +484,18 @@ export default function SettingsPage() {
           <GuestNoticesCard propertyId={activeId} />
 
           {/* System info */}
-          <div className="sann-card" style={{ padding: '16px 24px' }}>
-            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 10, color: 'var(--sann-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>System</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
-              <div>Property ID: <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-ink)' }}>{activeId ?? '—'}</span></div>
-              <div>Slug: <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-ink)' }}>{prop?.slug ?? '—'}</span></div>
-              <div>Type: <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-ink)' }}>{prop?.property_type ?? '—'}</span></div>
+          <div className="mt-card" style={{ padding: '16px 24px' }}>
+            <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, marginBottom: 10, color: 'var(--mt-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>System</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
+              <div>Property ID: <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-ink)' }}>{activeId ?? '—'}</span></div>
+              <div>Slug: <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-ink)' }}>{prop?.slug ?? '—'}</span></div>
+              <div>Type: <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-ink)' }}>{prop?.property_type ?? '—'}</span></div>
             </div>
           </div>
 
           {/* Save button */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <button className="sann-btn" onClick={handleSave} disabled={saving} style={{ opacity: saving ? .6 : 1 }}>
+            <button className="mt-btn" onClick={handleSave} disabled={saving} style={{ opacity: saving ? .6 : 1 }}>
               {saving ? 'Saving…' : 'Save changes'}
             </button>
             {saved && <span style={{ fontSize: 'var(--fs-caption)', color: '#16A34A', fontWeight: 600 }}>✓ Saved!</span>}
@@ -510,9 +510,9 @@ export default function SettingsPage() {
 function Line({ label, value, ok }: { label: string; value: string; ok?: boolean }) {
   return (
     <div style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}>
-      <span style={{ color: 'var(--sann-muted)', minWidth: 104, fontWeight: 600 }}>{label}</span>
+      <span style={{ color: 'var(--mt-muted)', minWidth: 104, fontWeight: 600 }}>{label}</span>
       <span style={{ color: ok ? '#067647' : '#B45309', fontWeight: 600 }}>{ok ? '✓' : '⚠'}</span>
-      <span style={{ color: 'var(--sann-ink)' }}>{value}</span>
+      <span style={{ color: 'var(--mt-ink)' }}>{value}</span>
     </div>
   )
 }

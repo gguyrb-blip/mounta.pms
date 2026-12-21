@@ -49,8 +49,8 @@ export default function WalkRulesPage() {
       <KioskTopBar />
       <div style={{ position: 'absolute', top: 74, left: 64, right: 64, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span className="sann-chip" style={{ background: 'var(--sann-terracotta-soft)', color: 'var(--sann-terracotta)', borderColor: 'transparent' }}>Walk-in booking</span>
-          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>House rules · Sign</span>
+          <span className="mt-chip" style={{ background: 'var(--mt-terracotta-soft)', color: 'var(--mt-terracotta)', borderColor: 'transparent' }}>Walk-in booking</span>
+          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>House rules · Sign</span>
         </div>
         <StepDots total={5} current={4} labels={['Stay','Room','Bed','You','Rules']} />
       </div>
@@ -58,33 +58,33 @@ export default function WalkRulesPage() {
       <div style={{ position: 'absolute', inset: '150px 64px 100px 64px', display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: 32 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 40 }}>A few <em>house notes</em></div>
-          <div style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
             {RULES.map(([h, b], i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
-                <div style={{ fontFamily: 'var(--ff-mono)', width: 24, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', paddingTop: 2 }}>0{i+1}</div>
+                <div style={{ fontFamily: 'var(--ff-mono)', width: 24, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', paddingTop: 2 }}>0{i+1}</div>
                 <div>
                   <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>{h}</div>
-                  <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginTop: 2 }}>{b}</div>
+                  <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginTop: 2 }}>{b}</div>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', letterSpacing: '.12em', textTransform: 'uppercase' }}>Digital signature</div>
-          <div style={{ height: 260, borderRadius: 'var(--r-md)', background: 'var(--sann-bg-2)', border: '1.5px dashed var(--sann-line)', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.12em', textTransform: 'uppercase' }}>Digital signature</div>
+          <div style={{ height: 260, borderRadius: 'var(--r-md)', background: 'var(--mt-bg-2)', border: '1.5px dashed var(--mt-line)', position: 'relative', overflow: 'hidden' }}>
             <canvas ref={canvasRef} width={480} height={260} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', cursor: 'crosshair' }}
               onMouseDown={startDraw} onMouseMove={continueDraw} onMouseUp={() => setDrawing(false)} onMouseLeave={() => setDrawing(false)} />
             {!hasSig && (
-              <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, color: 'var(--sann-muted)', fontSize: 'var(--fs-small)', pointerEvents: 'none' }}>
-                <PenIcon size={16} color="var(--sann-muted)" /> Sign here with your finger
+              <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, color: 'var(--mt-muted)', fontSize: 'var(--fs-small)', pointerEvents: 'none' }}>
+                <PenIcon size={16} color="var(--mt-muted)" /> Sign here with your finger
               </div>
             )}
-            <button onClick={clearSig} style={{ position: 'absolute', top: 10, right: 12, fontSize: 'var(--fs-caption)', background: 'transparent', border: 0, color: 'var(--sann-muted)', cursor: 'pointer', fontFamily: 'inherit' }}>Clear</button>
+            <button onClick={clearSig} style={{ position: 'absolute', top: 10, right: 12, fontSize: 'var(--fs-caption)', background: 'transparent', border: 0, color: 'var(--mt-muted)', cursor: 'pointer', fontFamily: 'inherit' }}>Clear</button>
           </div>
-          <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--sann-bg-2)', cursor: 'pointer' }} onClick={() => setAgreed(!agreed)}>
-            <div style={{ width: 22, height: 22, borderRadius: 6, flexShrink: 0, background: agreed ? 'var(--sann-terracotta)' : 'transparent', border: '1.5px solid ' + (agreed ? 'var(--sann-terracotta)' : 'var(--sann-line)'), display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--mt-bg-2)', cursor: 'pointer' }} onClick={() => setAgreed(!agreed)}>
+            <div style={{ width: 22, height: 22, borderRadius: 6, flexShrink: 0, background: agreed ? 'var(--mt-terracotta)' : 'transparent', border: '1.5px solid ' + (agreed ? 'var(--mt-terracotta)' : 'var(--mt-line)'), display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               {agreed && <CheckIcon size={14} color="#fff" />}
             </div>
             <div style={{ fontSize: 'var(--fs-small)', lineHeight: 1.5 }}>I agree to the house rules and confirm my passport/ID has been provided for TM-30 registration.</div>
@@ -93,8 +93,8 @@ export default function WalkRulesPage() {
       </div>
 
       <KioskFooter
-        left={<button className="sann-btn ghost" onClick={() => router.back()}><ArrowLIcon size={18} /> Back</button>}
-        right={<button className="sann-btn primary" disabled={!hasSig || !agreed} onClick={proceed}>Continue to locker <ArrowRIcon size={18} color="#fff" /></button>}
+        left={<button className="mt-btn ghost" onClick={() => router.back()}><ArrowLIcon size={18} /> Back</button>}
+        right={<button className="mt-btn primary" disabled={!hasSig || !agreed} onClick={proceed}>Continue to locker <ArrowRIcon size={18} color="#fff" /></button>}
       />
     </KioskFrame>
   )

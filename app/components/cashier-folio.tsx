@@ -31,8 +31,8 @@ const LABELS: Record<string, string> = Object.fromEntries([...CHARGE_TYPES, ...S
 // The same names without the form's hints, for reading a line back.
 const SHOW: Record<string, string> = { ...LABELS, bank_transfer: 'โอนเข้าบัญชี', beam: 'Beam' }
 const THB = (n: number) => '฿' + (Math.round(n * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 })
-const inp: React.CSSProperties = { width: '100%', padding: '9px 12px', borderRadius: 8, border: '1px solid var(--sann-line)', fontSize: 'var(--fs-body)', fontFamily: 'inherit', color: 'var(--sann-ink)', background: '#fff', boxSizing: 'border-box' }
-const lbl: React.CSSProperties = { fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600, marginBottom: 5, display: 'block' }
+const inp: React.CSSProperties = { width: '100%', padding: '9px 12px', borderRadius: 8, border: '1px solid var(--mt-line)', fontSize: 'var(--fs-body)', fontFamily: 'inherit', color: 'var(--mt-ink)', background: '#fff', boxSizing: 'border-box' }
+const lbl: React.CSSProperties = { fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600, marginBottom: 5, display: 'block' }
 
 export default function CashierFolio({ bookingId, bookingRef, onBalance }: { bookingId: string; bookingRef: string; onBalance?: (balance: number) => void }) {
   const [folio, setFolio] = useState<Folio | null>(null)
@@ -134,7 +134,7 @@ export default function CashierFolio({ bookingId, bookingRef, onBalance }: { boo
         <span className={`folio-tag is-${tone}`}>{balTag}</span>
       </div>
 
-      {loading && !folio ? <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>กำลังโหลด…</div> : (
+      {loading && !folio ? <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>กำลังโหลด…</div> : (
         <>
           <div className="folio-balance">
             <div>
@@ -209,7 +209,7 @@ export default function CashierFolio({ bookingId, bookingRef, onBalance }: { boo
       {voidTxn && (
         <Overlay onClose={() => !saving && setVoidTxn(null)}>
           <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, marginBottom: 6 }}>ยกเลิกรายการ</div>
-          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginBottom: 14 }}>
+          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginBottom: 14 }}>
             {voidTxn.kind === 'settlement' ? `ชำระ · ${SHOW[voidTxn.type] ?? voidTxn.type}` : (SHOW[voidTxn.type] ?? voidTxn.type)} · {THB(voidTxn.amount)}
             {voidTxn.kind === 'settlement' && (voidTxn.type === 'cash' || voidTxn.type === 'bank_transfer') ? ' · รายการเงินเข้าใน Cash Flow จะถูกลบด้วย' : ''}
           </div>
@@ -263,13 +263,13 @@ export default function CashierFolio({ bookingId, bookingRef, onBalance }: { boo
       {modal === 'settle' && (
         <Overlay onClose={() => !saving && setModal(null)}>
           <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, marginBottom: 4 }}>รับชำระ / ตัดจ่าย · {bookingRef}</div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 14 }}>ยอดคงเหลือปัจจุบัน {THB(bal)}</div>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 14 }}>ยอดคงเหลือปัจจุบัน {THB(bal)}</div>
           <div style={{ marginBottom: 12 }}>
             <label style={lbl}>ตัดจ่ายด้วยวิธี</label>
             <select value={sType} onChange={e => setSType(e.target.value)} style={inp}>
               {SETTLE_TYPES.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 5 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 5 }}>
               {sType === 'city_ledger' ? 'ตัดเข้า City Ledger — ไปเก็บเงินจาก OTA ตามรอบ (ไม่เข้า Cash Flow ตอนนี้)'
                 : sType === 'beam' ? 'ลูกค้าจ่ายผ่าน Beam แล้ว — รอ Beam โอนเข้าบัญชีตามรอบ · แสดงใน City Ledger · ค้างรับ (ยังไม่เข้า Cash Flow)'
                 : (sType === 'cash' || sType === 'bank_transfer') ? '→ จะสร้างรายการเงินเข้าใน Cash Flow อัตโนมัติ' : ''}
@@ -285,7 +285,7 @@ export default function CashierFolio({ bookingId, bookingRef, onBalance }: { boo
           </div>
           <div style={{ marginBottom: 12 }}>
             <label style={lbl}>แนบสลิป (ถ้ามี)</label>
-            <label style={{ ...inp, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8, color: sSlip ? 'var(--sann-ink)' : 'var(--sann-muted)' }}>
+            <label style={{ ...inp, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8, color: sSlip ? 'var(--mt-ink)' : 'var(--mt-muted)' }}>
               📎 {sSlip ? sSlip.name.slice(0, 26) : 'เลือกไฟล์รูป/PDF'}
               <input type="file" accept="image/*,application/pdf" onChange={e => setSSlip(e.target.files?.[0] ?? null)} style={{ display: 'none' }} />
             </label>
@@ -312,8 +312,8 @@ function Overlay({ children, onClose }: { children: React.ReactNode; onClose: ()
 function ModalActions({ saving, onCancel, onSave, saveLabel, danger }: { saving: boolean; onCancel: () => void; onSave: () => void; saveLabel: string; danger?: boolean }) {
   return (
     <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-      <button className="sann-btn" style={{ background: 'var(--sann-card)', color: 'var(--sann-ink)', border: '1px solid var(--sann-line)', opacity: saving ? 0.6 : 1 }} onClick={onCancel} disabled={saving}>ยกเลิก</button>
-      <button className="sann-btn" style={{ background: danger ? '#B91C1C' : '#16A34A', color: '#fff', border: 'none', opacity: saving ? 0.6 : 1 }} onClick={onSave} disabled={saving}>{saving ? 'กำลังบันทึก…' : saveLabel}</button>
+      <button className="mt-btn" style={{ background: 'var(--mt-card)', color: 'var(--mt-ink)', border: '1px solid var(--mt-line)', opacity: saving ? 0.6 : 1 }} onClick={onCancel} disabled={saving}>ยกเลิก</button>
+      <button className="mt-btn" style={{ background: danger ? '#B91C1C' : '#16A34A', color: '#fff', border: 'none', opacity: saving ? 0.6 : 1 }} onClick={onSave} disabled={saving}>{saving ? 'กำลังบันทึก…' : saveLabel}</button>
     </div>
   )
 }

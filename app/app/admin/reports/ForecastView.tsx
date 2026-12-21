@@ -55,7 +55,7 @@ export default function ForecastView({ propertyId }: { propertyId: string | null
       .finally(() => setLoading(false))
   }, [propertyId, days])
 
-  const lbl: React.CSSProperties = { fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }
+  const lbl: React.CSSProperties = { fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }
 
   return (
     <>
@@ -67,9 +67,9 @@ export default function ForecastView({ propertyId }: { propertyId: string | null
           ))}
         </div>
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-          {data && <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>through {fmtDay(data.horizon)} · on the books</span>}
-          {sendMsg && <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)', fontWeight: 600 }}>{sendMsg}</span>}
-          <button className="sann-btn dark" style={{ padding: '9px 16px', fontSize: 'var(--fs-small)' }} onClick={sendNow} disabled={sending}
+          {data && <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>through {fmtDay(data.horizon)} · on the books</span>}
+          {sendMsg && <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)', fontWeight: 600 }}>{sendMsg}</span>}
+          <button className="mt-btn dark" style={{ padding: '9px 16px', fontSize: 'var(--fs-small)' }} onClick={sendNow} disabled={sending}
             title="Email the daily report to shareholders now (Naphatphon, Chanyada, Phuwanate)">
             {sending ? 'Sending…' : '✉ Email report now'}
           </button>
@@ -77,7 +77,7 @@ export default function ForecastView({ propertyId }: { propertyId: string | null
       </div>
 
       {error && <div style={{ padding: 14, background: '#FEF2F2', color: '#B91C1C', borderRadius: 8, marginBottom: 16, fontSize: 'var(--fs-small)' }}>{error}</div>}
-      {loading && !data && <div style={{ color: 'var(--sann-muted)' }}>Loading…</div>}
+      {loading && !data && <div style={{ color: 'var(--mt-muted)' }}>Loading…</div>}
 
       {data && (
         <>
@@ -92,15 +92,15 @@ export default function ForecastView({ propertyId }: { propertyId: string | null
           {/* Daily occupancy */}
           <div className="admin-card" style={{ padding: 22, marginBottom: 18 }}>
             <div style={lbl}>Occupancy outlook</div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3, marginBottom: 14 }}>Booked nights per day · next {data.days} days</div>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3, marginBottom: 14 }}>Booked nights per day · next {data.days} days</div>
             {data.summary.room_nights === 0 ? (
-              <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>No upcoming bookings in this window yet.</div>
+              <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>No upcoming bookings in this window yet.</div>
             ) : (
               <div style={{ display: 'flex', alignItems: 'flex-end', gap: 1, height: 90 }}>
                 {data.daily.map((d, i) => (
                   <div key={i} title={`${fmtDay(d.date)} · ${d.pct.toFixed(0)}%`} style={{
                     flex: 1, height: `${Math.max(d.pct, 2)}%`,
-                    background: d.pct > 0 ? 'var(--sann-terracotta)' : 'var(--sann-line)',
+                    background: d.pct > 0 ? 'var(--mt-terracotta)' : 'var(--mt-line)',
                     opacity: d.pct > 0 ? 0.35 + (d.pct / 100) * 0.65 : 1,
                     borderRadius: 1, minHeight: 2,
                   }} />
@@ -114,15 +114,15 @@ export default function ForecastView({ propertyId }: { propertyId: string | null
             <div className="admin-card" style={{ padding: 22 }}>
               <div style={lbl}>By month</div>
               <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 14 }}>
-                {data.monthly.length === 0 && <div style={{ color: 'var(--sann-muted)', fontSize: 13 }}>—</div>}
+                {data.monthly.length === 0 && <div style={{ color: 'var(--mt-muted)', fontSize: 13 }}>—</div>}
                 {data.monthly.map(m => (
                   <div key={m.month}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-small)', marginBottom: 5 }}>
                       <span style={{ fontWeight: 600 }}>{fmtMonth(m.month)}</span>
-                      <span style={{ color: 'var(--sann-muted)' }}>{m.occupancyPct.toFixed(0)}% · {THB(m.revenue)}</span>
+                      <span style={{ color: 'var(--mt-muted)' }}>{m.occupancyPct.toFixed(0)}% · {THB(m.revenue)}</span>
                     </div>
-                    <div style={{ height: 8, background: 'var(--sann-line)', borderRadius: 99, overflow: 'hidden' }}>
-                      <div style={{ width: `${m.occupancyPct}%`, height: '100%', background: 'var(--sann-terracotta)' }} />
+                    <div style={{ height: 8, background: 'var(--mt-line)', borderRadius: 99, overflow: 'hidden' }}>
+                      <div style={{ width: `${m.occupancyPct}%`, height: '100%', background: 'var(--mt-terracotta)' }} />
                     </div>
                   </div>
                 ))}
@@ -132,12 +132,12 @@ export default function ForecastView({ propertyId }: { propertyId: string | null
             <div className="admin-card" style={{ padding: 22 }}>
               <div style={lbl}>Revenue by source</div>
               <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {data.by_source.length === 0 && <div style={{ color: 'var(--sann-muted)', fontSize: 13 }}>—</div>}
+                {data.by_source.length === 0 && <div style={{ color: 'var(--mt-muted)', fontSize: 13 }}>—</div>}
                 {data.by_source.map(s => (
                   <div key={s.source} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 'var(--fs-small)' }}>
                     <span style={{ width: 10, height: 10, borderRadius: 3, background: src(s.source).c, flexShrink: 0 }} />
                     <span style={{ flex: 1 }}>{src(s.source).l}</span>
-                    <span style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>{s.roomNights} nts</span>
+                    <span style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>{s.roomNights} nts</span>
                     <span style={{ fontWeight: 600, fontFamily: 'var(--ff-mono)' }}>{THB(s.revenue)}</span>
                   </div>
                 ))}
@@ -148,21 +148,21 @@ export default function ForecastView({ propertyId }: { propertyId: string | null
           {/* Upcoming arrivals */}
           <div className="admin-card" style={{ padding: 22 }}>
             <div style={lbl}>Upcoming arrivals</div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3, marginBottom: 14 }}>Next check-ins</div>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3, marginBottom: 14 }}>Next check-ins</div>
             {data.arrivals.length === 0 ? (
-              <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>No upcoming arrivals.</div>
+              <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>No upcoming arrivals.</div>
             ) : (
               <div style={{ overflowX: 'auto' }}>
                 <table className="admin-table--wide" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
                   <thead>
-                    <tr style={{ textAlign: 'left', color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
+                    <tr style={{ textAlign: 'left', color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', textTransform: 'uppercase', letterSpacing: '.05em' }}>
                       <th style={th}>Booking</th><th style={th}>Guest</th><th style={th}>Check-in → out</th><th style={th}>Nights</th><th style={th}>Source</th><th style={{ ...th, textAlign: 'right' }}>Total</th>
                     </tr>
                   </thead>
                   <tbody>
                     {data.arrivals.map(a => (
-                      <tr key={a.booking_ref} style={{ borderTop: '1px solid var(--sann-line)' }}>
-                        <td style={{ ...td, fontFamily: 'var(--ff-mono)', color: 'var(--sann-terracotta)' }}>{a.booking_ref}</td>
+                      <tr key={a.booking_ref} style={{ borderTop: '1px solid var(--mt-line)' }}>
+                        <td style={{ ...td, fontFamily: 'var(--ff-mono)', color: 'var(--mt-terracotta)' }}>{a.booking_ref}</td>
                         <td style={td}>{a.guest || '—'}</td>
                         <td style={{ ...td, whiteSpace: 'nowrap' }}>{fmtDay(a.check_in)} → {fmtDay(a.check_out)}</td>
                         <td style={td}>{a.nights ?? '—'}</td>
@@ -184,9 +184,9 @@ export default function ForecastView({ propertyId }: { propertyId: string | null
 function Kpi({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="admin-card" style={{ padding: '18px 20px' }}>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{label}</div>
-      <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', marginTop: 6, color: 'var(--sann-ink)' }}>{value}</div>
-      {sub && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>{sub}</div>}
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{label}</div>
+      <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', marginTop: 6, color: 'var(--mt-ink)' }}>{value}</div>
+      {sub && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>{sub}</div>}
     </div>
   )
 }

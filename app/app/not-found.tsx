@@ -17,34 +17,34 @@ export default function NotFound() {
   return (
     <main style={{
       minHeight: '100dvh', display: 'grid', placeItems: 'center',
-      padding: '32px 20px', background: 'var(--sann-bg)', color: 'var(--sann-ink)',
+      padding: '32px 20px', background: 'var(--mt-bg)', color: 'var(--mt-ink)',
       fontFamily: 'var(--ff-sans)',
     }}>
       <div style={{ textAlign: 'center', maxWidth: 420 }}>
-        <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display)', color: 'var(--sann-terracotta)', lineHeight: 1 }}>SANN</div>
+        <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display)', color: 'var(--mt-terracotta)', lineHeight: 1 }}>SANN</div>
 
         <h1 style={{ fontSize: 'var(--fs-title)', fontWeight: 600, margin: '22px 0 0' }}>ไม่พบหน้านี้</h1>
-        <p style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)', margin: '8px 0 0', lineHeight: 1.65 }}>
+        <p style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)', margin: '8px 0 0', lineHeight: 1.65 }}>
           ลิงก์อาจหมดอายุ หรือพิมพ์มาไม่ครบ<br />
           ถ้าท่านกำลังหาบัตรเข้าพัก กรุณาเปิดจากลิงก์ในอีเมลยืนยันการจองอีกครั้ง
         </p>
 
-        <p lang="en" style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', margin: '14px 0 0', lineHeight: 1.6 }}>
+        <p lang="en" style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', margin: '14px 0 0', lineHeight: 1.6 }}>
           We couldn&rsquo;t find that page. The link may have expired or been copied incompletely —
           open your stay pass from the confirmation email again.
         </p>
 
         <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginTop: 26 }}>
-          <a href={WA} className="sann-btn primary" style={{ textDecoration: 'none' }}>
+          <a href={WA} className="mt-btn primary" style={{ textDecoration: 'none' }}>
             ทักแผนกต้อนรับ · Message us
           </a>
-          <Link href="/" className="sann-btn secondary" style={{ textDecoration: 'none' }}>
+          <Link href="/" className="mt-btn secondary" style={{ textDecoration: 'none' }}>
             กลับหน้าแรก · Home
           </Link>
         </div>
 
-        <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 20 }}>
-          หรือโทร <a href="tel:+66656346834" style={{ color: 'var(--sann-terracotta)' }}>+66 65 634 6834</a>
+        <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 20 }}>
+          หรือโทร <a href="tel:+66656346834" style={{ color: 'var(--mt-terracotta)' }}>+66 65 634 6834</a>
         </p>
       </div>
     </main>

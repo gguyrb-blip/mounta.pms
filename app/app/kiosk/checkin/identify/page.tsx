@@ -48,8 +48,8 @@ export default function IdentifyPage() {
       {/* Step header */}
       <div style={{ position: 'absolute', top: 74, left: 64, right: 64, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span className="sann-chip">Self check-in</span>
-          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>Step 1 of 4 · Identify</span>
+          <span className="mt-chip">Self check-in</span>
+          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>Step 1 of 4 · Identify</span>
         </div>
         <StepDots total={4} current={0} labels={STEPS} />
       </div>
@@ -58,17 +58,17 @@ export default function IdentifyPage() {
         {/* Left */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div>
-            <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 44, lineHeight: 1.1, color: 'var(--sann-ink)' }}>Find your booking</div>
-            <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)', marginTop: 10, maxWidth: 440 }}>
+            <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 44, lineHeight: 1.1, color: 'var(--mt-ink)' }}>Find your booking</div>
+            <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)', marginTop: 10, maxWidth: 440 }}>
               Enter your booking number — ours looks like SANN00123 — or the confirmation code from
               Booking.com, Airbnb or Trip.com. The phone number you booked with works too.
             </div>
           </div>
 
-          <div style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <label style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.12em' }}>Booking number or phone</label>
-            <div className="sann-field" style={{ padding: '22px 22px' }}>
-              <TicketIcon size={20} color="var(--sann-muted)" />
+          <div style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <label style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.12em' }}>Booking number or phone</label>
+            <div className="mt-field" style={{ padding: '22px 22px' }}>
+              <TicketIcon size={20} color="var(--mt-muted)" />
               <input
                 value={query}
                 onChange={e => { setQuery(e.target.value); setStatus('idle') }}
@@ -77,18 +77,18 @@ export default function IdentifyPage() {
                 style={{ fontSize: 'var(--fs-heading)', letterSpacing: '0.02em' }}
                 autoFocus
               />
-              {status === 'found' && <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-success)', whiteSpace: 'nowrap' }}>✓ found</div>}
-              {status === 'error' && <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-danger)', whiteSpace: 'nowrap' }}>✗ not found</div>}
+              {status === 'found' && <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-success)', whiteSpace: 'nowrap' }}>✓ found</div>}
+              {status === 'error' && <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-danger)', whiteSpace: 'nowrap' }}>✗ not found</div>}
             </div>
 
             {status === 'error' && (
-              <div style={{ padding: '12px 16px', borderRadius: 'var(--r-sm)', background: 'rgba(168,69,59,.08)', border: '1px solid rgba(168,69,59,.2)', color: 'var(--sann-danger)', fontSize: 'var(--fs-body)' }}>
+              <div style={{ padding: '12px 16px', borderRadius: 'var(--r-sm)', background: 'rgba(168,69,59,.08)', border: '1px solid rgba(168,69,59,.2)', color: 'var(--mt-danger)', fontSize: 'var(--fs-body)' }}>
                 {errorMsg}
               </div>
             )}
 
             <button
-              className="sann-btn primary"
+              className="mt-btn primary"
               style={{ width: '100%', justifyContent: 'center' }}
               onClick={status === 'found' ? proceed : lookup}
               disabled={!query.trim() || status === 'loading'}
@@ -96,10 +96,10 @@ export default function IdentifyPage() {
               {status === 'loading' ? 'Searching…' : status === 'found' ? 'Continue →' : 'Find booking'}
             </button>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14, color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>
-              <div style={{ height: 1, background: 'var(--sann-line)', flex: 1 }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>
+              <div style={{ height: 1, background: 'var(--mt-line)', flex: 1 }} />
               or
-              <div style={{ height: 1, background: 'var(--sann-line)', flex: 1 }} />
+              <div style={{ height: 1, background: 'var(--mt-line)', flex: 1 }} />
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
@@ -107,13 +107,13 @@ export default function IdentifyPage() {
                 { Icon: PhoneIcon, title: 'Phone lookup', sub: 'Use phone number' },
                 { Icon: UserIcon, title: 'Passport scan', sub: 'ID reader below' },
               ].map(({ Icon, title, sub }) => (
-                <button key={title} className="sann-btn secondary" style={{ justifyContent: 'flex-start', padding: '18px 18px', gap: 14 }}>
-                  <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--sann-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <button key={title} className="mt-btn secondary" style={{ justifyContent: 'flex-start', padding: '18px 18px', gap: 14 }}>
+                  <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--mt-bg-2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Icon size={18} />
                   </div>
                   <div style={{ textAlign: 'left' }}>
                     <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>{title}</div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{sub}</div>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{sub}</div>
                   </div>
                 </button>
               ))}
@@ -122,35 +122,35 @@ export default function IdentifyPage() {
         </div>
 
         {/* QR panel */}
-        <div style={{ background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 28, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18 }}>
-          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.14em' }}>Scan QR · hold ~15cm</div>
+        <div style={{ background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 28, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18 }}>
+          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.14em' }}>Scan QR · hold ~15cm</div>
           <div style={{ position: 'relative', width: 240, height: 240, borderRadius: 'var(--r-lg)', background: '#fff', boxShadow: 'var(--shadow-md)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <QrVisual size={196} />
             {/* corner brackets */}
             {([[0,0],[1,0],[0,1],[1,1]] as const).map(([x,y], i) => (
               <div key={i} style={{
                 position: 'absolute', width: 24, height: 24,
-                borderTop: y === 0 ? '2px solid var(--sann-terracotta)' : 'none',
-                borderBottom: y === 1 ? '2px solid var(--sann-terracotta)' : 'none',
-                borderLeft: x === 0 ? '2px solid var(--sann-terracotta)' : 'none',
-                borderRight: x === 1 ? '2px solid var(--sann-terracotta)' : 'none',
+                borderTop: y === 0 ? '2px solid var(--mt-terracotta)' : 'none',
+                borderBottom: y === 1 ? '2px solid var(--mt-terracotta)' : 'none',
+                borderLeft: x === 0 ? '2px solid var(--mt-terracotta)' : 'none',
+                borderRight: x === 1 ? '2px solid var(--mt-terracotta)' : 'none',
                 top: y === 0 ? -8 : 'auto', bottom: y === 1 ? -8 : 'auto',
                 left: x === 0 ? -8 : 'auto', right: x === 1 ? -8 : 'auto', borderRadius: 6,
               }} />
             ))}
           </div>
-          <div style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-ink)', textAlign: 'center', maxWidth: 240 }}>
+          <div style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-ink)', textAlign: 'center', maxWidth: 240 }}>
             Type the number on the left. Scanning is not available on this kiosk yet.
           </div>
         </div>
       </div>
 
       <KioskFooter
-        left={<button className="sann-btn ghost" onClick={() => router.push('/kiosk')}><ArrowLIcon size={18} /> Back</button>}
+        left={<button className="mt-btn ghost" onClick={() => router.push('/kiosk')}><ArrowLIcon size={18} /> Back</button>}
         right={
           status === 'found'
-            ? <button className="sann-btn primary" onClick={proceed}>Continue <ArrowRIcon size={18} color="#fff" /></button>
-            : <button className="sann-btn secondary" onClick={() => router.push('/kiosk')}>Back to welcome</button>
+            ? <button className="mt-btn primary" onClick={proceed}>Continue <ArrowRIcon size={18} color="#fff" /></button>
+            : <button className="mt-btn secondary" onClick={() => router.push('/kiosk')}>Back to welcome</button>
         }
       />
     </KioskFrame>

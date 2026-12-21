@@ -102,30 +102,30 @@ export default function Bills({ propertyId, onMsg }: {
   const owed = unpaid.reduce((s, b) => s + Number(b.amount_billed ?? b.amount_ours), 0)
 
   return (
-    <div style={{ border: '1px solid var(--sann-line)', borderRadius: 12, background: 'var(--sann-card)', marginBottom: 18, overflow: 'hidden' }}>
+    <div style={{ border: '1px solid var(--mt-line)', borderRadius: 12, background: 'var(--mt-card)', marginBottom: 18, overflow: 'hidden' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '12px 14px' }}>
         <span style={{ fontSize: 'var(--fs-small)', fontWeight: 700 }}>ใบวางบิลจากโรงซัก</span>
         {unpaid.length > 0 && (
-          <span className="sann-chip" style={{ color: 'var(--sann-warning-ink)', background: 'var(--sann-warning-soft)' }}>
+          <span className="mt-chip" style={{ color: 'var(--mt-warning-ink)', background: 'var(--mt-warning-soft)' }}>
             ยังไม่ชำระ {unpaid.length} ใบ · {thb(owed)}
           </span>
         )}
         <span style={{ flex: 1 }} />
-        <button onClick={() => setMaking(v => !v)} className="sann-chip"
-          style={{ cursor: 'pointer', fontWeight: 600, background: 'var(--sann-card)' }}>
+        <button onClick={() => setMaking(v => !v)} className="mt-chip"
+          style={{ cursor: 'pointer', fontWeight: 600, background: 'var(--mt-card)' }}>
           {making ? 'ยกเลิก' : `+ สร้างบิล (${unbilled.length} รอบยังไม่ได้วางบิล)`}
         </button>
       </div>
 
       {/* ── picking the collections that are on the paper ── */}
       {making && (
-        <div style={{ borderTop: '1px solid var(--sann-line)', padding: '12px 14px', background: 'var(--sann-bg-2)' }}>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10, lineHeight: 1.6 }}>
+        <div style={{ borderTop: '1px solid var(--mt-line)', padding: '12px 14px', background: 'var(--mt-bg-2)' }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10, lineHeight: 1.6 }}>
             ติ๊กรอบที่อยู่บนใบวางบิลที่ถืออยู่ — ไม่ต้องสนใจว่าข้ามเดือนหรือไม่ รอบบิลของร้านไม่ตรงกับเดือนปฏิทิน
           </div>
 
           {!unbilled.length ? (
-            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', padding: '12px 0' }}>
+            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', padding: '12px 0' }}>
               ทุกรอบที่ผ้ากลับแล้วถูกวางบิลหมดแล้ว
             </div>
           ) : (
@@ -136,15 +136,15 @@ export default function Bills({ propertyId, onMsg }: {
                   <label key={b.id} style={{
                     display: 'flex', alignItems: 'center', gap: 10, padding: '7px 9px', borderRadius: 8,
                     cursor: 'pointer', fontSize: 'var(--fs-small)',
-                    background: on ? 'var(--sann-terracotta-soft)' : 'var(--sann-card)',
-                    border: `1px solid ${on ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
+                    background: on ? 'var(--mt-terracotta-soft)' : 'var(--mt-card)',
+                    border: `1px solid ${on ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
                   }}>
                     <input type="checkbox" checked={on} onChange={() => toggle(b.id)} />
                     <span style={{ flex: 1 }}>
                       ส่ง {b.sent_date}
-                      <span style={{ color: 'var(--sann-muted)' }}> · รับคืน {b.returned_date ?? '—'}</span>
+                      <span style={{ color: 'var(--mt-muted)' }}> · รับคืน {b.returned_date ?? '—'}</span>
                     </span>
-                    <span style={{ color: 'var(--sann-muted)', fontVariantNumeric: 'tabular-nums' }}>{b.totals.sent} ชิ้น</span>
+                    <span style={{ color: 'var(--mt-muted)', fontVariantNumeric: 'tabular-nums' }}>{b.totals.sent} ชิ้น</span>
                     <span style={{ width: 72, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{thb(b.cost)}</span>
                   </label>
                 )
@@ -173,14 +173,14 @@ export default function Bills({ propertyId, onMsg }: {
                     keeping a count at all; it is shown before the bill is
                     saved, while somebody still has the paper open. */}
                 {diff !== null && diff !== 0 && (
-                  <span style={{ color: diff > 0 ? 'var(--sann-danger)' : 'var(--sann-success)', fontWeight: 600 }}>
+                  <span style={{ color: diff > 0 ? 'var(--mt-danger)' : 'var(--mt-success)', fontWeight: 600 }}>
                     {diff > 0 ? 'ร้านเรียกเก็บมากกว่า' : 'ร้านเรียกเก็บน้อยกว่า'} {thb(Math.abs(diff))}
                   </span>
                 )}
-                {diff === 0 && <span style={{ color: 'var(--sann-success)', fontWeight: 600 }}>ตรงกันพอดี ✓</span>}
+                {diff === 0 && <span style={{ color: 'var(--mt-success)', fontWeight: 600 }}>ตรงกันพอดี ✓</span>}
               </div>
 
-              <button onClick={create} disabled={busy} className="sann-btn"
+              <button onClick={create} disabled={busy} className="mt-btn"
                 style={{ width: '100%', marginTop: 10, padding: '11px', borderRadius: 10, fontSize: 'var(--fs-body)', fontWeight: 600, cursor: busy ? 'default' : 'pointer' }}>
                 {busy ? 'กำลังบันทึก…' : `สร้างบิลจาก ${picked.size} รอบ`}
               </button>
@@ -191,13 +191,13 @@ export default function Bills({ propertyId, onMsg }: {
 
       {/* ── the bills themselves ── */}
       {bills.length > 0 && (
-        <div style={{ borderTop: '1px solid var(--sann-line)' }}>
+        <div style={{ borderTop: '1px solid var(--mt-line)' }}>
           {bills.map(b => {
             const open = openBill === b.id
             const gap = b.amount_billed == null ? null
               : Math.round((Number(b.amount_billed) - Number(b.amount_ours)) * 100) / 100
             return (
-              <div key={b.id} style={{ borderBottom: '1px solid var(--sann-line)', padding: '11px 14px' }}>
+              <div key={b.id} style={{ borderBottom: '1px solid var(--mt-line)', padding: '11px 14px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                   <span className={`admin-pill ${b.status === 'paid' ? 'checked_in' : 'confirmed'}`}>
                     {b.status === 'paid' ? 'ชำระแล้ว' : 'ยังไม่ชำระ'}
@@ -205,7 +205,7 @@ export default function Bills({ propertyId, onMsg }: {
                   <span style={{ fontSize: 'var(--fs-small)', fontWeight: 600 }}>
                     {b.bill_date}{b.ref ? ` · ${b.ref}` : ''}
                   </span>
-                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                     {b.batch_count} รอบ
                   </span>
                   <span style={{ flex: 1 }} />
@@ -214,14 +214,14 @@ export default function Bills({ propertyId, onMsg }: {
                   </span>
                 </div>
 
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4 }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4 }}>
                   ของเราคิดได้ {thb(Number(b.amount_ours))}
                   {gap !== null && gap !== 0 && (
-                    <span style={{ color: 'var(--sann-danger)' }}>
+                    <span style={{ color: 'var(--mt-danger)' }}>
                       {' '}· ต่าง {thb(Math.abs(gap))} ({gap > 0 ? 'ร้านมากกว่า' : 'ร้านน้อยกว่า'})
                     </span>
                   )}
-                  {gap === 0 && <span style={{ color: 'var(--sann-success)' }}> · ตรงกัน ✓</span>}
+                  {gap === 0 && <span style={{ color: 'var(--mt-success)' }}> · ตรงกัน ✓</span>}
                   {b.status === 'paid' && b.paid_at && (
                     <> · ชำระ {String(b.paid_at).slice(0, 10)}{b.paid_by ? ` โดย ${b.paid_by}` : ''}{b.paid_method ? ` (${b.paid_method})` : ''}</>
                   )}
@@ -238,9 +238,9 @@ export default function Bills({ propertyId, onMsg }: {
                 {open && (
                   <div style={{ marginTop: 9, display: 'grid', gap: 2 }}>
                     {b.batches.map((x: any) => (
-                      <div key={x.id} style={{ display: 'flex', gap: 10, fontSize: 'var(--fs-caption)', padding: '4px 9px', background: 'var(--sann-bg-2)', borderRadius: 7 }}>
+                      <div key={x.id} style={{ display: 'flex', gap: 10, fontSize: 'var(--fs-caption)', padding: '4px 9px', background: 'var(--mt-bg-2)', borderRadius: 7 }}>
                         <span style={{ flex: 1 }}>ส่ง {x.sent_date} · รับคืน {x.returned_date ?? '—'}</span>
-                        <span style={{ color: 'var(--sann-muted)' }}>{x.totals.sent} ชิ้น</span>
+                        <span style={{ color: 'var(--mt-muted)' }}>{x.totals.sent} ชิ้น</span>
                         <span style={{ fontVariantNumeric: 'tabular-nums' }}>{thb(x.cost)}</span>
                       </div>
                     ))}
@@ -257,14 +257,14 @@ export default function Bills({ propertyId, onMsg }: {
 
 const INPUT: React.CSSProperties = {
   width: '100%', padding: '8px 10px', borderRadius: 8, fontSize: 'var(--fs-small)',
-  border: '1px solid var(--sann-line)', background: 'var(--sann-card)',
-  color: 'var(--sann-ink)', fontFamily: 'inherit',
+  border: '1px solid var(--mt-line)', background: 'var(--mt-card)',
+  color: 'var(--mt-ink)', fontFamily: 'inherit',
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label style={{ display: 'block' }}>
-      <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 4 }}>{label}</span>
+      <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 4 }}>{label}</span>
       {children}
     </label>
   )
@@ -274,9 +274,9 @@ function Chip({ children, onClick, busy, danger }: {
   children: React.ReactNode; onClick: () => void; busy?: boolean; danger?: boolean
 }) {
   return (
-    <button onClick={onClick} disabled={busy} className="sann-chip" style={{
-      cursor: busy ? 'default' : 'pointer', fontWeight: 600, background: 'var(--sann-card)',
-      opacity: busy ? .5 : 1, ...(danger ? { color: 'var(--sann-danger)' } : {}),
+    <button onClick={onClick} disabled={busy} className="mt-chip" style={{
+      cursor: busy ? 'default' : 'pointer', fontWeight: 600, background: 'var(--mt-card)',
+      opacity: busy ? .5 : 1, ...(danger ? { color: 'var(--mt-danger)' } : {}),
     }}>{children}</button>
   )
 }

@@ -130,8 +130,8 @@ function RoomCard({ r, l, onPhotos }: { r: RoomCardData; l: L; onPhotos: () => v
   }
   return (
     <div style={{
-      flex: 'none', width: 'min(252px, 78%)', scrollSnapAlign: 'start', background: 'var(--sann-card)',
-      border: '1px solid var(--sann-line)', borderRadius: 18, overflow: 'hidden', display: 'flex', flexDirection: 'column',
+      flex: 'none', width: 'min(252px, 78%)', scrollSnapAlign: 'start', background: 'var(--mt-card)',
+      border: '1px solid var(--mt-line)', borderRadius: 18, overflow: 'hidden', display: 'flex', flexDirection: 'column',
     }}>
       <button type="button" onClick={onPhotos} disabled={!r.photos.length}
         aria-label={r.photos.length ? `${r.title} · ${r.photos.length}` : r.title}
@@ -141,7 +141,7 @@ function RoomCard({ r, l, onPhotos }: { r: RoomCardData; l: L; onPhotos: () => v
           <img src={r.photos[0]} alt="" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         )}
         {r.tag && (
-          <span style={{ position: 'absolute', top: 9, left: 9, fontSize: 'var(--fs-caption)', fontWeight: 600, padding: '3px 9px', borderRadius: 999, background: 'rgba(255,255,255,.94)', color: 'var(--sann-ink)' }}>{r.tag}</span>
+          <span style={{ position: 'absolute', top: 9, left: 9, fontSize: 'var(--fs-caption)', fontWeight: 600, padding: '3px 9px', borderRadius: 999, background: 'rgba(255,255,255,.94)', color: 'var(--mt-ink)' }}>{r.tag}</span>
         )}
         {r.photos.length > 1 && (
           <span style={{ position: 'absolute', top: 9, right: 9, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 'var(--fs-caption)', padding: '3px 8px', borderRadius: 999, background: 'rgba(27,23,20,.6)', color: '#fff' }}>
@@ -151,20 +151,20 @@ function RoomCard({ r, l, onPhotos }: { r: RoomCardData; l: L; onPhotos: () => v
         )}
       </button>
       <div style={{ padding: '11px 13px 13px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 600, lineHeight: 1.3, color: 'var(--sann-ink)' }}>{r.title}</div>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3, lineHeight: 1.45 }}>{r.sub}</div>
+        <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 600, lineHeight: 1.3, color: 'var(--mt-ink)' }}>{r.title}</div>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3, lineHeight: 1.45 }}>{r.sub}</div>
         {shown.length > 0 && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 11, marginTop: 9, color: 'var(--sann-muted)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 11, marginTop: 9, color: 'var(--mt-muted)' }}>
             {shown.map(k => <AmenityIcon key={k} k={k} label={label(k)} />)}
             {more > 0 && <span style={{ fontSize: 'var(--fs-caption)' }} title={ordered.slice(4).map(label).join(' · ')}>+{more}</span>}
           </div>
         )}
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, marginTop: 'auto', paddingTop: 11 }}>
-          <span style={{ fontSize: 'var(--fs-title)', fontWeight: 700, color: 'var(--sann-terracotta)', fontFamily: 'var(--ff-mono)', whiteSpace: 'nowrap' }}>{r.price}</span>
-          <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textAlign: 'right', lineHeight: 1.35 }}>{r.priceNote}</span>
+          <span style={{ fontSize: 'var(--fs-title)', fontWeight: 700, color: 'var(--mt-terracotta)', fontFamily: 'var(--ff-mono)', whiteSpace: 'nowrap' }}>{r.price}</span>
+          <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'right', lineHeight: 1.35 }}>{r.priceNote}</span>
         </div>
         <button type="button" onClick={r.onChoose} disabled={r.disabled}
-          style={{ marginTop: 10, height: 42, borderRadius: 999, border: 0, background: 'var(--sann-terracotta)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-small)', cursor: r.disabled ? 'default' : 'pointer', fontFamily: 'inherit', opacity: r.disabled ? .5 : 1 }}>
+          style={{ marginTop: 10, height: 42, borderRadius: 999, border: 0, background: 'var(--mt-terracotta)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-small)', cursor: r.disabled ? 'default' : 'pointer', fontFamily: 'inherit', opacity: r.disabled ? .5 : 1 }}>
           {r.button}
         </button>
       </div>

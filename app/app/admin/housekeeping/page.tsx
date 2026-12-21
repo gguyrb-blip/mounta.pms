@@ -220,9 +220,9 @@ export default function HousekeepingPage() {
           {/* flexWrap, because three buttons held on one line at 375px squeeze
               "↻ Refresh" into a 28px column three lines tall. */}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <Link href="/admin/housekeeping/calendar" className="sann-btn secondary">📅 ปฏิทินแม่บ้าน (ทุกสาขา)</Link>
-            <Link href="/clean" className="sann-btn dark" target="_blank">📱 Staff PIN entry (mobile)</Link>
-            <button className="sann-btn secondary" onClick={refresh}>↻ Refresh</button>
+            <Link href="/admin/housekeeping/calendar" className="mt-btn secondary">📅 ปฏิทินแม่บ้าน (ทุกสาขา)</Link>
+            <Link href="/clean" className="mt-btn dark" target="_blank">📱 Staff PIN entry (mobile)</Link>
+            <button className="mt-btn secondary" onClick={refresh}>↻ Refresh</button>
           </div>
         </div>
 
@@ -247,9 +247,9 @@ export default function HousekeepingPage() {
         </div>
 
         {loading ? (
-          <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)' }}>Loading rooms…</div>
+          <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)' }}>Loading rooms…</div>
         ) : filteredRooms.length === 0 ? (
-          <div className="sann-card" style={{ padding: 40, textAlign: 'center', color: 'var(--sann-muted)' }}>
+          <div className="mt-card" style={{ padding: 40, textAlign: 'center', color: 'var(--mt-muted)' }}>
             {rooms.length === 0 ? 'No rooms found for this property.' : `No rooms with status “${filter}” right now`}
           </div>
         ) : (
@@ -257,7 +257,7 @@ export default function HousekeepingPage() {
             {filteredRooms.map(r => {
               const meta = CLEAN_META[r.clean_status]
               return (
-                <div key={r.id} className="sann-card" style={{
+                <div key={r.id} className="mt-card" style={{
                   padding: '16px 20px',
                   display: 'flex',
                   alignItems: 'flex-start',
@@ -285,11 +285,11 @@ export default function HousekeepingPage() {
                         )
                       })()}
                     </div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                       Floor {r.floor} · {TYPE_LABEL[r.type] ?? r.type}
                     </div>
                     {r.clean_updated_at && (
-                      <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginTop: 4 }}>
+                      <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginTop: 4 }}>
                         Updated {fmtRelative(r.clean_updated_at)}
                       </div>
                     )}
@@ -304,10 +304,10 @@ export default function HousekeepingPage() {
                       {BOOKING_STATUS_LABEL[r.status]}
                     </span>
                     {r.guest_name && (
-                      <div style={{ fontSize: 'var(--fs-caption)', marginTop: 4, color: 'var(--sann-ink)' }}>{r.guest_name}</div>
+                      <div style={{ fontSize: 'var(--fs-caption)', marginTop: 4, color: 'var(--mt-ink)' }}>{r.guest_name}</div>
                     )}
                     {(r.check_in && r.check_out) && (
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                         {fmtDate(r.check_in)} → {fmtDate(r.check_out)}
                       </div>
                     )}
@@ -316,8 +316,8 @@ export default function HousekeepingPage() {
                   {/* Per-bed strip — a dorm frees one bed at a time, and the
                       room-level badge cannot say which. */}
                   {(r.beds?.length ?? 0) > 0 && (
-                    <div style={{ flexBasis: '100%', borderTop: '1px solid var(--sann-line)', paddingTop: 10, marginTop: 2 }}>
-                      <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 7 }}>
+                    <div style={{ flexBasis: '100%', borderTop: '1px solid var(--mt-line)', paddingTop: 10, marginTop: 2 }}>
+                      <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 7 }}>
                         เตียง · {r.beds!.filter(b => b.status === 'checkout_today' || b.status === 'turnover').length} เช็คเอาต์วันนี้
                         {' · '}{r.beds!.filter(b => !hkMeta(b.clean_status, false).sellable).length} ยังไม่พร้อมขาย
                         <span style={{ textTransform: 'none', letterSpacing: 0, marginLeft: 6 }}>— แตะที่เตียงเพื่อเปลี่ยนสถานะ</span>
@@ -338,18 +338,18 @@ export default function HousekeepingPage() {
                               style={{
                                 minWidth: 62, padding: '6px 9px', borderRadius: 9, textAlign: 'center',
                                 cursor: savingId === b.id ? 'progress' : 'pointer', fontFamily: 'inherit',
-                                background: b.status === 'available' ? 'var(--sann-bg-2)' : c + '18',
-                                border: `1px solid ${b.status === 'available' ? 'var(--sann-line)' : c + '55'}`,
+                                background: b.status === 'available' ? 'var(--mt-bg-2)' : c + '18',
+                                border: `1px solid ${b.status === 'available' ? 'var(--mt-line)' : c + '55'}`,
                                 boxShadow: bedPickerId === b.id ? `0 0 0 2px ${cm.fg}` : undefined,
                               }}>
-                              <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-body)', fontWeight: 700, color: b.status === 'available' ? 'var(--sann-muted)' : c }}>
+                              <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-body)', fontWeight: 700, color: b.status === 'available' ? 'var(--mt-muted)' : c }}>
                                 {b.bed_code}
                               </div>
-                              <div style={{ fontSize: 'var(--fs-micro)', color: b.status === 'available' ? 'var(--sann-muted)' : c, fontWeight: out ? 700 : 500, whiteSpace: 'nowrap' }}>
+                              <div style={{ fontSize: 'var(--fs-micro)', color: b.status === 'available' ? 'var(--mt-muted)' : c, fontWeight: out ? 700 : 500, whiteSpace: 'nowrap' }}>
                                 {out ? '🧹 ' + bhk.code : `${bhk.code} · ${BED_SHORT[b.status]}`}
                               </div>
                               {b.guest_name && (
-                                <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', maxWidth: 78, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', maxWidth: 78, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                   {b.guest_name}
                                 </div>
                               )}
@@ -370,10 +370,10 @@ export default function HousekeepingPage() {
                                 <div onClick={() => setBedPickerId(null)} style={{ position: 'fixed', inset: 0, zIndex: 30 }} />
                                 <div style={{
                                   position: 'absolute', top: '100%', left: 0, zIndex: 31, marginTop: 4,
-                                  background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 10,
+                                  background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 10,
                                   boxShadow: '0 10px 26px -12px rgba(0,0,0,.3)', padding: 5, minWidth: 132,
                                 }}>
-                                  <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', padding: '3px 7px 5px' }}>เตียง {b.bed_code}</div>
+                                  <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', padding: '3px 7px 5px' }}>เตียง {b.bed_code}</div>
                                   {ORDER.map(sv => {
                                     const m2 = CLEAN_META[sv]
                                     const on = (b.clean_status ?? 'clean') === sv
@@ -408,7 +408,7 @@ export default function HousekeepingPage() {
                       {meta.emoji} {meta.label}
                     </span>
                     {r.housekeeping_notes && (
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4, fontStyle: 'italic' }}>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4, fontStyle: 'italic' }}>
                         “{r.housekeeping_notes}”
                       </div>
                     )}
@@ -421,7 +421,7 @@ export default function HousekeepingPage() {
                         <span style={{ fontSize: 'var(--fs-caption)', color: '#16A34A', fontWeight: 600 }}>Saved ✓</span>
                       )}
                       {savingId === r.id && (
-                        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>Saving…</span>
+                        <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>Saving…</span>
                       )}
                       {ORDER.map(s => {
                         const m = CLEAN_META[s]
@@ -435,9 +435,9 @@ export default function HousekeepingPage() {
                             style={{
                               padding: '5px 10px',
                               borderRadius: 8,
-                              border: active ? `2px solid ${m.fg}` : '1px solid var(--sann-line)',
-                              background: active ? m.bg : 'var(--sann-card)',
-                              color: active ? m.fg : 'var(--sann-ink)',
+                              border: active ? `2px solid ${m.fg}` : '1px solid var(--mt-line)',
+                              background: active ? m.bg : 'var(--mt-card)',
+                              color: active ? m.fg : 'var(--mt-ink)',
                               fontSize: 'var(--fs-caption)',
                               fontWeight: active ? 700 : 500,
                               cursor: savingId === r.id ? 'wait' : 'pointer',
@@ -455,7 +455,7 @@ export default function HousekeepingPage() {
                         setNotesDraft(r.housekeeping_notes ?? '')
                       }}
                       style={{
-                        background: 'transparent', border: 0, color: 'var(--sann-terracotta)',
+                        background: 'transparent', border: 0, color: 'var(--mt-terracotta)',
                         fontSize: 'var(--fs-caption)', cursor: 'pointer', padding: 0,
                       }}
                     >
@@ -473,12 +473,12 @@ export default function HousekeepingPage() {
                         value={notesDraft}
                         onChange={e => setNotesDraft(e.target.value)}
                         style={{
-                          flex: 1, padding: '7px 12px', border: '1px solid var(--sann-line)',
+                          flex: 1, padding: '7px 12px', border: '1px solid var(--mt-line)',
                           borderRadius: 6, fontSize: 'var(--fs-small)',
                         }}
                       />
                       <button
-                        className="sann-btn"
+                        className="mt-btn"
                         onClick={async () => {
                           await updateRoom(r.id, r.clean_status, notesDraft.trim() || undefined)
                           setNotesEditId(null)
@@ -487,7 +487,7 @@ export default function HousekeepingPage() {
                         Save
                       </button>
                       <button
-                        className="sann-btn secondary"
+                        className="mt-btn secondary"
                         onClick={() => setNotesEditId(null)}
                       >
                         Cancel
@@ -500,18 +500,18 @@ export default function HousekeepingPage() {
           </div>
         )}
 
-        <div style={{ marginTop: 16, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+        <div style={{ marginTop: 16, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
           ✓ Changes are saved automatically to the database. Room auto-marks <b>dirty</b> when guests check out.
         </div>
 
         {/* ── Supply reports from housekeepers ── */}
         <div style={{ marginTop: 36, marginBottom: 14, display: 'flex', alignItems: 'baseline', gap: 10 }}>
           <h2 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)', margin: 0 }}>รายงานของใช้</h2>
-          <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>จากแม่บ้าน · ล่าสุด {reports.length} รอบ</span>
+          <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>จากแม่บ้าน · ล่าสุด {reports.length} รอบ</span>
         </div>
 
         {reports.length === 0 ? (
-          <div className="sann-card" style={{ padding: 28, textAlign: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>
+          <div className="mt-card" style={{ padding: 28, textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>
             ยังไม่มีรายงาน — แม่บ้านกรอกที่หน้า SOP แล้วกด “บันทึกรายงานเข้าระบบ”
           </div>
         ) : (
@@ -519,16 +519,16 @@ export default function HousekeepingPage() {
             {reports.map(rep => {
               const items = Object.entries(rep.supplies ?? {}).filter(([, v]) => v)
               return (
-                <div key={rep.id} className="sann-card" style={{ padding: '14px 18px' }}>
+                <div key={rep.id} className="mt-card" style={{ padding: '14px 18px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
                     <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)' }}>
                       🧹 {rep.housekeeper_name ?? 'แม่บ้าน'}
-                      <span style={{ fontWeight: 400, color: 'var(--sann-muted)', marginLeft: 8, fontSize: 'var(--fs-caption)' }}>
+                      <span style={{ fontWeight: 400, color: 'var(--mt-muted)', marginLeft: 8, fontSize: 'var(--fs-caption)' }}>
                         {new Date(rep.created_at).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
                     {rep.otteri_cost != null && (
-                      <span style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--sann-terracotta)' }}>
+                      <span style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--mt-terracotta)' }}>
                         Otteri ฿{Number(rep.otteri_cost).toLocaleString()}
                       </span>
                     )}
@@ -538,7 +538,7 @@ export default function HousekeepingPage() {
                       {items.map(([k, v]) => (
                         <span key={k} style={{
                           fontSize: 'var(--fs-caption)', padding: '4px 10px', borderRadius: 16,
-                          background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)',
+                          background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)',
                         }}>
                           {SUPPLY_LABELS[k] ?? k} <b style={{ fontFamily: 'var(--ff-mono)' }}>{v}</b>
                         </span>
@@ -546,7 +546,7 @@ export default function HousekeepingPage() {
                     </div>
                   )}
                   {rep.notes && (
-                    <div style={{ marginTop: 10, fontSize: 'var(--fs-small)', color: 'var(--sann-ink)', background: '#FFF7ED', border: '1px solid #FCD9A8', borderRadius: 8, padding: '8px 12px' }}>
+                    <div style={{ marginTop: 10, fontSize: 'var(--fs-small)', color: 'var(--mt-ink)', background: '#FFF7ED', border: '1px solid #FCD9A8', borderRadius: 8, padding: '8px 12px' }}>
                       ⚠ {rep.notes}
                     </div>
                   )}
@@ -583,7 +583,7 @@ function FilterChip({ active, onClick, label, bg, fg, ring }: {
   )
 }
 
-const dInp: React.CSSProperties = { border: '1px solid var(--sann-line)', borderRadius: 8, padding: '6px 9px', fontSize: 'var(--fs-small)', background: '#fff', color: 'var(--sann-ink)' }
+const dInp: React.CSSProperties = { border: '1px solid var(--mt-line)', borderRadius: 8, padding: '6px 9px', fontSize: 'var(--fs-small)', background: '#fff', color: 'var(--mt-ink)' }
 const HK_SRC: Record<string, string> = { airbnb: 'Airbnb', booking_com: 'Booking.com', trip_com: 'Trip.com', agoda: 'Agoda', direct: 'Direct', walk_in: 'Walk-in', travel_agent: 'Agent', line_oa: 'LINE' }
 const fmtCO = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' })
 
@@ -628,27 +628,27 @@ function CheckoutAssignments({ activeId }: { activeId: string | null }) {
   }
 
   return (
-    <div style={{ background: '#fff', border: '1px solid var(--sann-line)', borderRadius: 14, padding: 18, marginBottom: 22 }}>
+    <div style={{ background: '#fff', border: '1px solid var(--mt-line)', borderRadius: 14, padding: 18, marginBottom: 22 }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
         <div>
-          <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)', color: 'var(--sann-ink)' }}>🧹 มอบหมายแม่บ้าน (ตามวันเช็กเอาต์)</div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>พิมพ์ชื่อแม่บ้านในแต่ละรายการ · บันทึกอัตโนมัติเมื่อออกจากช่อง · กดคัดลอกตารางไปวางใน LINE / ชีตได้</div>
+          <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)', color: 'var(--mt-ink)' }}>🧹 มอบหมายแม่บ้าน (ตามวันเช็กเอาต์)</div>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>พิมพ์ชื่อแม่บ้านในแต่ละรายการ · บันทึกอัตโนมัติเมื่อออกจากช่อง · กดคัดลอกตารางไปวางใน LINE / ชีตได้</div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <input type="date" value={from} onChange={e => setFrom(e.target.value)} style={dInp} />
-          <span style={{ color: 'var(--sann-muted)' }}>→</span>
+          <span style={{ color: 'var(--mt-muted)' }}>→</span>
           <input type="date" value={to} onChange={e => setTo(e.target.value)} style={dInp} />
-          <button onClick={copyTable} className="sann-btn secondary" disabled={rows.length === 0}>📋 {copied ? 'คัดลอกแล้ว!' : 'คัดลอกตาราง'}</button>
+          <button onClick={copyTable} className="mt-btn secondary" disabled={rows.length === 0}>📋 {copied ? 'คัดลอกแล้ว!' : 'คัดลอกตาราง'}</button>
         </div>
       </div>
 
-      {loading ? <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)', padding: '12px 0' }}>กำลังโหลด…</div>
-        : rows.length === 0 ? <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)', padding: '12px 0' }}>ไม่มีเช็กเอาต์ในช่วงวันที่นี้</div>
+      {loading ? <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)', padding: '12px 0' }}>กำลังโหลด…</div>
+        : rows.length === 0 ? <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)', padding: '12px 0' }}>ไม่มีเช็กเอาต์ในช่วงวันที่นี้</div>
           : (
             <div style={{ overflowX: 'auto' }}>
               <table className="admin-table--xwide" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
                 <thead>
-                  <tr style={{ textAlign: 'left', color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', borderBottom: '1px solid var(--sann-line)' }}>
+                  <tr style={{ textAlign: 'left', color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', borderBottom: '1px solid var(--mt-line)' }}>
                     <th style={{ padding: '6px 8px 6px 0' }}>วันเช็กอิน</th>
                     <th style={{ padding: '6px 8px' }}>วันเช็กเอาต์</th>
                     <th style={{ padding: '6px 8px' }}>ห้อง/เตียง</th>
@@ -661,21 +661,21 @@ function CheckoutAssignments({ activeId }: { activeId: string | null }) {
                 </thead>
                 <tbody>
                   {rows.map(r => (
-                    <tr key={r.id} style={{ borderBottom: '1px solid var(--sann-line)' }}>
-                      <td style={{ padding: '7px 8px 7px 0', whiteSpace: 'nowrap', color: 'var(--sann-muted)' }}>{fmtCO(r.check_in_date)}</td>
+                    <tr key={r.id} style={{ borderBottom: '1px solid var(--mt-line)' }}>
+                      <td style={{ padding: '7px 8px 7px 0', whiteSpace: 'nowrap', color: 'var(--mt-muted)' }}>{fmtCO(r.check_in_date)}</td>
                       <td style={{ padding: '7px 8px', whiteSpace: 'nowrap', fontWeight: 600 }}>{fmtCO(r.check_out_date)}</td>
                       <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
                         <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-small)', fontWeight: 700 }}>
                           {r.is_bed ? '🛏 ' : ''}{r.unit ?? '—'}
                         </div>
-                        {r.unit_sub && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>{r.unit_sub}</div>}
+                        {r.unit_sub && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>{r.unit_sub}</div>}
                       </td>
                       <td style={{ padding: '7px 8px', fontFamily: 'var(--ff-mono)', whiteSpace: 'nowrap' }}>
                         <Link href={`/admin/bookings/${r.id}`} style={{ color: '#B23D1D', textDecoration: 'none' }}>{r.booking_ref}</Link>
                       </td>
                       <td style={{ padding: '7px 8px' }}>{r.guest}</td>
                       <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>{HK_SRC[r.source] ?? r.source}</td>
-                      <td style={{ padding: '7px 8px', textAlign: 'center', color: 'var(--sann-muted)' }}>{r.num_guests}</td>
+                      <td style={{ padding: '7px 8px', textAlign: 'center', color: 'var(--mt-muted)' }}>{r.num_guests}</td>
                       <td style={{ padding: '5px 8px' }}>
                         <input value={r.housekeeper} onChange={e => setHk(r.id, e.target.value)} onBlur={e => saveHk(r.id, e.target.value)}
                           placeholder="พิมพ์ชื่อแม่บ้าน…" style={{ ...dInp, width: '100%', minWidth: 140 }} />

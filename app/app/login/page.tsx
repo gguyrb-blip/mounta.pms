@@ -48,14 +48,14 @@ function LoginPageBody() {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'var(--sann-bg)',
+      background: 'var(--mt-bg)',
       padding: 20,
     }}>
       <div style={{
         width: '100%',
         maxWidth: 380,
-        background: 'var(--sann-card)',
-        border: '1px solid var(--sann-line)',
+        background: 'var(--mt-card)',
+        border: '1px solid var(--mt-line)',
         borderRadius: 14,
         // 36px on a phone leaves the fields too narrow at 320px wide.
         padding: 'clamp(22px, 7vw, 36px)',
@@ -68,18 +68,18 @@ function LoginPageBody() {
             fontFamily: 'var(--ff-mono)',
             fontSize: 'var(--fs-caption)',
             letterSpacing: '.16em',
-            color: 'var(--sann-muted)',
+            color: 'var(--mt-muted)',
             textTransform: 'uppercase',
             marginTop: 2,
           }}>
             Hostel OS · admin
           </div>
-          <div style={{ fontSize: 'var(--fs-body)', marginTop: 18, color: 'var(--sann-ink)' }}>Sign in to continue</div>
+          <div style={{ fontSize: 'var(--fs-body)', marginTop: 18, color: 'var(--mt-ink)' }}>Sign in to continue</div>
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', fontWeight: 600 }}>Email</span>
+            <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', fontWeight: 600 }}>Email</span>
             <input
               type="email"
               required
@@ -90,16 +90,16 @@ function LoginPageBody() {
               onChange={e => setEmail(e.target.value)}
               style={{
                 padding: '11px 13px',
-                border: '1px solid var(--sann-line)',
+                border: '1px solid var(--mt-line)',
                 borderRadius: 8,
                 fontSize: 'var(--fs-body)',
-                background: 'var(--sann-bg)',
-                color: 'var(--sann-ink)',
+                background: 'var(--mt-bg)',
+                color: 'var(--mt-ink)',
               }}
             />
           </label>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', fontWeight: 600 }}>Password</span>
+            <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', fontWeight: 600 }}>Password</span>
             <span style={{ position: 'relative', display: 'block' }}>
               <input
                 type={show ? 'text' : 'password'}
@@ -110,11 +110,11 @@ function LoginPageBody() {
                 style={{
                   width: '100%',
                   padding: '11px 64px 11px 13px',
-                  border: '1px solid var(--sann-line)',
+                  border: '1px solid var(--mt-line)',
                   borderRadius: 8,
                   fontSize: 'var(--fs-body)',
-                  background: 'var(--sann-bg)',
-                  color: 'var(--sann-ink)',
+                  background: 'var(--mt-bg)',
+                  color: 'var(--mt-ink)',
                 }}
               />
               <button
@@ -125,7 +125,7 @@ function LoginPageBody() {
                 style={{
                   position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)',
                   minHeight: 40, padding: '0 10px', border: 'none', background: 'transparent',
-                  color: 'var(--sann-muted)', fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer',
+                  color: 'var(--mt-muted)', fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer',
                 }}
               >
                 {show ? 'Hide' : 'Show'}
@@ -152,7 +152,7 @@ function LoginPageBody() {
             style={{
               minHeight: 46,
               padding: '11px 14px',
-              background: 'var(--sann-terracotta)',
+              background: 'var(--mt-terracotta)',
               color: '#fff',
               border: 'none',
               borderRadius: 8,
@@ -170,7 +170,7 @@ function LoginPageBody() {
         <div style={{
           marginTop: 22,
           fontSize: 'var(--fs-small)',
-          color: 'var(--sann-muted)',
+          color: 'var(--mt-muted)',
           textAlign: 'center',
           lineHeight: 1.6,
         }}>

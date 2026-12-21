@@ -109,7 +109,7 @@ export default function ReportsPage() {
                 : `Occupancy, ADR, RevPAR, revenue · ${activeProperty?.name?.replace('SANN ', '') ?? '—'}`}
             </div>
           </div>
-          {view === 'performance' && <button className="sann-btn" onClick={exportCSV} disabled={!data}>Export CSV</button>}
+          {view === 'performance' && <button className="mt-btn" onClick={exportCSV} disabled={!data}>Export CSV</button>}
         </div>
 
         {/* View tabs */}
@@ -123,7 +123,7 @@ export default function ReportsPage() {
         {view === 'performance' && (<>
         {/* Period selector */}
         <div className="admin-card" style={{ padding: '14px 18px', marginBottom: 18, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em' }}>
+          <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em' }}>
             Period
           </span>
           <div className="admin-segmented">
@@ -137,10 +137,10 @@ export default function ReportsPage() {
               value={month}
               max={currentMonth()}
               onChange={e => { if (e.target.value) setMonth(e.target.value) }}
-              style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid var(--sann-line)', fontSize: 'var(--fs-small)', fontFamily: 'inherit', color: 'var(--sann-ink)', background: 'var(--sann-card)' }}
+              style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid var(--mt-line)', fontSize: 'var(--fs-small)', fontFamily: 'inherit', color: 'var(--mt-ink)', background: 'var(--mt-card)' }}
             />
           )}
-          <span style={{ marginLeft: 'auto', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+          <span style={{ marginLeft: 'auto', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
             {range.from} → {range.to} ({data?.period.nights ?? '—'} nights)
           </span>
         </div>
@@ -151,7 +151,7 @@ export default function ReportsPage() {
           </div>
         )}
 
-        {loading && !data && <div style={{ color: 'var(--sann-muted)' }}>Loading…</div>}
+        {loading && !data && <div style={{ color: 'var(--mt-muted)' }}>Loading…</div>}
 
         {data && (
           <>
@@ -167,14 +167,14 @@ export default function ReportsPage() {
             <div className="admin-card" style={{ padding: 22, marginBottom: 18 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
                 <div>
-                  <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+                  <div style={{ fontSize: 'var(--fs-small)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
                     Revenue trend
                   </div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>
                     Daily revenue spread across booked nights
                   </div>
                 </div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                   {data.kpis.occupied_nights} of {data.kpis.available_unit_nights} unit-nights booked
                 </div>
               </div>
@@ -200,7 +200,7 @@ export default function ReportsPage() {
                 title="Length of stay"
                 subtitle={`Nights per booking · avg ${data.kpis.avg_los.toFixed(1)} nights`}
                 items={data.los_distribution}
-                color="var(--sann-terracotta)"
+                color="var(--mt-terracotta)"
               />
             </div>
           </>
@@ -216,21 +216,21 @@ function KpiCard({ label, value, delta, sub }: { label: string; value: string; d
   const tone = delta == null ? null : delta > 0 ? 'up' : delta < 0 ? 'down' : null
   return (
     <div className="admin-card" style={{ padding: '18px 20px' }}>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
         {label}
       </div>
-      <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', marginTop: 6, color: 'var(--sann-ink)' }}>{value}</div>
+      <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', marginTop: 6, color: 'var(--mt-ink)' }}>{value}</div>
       {delta != null && (
         <div style={{
           fontSize: 'var(--fs-caption)',
           marginTop: 6,
-          color: tone === 'up' ? '#16A34A' : tone === 'down' ? '#B91C1C' : 'var(--sann-muted)',
+          color: tone === 'up' ? '#16A34A' : tone === 'down' ? '#B91C1C' : 'var(--mt-muted)',
           fontWeight: 600,
         }}>
           {tone === 'up' && '▲ '}{tone === 'down' && '▼ '}{Math.abs(delta).toFixed(1)}% vs previous period
         </div>
       )}
-      {sub && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>{sub}</div>}
+      {sub && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>{sub}</div>}
     </div>
   )
 }
@@ -249,7 +249,7 @@ function RevenueChart({ series }: { series: { date: string; revenue: number; boo
     return Math.ceil(max / m) * m
   }, [max])
 
-  if (series.length === 0) return <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>No data</div>
+  if (series.length === 0) return <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>No data</div>
 
   const xAt = (i: number) => PAD.left + (series.length === 1 ? innerW / 2 : (i * innerW) / (series.length - 1))
   const yAt = (v: number) => PAD.top + innerH - (v / niceMax) * innerH
@@ -269,26 +269,26 @@ function RevenueChart({ series }: { series: { date: string; revenue: number; boo
         const y = PAD.top + innerH - t * innerH
         return (
           <g key={t}>
-            <line x1={PAD.left} x2={PAD.left + innerW} y1={y} y2={y} stroke="var(--sann-line)" strokeDasharray={t === 0 ? '0' : '2 4'} />
-            <text x={PAD.left - 8} y={y + 4} fontSize="10" fill="var(--sann-muted)" textAnchor="end" fontFamily="var(--ff-mono)">
+            <line x1={PAD.left} x2={PAD.left + innerW} y1={y} y2={y} stroke="var(--mt-line)" strokeDasharray={t === 0 ? '0' : '2 4'} />
+            <text x={PAD.left - 8} y={y + 4} fontSize="10" fill="var(--mt-muted)" textAnchor="end" fontFamily="var(--ff-mono)">
               ฿{Math.round(t * niceMax).toLocaleString()}
             </text>
           </g>
         )
       })}
       {/* Area */}
-      <path d={areaPath} fill="var(--sann-terracotta)" opacity={0.08} />
+      <path d={areaPath} fill="var(--mt-terracotta)" opacity={0.08} />
       {/* Line */}
-      <path d={path} fill="none" stroke="var(--sann-terracotta)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={path} fill="none" stroke="var(--mt-terracotta)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
       {/* Dots */}
       {series.map((s, i) => (
-        <circle key={i} cx={xAt(i)} cy={yAt(s.revenue)} r="2.5" fill="var(--sann-terracotta)">
+        <circle key={i} cx={xAt(i)} cy={yAt(s.revenue)} r="2.5" fill="var(--mt-terracotta)">
           <title>{s.date}: ฿{Math.round(s.revenue).toLocaleString()}</title>
         </circle>
       ))}
       {/* X labels */}
       {tickIdx.map(i => (
-        <text key={i} x={xAt(i)} y={H - 6} fontSize="10" fill="var(--sann-muted)" textAnchor="middle" fontFamily="var(--ff-mono)">
+        <text key={i} x={xAt(i)} y={H - 6} fontSize="10" fill="var(--mt-muted)" textAnchor="middle" fontFamily="var(--ff-mono)">
           {series[i].date.slice(5)}
         </text>
       ))}
@@ -301,11 +301,11 @@ function SourcesPanel({ sources }: { sources: { source: string; count: number; r
   const totalRev = sources.reduce((s, x) => s + x.revenue, 0)
   return (
     <div className="admin-card" style={{ padding: '20px 22px' }}>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 12 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 12 }}>
         Booking sources
       </div>
       {sources.length === 0
-        ? <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>No data</div>
+        ? <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>No data</div>
         : sources.map(s => {
           const meta = { label: otaBrand(s.source).label, color: otaBrand(s.source).color }
           const pct = totalRev > 0 ? (s.revenue / totalRev) * 100 : 0
@@ -316,14 +316,14 @@ function SourcesPanel({ sources }: { sources: { source: string; count: number; r
                   <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 2, background: meta.color, marginRight: 7, verticalAlign: 'middle' }} />
                   {meta.label}
                 </span>
-                <span style={{ color: 'var(--sann-muted)', fontFamily: 'var(--ff-mono)' }}>
+                <span style={{ color: 'var(--mt-muted)', fontFamily: 'var(--ff-mono)' }}>
                   {THB(s.revenue)} · {pct.toFixed(0)}%
                 </span>
               </div>
-              <div style={{ height: 5, background: 'var(--sann-line)', borderRadius: 3, overflow: 'hidden' }}>
+              <div style={{ height: 5, background: 'var(--mt-line)', borderRadius: 3, overflow: 'hidden' }}>
                 <div style={{ height: '100%', width: pct + '%', background: meta.color, transition: 'width .3s' }} />
               </div>
-              <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginTop: 2 }}>
+              <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginTop: 2 }}>
                 {s.count} bookings · {s.nights} nights
               </div>
             </div>
@@ -352,30 +352,30 @@ function TopCountriesPanel({ items }: { items: { nationality: string; count: num
   const top5 = items.slice(0, 5)
   return (
     <div className="admin-card" style={{ padding: '20px 22px' }}>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 12 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 12 }}>
         Top 5 countries
       </div>
       {top5.length === 0
-        ? <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>No data — add nationality when creating bookings</div>
+        ? <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>No data — add nationality when creating bookings</div>
         : top5.map((n, idx) => {
           const pct = total > 0 ? (n.count / total) * 100 : 0
           return (
             <div key={n.nationality} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontFamily: 'var(--ff-mono)', width: 18 }}>{idx + 1}</span>
+              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontFamily: 'var(--ff-mono)', width: 18 }}>{idx + 1}</span>
               <span style={{ fontSize: 'var(--fs-heading)', width: 24 }}>{flagFor(n.nationality)}</span>
               <span style={{ fontSize: 'var(--fs-small)', fontWeight: 500, minWidth: 80, flexShrink: 0 }}>{n.nationality}</span>
-              <div style={{ flex: 1, height: 6, background: 'var(--sann-line)', borderRadius: 3, overflow: 'hidden' }}>
-                <div style={{ height: '100%', width: pct + '%', background: 'var(--sann-terracotta)' }} />
+              <div style={{ flex: 1, height: 6, background: 'var(--mt-line)', borderRadius: 3, overflow: 'hidden' }}>
+                <div style={{ height: '100%', width: pct + '%', background: 'var(--mt-terracotta)' }} />
               </div>
-              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)', fontFamily: 'var(--ff-mono)', minWidth: 50, textAlign: 'right', fontWeight: 600 }}>
-                {n.count} <span style={{ color: 'var(--sann-muted)', fontWeight: 400 }}>({pct.toFixed(0)}%)</span>
+              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', fontFamily: 'var(--ff-mono)', minWidth: 50, textAlign: 'right', fontWeight: 600 }}>
+                {n.count} <span style={{ color: 'var(--mt-muted)', fontWeight: 400 }}>({pct.toFixed(0)}%)</span>
               </span>
             </div>
           )
         })
       }
       {items.length > 5 && (
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 8 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 8 }}>
           + {items.length - 5} more countries ({items.slice(5).reduce((s, n) => s + n.count, 0)} bookings)
         </div>
       )}
@@ -397,24 +397,24 @@ function DistributionPanel({
   return (
     <div className="admin-card" style={{ padding: '20px 22px' }}>
       <div style={{ marginBottom: 14 }}>
-        <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+        <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
           {title}
         </div>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>{subtitle}</div>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>{subtitle}</div>
       </div>
       {total === 0
-        ? <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>No data</div>
+        ? <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>No data</div>
         : items.map(it => {
           const pct = max > 0 ? (it.count / max) * 100 : 0
           const sharePct = total > 0 ? (it.count / total) * 100 : 0
           return (
             <div key={it.label} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)', minWidth: 96, flexShrink: 0 }}>{it.label}</span>
-              <div style={{ flex: 1, height: 18, background: 'var(--sann-bg-2)', borderRadius: 4, overflow: 'hidden', position: 'relative' }}>
+              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', minWidth: 96, flexShrink: 0 }}>{it.label}</span>
+              <div style={{ flex: 1, height: 18, background: 'var(--mt-bg-2)', borderRadius: 4, overflow: 'hidden', position: 'relative' }}>
                 <div style={{ height: '100%', width: pct + '%', background: color, transition: 'width .3s' }} />
               </div>
-              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)', fontFamily: 'var(--ff-mono)', minWidth: 64, textAlign: 'right', fontWeight: 600 }}>
-                {it.count} <span style={{ color: 'var(--sann-muted)', fontWeight: 400 }}>({sharePct.toFixed(0)}%)</span>
+              <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', fontFamily: 'var(--ff-mono)', minWidth: 64, textAlign: 'right', fontWeight: 600 }}>
+                {it.count} <span style={{ color: 'var(--mt-muted)', fontWeight: 400 }}>({sharePct.toFixed(0)}%)</span>
               </span>
             </div>
           )
@@ -427,7 +427,7 @@ function DistributionPanel({
 function ExtrasPanel({ kpis }: { kpis: ReportData['kpis'] }) {
   return (
     <div className="admin-card" style={{ padding: '20px 22px' }}>
-      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 12 }}>
+      <div style={{ fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 12 }}>
         Booking patterns
       </div>
       <Row label="Bookings in period"  value={kpis.bookings_count.toString()} />
@@ -439,10 +439,10 @@ function ExtrasPanel({ kpis }: { kpis: ReportData['kpis'] }) {
 }
 function Row({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', padding: '8px 0', borderBottom: '1px solid var(--sann-line)' }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', padding: '8px 0', borderBottom: '1px solid var(--mt-line)' }}>
       <div>
         <div style={{ fontSize: 'var(--fs-small)', fontWeight: 500 }}>{label}</div>
-        {sub && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginTop: 2 }}>{sub}</div>}
+        {sub && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginTop: 2 }}>{sub}</div>}
       </div>
       <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-body)', fontWeight: 600 }}>{value}</div>
     </div>

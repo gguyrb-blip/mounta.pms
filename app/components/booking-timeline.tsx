@@ -288,20 +288,20 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
   return (
     <div>
       {/* Toolbar */}
-      <div className="sann-card" style={{ padding: '12px 16px', marginBottom: 14, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+      <div className="mt-card" style={{ padding: '12px 16px', marginBottom: 14, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: 4 }}>
-          <button className="sann-btn secondary" style={{ padding: '6px 10px' }} onClick={() => shift(-days)}>← Prev</button>
-          <button className="sann-btn secondary" style={{ padding: '6px 10px' }} onClick={jumpToday}>Today</button>
-          <button className="sann-btn secondary" style={{ padding: '6px 10px' }} onClick={() => shift(days)}>Next →</button>
+          <button className="mt-btn secondary" style={{ padding: '6px 10px' }} onClick={() => shift(-days)}>← Prev</button>
+          <button className="mt-btn secondary" style={{ padding: '6px 10px' }} onClick={jumpToday}>Today</button>
+          <button className="mt-btn secondary" style={{ padding: '6px 10px' }} onClick={() => shift(days)}>Next →</button>
         </div>
         <input type="date" value={start} onChange={e => setStart(e.target.value)}
-          style={{ padding: '6px 10px', border: '1px solid var(--sann-line)', borderRadius: 6, fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }} />
+          style={{ padding: '6px 10px', border: '1px solid var(--mt-line)', borderRadius: 6, fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)' }} />
         <div className="admin-segmented">
           {DAY_OPTIONS.map(n => (
             <button key={n} className={days === n ? 'active' : ''} onClick={() => setDays(n)}>{n}d</button>
           ))}
         </div>
-        <Link href="/admin/bookings" className="sann-btn dark" style={{ marginLeft: 'auto' }}>+ New booking</Link>
+        <Link href="/admin/bookings" className="mt-btn dark" style={{ marginLeft: 'auto' }}>+ New booking</Link>
       </div>
 
       {/* Legend */}
@@ -310,11 +310,11 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
       <div style={{ display: 'flex', gap: '8px 18px', marginBottom: 14, flexWrap: 'wrap', alignItems: 'center', fontSize: 'var(--fs-caption)' }}>
         {OTA_SEGMENTS.map(seg => (
           <span key={seg.key} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 'var(--fs-micro)', fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--sann-muted)' }}>{seg.label}</span>
+            <span style={{ fontSize: 'var(--fs-micro)', fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--mt-muted)' }}>{seg.label}</span>
             {seg.sources.filter(k => OTA_BRAND[k]).map(k => {
               const v = sourceColor(k)
               return (
-                <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--sann-ink)' }}>
+                <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--mt-ink)' }}>
                   <span style={{ width: 12, height: 12, background: v.bg, border: `2px solid ${v.ring}`, borderRadius: 3 }} />
                   {v.label}
                 </span>
@@ -322,24 +322,24 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
             })}
           </span>
         ))}
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--sann-muted)', marginLeft: 'auto' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--mt-muted)', marginLeft: 'auto' }}>
           <span style={{ width: 12, height: 12, background: 'repeating-linear-gradient(45deg, #FEE2E2, #FEE2E2 3px, #FCA5A5 3px, #FCA5A5 6px)', border: '2px solid #DC2626', borderRadius: 3 }} />
           Conflict
         </span>
       </div>
 
       {closable && (
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 10, lineHeight: 1.6 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 10, lineHeight: 1.6 }}>
           💡 <b>คลิกที่หัวคอลัมน์วันที่</b> เพื่อปิดการขายทั้งวัน — เลือก <span style={{ color: '#B45309', fontWeight: 600 }}>ปิดเฉพาะ OTA</span> (Direct/Walk-in ยังจองได้) หรือปิดทุกช่องทาง · คลิกในช่องของเตียง/ห้อง เพื่อปิดเฉพาะยูนิตนั้น
           <br />
-          💰 <b>คลิกที่ราคาในช่อง</b> เพื่อแก้ราคาเฉพาะวันนั้น · Enter = บันทึก · Esc = ยกเลิก · <b>ลบให้ว่าง = กลับไปใช้ราคาปกติ</b> · <span style={{ color: 'var(--sann-terracotta)', fontWeight: 700 }}>สีส้ม</span> = ตั้งราคาเฉพาะวันไว้ · เตียง Dorm ใช้ราคาต่อเตียงร่วมกันทั้งห้อง แก้เตียงเดียวจะเปลี่ยนทุกเตียง
+          💰 <b>คลิกที่ราคาในช่อง</b> เพื่อแก้ราคาเฉพาะวันนั้น · Enter = บันทึก · Esc = ยกเลิก · <b>ลบให้ว่าง = กลับไปใช้ราคาปกติ</b> · <span style={{ color: 'var(--mt-terracotta)', fontWeight: 700 }}>สีส้ม</span> = ตั้งราคาเฉพาะวันไว้ · เตียง Dorm ใช้ราคาต่อเตียงร่วมกันทั้งห้อง แก้เตียงเดียวจะเปลี่ยนทุกเตียง
         </div>
       )}
 
-      {loading && !data && <div style={{ color: 'var(--sann-muted)' }}>Loading…</div>}
+      {loading && !data && <div style={{ color: 'var(--mt-muted)' }}>Loading…</div>}
 
       {data && grid && (
-        <div className="sann-card" style={{ overflow: 'auto', padding: 0 }}>
+        <div className="mt-card" style={{ overflow: 'auto', padding: 0 }}>
           <div style={{
             display: 'grid',
             gridTemplateColumns: `180px repeat(${grid.dateList.length}, minmax(48px, 1fr))`,
@@ -359,10 +359,10 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
               return (
                 <div key={d} style={{
                   ...headerCellStyle,
-                  background: tint ?? (isToday ? '#FFF7ED' : isWeekend ? 'var(--sann-bg-2)' : 'var(--sann-card)'),
-                  color: isToday ? 'var(--sann-terracotta)' : 'var(--sann-ink)',
+                  background: tint ?? (isToday ? '#FFF7ED' : isWeekend ? 'var(--mt-bg-2)' : 'var(--mt-card)'),
+                  color: isToday ? 'var(--mt-terracotta)' : 'var(--mt-ink)',
                   fontWeight: isToday ? 700 : 500,
-                  borderRight: '1px solid var(--sann-line)',
+                  borderRight: '1px solid var(--mt-line)',
                   cursor: closable ? 'pointer' : undefined,
                   opacity: savingDay === d ? .5 : 1,
                 }}
@@ -372,11 +372,11 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
                   } : undefined}
                   title={closable ? 'คลิกเพื่อเปิด/ปิดการขายทั้งวันนี้' : undefined}
                 >
-                  <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.04em' }}>{lbl.dow}</div>
+                  <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.04em' }}>{lbl.dow}</div>
                   <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-body)', marginTop: 2 }}>{lbl.dom}</div>
                   {tag
                     ? <div style={{ fontSize: 'var(--fs-micro)', fontWeight: 700, color: tagColor, lineHeight: 1.2 }}>{tag}</div>
-                    : <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>{lbl.m}</div>}
+                    : <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>{lbl.m}</div>}
                 </div>
               )
             })}
@@ -387,7 +387,7 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
                 <React.Fragment key={lane.key}>
                   <div style={roomCellStyle}>
                     <div style={{ fontWeight: 700, fontSize: 'var(--fs-small)' }}>{lane.label}</div>
-                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>{lane.sub}</div>
+                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>{lane.sub}</div>
                   </div>
                   <div style={{
                     gridColumn: `2 / span ${grid.dateList.length}`,
@@ -395,7 +395,7 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
                     display: 'grid',
                     gridTemplateColumns: `repeat(${grid.dateList.length}, minmax(48px, 1fr))`,
                     minHeight: closable ? 78 : 60,
-                    borderBottom: '1px solid var(--sann-line)',
+                    borderBottom: '1px solid var(--mt-line)',
                   }}>
                     {grid.dateList.map((d) => {
                       const lbl = dayLabel(d)
@@ -418,9 +418,9 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
                           position: 'relative',
                           background: closedCell
                             ? 'repeating-linear-gradient(45deg, #F3F4F6, #F3F4F6 5px, #E5E7EB 5px, #E5E7EB 10px)'
-                            : isToday ? '#FFF7ED' : isWeekend ? 'var(--sann-bg-2)' : 'transparent',
-                          borderRight: '1px solid var(--sann-line)',
-                          borderLeft: isToday ? '2px solid var(--sann-terracotta)' : undefined,
+                            : isToday ? '#FFF7ED' : isWeekend ? 'var(--mt-bg-2)' : 'transparent',
+                          borderRight: '1px solid var(--mt-line)',
+                          borderLeft: isToday ? '2px solid var(--mt-terracotta)' : undefined,
                           cursor: closable ? (busyCell === `${lane.key}|${d}` ? 'progress' : 'pointer') : undefined,
                         }}>
                           {closable && (
@@ -440,7 +440,7 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
                                 style={{
                                   position: 'absolute', left: 2, right: 2, bottom: 2, zIndex: 6,
                                   width: 'calc(100% - 4px)', fontSize: 'var(--fs-micro)', fontFamily: 'var(--ff-mono)',
-                                  padding: '2px 3px', borderRadius: 4, border: '1.5px solid var(--sann-terracotta)',
+                                  padding: '2px 3px', borderRadius: 4, border: '1.5px solid var(--mt-terracotta)',
                                   textAlign: 'center', background: '#fff',
                                 }}
                               />
@@ -453,7 +453,7 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
                                 style={{
                                   position: 'absolute', left: 2, right: 2, bottom: 2, zIndex: 3,
                                   fontSize: 'var(--fs-micro)', fontFamily: 'var(--ff-mono)', textAlign: 'center',
-                                  color: custom ? 'var(--sann-terracotta)' : 'var(--sann-muted)',
+                                  color: custom ? 'var(--mt-terracotta)' : 'var(--mt-muted)',
                                   fontWeight: custom ? 700 : 600, cursor: 'pointer',
                                   opacity: savingPrice === cellKey ? .4 : 1,
                                   whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
@@ -524,7 +524,7 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
                   gridColumn: `2 / span ${grid.dateList.length}`,
                   position: 'relative', display: 'grid',
                   gridTemplateColumns: `repeat(${grid.dateList.length}, minmax(48px, 1fr))`,
-                  minHeight: 60, background: '#FEF9E7', borderBottom: '1px solid var(--sann-line)',
+                  minHeight: 60, background: '#FEF9E7', borderBottom: '1px solid var(--mt-line)',
                 }}>
                   {grid.unassigned.map((b, idx) => {
                     const clip = grid.clip(b)
@@ -556,7 +556,7 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
       )}
 
       {data && data.rooms.length === 0 && (
-        <div className="sann-card" style={{ padding: 40, textAlign: 'center', color: 'var(--sann-muted)' }}>
+        <div className="mt-card" style={{ padding: 40, textAlign: 'center', color: 'var(--mt-muted)' }}>
           ยังไม่มีห้องสำหรับที่พักนี้
         </div>
       )}
@@ -569,10 +569,10 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
           <div onClick={() => setDayMenu(null)} style={{ position: 'fixed', inset: 0, zIndex: 40 }} />
           <div style={{
             position: 'fixed', top: dayMenu.top, left: dayMenu.left, zIndex: 41, width: 200,
-            background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 10,
+            background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 10,
             boxShadow: '0 10px 30px -12px rgba(0,0,0,.3)', padding: 6,
           }}>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', padding: '4px 8px 6px', fontFamily: 'var(--ff-mono)' }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', padding: '4px 8px 6px', fontFamily: 'var(--ff-mono)' }}>
               {dayMenu.date}
             </div>
             {([
@@ -587,12 +587,12 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
                   style={{
                     display: 'block', width: '100%', textAlign: 'left', padding: '8px 9px', borderRadius: 7,
                     border: 'none', cursor: 'pointer', fontFamily: 'inherit',
-                    background: current === mode ? 'var(--sann-bg-2)' : 'transparent',
+                    background: current === mode ? 'var(--mt-bg-2)' : 'transparent',
                   }}>
                   <div style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color }}>
                     {current === mode ? '✓ ' : ''}{label}
                   </div>
-                  <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginTop: 1 }}>{sub}</div>
+                  <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginTop: 1 }}>{sub}</div>
                 </button>
               )
             })}
@@ -604,17 +604,17 @@ export default function BookingTimeline({ propertyId, closable = false }: { prop
 }
 
 const headerCornerStyle: React.CSSProperties = {
-  padding: '10px 14px', background: 'var(--sann-bg-2)',
-  borderBottom: '1px solid var(--sann-line)', borderRight: '1px solid var(--sann-line)',
-  fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)',
+  padding: '10px 14px', background: 'var(--mt-bg-2)',
+  borderBottom: '1px solid var(--mt-line)', borderRight: '1px solid var(--mt-line)',
+  fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)',
   textTransform: 'uppercase', letterSpacing: '.06em',
   position: 'sticky', left: 0, zIndex: 3,
 }
 const headerCellStyle: React.CSSProperties = {
-  padding: '8px 4px', textAlign: 'center', borderBottom: '1px solid var(--sann-line)',
+  padding: '8px 4px', textAlign: 'center', borderBottom: '1px solid var(--mt-line)',
 }
 const roomCellStyle: React.CSSProperties = {
-  padding: '12px 14px', background: 'var(--sann-card)',
-  borderBottom: '1px solid var(--sann-line)', borderRight: '1px solid var(--sann-line)',
+  padding: '12px 14px', background: 'var(--mt-card)',
+  borderBottom: '1px solid var(--mt-line)', borderRight: '1px solid var(--mt-line)',
   position: 'sticky', left: 0, zIndex: 2,
 }

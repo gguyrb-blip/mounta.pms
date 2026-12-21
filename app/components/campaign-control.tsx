@@ -68,7 +68,7 @@ export function CampaignControl({ onChanged }: { onChanged?: () => void }) {
   const liveLabel = d.live.open ? 'เปิดขายอยู่' : (REASON[d.live.reason] ?? 'ปิด')
 
   return (
-    <div className="sann-card" style={{ padding: 0, overflow: 'hidden', marginBottom: 16 }}>
+    <div className="mt-card" style={{ padding: 0, overflow: 'hidden', marginBottom: 16 }}>
 
       {/* ── the bar: what the public sees, and the one switch ── */}
       <div style={{
@@ -78,7 +78,7 @@ export function CampaignControl({ onChanged }: { onChanged?: () => void }) {
         <span className={`admin-pill ${d.live.open ? 'checked_in' : 'cancelled'}`}>{liveLabel}</span>
         <span style={{ fontSize: 'var(--fs-small)' }}>
           <b>{C.name}</b>
-          <span style={{ color: 'var(--sann-muted)' }}>
+          <span style={{ color: 'var(--mt-muted)' }}>
             {' · '}฿{C.price} (ปกติ ฿{C.faceValue}){' · '}ขาย {C.salesOpenAt} – {C.salesCloseAt}
           </span>
         </span>
@@ -86,7 +86,7 @@ export function CampaignControl({ onChanged }: { onChanged?: () => void }) {
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 8, alignItems: 'center' }}>
           {/* One press, reversible, and it never touches the dates. */}
           <button
-            className={`sann-btn ${C.enabled ? 'secondary' : ''}`}
+            className={`mt-btn ${C.enabled ? 'secondary' : ''}`}
             disabled={busy || !d.stored}
             onClick={() => {
               if (C.enabled && !confirm('ปิดการขายเดี๋ยวนี้?\n\nหน้าเว็บจะหยุดรับคำสั่งซื้อทันที วันที่ขายไม่ถูกแก้ เปิดกลับได้ตลอด'))
@@ -95,7 +95,7 @@ export function CampaignControl({ onChanged }: { onChanged?: () => void }) {
             }}>
             {C.enabled ? 'ปิดการขายเดี๋ยวนี้' : 'เปิดขาย'}
           </button>
-          <button className="sann-btn secondary" onClick={() => setOpen(o => !o)}>
+          <button className="mt-btn secondary" onClick={() => setOpen(o => !o)}>
             {open ? 'ปิด' : 'ตั้งค่า'}
           </button>
         </div>
@@ -106,8 +106,8 @@ export function CampaignControl({ onChanged }: { onChanged?: () => void }) {
         // rather than letting the fields look editable.
         <div style={{
           padding: '11px 16px', fontSize: 'var(--fs-caption)', lineHeight: 1.65,
-          background: 'var(--sann-warning-soft)', color: 'var(--sann-warning-ink)',
-          borderTop: '1px solid var(--sann-line)',
+          background: 'var(--mt-warning-soft)', color: 'var(--mt-warning-ink)',
+          borderTop: '1px solid var(--mt-line)',
         }}>
           <b>ยังไม่ได้รัน migration 090</b> — ตอนนี้ระบบใช้ค่าที่ฝังมาในโค้ด แก้ในหน้านี้ไม่ได้
           จนกว่าจะรัน SQL ใน Supabase
@@ -117,30 +117,30 @@ export function CampaignControl({ onChanged }: { onChanged?: () => void }) {
       {msg && (
         <div style={{
           padding: '10px 16px', fontSize: 'var(--fs-caption)',
-          borderTop: '1px solid var(--sann-line)',
-          color: msg.ok ? 'var(--sann-success)' : 'var(--sann-danger)',
+          borderTop: '1px solid var(--mt-line)',
+          color: msg.ok ? 'var(--mt-success)' : 'var(--mt-danger)',
         }}>{msg.text}</div>
       )}
 
       {open && (
-        <div style={{ borderTop: '1px solid var(--sann-line)', padding: 16 }}>
+        <div style={{ borderTop: '1px solid var(--mt-line)', padding: 16 }}>
 
           <div style={{ display: 'flex', gap: 6, marginBottom: 16 }}>
             {([['settings', 'ตั้งค่าแคมเปญ'], ['issue', 'ออก Voucher เอง']] as const).map(([k, l]) => (
-              <button key={k} className="sann-chip" onClick={() => { setTab(k); setMsg(null) }}
+              <button key={k} className="mt-chip" onClick={() => { setTab(k); setMsg(null) }}
                 aria-pressed={tab === k}
                 style={{
                   cursor: 'pointer', fontWeight: 600,
                   ...(tab === k
-                    ? { background: 'var(--sann-ink)', borderColor: 'var(--sann-ink)', color: '#fff' }
-                    : { background: 'var(--sann-card)' }),
+                    ? { background: 'var(--mt-ink)', borderColor: 'var(--mt-ink)', color: '#fff' }
+                    : { background: 'var(--mt-card)' }),
                 }}>{l}</button>
             ))}
           </div>
 
           {tab === 'settings' ? (
             <>
-              <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.7, margin: '0 0 16px' }}>
+              <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.7, margin: '0 0 16px' }}>
                 การแก้ที่นี่มีผลกับ <b>คนที่ซื้อหลังจากนี้</b> เท่านั้น —
                 Voucher ที่ขายไปแล้วเก็บเงื่อนไขของตัวเองไว้ในใบนั้น (ราคา วันที่ใช้ได้ วันหมดอายุ)
                 จึงไม่มีทางเปลี่ยนสิ่งที่ลูกค้าจ่ายเงินไปแล้ว
@@ -199,7 +199,7 @@ export function CampaignControl({ onChanged }: { onChanged?: () => void }) {
                 </Field>
               )}
 
-              <button className="sann-btn" disabled={busy || !d.stored} style={{ marginTop: 14 }}
+              <button className="mt-btn" disabled={busy || !d.stored} style={{ marginTop: 14 }}
                 onClick={() => void patch({
                   name: f.name, price: f.price, faceValue: f.faceValue,
                   salesOpenAt: f.salesOpenAt, salesCloseAt: f.salesCloseAt, expiresOn: f.expiresOn,
@@ -246,24 +246,24 @@ function IssueForm({ onDone, price }: { onDone: () => void; price: number }) {
 
   if (out) return (
     <div>
-      <p style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-success)', margin: '0 0 10px' }}>
+      <p style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-success)', margin: '0 0 10px' }}>
         ออก {out.codes.length} ใบแล้ว · {out.orderRef}
         {out.emailed ? ' · ส่งอีเมลแล้ว' : ''}
       </p>
       {!out.emailed && (
         // The codes exist and work. Only the email failed, and Admin →
         // Vouchers can resend it — so this is a warning, not a failure.
-        <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-danger)', margin: '0 0 10px', lineHeight: 1.6 }}>
+        <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-danger)', margin: '0 0 10px', lineHeight: 1.6 }}>
           แต่ <b>ส่งอีเมลไม่สำเร็จ</b>: {out.emailError} — Voucher ใช้ได้แล้ว
           กดปุ่ม “ส่งอีเมลซ้ำ” ในตารางด้านล่างได้เลย
         </p>
       )}
       <div style={{
         fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-small)', lineHeight: 1.9,
-        background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)',
+        background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)',
         borderRadius: 9, padding: '10px 13px',
       }}>{out.codes.map((c: string) => <div key={c}>{c}</div>)}</div>
-      <button className="sann-btn secondary" style={{ marginTop: 12 }}
+      <button className="mt-btn secondary" style={{ marginTop: 12 }}
         onClick={() => { setOut(null); setV({ name: '', email: '', phone: '', qty: 1, pricePaid: 0, note: '' }) }}>
         ออกใบใหม่
       </button>
@@ -275,7 +275,7 @@ function IssueForm({ onDone, price }: { onDone: () => void; price: number }) {
 
   return (
     <>
-      <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.7, margin: '0 0 16px' }}>
+      <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.7, margin: '0 0 16px' }}>
         ใช้กับกรณีที่ปุ่มซื้อหน้าเว็บทำไม่ได้ — ขายหน้าเคาน์เตอร์เป็นเงินสด ชดเชยลูกค้า หรือแจก
         Voucher จะ <b>ใช้ได้ทันที</b> และส่งอีเมลฉบับเดียวกับที่ลูกค้าซื้อเองได้รับ
       </p>
@@ -300,7 +300,7 @@ function IssueForm({ onDone, price }: { onDone: () => void; price: number }) {
           <input style={input} type="number" min={0} value={v.pricePaid}
             onChange={e => setV({ ...v, pricePaid: Number(e.target.value) })} />
           {v.pricePaid === 0 && (
-            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
               ไม่นับเป็นยอดขาย · ใส่ {price} ถ้าเก็บเงินสดมาแล้ว
             </span>
           )}
@@ -311,9 +311,9 @@ function IssueForm({ onDone, price }: { onDone: () => void; price: number }) {
           onChange={e => setV({ ...v, note: e.target.value })} />
       </Field>
 
-      {err && <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-danger)', marginTop: 10 }}>{err}</p>}
+      {err && <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-danger)', marginTop: 10 }}>{err}</p>}
 
-      <button className="sann-btn" disabled={busy || !ok} style={{ marginTop: 14 }} onClick={issue}>
+      <button className="mt-btn" disabled={busy || !ok} style={{ marginTop: 14 }} onClick={issue}>
         {busy ? 'กำลังออก…' : `ออก Voucher ${v.qty} ใบ`}
       </button>
     </>
@@ -334,9 +334,9 @@ function DowPicker({ value, onChange, disabled = [] }: {
             style={{
               minWidth: 42, padding: '7px 9px', borderRadius: 8, cursor: off ? 'not-allowed' : 'pointer',
               fontSize: 'var(--fs-caption)', fontWeight: 600, fontFamily: 'inherit',
-              border: `1px solid ${on ? 'var(--sann-ink)' : 'var(--sann-line)'}`,
-              background: on ? 'var(--sann-ink)' : 'var(--sann-card)',
-              color: on ? '#fff' : off ? 'var(--sann-muted)' : 'var(--sann-ink)',
+              border: `1px solid ${on ? 'var(--mt-ink)' : 'var(--mt-line)'}`,
+              background: on ? 'var(--mt-ink)' : 'var(--mt-card)',
+              color: on ? '#fff' : off ? 'var(--mt-muted)' : 'var(--mt-ink)',
               opacity: off ? .45 : 1,
             }}>{label}</button>
         )
@@ -359,7 +359,7 @@ function Field({ label, hint, wide, children }: {
       </span>
       {children}
       {hint && (
-        <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4 }}>
+        <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4 }}>
           {hint}
         </span>
       )}
@@ -368,7 +368,7 @@ function Field({ label, hint, wide, children }: {
 }
 
 const input: React.CSSProperties = {
-  width: '100%', padding: '8px 11px', border: '1px solid var(--sann-line)',
+  width: '100%', padding: '8px 11px', border: '1px solid var(--mt-line)',
   borderRadius: 8, fontSize: 'var(--fs-small)', fontFamily: 'inherit',
-  background: 'var(--sann-card)', color: 'var(--sann-ink)',
+  background: 'var(--mt-card)', color: 'var(--mt-ink)',
 }

@@ -4,7 +4,7 @@ import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { AdminTopbar } from '../../../admin-shell'
 import CashierFolio from '@/components/cashier-folio'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 
 interface B {
   id: string; booking_ref: string; booking_source: string; status: string
@@ -43,7 +43,7 @@ export default function CashierPage() {
     } catch (e) { setMsg('✗ ' + (e as Error).message) } finally { setCheckingOut(false) }
   }
 
-  if (loading) return (<><AdminTopbar title="Cashier" /><div className="admin-content"><SannLoader label="กำลังโหลดโฟลิโอ…" /></div></>)
+  if (loading) return (<><AdminTopbar title="Cashier" /><div className="admin-content"><BrandLoader label="กำลังโหลดโฟลิโอ…" /></div></>)
   if (!b) return (<><AdminTopbar title="Cashier" /><div className="admin-content"><div style={{ padding: 60, textAlign: 'center', color: '#B91C1C' }}>ไม่พบการจอง</div></div></>)
 
   const guest = b.guests?.full_name || b.ota_guest_name || '—'
@@ -52,15 +52,15 @@ export default function CashierPage() {
       <AdminTopbar title={`Cashier · ${b.booking_ref}`} />
       <div className="admin-content" style={{ maxWidth: 860 }}>
         <div style={{ marginBottom: 14 }}>
-          <Link href={`/admin/bookings/${b.id}`} style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-terracotta)', textDecoration: 'none', fontWeight: 600 }}>← กลับไปการจอง</Link>
+          <Link href={`/admin/bookings/${b.id}`} style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-terracotta)', textDecoration: 'none', fontWeight: 600 }}>← กลับไปการจอง</Link>
         </div>
 
         {/* Booking summary */}
         <div className="admin-card" style={{ padding: '16px 20px', marginBottom: 16, display: 'flex', flexWrap: 'wrap', gap: '6px 24px', alignItems: 'baseline' }}>
           <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', fontWeight: 700 }}>{b.booking_ref}</div>
           <div style={{ fontSize: 'var(--fs-body)', fontWeight: 500 }}>{guest}</div>
-          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>{fmtDate(b.check_in_date)} → {fmtDate(b.check_out_date)} · {b.nights} คืน · {b.num_guests} ท่าน</div>
-          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>{(b.room_type ?? b.rooms?.type ?? '').replace('_', ' ')} · {(b.booking_source ?? '').replace('_', ' ')}</div>
+          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>{fmtDate(b.check_in_date)} → {fmtDate(b.check_out_date)} · {b.nights} คืน · {b.num_guests} ท่าน</div>
+          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>{(b.room_type ?? b.rooms?.type ?? '').replace('_', ' ')} · {(b.booking_source ?? '').replace('_', ' ')}</div>
         </div>
 
         <CashierFolio bookingId={b.id} bookingRef={b.booking_ref} onBalance={setBalance} />
@@ -72,10 +72,10 @@ export default function CashierPage() {
           const settled = balance !== null && balance <= 0.005
           return (
             <div className="admin-card" style={{ padding: 18, marginTop: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-              <div style={{ fontSize: 'var(--fs-small)', color: settled ? '#16A34A' : 'var(--sann-muted)' }}>
+              <div style={{ fontSize: 'var(--fs-small)', color: settled ? '#16A34A' : 'var(--mt-muted)' }}>
                 {balance === null ? 'กำลังโหลดยอด…' : settled ? 'ยอดคงเหลือ 0 — พร้อมเช็คเอาต์' : 'ต้องตัดจ่ายให้ยอดคงเหลือเป็น 0 ก่อนถึงจะเช็คเอาต์ได้'}
               </div>
-              <button className="sann-btn" disabled={!settled || checkingOut}
+              <button className="mt-btn" disabled={!settled || checkingOut}
                 style={{ background: settled ? '#16A34A' : '#9CA3AF', color: '#fff', border: 'none', cursor: settled && !checkingOut ? 'pointer' : 'not-allowed' }}
                 onClick={checkout}>
                 {checkingOut ? 'กำลังเช็คเอาต์…' : '✓ เช็คเอาต์'}

@@ -55,7 +55,7 @@ const COPY = {
   },
 }
 
-const STAMP = path.join(process.cwd(), 'public', 'assets', 'sann-stamp.png')
+const STAMP = path.join(process.cwd(), 'public', 'assets', 'mt-stamp.png')
 
 /** "31 Oct 2026, 14:05" — the moment it was issued, Bangkok time. */
 function issuedAt(lang: ConfirmLang): string {

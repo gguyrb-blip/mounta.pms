@@ -23,11 +23,11 @@ const CSS = SASANI_CSS + `
 .s-in{animation:s-in .25s ease-out backwards}
 @keyframes s-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.s-in{animation:none}}
-.s-ask:focus-within{border-color:var(--sann-terracotta)}
-.s-ask textarea::placeholder,.s-ask input::placeholder{color:var(--sann-muted)}
+.s-ask:focus-within{border-color:var(--mt-terracotta)}
+.s-ask textarea::placeholder,.s-ask input::placeholder{color:var(--mt-muted)}
 .s-still *{animation:none!important}
 .s-rail::-webkit-scrollbar{display:none}
-.s-caret{display:inline-block;width:2px;height:.95em;margin-left:2px;vertical-align:-.1em;background:var(--sann-terracotta);animation:s-blink .9s steps(1) infinite}
+.s-caret{display:inline-block;width:2px;height:.95em;margin-left:2px;vertical-align:-.1em;background:var(--mt-terracotta);animation:s-blink .9s steps(1) infinite}
 @keyframes s-blink{50%{opacity:0}}
 .s-rise{animation:s-rise .42s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes s-rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -87,36 +87,36 @@ export function ChatFrame({ name, role, live, formLabel, onForm, children, foote
     requestAnimationFrame(() => { el.scrollTop = el.scrollHeight })
   }, [scrollKey])
   return (
-    <div style={{ height: '100dvh', display: 'flex', flexDirection: 'column', background: 'var(--sann-bg)' }}>
+    <div style={{ height: '100dvh', display: 'flex', flexDirection: 'column', background: 'var(--mt-bg)' }}>
       <style>{CSS}</style>
       {top}
-      <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: 'var(--sann-card)', borderBottom: '1px solid var(--sann-line)' }}>
+      <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: 'var(--mt-card)', borderBottom: '1px solid var(--mt-line)' }}>
         <span style={{ width: 42, height: 42, borderRadius: '50%', background: '#FDF1EA', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
           <SasaniCat size={40} />
         </span>
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ fontWeight: 600, fontSize: 'var(--fs-heading)', lineHeight: 1.2 }}>{name}</div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
             {live && <span aria-hidden="true" style={{ display: 'inline-block', width: 7, height: 7, borderRadius: '50%', background: '#16A34A', marginRight: 6, verticalAlign: 1 }} />}
             {role}
           </div>
         </div>
         {formLabel && onForm && (
           <button type="button" onClick={onForm}
-            style={{ flexShrink: 0, padding: '7px 12px', borderRadius: 999, border: '1px solid var(--sann-line)', background: 'var(--sann-card)', color: 'var(--sann-ink)', fontSize: 'var(--fs-caption)', fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit' }}>
+            style={{ flexShrink: 0, padding: '7px 12px', borderRadius: 999, border: '1px solid var(--mt-line)', background: 'var(--mt-card)', color: 'var(--mt-ink)', fontSize: 'var(--fs-caption)', fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit' }}>
             {formLabel}
           </button>
         )}
       </div>
       {progress && progress.total > 0 && (
-        <div aria-hidden="true" style={{ flexShrink: 0, display: 'flex', gap: 4, padding: '0 14px 8px', background: 'var(--sann-card)', borderBottom: '1px solid var(--sann-line)', marginTop: -1 }}>
+        <div aria-hidden="true" style={{ flexShrink: 0, display: 'flex', gap: 4, padding: '0 14px 8px', background: 'var(--mt-card)', borderBottom: '1px solid var(--mt-line)', marginTop: -1 }}>
           {Array.from({ length: progress.total }).map((_, i) => (
-            <span key={i} style={{ flex: 1, height: 3, borderRadius: 2, background: i < progress.step ? 'var(--sann-terracotta)' : 'var(--sann-line)', transition: 'background .3s' }} />
+            <span key={i} style={{ flex: 1, height: 3, borderRadius: 2, background: i < progress.step ? 'var(--mt-terracotta)' : 'var(--mt-line)', transition: 'background .3s' }} />
           ))}
         </div>
       )}
       <div ref={logRef} aria-live="polite"
-        style={{ flex: 1, minHeight: 0, overflowY: 'auto', overscrollBehavior: 'contain', padding: '16px 14px 20px', display: 'flex', flexDirection: 'column', gap: 10, background: 'var(--sann-bg-2)' }}>
+        style={{ flex: 1, minHeight: 0, overflowY: 'auto', overscrollBehavior: 'contain', padding: '16px 14px 20px', display: 'flex', flexDirection: 'column', gap: 10, background: 'var(--mt-bg-2)' }}>
         {children}
       </div>
       {footer && (
@@ -124,7 +124,7 @@ export function ChatFrame({ name, role, live, formLabel, onForm, children, foote
         // The safe-area inset only counts once a page opts into viewport-fit=cover,
         // which this app does not — so on an iPhone it reads 0, and the button
         // sat 10px off the bottom edge, against the home indicator.
-        <div style={{ flexShrink: 0, background: 'var(--sann-bg)', borderTop: '1px solid var(--sann-line)', padding: '12px 18px max(22px, calc(12px + env(safe-area-inset-bottom, 0px)))' }}>
+        <div style={{ flexShrink: 0, background: 'var(--mt-bg)', borderTop: '1px solid var(--mt-line)', padding: '12px 18px max(22px, calc(12px + env(safe-area-inset-bottom, 0px)))' }}>
           {footer}
         </div>
       )}
@@ -161,8 +161,8 @@ export function Bot({ children, wide, err, animate = true, avatar, bare }: {
         <div style={{
           maxWidth: wide ? '100%' : '86%', flex: wide ? 1 : undefined, minWidth: 0,
           padding: wide ? 14 : '10px 14px', borderRadius: 18, borderBottomLeftRadius: 6, boxSizing: 'border-box',
-          background: err ? '#FBEAE5' : 'var(--sann-card)', border: `1px solid ${err ? '#F2C6B8' : 'var(--sann-line)'}`,
-          color: err ? 'var(--sann-terracotta)' : 'var(--sann-ink)', fontSize: 'var(--fs-body)', lineHeight: 1.55, overflowWrap: 'anywhere',
+          background: err ? '#FBEAE5' : 'var(--mt-card)', border: `1px solid ${err ? '#F2C6B8' : 'var(--mt-line)'}`,
+          color: err ? 'var(--mt-terracotta)' : 'var(--mt-ink)', fontSize: 'var(--fs-body)', lineHeight: 1.55, overflowWrap: 'anywhere',
         }}>
           {children}
         </div>
@@ -176,7 +176,7 @@ export function Me({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
       flex: 'none', alignSelf: 'flex-end', maxWidth: '86%', padding: '10px 14px', borderRadius: 18, borderBottomRightRadius: 6,
-      background: 'var(--sann-ink)', color: '#fff', fontSize: 'var(--fs-body)', lineHeight: 1.55, overflowWrap: 'anywhere', whiteSpace: 'pre-wrap',
+      background: 'var(--mt-ink)', color: '#fff', fontSize: 'var(--fs-body)', lineHeight: 1.55, overflowWrap: 'anywhere', whiteSpace: 'pre-wrap',
     }}>
       {children}
     </div>
@@ -188,9 +188,9 @@ export function Typing({ label }: { label: string }) {
   return (
     <div className="s-in" style={{ flex: 'none', display: 'flex', alignItems: 'flex-end', gap: 6 }}>
       <Avatar live />
-      <div style={{ padding: '10px 14px', borderRadius: 18, borderBottomLeftRadius: 6, background: 'var(--sann-card)', border: '1px solid var(--sann-line)' }}>
+      <div style={{ padding: '10px 14px', borderRadius: 18, borderBottomLeftRadius: 6, background: 'var(--mt-card)', border: '1px solid var(--mt-line)' }}>
         <span aria-label={label}><span className="s-dot" /><span className="s-dot" /><span className="s-dot" /></span>
-        <span style={{ marginLeft: 6, color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>{label}</span>
+        <span style={{ marginLeft: 6, color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>{label}</span>
       </div>
     </div>
   )
@@ -207,9 +207,9 @@ export function Replies({ items }: { items: Reply[] }) {
           style={{
             padding: r.sub ? '9px 14px' : '10px 16px', borderRadius: 16, cursor: r.disabled ? 'default' : 'pointer', fontFamily: 'inherit',
             textAlign: 'left', fontSize: 'var(--fs-body)', fontWeight: 500, opacity: r.disabled ? .45 : 1,
-            background: r.primary ? 'var(--sann-terracotta)' : 'var(--sann-card)',
-            color: r.primary ? '#fff' : 'var(--sann-ink)',
-            border: `1.5px solid ${r.primary ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`,
+            background: r.primary ? 'var(--mt-terracotta)' : 'var(--mt-card)',
+            color: r.primary ? '#fff' : 'var(--mt-ink)',
+            border: `1.5px solid ${r.primary ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`,
           }}>
           {r.label}
           {r.sub && <span style={{ display: 'block', fontSize: 'var(--fs-caption)', fontWeight: 400, opacity: .8, marginTop: 1 }}>{r.sub}</span>}
@@ -250,13 +250,13 @@ export function Composer({ value, onChange, onSend, onEmpty, placeholder, sendLa
   // 16px, literally: iOS zooms the page into any smaller input.
   const field: React.CSSProperties = {
     flex: 1, minWidth: 0, border: 0, outline: 'none', background: 'none', padding: '9px 2px', fontSize: 16, lineHeight: 1.45,
-    fontFamily: mono ? 'var(--ff-mono)' : 'inherit', color: 'var(--sann-ink)',
+    fontFamily: mono ? 'var(--ff-mono)' : 'inherit', color: 'var(--mt-ink)',
   }
   return (
     <form className="s-ask" onSubmit={e => { e.preventDefault(); send() }}
       style={{
         position: 'relative', display: 'flex', alignItems: 'center', gap: 8,
-        background: '#fff', border: '1px solid var(--sann-line)', borderRadius: 26, padding: '5px 5px 5px 14px',
+        background: '#fff', border: '1px solid var(--mt-line)', borderRadius: 26, padding: '5px 5px 5px 14px',
         boxShadow: hero ? '0 18px 40px -22px rgba(178,61,29,.45)' : 'none', transition: 'border-color .15s',
       }}>
       {hero && <style>{CSS}</style>}
@@ -265,7 +265,7 @@ export function Composer({ value, onChange, onSend, onEmpty, placeholder, sendLa
           <SasaniCat size={54} />
         </span>
       )}
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--sann-terracotta)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--mt-terracotta)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
         <path d="M4 5h16v11H9l-5 4z" />
       </svg>
       {hero ? (
@@ -278,7 +278,7 @@ export function Composer({ value, onChange, onSend, onEmpty, placeholder, sendLa
           type={type} inputMode={inputMode} enterKeyHint="send" autoComplete="off" aria-label={placeholder} style={field} />
       )}
       <button type="submit" disabled={disabled} aria-label={sendLabel}
-        style={{ flexShrink: 0, width: 42, height: 42, borderRadius: '50%', border: 0, background: 'var(--sann-terracotta)', color: '#fff', display: 'grid', placeItems: 'center', cursor: 'pointer', opacity: disabled ? .45 : 1 }}>
+        style={{ flexShrink: 0, width: 42, height: 42, borderRadius: '50%', border: 0, background: 'var(--mt-terracotta)', color: '#fff', display: 'grid', placeItems: 'center', cursor: 'pointer', opacity: disabled ? .45 : 1 }}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
@@ -298,7 +298,7 @@ export function PhotoButton({ label, onPick, disabled }: { label: string; onPick
       <input ref={ref} type="file" accept="image/*" style={{ display: 'none' }}
         onChange={e => { const f = e.target.files?.[0]; if (f) onPick(f); e.target.value = '' }} />
       <button type="button" onClick={() => ref.current?.click()} disabled={disabled}
-        style={{ width: '100%', height: 48, borderRadius: 999, border: 0, background: 'var(--sann-terracotta)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-body)', cursor: 'pointer', fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, opacity: disabled ? .5 : 1 }}>
+        style={{ width: '100%', height: 48, borderRadius: 999, border: 0, background: 'var(--mt-terracotta)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-body)', cursor: 'pointer', fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, opacity: disabled ? .5 : 1 }}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M3 8.5a2 2 0 0 1 2-2h1.5l1.1-1.7a1 1 0 0 1 .84-.45h7.12a1 1 0 0 1 .84.45L17.5 6.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8.5Z" /><circle cx="12" cy="13" r="3.2" />
         </svg>
@@ -316,7 +316,7 @@ export function ActionButton({ children, onClick, href, newTab, disabled }: {
   disabled?: boolean
 }) {
   const style: React.CSSProperties = {
-    width: '100%', height: 50, borderRadius: 999, border: 0, background: 'var(--sann-terracotta)', color: '#fff', fontWeight: 600,
+    width: '100%', height: 50, borderRadius: 999, border: 0, background: 'var(--mt-terracotta)', color: '#fff', fontWeight: 600,
     fontSize: 'var(--fs-body)', cursor: disabled ? 'default' : 'pointer', fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center',
     justifyContent: 'center', gap: 8, textDecoration: 'none', opacity: disabled ? .5 : 1, boxSizing: 'border-box',
   }
@@ -326,9 +326,9 @@ export function ActionButton({ children, onClick, href, newTab, disabled }: {
 
 // ── Cards the chat draws ─────────────────────────────────────────────────────
 
-const card: React.CSSProperties = { background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 16, overflow: 'hidden' }
-const kSt: React.CSSProperties = { fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }
-const vSt: React.CSSProperties = { fontSize: 'var(--fs-body)', fontWeight: 600, color: 'var(--sann-ink)' }
+const card: React.CSSProperties = { background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 16, overflow: 'hidden' }
+const kSt: React.CSSProperties = { fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }
+const vSt: React.CSSProperties = { fontSize: 'var(--fs-body)', fontWeight: 600, color: 'var(--mt-ink)' }
 
 const TILE_ICON: Record<'key' | 'bed' | 'chat', string> = {
   key: 'M14.5 4a5.5 5.5 0 1 1-4.9 8L3 18.6V21h3v-2h2v-2h2l1.5-1.5A5.5 5.5 0 0 1 14.5 4ZM16 7.5h.01',
@@ -415,21 +415,21 @@ export function Welcome({ title, sub, options, chips }: {
             style={{
               display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left', padding: '12px 14px', borderRadius: 14,
               // The first tile is the one to tap: ringed in the house colour.
-              border: i === 0 ? '1.5px solid var(--sann-terracotta)' : '1px solid var(--sann-line)',
-              background: i === 0 ? '#FFF8F4' : 'var(--sann-bg)',
-              cursor: 'pointer', fontFamily: 'inherit', color: 'var(--sann-ink)',
+              border: i === 0 ? '1.5px solid var(--mt-terracotta)' : '1px solid var(--mt-line)',
+              background: i === 0 ? '#FFF8F4' : 'var(--mt-bg)',
+              cursor: 'pointer', fontFamily: 'inherit', color: 'var(--mt-ink)',
               visibility: tilesOn ? 'visible' : 'hidden',
               // One at a time, a beat apart.
               animationDelay: tilesOn ? `${i * TILE_GAP_MS}ms` : undefined,
             }}>
             <span style={{ width: 38, height: 38, borderRadius: 11, background: '#FBEDE6', display: 'grid', placeItems: 'center', flex: 'none' }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--sann-terracotta)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={TILE_ICON[o.icon]} /></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--mt-terracotta)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={TILE_ICON[o.icon]} /></svg>
             </span>
             <span style={{ flex: 1, minWidth: 0 }}>
               <span style={{ display: 'block', ...vSt }}>{o.title}</span>
               <span style={{ display: 'block', ...kSt, marginTop: 1 }}>{o.sub}</span>
             </span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--sann-muted)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}><path d="M9 6l6 6-6 6" /></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--mt-muted)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}><path d="M9 6l6 6-6 6" /></svg>
           </button>
         ))}
       </div>
@@ -437,8 +437,8 @@ export function Welcome({ title, sub, options, chips }: {
         <div className={tilesOn ? 's-rise' : undefined}
           style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 6, marginTop: 12, visibility: tilesOn ? 'visible' : 'hidden', animationDelay: tilesOn ? `${options.length * TILE_GAP_MS + 150}ms` : undefined }}>
           {chips.map(c => (
-            <span key={c} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 10px', borderRadius: 999, background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', ...kSt, whiteSpace: 'nowrap' }}>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--sann-terracotta)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            <span key={c} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 10px', borderRadius: 999, background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', ...kSt, whiteSpace: 'nowrap' }}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--mt-terracotta)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
               {c}
             </span>
           ))}
@@ -462,7 +462,7 @@ export function DatePickCard({ title, days, selected, onSelect, nights, onNights
   checkout: string
   confirmLabel: string; onConfirm: () => void
 }) {
-  const stepBtn: React.CSSProperties = { width: 36, height: 36, borderRadius: '50%', border: '1px solid var(--sann-line)', background: 'var(--sann-card)', color: 'var(--sann-ink)', fontSize: 18, lineHeight: 1, cursor: 'pointer', fontFamily: 'inherit' }
+  const stepBtn: React.CSSProperties = { width: 36, height: 36, borderRadius: '50%', border: '1px solid var(--mt-line)', background: 'var(--mt-card)', color: 'var(--mt-ink)', fontSize: 18, lineHeight: 1, cursor: 'pointer', fontFamily: 'inherit' }
   return (
     <div style={{ ...card, padding: 12, display: 'grid', gap: 10 }}>
       <div style={{ ...kSt, fontWeight: 600 }}>{title}</div>
@@ -472,15 +472,15 @@ export function DatePickCard({ title, days, selected, onSelect, nights, onNights
           return (
             <button key={d.iso} type="button" onClick={() => onSelect(d.iso)} aria-pressed={on}
               style={{ flex: 'none', width: 52, padding: '6px 0', borderRadius: 12, textAlign: 'center', cursor: 'pointer', fontFamily: 'inherit',
-                border: `1px solid ${on ? 'var(--sann-terracotta)' : 'var(--sann-line)'}`, background: on ? 'var(--sann-terracotta)' : 'var(--sann-bg)', color: on ? '#fff' : 'var(--sann-muted)' }}>
+                border: `1px solid ${on ? 'var(--mt-terracotta)' : 'var(--mt-line)'}`, background: on ? 'var(--mt-terracotta)' : 'var(--mt-bg)', color: on ? '#fff' : 'var(--mt-muted)' }}>
               <span style={{ display: 'block', fontSize: 'var(--fs-micro)', whiteSpace: 'nowrap' }}>{d.top}</span>
-              <span style={{ display: 'block', fontSize: 'var(--fs-title)', fontWeight: 600, color: on ? '#fff' : 'var(--sann-ink)', lineHeight: 1.25 }}>{d.num}</span>
+              <span style={{ display: 'block', fontSize: 'var(--fs-title)', fontWeight: 600, color: on ? '#fff' : 'var(--mt-ink)', lineHeight: 1.25 }}>{d.num}</span>
               <span style={{ display: 'block', fontSize: 'var(--fs-micro)' }}>{d.bottom}</span>
             </button>
           )
         })}
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', borderRadius: 12, background: 'var(--sann-bg)', border: '1px solid var(--sann-line)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', borderRadius: 12, background: 'var(--mt-bg)', border: '1px solid var(--mt-line)' }}>
         <div><div style={kSt}>{nightsName}</div><div style={vSt}>{nightsLabel}</div></div>
         <div style={{ display: 'flex', gap: 8 }}>
           <button type="button" style={{ ...stepBtn, opacity: nights <= 1 ? .4 : 1 }} disabled={nights <= 1} onClick={() => onNights(nights - 1)} aria-label="−">−</button>
@@ -489,7 +489,7 @@ export function DatePickCard({ title, days, selected, onSelect, nights, onNights
       </div>
       <div style={{ ...kSt, textAlign: 'center' }}>{checkout}</div>
       <button type="button" onClick={onConfirm} disabled={!selected}
-        style={{ height: 44, borderRadius: 999, border: 0, background: 'var(--sann-terracotta)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-small)', cursor: 'pointer', fontFamily: 'inherit', opacity: selected ? 1 : .5 }}>
+        style={{ height: 44, borderRadius: 999, border: 0, background: 'var(--mt-terracotta)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-small)', cursor: 'pointer', fontFamily: 'inherit', opacity: selected ? 1 : .5 }}>
         {confirmLabel}
       </button>
     </div>
@@ -509,21 +509,21 @@ export function Ticket({ head, inLabel, inDate, inTime, outLabel, outDate, outTi
 }) {
   return (
     <div style={card}>
-      {head && <div style={{ padding: '10px 14px', borderBottom: '1px solid var(--sann-line)' }}>{head}</div>}
+      {head && <div style={{ padding: '10px 14px', borderBottom: '1px solid var(--mt-line)' }}>{head}</div>}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 6, padding: '12px 14px' }}>
         <div><div style={kSt}>{inLabel}</div><div style={vSt}>{inDate}</div><div style={kSt}>{inTime}</div></div>
-        <div style={{ textAlign: 'center', color: 'var(--sann-terracotta)', fontSize: 'var(--fs-caption)', fontWeight: 600 }}>
+        <div style={{ textAlign: 'center', color: 'var(--mt-terracotta)', fontSize: 'var(--fs-caption)', fontWeight: 600 }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: 'block', margin: '0 auto 2px' }}><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></svg>
           {nights}
         </div>
         <div style={{ textAlign: 'right' }}><div style={kSt}>{outLabel}</div><div style={vSt}>{outDate}</div><div style={kSt}>{outTime}</div></div>
       </div>
-      <div style={{ borderTop: '1.5px dashed var(--sann-line)', padding: '10px 14px', display: 'grid', gap: 6 }}>
+      <div style={{ borderTop: '1.5px dashed var(--mt-line)', padding: '10px 14px', display: 'grid', gap: 6 }}>
         {rows.map((r, i) => (
           <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
             <span style={{ ...kSt, fontSize: 'var(--fs-small)', minWidth: 0 }}>{r.k}</span>
             <span style={{ flexShrink: 0, whiteSpace: 'nowrap', fontFamily: r.mono ? 'var(--ff-mono)' : undefined, fontWeight: r.accent ? 700 : 500,
-              fontSize: r.accent ? 'var(--fs-heading)' : 'var(--fs-small)', color: r.accent ? 'var(--sann-terracotta)' : 'var(--sann-ink)' }}>{r.v}</span>
+              fontSize: r.accent ? 'var(--fs-heading)' : 'var(--fs-small)', color: r.accent ? 'var(--mt-terracotta)' : 'var(--mt-ink)' }}>{r.v}</span>
           </div>
         ))}
       </div>

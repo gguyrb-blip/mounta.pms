@@ -51,8 +51,8 @@ export default function WalkGuestPage() {
 
       <div style={{ position: 'absolute', top: 74, left: 64, right: 64, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span className="sann-chip" style={{ background: 'var(--sann-terracotta-soft)', color: 'var(--sann-terracotta)', borderColor: 'transparent' }}>Walk-in booking</span>
-          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>Step 4 of 5 · Your details</span>
+          <span className="mt-chip" style={{ background: 'var(--mt-terracotta-soft)', color: 'var(--mt-terracotta)', borderColor: 'transparent' }}>Walk-in booking</span>
+          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>Step 4 of 5 · Your details</span>
         </div>
         <StepDots total={5} current={3} labels={STEPS} />
       </div>
@@ -62,41 +62,41 @@ export default function WalkGuestPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div>
             <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 38, lineHeight: 1.1 }}>A few <em>quick details</em></div>
-            <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)', marginTop: 6 }}>Required for Thai immigration (TM-30). We never share your data.</div>
+            <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)', marginTop: 6 }}>Required for Thai immigration (TM-30). We never share your data.</div>
           </div>
 
-          <div style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 24, display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div className="sann-field">
-              <UserIcon size={18} color="var(--sann-muted)" />
+          <div style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 24, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div className="mt-field">
+              <UserIcon size={18} color="var(--mt-muted)" />
               <input value={form.name} onChange={e => set('name', e.target.value)} placeholder="Full name (as on passport)" autoFocus />
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <div className="sann-field" style={{ padding: '14px 18px', fontSize: 'var(--fs-body)' }}>
-                <GlobeIcon size={16} color="var(--sann-muted)" />
+              <div className="mt-field" style={{ padding: '14px 18px', fontSize: 'var(--fs-body)' }}>
+                <GlobeIcon size={16} color="var(--mt-muted)" />
                 <input value={form.nationality} onChange={e => set('nationality', e.target.value)} placeholder="Nationality" />
               </div>
-              <div className="sann-field" style={{ padding: '14px 18px', fontSize: 'var(--fs-body)' }}>
-                <CalendarIcon size={16} color="var(--sann-muted)" />
+              <div className="mt-field" style={{ padding: '14px 18px', fontSize: 'var(--fs-body)' }}>
+                <CalendarIcon size={16} color="var(--mt-muted)" />
                 <input value={form.dob} onChange={e => set('dob', e.target.value)} placeholder="Date of birth (DD/MM/YYYY)" />
               </div>
             </div>
-            <div className="sann-field">
-              <PhoneIcon size={18} color="var(--sann-muted)" />
+            <div className="mt-field">
+              <PhoneIcon size={18} color="var(--mt-muted)" />
               <input value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="Phone (WhatsApp / LINE)" type="tel" />
             </div>
-            <div className="sann-field">
-              <TicketIcon size={18} color="var(--sann-muted)" />
+            <div className="mt-field">
+              <TicketIcon size={18} color="var(--mt-muted)" />
               <input value={form.email} onChange={e => set('email', e.target.value)} placeholder="Email address" type="email" />
             </div>
           </div>
         </div>
 
         {/* Right: passport info */}
-        <div style={{ background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', letterSpacing: '.12em', textTransform: 'uppercase' }}>Passport / ID</div>
+        <div style={{ background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', letterSpacing: '.12em', textTransform: 'uppercase' }}>Passport / ID</div>
 
-          <div className="sann-field" style={{ background: 'var(--sann-card)' }}>
-            <UserIcon size={18} color="var(--sann-muted)" />
+          <div className="mt-field" style={{ background: 'var(--mt-card)' }}>
+            <UserIcon size={18} color="var(--mt-muted)" />
             <input value={form.passport} onChange={e => set('passport', e.target.value)} placeholder="Passport number" />
           </div>
 
@@ -131,14 +131,14 @@ export default function WalkGuestPage() {
             </div>
           </div>
 
-          {form.passport && <span className="sann-chip dot" style={{ color: 'var(--sann-success)', alignSelf: 'flex-start' }}>Passport number recorded</span>}
+          {form.passport && <span className="mt-chip dot" style={{ color: 'var(--mt-success)', alignSelf: 'flex-start' }}>Passport number recorded</span>}
 
-          <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--sann-card)', border: '1px solid var(--sann-line)', cursor: 'pointer' }}
+          <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--mt-card)', border: '1px solid var(--mt-line)', cursor: 'pointer' }}
             onClick={() => set('consent', !form.consent)}>
             <div style={{
               width: 20, height: 20, borderRadius: 6, flexShrink: 0,
-              background: form.consent ? 'var(--sann-terracotta)' : 'transparent',
-              border: '1.5px solid ' + (form.consent ? 'var(--sann-terracotta)' : 'var(--sann-line)'),
+              background: form.consent ? 'var(--mt-terracotta)' : 'transparent',
+              border: '1.5px solid ' + (form.consent ? 'var(--mt-terracotta)' : 'var(--mt-line)'),
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
               {form.consent && <CheckIcon size={12} color="#fff" />}
@@ -149,8 +149,8 @@ export default function WalkGuestPage() {
       </div>
 
       <KioskFooter
-        left={<button className="sann-btn ghost" onClick={() => router.back()}><ArrowLIcon size={18} /> Back</button>}
-        right={<button className="sann-btn primary" disabled={!canContinue} onClick={proceed}>Continue to payment <ArrowRIcon size={18} color="#fff" /></button>}
+        left={<button className="mt-btn ghost" onClick={() => router.back()}><ArrowLIcon size={18} /> Back</button>}
+        right={<button className="mt-btn primary" disabled={!canContinue} onClick={proceed}>Continue to payment <ArrowRIcon size={18} color="#fff" /></button>}
       />
     </KioskFrame>
   )

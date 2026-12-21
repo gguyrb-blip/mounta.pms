@@ -1,4 +1,4 @@
-"""Build public/fonts/sann-line-icons.woff2 — the emoji-as-line-icons font for
+"""Build public/fonts/line-icons.woff2 — the emoji-as-line-icons font for
 the v2 admin look (see the @font-face in app/admin/admin-v2.css).
 
 Takes Lucide's own icon font (lucide-static, ISC licence), copies the outlines
@@ -8,7 +8,7 @@ unicode-range to paste into the @font-face after adding an emoji.
 
     npm pack lucide-static@0.460.0 && tar xzf lucide-static-0.460.0.tgz
     pip install fonttools brotli
-    python3 scripts/build-line-icons.py package/font public/fonts/sann-line-icons.woff2
+    python3 scripts/build-line-icons.py package/font public/fonts/line-icons.woff2
 """
 import json
 import math
@@ -75,7 +75,7 @@ fb.setupCharacterMap(cm)
 fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics(adv)
 fb.setupHorizontalHeader(ascent=900, descent=-250)
-fb.setupNameTable({'familyName': 'SANN Line Icons', 'styleName': 'Regular'})
+fb.setupNameTable({'familyName': 'MT Line Icons', 'styleName': 'Regular'})
 fb.setupOS2(sTypoAscender=900, sTypoDescender=-250, usWinAscent=900, usWinDescent=250)
 fb.setupPost()
 fb.font.flavor = 'woff2'

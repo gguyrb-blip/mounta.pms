@@ -465,12 +465,12 @@ export default function AccountingPage() {
 
   const t = data?.totals
   const maxTrend = Math.max(1, ...(data?.trend ?? []).map(x => Math.max(x.incomeCash, x.expense)))
-  const card: React.CSSProperties = { background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 14, padding: 20 }
-  const lbl: React.CSSProperties = { fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }
-  const inp: React.CSSProperties = { border: '1px solid var(--sann-line)', borderRadius: 8, padding: '8px 10px', fontSize: 'var(--fs-small)', background: '#fff' }
+  const card: React.CSSProperties = { background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 14, padding: 20 }
+  const lbl: React.CSSProperties = { fontSize: 'var(--fs-caption)', fontWeight: 700, color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }
+  const inp: React.CSSProperties = { border: '1px solid var(--mt-line)', borderRadius: 8, padding: '8px 10px', fontSize: 'var(--fs-small)', background: '#fff' }
   const tabBtn = (active: boolean): React.CSSProperties => ({
-    padding: '8px 16px', borderRadius: 9, fontSize: 'var(--fs-body)', fontWeight: 700, cursor: 'pointer', border: '1px solid var(--sann-line)',
-    background: active ? 'var(--sann-ink)' : '#fff', color: active ? '#fff' : 'var(--sann-ink)',
+    padding: '8px 16px', borderRadius: 9, fontSize: 'var(--fs-body)', fontWeight: 700, cursor: 'pointer', border: '1px solid var(--mt-line)',
+    background: active ? 'var(--mt-ink)' : '#fff', color: active ? '#fff' : 'var(--mt-ink)',
   })
 
   return (
@@ -486,20 +486,20 @@ export default function AccountingPage() {
                 : <b>เฉพาะสาขา {shortName(branch)}</b>}
             </div>
             {/* Branch filter */}
-            <div style={{ display: 'inline-flex', border: '1px solid var(--sann-line)', borderRadius: 9, overflow: 'hidden', marginTop: 10 }}>
+            <div style={{ display: 'inline-flex', border: '1px solid var(--mt-line)', borderRadius: 9, overflow: 'hidden', marginTop: 10 }}>
               {[{ id: 'all', label: 'รวมทุกสาขา' }, ...properties.map(p => ({ id: p.id, label: p.name.replace('SANN ', '').split(' - ')[0] }))].map(o => (
                 <button key={o.id} onClick={() => setBranch(o.id)} style={{
                   padding: '6px 14px', fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', border: 'none',
-                  background: branch === o.id ? 'var(--sann-ink)' : 'transparent',
-                  color: branch === o.id ? '#fff' : 'var(--sann-muted)',
+                  background: branch === o.id ? 'var(--mt-ink)' : 'transparent',
+                  color: branch === o.id ? '#fff' : 'var(--mt-muted)',
                 }}>{o.label}</button>
               ))}
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <button className="sann-btn secondary" onClick={() => setMonth(m => addMonths(m, -1))}>‹</button>
+            <button className="mt-btn secondary" onClick={() => setMonth(m => addMonths(m, -1))}>‹</button>
             <div style={{ minWidth: 130, textAlign: 'center', fontWeight: 700 }}>{fmtMonth(month)}</div>
-            <button className="sann-btn secondary" onClick={() => setMonth(m => addMonths(m, 1))}>›</button>
+            <button className="mt-btn secondary" onClick={() => setMonth(m => addMonths(m, 1))}>›</button>
           </div>
         </div>
 
@@ -521,7 +521,7 @@ export default function AccountingPage() {
             📤 ส่งสำนักงานบัญชี
           </button>
         </div>
-        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginBottom: 18, lineHeight: 1.5 }}>
+        <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginBottom: 18, lineHeight: 1.5 }}>
           {tab === 'pnl' && '💡 กำไร/ขาดทุนแบบเงินสด — นับรายได้ที่ “รับเงินเข้าจริง” แล้ว − รายจ่ายเดือนนี้'}
           {tab === 'ledger' && '💡 เงินที่ยังไม่เข้าบัญชี — รอ OTA โอนตามรอบ / รอลูกค้าโอน · กด “รับเงินเข้าบัญชี” เมื่อเงินเข้าแล้ว'}
           {tab === 'cashflow' && '💡 สมุดบัญชีธนาคาร — เงินเข้า (รับชำระ) − เงินออก (รายจ่าย) · ยอดคงเหลือควรตรงกับ statement จริง'}
@@ -530,7 +530,7 @@ export default function AccountingPage() {
           {tab === 'financials' && '💡 งบการเงินเชิงบริหาร (ลงบัญชีอัตโนมัติจาก transaction) — งบทดลอง / กำไรขาดทุน / งบดุล'}
         </div>
 
-        {loading && !data && <div style={{ color: 'var(--sann-muted)' }}>Loading…</div>}
+        {loading && !data && <div style={{ color: 'var(--mt-muted)' }}>Loading…</div>}
 
         {/* ════════════════ P&L TAB ════════════════ */}
         {t && tab === 'pnl' && (
@@ -541,19 +541,19 @@ export default function AccountingPage() {
                 <div style={{ fontSize: 'var(--fs-body)', paddingTop: 4 }}>รายได้ · เงินเข้าจริงเดือนนี้</div>
                 <div style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', paddingTop: 4, color: '#16A34A' }}>{THB2(t.income_cash)}</div>
 
-                <div style={{ fontSize: 'var(--fs-body)', padding: '8px 0 12px', borderBottom: '1px solid var(--sann-line)' }}>รายจ่ายเดือนนี้</div>
-                <div style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', color: '#B91C1C', padding: '8px 0 12px', borderBottom: '1px solid var(--sann-line)' }}>−{THB2(t.expense)}</div>
+                <div style={{ fontSize: 'var(--fs-body)', padding: '8px 0 12px', borderBottom: '1px solid var(--mt-line)' }}>รายจ่ายเดือนนี้</div>
+                <div style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', color: '#B91C1C', padding: '8px 0 12px', borderBottom: '1px solid var(--mt-line)' }}>−{THB2(t.expense)}</div>
 
                 <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, paddingTop: 12 }}>กำไรสุทธิ (เงินสด)</div>
                 <div style={{ textAlign: 'right', fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-md)', paddingTop: 12, color: t.profit_cash >= 0 ? '#16A34A' : '#B91C1C' }}>{THB2(t.profit_cash)}</div>
 
                 <div />
-                <div style={{ textAlign: 'right', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>margin {t.income_cash > 0 ? Math.round((t.profit_cash / t.income_cash) * 100) : 0}%</div>
+                <div style={{ textAlign: 'right', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>margin {t.income_cash > 0 ? Math.round((t.profit_cash / t.income_cash) * 100) : 0}%</div>
               </div>
               {/* Accrual + receivable shown only as a secondary reference */}
-              <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px dashed var(--sann-line)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', display: 'flex', flexWrap: 'wrap', gap: '4px 20px' }}>
-                <span>ตามจอง (Accrual): <b style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-ink)' }}>{THB(t.income_accrual)}</b></span>
-                {data!.city_ledger.total > 0 && <span>ค้างรับ (ยังไม่เข้าบัญชี): <b style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-terracotta)' }}>{THB(data!.city_ledger.total)}</b> → ดูแท็บ City Ledger</span>}
+              <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px dashed var(--mt-line)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', display: 'flex', flexWrap: 'wrap', gap: '4px 20px' }}>
+                <span>ตามจอง (Accrual): <b style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-ink)' }}>{THB(t.income_accrual)}</b></span>
+                {data!.city_ledger.total > 0 && <span>ค้างรับ (ยังไม่เข้าบัญชี): <b style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-terracotta)' }}>{THB(data!.city_ledger.total)}</b> → ดูแท็บ City Ledger</span>}
               </div>
             </div>
 
@@ -572,14 +572,14 @@ export default function AccountingPage() {
                          s: `มูลค่า ${THB(data!.metrics.comp_value)} · ไม่นับใน ADR` }]
                     : []),
                 ].map(m => (
-                  <div key={m.l} style={{ border: '1px solid var(--sann-line)', borderRadius: 10, padding: '10px 12px' }}>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{m.l}</div>
-                    <div style={{ fontSize: 'var(--fs-title)', fontWeight: 700, fontFamily: 'var(--ff-mono)', marginTop: 2, color: 'var(--sann-ink)' }}>{m.v}</div>
-                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginTop: 2 }}>{m.s}</div>
+                  <div key={m.l} style={{ border: '1px solid var(--mt-line)', borderRadius: 10, padding: '10px 12px' }}>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{m.l}</div>
+                    <div style={{ fontSize: 'var(--fs-title)', fontWeight: 700, fontFamily: 'var(--ff-mono)', marginTop: 2, color: 'var(--mt-ink)' }}>{m.v}</div>
+                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginTop: 2 }}>{m.s}</div>
                   </div>
                 ))}
               </div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 10 }}>ADR/RevPAR คิดจาก Room Rate + Extra Bed + Extra Person (ไม่รวม cleaning/อื่น ๆ) · 1 หลัง</div>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 10 }}>ADR/RevPAR คิดจาก Room Rate + Extra Bed + Extra Person (ไม่รวม cleaning/อื่น ๆ) · 1 หลัง</div>
             </div>
 
             {/* Trend */}
@@ -592,12 +592,12 @@ export default function AccountingPage() {
                       <div title={`เงินเข้าจริง ${THB(m.incomeCash)}`} style={{ width: '34%', height: `${Math.max((m.incomeCash / maxTrend) * 80, 2)}px`, background: '#5C7A4F', borderRadius: '3px 3px 0 0' }} />
                       <div title={`รายจ่าย ${THB(m.expense)}`} style={{ width: '34%', height: `${Math.max((m.expense / maxTrend) * 80, 2)}px`, background: '#C68F3E', borderRadius: '3px 3px 0 0' }} />
                     </div>
-                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>{fmtMonthShort(m.month)}</div>
+                    <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>{fmtMonthShort(m.month)}</div>
                     <div style={{ fontSize: 'var(--fs-micro)', fontWeight: 700, color: m.profitCash >= 0 ? '#16A34A' : '#B91C1C' }}>{m.profitCash >= 0 ? '+' : ''}{Math.round(m.profitCash / 1000)}k</div>
                   </div>
                 ))}
               </div>
-              <div style={{ display: 'flex', gap: 14, marginTop: 10, fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+              <div style={{ display: 'flex', gap: 14, marginTop: 10, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                 <span><span style={{ display: 'inline-block', width: 9, height: 9, background: '#5C7A4F', borderRadius: 2, marginRight: 5 }} />เงินเข้าจริง</span>
                 <span><span style={{ display: 'inline-block', width: 9, height: 9, background: '#C68F3E', borderRadius: 2, marginRight: 5 }} />รายจ่าย</span>
               </div>
@@ -608,18 +608,18 @@ export default function AccountingPage() {
               <div style={card}>
                 <div style={lbl}>รายได้ตามหมวด (รับแล้ว)</div>
                 <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 9 }}>
-                  {data!.revenue_by_category.filter(r => r.cash > 0 || r.accrual > 0).length === 0 && <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>ยังไม่มีรายได้เดือนนี้</div>}
+                  {data!.revenue_by_category.filter(r => r.cash > 0 || r.accrual > 0).length === 0 && <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>ยังไม่มีรายได้เดือนนี้</div>}
                   {data!.revenue_by_category.filter(r => r.cash > 0 || r.accrual > 0).map(r => {
                     const pct = data!.totals.income_cash > 0 ? (r.cash / data!.totals.income_cash) * 100 : 0
                     const isAdr = r.key === 'room_rate' || r.key === 'extra_bed' || r.key === 'extra_person'
                     return (
                       <div key={r.key}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-small)', marginBottom: 3 }}>
-                          <span>{REV_CAT_LABEL[r.key] ?? r.key}{isAdr && <span style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginLeft: 6 }}>ADR</span>}</span>
-                          <span style={{ fontFamily: 'var(--ff-mono)', color: r.cash > 0 ? 'var(--sann-ink)' : 'var(--sann-muted)' }}>{THB(r.cash)}</span>
+                          <span>{REV_CAT_LABEL[r.key] ?? r.key}{isAdr && <span style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginLeft: 6 }}>ADR</span>}</span>
+                          <span style={{ fontFamily: 'var(--ff-mono)', color: r.cash > 0 ? 'var(--mt-ink)' : 'var(--mt-muted)' }}>{THB(r.cash)}</span>
                         </div>
-                        <div style={{ height: 6, background: 'var(--sann-line)', borderRadius: 99, overflow: 'hidden' }}>
-                          <div style={{ width: `${pct}%`, height: '100%', background: isAdr ? '#5C7A4F' : 'var(--sann-terracotta)' }} />
+                        <div style={{ height: 6, background: 'var(--mt-line)', borderRadius: 99, overflow: 'hidden' }}>
+                          <div style={{ width: `${pct}%`, height: '100%', background: isAdr ? '#5C7A4F' : 'var(--mt-terracotta)' }} />
                         </div>
                       </div>
                     )
@@ -631,17 +631,17 @@ export default function AccountingPage() {
               <div style={card}>
                 <div style={lbl}>รายได้ตามช่องทาง</div>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)', marginTop: 12 }}>
-                  <thead><tr style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', textAlign: 'left' }}>
+                  <thead><tr style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', textAlign: 'left' }}>
                     <th style={{ padding: '4px 0' }}>ช่องทาง</th><th style={{ textAlign: 'center' }}>จอง</th><th style={{ textAlign: 'right' }}>รับแล้ว</th><th style={{ textAlign: 'right', fontWeight: 400 }}>ตามจอง</th>
                   </tr></thead>
                   <tbody>
-                    {data!.income_by_source.length === 0 && <tr><td colSpan={4} style={{ color: 'var(--sann-muted)', padding: '8px 0' }}>ยังไม่มีรายได้เดือนนี้</td></tr>}
+                    {data!.income_by_source.length === 0 && <tr><td colSpan={4} style={{ color: 'var(--mt-muted)', padding: '8px 0' }}>ยังไม่มีรายได้เดือนนี้</td></tr>}
                     {data!.income_by_source.map(s => (
-                      <tr key={s.source} style={{ borderTop: '1px solid var(--sann-line)' }}>
+                      <tr key={s.source} style={{ borderTop: '1px solid var(--mt-line)' }}>
                         <td style={{ padding: '7px 0' }}><span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 2, background: src(s.source).c, marginRight: 7 }} />{src(s.source).l}</td>
-                        <td style={{ textAlign: 'center', color: 'var(--sann-muted)' }}>{s.count}</td>
-                        <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', fontWeight: 700, color: s.cash > 0 ? '#16A34A' : 'var(--sann-muted)' }}>{THB(s.cash)}</td>
-                        <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>{THB(s.accrual)}</td>
+                        <td style={{ textAlign: 'center', color: 'var(--mt-muted)' }}>{s.count}</td>
+                        <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', fontWeight: 700, color: s.cash > 0 ? '#16A34A' : 'var(--mt-muted)' }}>{THB(s.cash)}</td>
+                        <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>{THB(s.accrual)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -652,7 +652,7 @@ export default function AccountingPage() {
               <div style={card}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
                   <div style={lbl}>รายจ่ายตามหมวด</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>กลาง {THB(t.expense_central)} · ต่อบุ๊กกิ้ง {THB(t.expense_direct)}</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>กลาง {THB(t.expense_central)} · ต่อบุ๊กกิ้ง {THB(t.expense_direct)}</div>
                 </div>
                 <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 9 }}>
                   {CATS.map(c => {
@@ -666,10 +666,10 @@ export default function AccountingPage() {
                     return (
                       <div key={c.key}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-small)', marginBottom: 3 }}>
-                          <span>{c.label}{perBooking && <span style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginLeft: 6 }}>ต่อบุ๊กกิ้ง</span>}</span><span style={{ fontFamily: 'var(--ff-mono)', color: v > 0 ? 'var(--sann-ink)' : 'var(--sann-muted)' }}>{THB(v)}</span>
+                          <span>{c.label}{perBooking && <span style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginLeft: 6 }}>ต่อบุ๊กกิ้ง</span>}</span><span style={{ fontFamily: 'var(--ff-mono)', color: v > 0 ? 'var(--mt-ink)' : 'var(--mt-muted)' }}>{THB(v)}</span>
                         </div>
-                        <div style={{ height: 6, background: 'var(--sann-line)', borderRadius: 99, overflow: 'hidden' }}>
-                          <div style={{ width: `${pct}%`, height: '100%', background: perBooking ? '#5C7A4F' : 'var(--sann-terracotta)' }} />
+                        <div style={{ height: 6, background: 'var(--mt-line)', borderRadius: 99, overflow: 'hidden' }}>
+                          <div style={{ width: `${pct}%`, height: '100%', background: perBooking ? '#5C7A4F' : 'var(--mt-terracotta)' }} />
                         </div>
                       </div>
                     )
@@ -685,10 +685,10 @@ export default function AccountingPage() {
                     return (
                       <div key={key}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-small)', marginBottom: 3 }}>
-                          <span>{label} <span style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)', marginLeft: 6 }}>ยอดเต็ม − Net</span></span>
-                          <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-ink)' }}>{THB(v)}</span>
+                          <span>{label} <span style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)', marginLeft: 6 }}>ยอดเต็ม − Net</span></span>
+                          <span style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-ink)' }}>{THB(v)}</span>
                         </div>
-                        <div style={{ height: 6, background: 'var(--sann-line)', borderRadius: 99, overflow: 'hidden' }}>
+                        <div style={{ height: 6, background: 'var(--mt-line)', borderRadius: 99, overflow: 'hidden' }}>
                           <div style={{ width: `${t.expense > 0 ? (v / t.expense) * 100 : 0}%`, height: '100%', background: colour }} />
                         </div>
                       </div>
@@ -701,7 +701,7 @@ export default function AccountingPage() {
             {/* Add + list expenses */}
             <div style={{ ...card, marginBottom: 16 }}>
               <div style={lbl}>บันทึกรายจ่าย</div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>ค่าซักผ้าเคลียร์บิลรายเดือน จึงเป็นค่าใช้จ่ายกลางทั้ง 2 สาขา · ค่าทำความสะอาด = เลือกผูกกับการจองได้
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>ค่าซักผ้าเคลียร์บิลรายเดือน จึงเป็นค่าใช้จ่ายกลางทั้ง 2 สาขา · ค่าทำความสะอาด = เลือกผูกกับการจองได้
                 <b> เฉพาะหาดใหญ่</b> (ขายทั้งหลัง 1 การจอง) — ทุ่งเสาขายรายเตียง ค่าใช้จ่ายก้อนเดียวใช้ร่วมกันหลายการจอง จึงลงเป็นค่าใช้จ่ายกลางอย่างเดียว</div>
               <div ref={expenseFormRef} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '12px 0' }}>
                 <select value={exProp || (branch !== 'all' ? branch : activeId ?? '')}
@@ -717,25 +717,25 @@ export default function AccountingPage() {
                 </select>
                 <input type="number" value={exAmt} onChange={e => setExAmt(e.target.value)} placeholder="จำนวนเงิน ฿" style={{ ...inp, width: 130 }} />
                 {canLinkHere(exProp || (branch !== 'all' ? branch : activeId), exCat) ? (
-                  <select value={exBooking} onChange={e => setExBooking(e.target.value)} style={{ ...inp, width: 220, color: exBooking ? 'var(--sann-ink)' : 'var(--sann-muted)' }} title="ผูกกับการจอง (ถ้ามี)">
+                  <select value={exBooking} onChange={e => setExBooking(e.target.value)} style={{ ...inp, width: 220, color: exBooking ? 'var(--mt-ink)' : 'var(--mt-muted)' }} title="ผูกกับการจอง (ถ้ามี)">
                     <option value="">— ค่าใช้จ่ายกลาง (ไม่ผูกการจอง) —</option>
                     {/* โชว์ทุกใบ · การจองที่ผูกค่าใช้จ่ายแล้ว (cost > 0) ติดป้าย "ผูกแล้ว" */}
                     {(data?.bookings ?? []).map(b => <option key={b.id} value={b.id}>{b.booking_ref} · {b.guest} · {fmtDay(b.check_out)}{b.cost > 0 ? ' · ✓ ผูกแล้ว' : ''}</option>)}
                   </select>
                 ) : (
-                  <span style={{ ...inp, width: 220, color: 'var(--sann-muted)', display: 'inline-flex', alignItems: 'center', fontSize: 'var(--fs-caption)' }}
+                  <span style={{ ...inp, width: 220, color: 'var(--mt-muted)', display: 'inline-flex', alignItems: 'center', fontSize: 'var(--fs-caption)' }}
                     title={canLinkBooking(exProp || (branch !== 'all' ? branch : activeId))
                       ? 'หมวดนี้เคลียร์บิลรวม ใช้ร่วมกันหลายการจอง จึงลงเป็นค่าใช้จ่ายกลางเท่านั้น'
                       : 'Hostel ขายรายเตียง หลายการจองใช้ค่าใช้จ่ายก้อนเดียวกัน จึงลงเป็นค่าใช้จ่ายกลางเท่านั้น'}>
                     ค่าใช้จ่ายกลาง{canLinkBooking(exProp || (branch !== 'all' ? branch : activeId)) ? '' : ' (Hostel)'}
                   </span>
                 )}
-                <select value={exPaidBy} onChange={e => setExPaidBy(e.target.value)} style={{ ...inp, width: 175, color: exPaidBy !== 'bank' ? '#7C3AED' : 'var(--sann-muted)' }} title="ใครเป็นคนจ่าย">
+                <select value={exPaidBy} onChange={e => setExPaidBy(e.target.value)} style={{ ...inp, width: 175, color: exPaidBy !== 'bank' ? '#7C3AED' : 'var(--mt-muted)' }} title="ใครเป็นคนจ่าย">
                   <option value="bank">🏦 บัญชีบริษัท</option>
                   {DIRECTORS.map(d => <option key={d.key} value={d.key}>👤 {d.name} สำรองจ่าย</option>)}
                 </select>
                 <input value={exNote} onChange={e => setExNote(e.target.value)} placeholder="หมายเหตุ (ถ้ามี)" style={{ ...inp, flex: 1, minWidth: 150 }} />
-                <label style={{ ...inp, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6, color: exFiles.length ? 'var(--sann-ink)' : 'var(--sann-muted)', whiteSpace: 'nowrap' }} title="แนบสลิป / ใบเสร็จ / ใบกำกับภาษี — เลือกได้หลายไฟล์">
+                <label style={{ ...inp, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6, color: exFiles.length ? 'var(--mt-ink)' : 'var(--mt-muted)', whiteSpace: 'nowrap' }} title="แนบสลิป / ใบเสร็จ / ใบกำกับภาษี — เลือกได้หลายไฟล์">
                   📎 {exFiles.length ? `แนบแล้ว ${exFiles.length} ไฟล์` : 'แนบเอกสาร'}
                   <input type="file" multiple accept="image/*,application/pdf" style={{ display: 'none' }}
                     onChange={e => {
@@ -747,7 +747,7 @@ export default function AccountingPage() {
                       e.target.value = ''   // so the same file can be picked again after removing it
                     }} />
                 </label>
-                <button className="sann-btn" onClick={addExpense} disabled={adding}>{adding ? '…' : '+ เพิ่ม'}</button>
+                <button className="mt-btn" onClick={addExpense} disabled={adding}>{adding ? '…' : '+ เพิ่ม'}</button>
               </div>
               {/* One row per document, each with what it IS. The label is not
                   decoration — it goes into the stored filename, which is how
@@ -756,7 +756,7 @@ export default function AccountingPage() {
               {exFiles.length > 0 && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6, margin: '2px 0 10px' }}>
                   {exFiles.map((f, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--fs-caption)', background: '#FBF7F0', border: '1px solid var(--sann-line)', borderRadius: 8, padding: '6px 10px' }}>
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--fs-caption)', background: '#FBF7F0', border: '1px solid var(--mt-line)', borderRadius: 8, padding: '6px 10px' }}>
                       <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         📄 {f.file.name}
                       </span>
@@ -776,9 +776,9 @@ export default function AccountingPage() {
                 </div>
               )}
               {/* Bill chase — find what has no document and attach it now. */}
-              <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--sann-line)' }}>
+              <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--mt-line)' }}>
                 <select value={docFilter} onChange={ev => setDocFilter(ev.target.value as typeof docFilter)}
-                  style={{ ...inp, width: 250, color: docFilter ? '#B45309' : 'var(--sann-muted)', fontWeight: docFilter ? 600 : 400 }}
+                  style={{ ...inp, width: 250, color: docFilter ? '#B45309' : 'var(--mt-muted)', fontWeight: docFilter ? 600 : 400 }}
                   title="กรองตามเอกสารแนบ">
                   <option value="">📋 ทุกรายการ (เดือนนี้)</option>
                   <option value="missing">⚠ ยังไม่มีเอกสาร — เดือนนี้</option>
@@ -795,14 +795,14 @@ export default function AccountingPage() {
                   </span>
                 )}
                 {docFilter === 'missing_all' && (
-                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                  <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                     แสดงทุกเดือนย้อนหลัง — ไม่ใช่เฉพาะ {month} · ตัวเลขอื่นบนหน้านี้ยังเป็นของเดือนที่เลือก
                   </span>
                 )}
               </div>
 
               {shownExpenses.length === 0 && docFilter !== '' && (
-                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', padding: '16px 0' }}>
+                <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', padding: '16px 0' }}>
                   ไม่มีรายการตรงกับตัวกรองนี้
                 </div>
               )}
@@ -813,7 +813,7 @@ export default function AccountingPage() {
                 <table className="admin-table--cards admin-table--inset" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
                   <tbody>
                     {shownExpenses.map(e => editExpId === e.id ? (
-                      <tr key={e.id} style={{ borderTop: '1px solid var(--sann-line)', background: '#FBF7F0' }}>
+                      <tr key={e.id} style={{ borderTop: '1px solid var(--mt-line)', background: '#FBF7F0' }}>
                         <td style={{ padding: '6px 4px 6px 0' }} data-label="วันที่">
                           <input type="date" value={editDraft.date} onChange={ev => setEditDraft({ ...editDraft, date: ev.target.value })} style={{ ...inp, width: 130, padding: '5px 7px' }} />
                         </td>
@@ -849,7 +849,7 @@ export default function AccountingPage() {
                               {(data?.bookings ?? []).map(b => <option key={b.id} value={b.id}>{b.booking_ref} · {b.guest}</option>)}
                             </select>
                           ) : (
-                            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>— ส่วนกลาง —</span>
+                            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>— ส่วนกลาง —</span>
                           )}
                         </td>
                         <td style={{ padding: '6px 4px' }} data-label="หมายเหตุ">
@@ -870,15 +870,15 @@ export default function AccountingPage() {
                         </td>
                       </tr>
                     ) : (
-                      <tr key={e.id} style={{ borderTop: '1px solid var(--sann-line)' }}>
+                      <tr key={e.id} style={{ borderTop: '1px solid var(--mt-line)' }}>
                         {/* The year matters once the list spans months. */}
-                        <td style={{ padding: '8px 0', whiteSpace: 'nowrap', color: 'var(--sann-muted)', width: 70 }} data-label="วันที่">
+                        <td style={{ padding: '8px 0', whiteSpace: 'nowrap', color: 'var(--mt-muted)', width: 70 }} data-label="วันที่">
                           {fmtDay(e.date)}{docFilter === 'missing_all' ? ` ${e.date.slice(2, 4)}` : ''}
                         </td>
                         <td style={{ padding: '8px 0' }} data-label="">
                           {CAT_LABEL[e.category] ?? e.category}
                           {branch === 'all' && shortName(e.property_id) && (
-                            <span style={{ marginLeft: 6, fontSize: 'var(--fs-micro)', fontWeight: 600, color: 'var(--sann-muted)', background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', borderRadius: 6, padding: '1px 6px', whiteSpace: 'nowrap' }}>
+                            <span style={{ marginLeft: 6, fontSize: 'var(--fs-micro)', fontWeight: 600, color: 'var(--mt-muted)', background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', borderRadius: 6, padding: '1px 6px', whiteSpace: 'nowrap' }}>
                               {shortName(e.property_id)}
                             </span>
                           )}
@@ -886,9 +886,9 @@ export default function AccountingPage() {
                         <td style={{ padding: '8px 0' }} data-label="การจอง">
                           {e.booking_id
                             ? <Link href={`/admin/bookings/${e.booking_id}`} title="เปิดการจอง" style={{ fontSize: 'var(--fs-caption)', padding: '2px 7px', borderRadius: 6, background: '#5C7A4F1A', color: '#3F6B2F', fontWeight: 600, fontFamily: 'var(--ff-mono)', textDecoration: 'none' }}>{e.bookings?.booking_ref ?? 'การจอง'}</Link>
-                            : <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>ส่วนกลาง</span>}
+                            : <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>ส่วนกลาง</span>}
                         </td>
-                        <td style={{ padding: '8px 0', color: 'var(--sann-muted)' }} data-label="หมายเหตุ">
+                        <td style={{ padding: '8px 0', color: 'var(--mt-muted)' }} data-label="หมายเหตุ">
                           {e.paid_by && e.paid_by !== 'bank' && <span title="กรรมการสำรองจ่าย" style={{ fontSize: 'var(--fs-caption)', padding: '2px 7px', borderRadius: 6, background: '#7C3AED1A', color: '#7C3AED', fontWeight: 600, marginRight: 6, whiteSpace: 'nowrap' }}>👤 {paidByLabel(e.paid_by)} สำรอง</span>}
                           {e.note}
                         </td>
@@ -898,7 +898,7 @@ export default function AccountingPage() {
                           <button onClick={() => setDocsFor({ type: 'expense', id: e.id, title: CAT_LABEL[e.category] ?? e.category, sub: THB(e.amount) })}
                             title={docsOn(e) ? `เอกสารแนบ ${docsOn(e)} ไฟล์` : 'ยังไม่มีเอกสาร — คลิกเพื่อแนบสลิป / ใบเสร็จ / ใบกำกับภาษี'}
                             style={{
-                              border: docsOn(e) ? '1px solid var(--sann-line)' : '1px dashed #F59E0B',
+                              border: docsOn(e) ? '1px solid var(--mt-line)' : '1px dashed #F59E0B',
                               background: docsOn(e) ? '#fff' : '#FFFBEB',
                               color: docsOn(e) ? 'inherit' : '#B45309',
                               borderRadius: 7, cursor: 'pointer', padding: '3px 8px', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap',
@@ -908,7 +908,7 @@ export default function AccountingPage() {
                         </td>
                         <td style={{ padding: '8px 0', textAlign: 'right', fontFamily: 'var(--ff-mono)', fontWeight: 600 }} data-label="จำนวน">{THB(e.amount)}</td>
                         <td style={{ textAlign: 'right', whiteSpace: 'nowrap', width: 56 }} data-label="">
-                          <button onClick={() => startEditExpense(e)} title="แก้ไข" style={{ border: 'none', background: 'none', color: 'var(--sann-muted)', cursor: 'pointer', fontSize: 14 }}>✎</button>
+                          <button onClick={() => startEditExpense(e)} title="แก้ไข" style={{ border: 'none', background: 'none', color: 'var(--mt-muted)', cursor: 'pointer', fontSize: 14 }}>✎</button>
                           <button onClick={() => { setDelExp(e); setDelReason('') }} title="ลบ" aria-label="ลบรายจ่ายนี้" className="admin-row-action">✕</button>
                         </td>
                       </tr>
@@ -921,35 +921,35 @@ export default function AccountingPage() {
             {/* Net income editor */}
             <div style={card}>
               <div style={lbl}>รายได้รายบุ๊กกิ้ง · Net หลังหัก commission − ต้นทุน = กำไร</div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3, marginBottom: 12 }}>เว้น Net ว่าง = ใช้ยอดเต็ม · ใส่ยอดสุทธิหลังหัก commission OTA (ยังไม่เกี่ยวกับเงินเข้าบัญชี — ดู City Ledger) · ต้นทุน = ค่าซักผ้า/ทำความสะอาดที่ผูกบุ๊กกิ้งนี้</div>
-              {data!.bookings.length === 0 ? <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>ไม่มีบุ๊กกิ้งเช็กเอาต์เดือนนี้</div> : (
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3, marginBottom: 12 }}>เว้น Net ว่าง = ใช้ยอดเต็ม · ใส่ยอดสุทธิหลังหัก commission OTA (ยังไม่เกี่ยวกับเงินเข้าบัญชี — ดู City Ledger) · ต้นทุน = ค่าซักผ้า/ทำความสะอาดที่ผูกบุ๊กกิ้งนี้</div>
+              {data!.bookings.length === 0 ? <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>ไม่มีบุ๊กกิ้งเช็กเอาต์เดือนนี้</div> : (
                 <div style={{ overflowX: 'auto' }}>
                   <table className="admin-table--xwide" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
-                    <thead><tr style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', textAlign: 'left' }}>
+                    <thead><tr style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', textAlign: 'left' }}>
                       <th style={{ padding: '4px 8px 8px 0' }}>เลขจอง</th><th>แขก</th><th>เช็กเอาต์</th><th>ช่องทาง</th><th style={{ textAlign: 'right' }}>ยอดเต็ม</th><th style={{ textAlign: 'right' }}>Net หลังหัก comm.</th><th style={{ textAlign: 'right' }}>ต้นทุน</th><th style={{ textAlign: 'right' }}>กำไร</th><th style={{ textAlign: 'center', width: 54 }}>เอกสาร</th>
                     </tr></thead>
                     <tbody>
                       {data!.bookings.map(b => (
-                        <tr key={b.id} style={{ borderTop: '1px solid var(--sann-line)' }}>
+                        <tr key={b.id} style={{ borderTop: '1px solid var(--mt-line)' }}>
                           <td style={{ padding: '7px 8px 7px 0', fontFamily: 'var(--ff-mono)', whiteSpace: 'nowrap' }}>
-                            <Link href={`/admin/bookings/${b.id}`} title="เปิดการจอง" style={{ color: 'var(--sann-terracotta)', textDecoration: 'none', borderBottom: '1px dotted var(--sann-terracotta)' }}>{b.booking_ref}</Link>
-                            {b.ota_res && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }} title="OTA Reservation No.">OTA: {b.ota_res}</div>}
+                            <Link href={`/admin/bookings/${b.id}`} title="เปิดการจอง" style={{ color: 'var(--mt-terracotta)', textDecoration: 'none', borderBottom: '1px dotted var(--mt-terracotta)' }}>{b.booking_ref}</Link>
+                            {b.ota_res && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }} title="OTA Reservation No.">OTA: {b.ota_res}</div>}
                           </td>
                           <td>{b.guest}</td>
                           <td style={{ whiteSpace: 'nowrap' }}>{fmtDay(b.check_out)}</td>
                           <td><span style={{ fontSize: 'var(--fs-caption)', padding: '2px 8px', borderRadius: 6, background: src(b.source).c + '1A', color: src(b.source).c, fontWeight: 600 }}>{src(b.source).l}</span></td>
-                          <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: 'var(--sann-muted)' }}>{THB2(b.total)}</td>
+                          <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: 'var(--mt-muted)' }}>{THB2(b.total)}</td>
                           <td style={{ textAlign: 'right' }}>
                             <input type="number" defaultValue={b.net ?? ''} placeholder={String(b.total)}
                               onBlur={e => { if (e.target.value !== String(b.net ?? '')) saveNet(b.id, e.target.value) }}
                               style={{ ...inp, width: 100, textAlign: 'right', fontFamily: 'var(--ff-mono)' }} />
                           </td>
-                          <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: b.cost > 0 ? '#B91C1C' : 'var(--sann-muted)' }}>{b.cost > 0 ? '−' + THB(b.cost) : '—'}</td>
+                          <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: b.cost > 0 ? '#B91C1C' : 'var(--mt-muted)' }}>{b.cost > 0 ? '−' + THB(b.cost) : '—'}</td>
                           <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', fontWeight: 700, color: b.profit >= 0 ? '#16A34A' : '#B91C1C' }}>{THB(b.profit)}</td>
                           <td style={{ textAlign: 'center' }}>
                             <button onClick={() => setDocsFor({ type: 'booking', id: b.id, title: b.booking_ref, sub: b.guest })}
                               title="เอกสารแนบ (สลิป / ใบเสร็จ / ใบกำกับภาษี)"
-                              style={{ border: '1px solid var(--sann-line)', background: '#fff', borderRadius: 7, cursor: 'pointer', padding: '3px 8px', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}>
+                              style={{ border: '1px solid var(--mt-line)', background: '#fff', borderRadius: 7, cursor: 'pointer', padding: '3px 8px', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}>
                               📎{docCounts[`booking:${b.id}`] ? ` ${docCounts[`booking:${b.id}`]}` : ''}
                             </button>
                           </td>
@@ -965,13 +965,13 @@ export default function AccountingPage() {
             {confirmSave && (
               <div {...saveDialog} aria-label="ยืนยันการแก้ไขรายจ่าย" onClick={() => !savingEdit && setConfirmSave(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
                 <div onClick={ev => ev.stopPropagation()} style={{ background: '#fff', borderRadius: 14, padding: 22, maxWidth: 420, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,.3)' }}>
-                  <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--sann-ink)', marginBottom: 8 }}>ยืนยันการแก้ไขรายจ่าย?</div>
-                  <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginBottom: 12 }}>{CAT_LABEL[editDraft.category] ?? editDraft.category} · {THB(Number(editDraft.amount) || 0)} · {editDraft.date}</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)', marginBottom: 4 }}>หมายเหตุ (ถ้ามี)</div>
+                  <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--mt-ink)', marginBottom: 8 }}>ยืนยันการแก้ไขรายจ่าย?</div>
+                  <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginBottom: 12 }}>{CAT_LABEL[editDraft.category] ?? editDraft.category} · {THB(Number(editDraft.amount) || 0)} · {editDraft.date}</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', marginBottom: 4 }}>หมายเหตุ (ถ้ามี)</div>
                   <textarea value={editDraft.note} onChange={ev => setEditDraft({ ...editDraft, note: ev.target.value })} rows={2} placeholder="หมายเหตุ" style={{ ...inp, width: '100%', resize: 'vertical', marginBottom: 16, fontFamily: 'inherit' }} />
                   <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-                    <button onClick={() => setConfirmSave(false)} disabled={savingEdit} style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid var(--sann-line)', background: '#fff', cursor: 'pointer', fontSize: 'var(--fs-small)', color: 'var(--sann-ink)' }}>ยกเลิก</button>
-                    <button className="sann-btn" onClick={saveExpense} disabled={savingEdit}>{savingEdit ? 'กำลังบันทึก…' : 'ยืนยันแก้ไข'}</button>
+                    <button onClick={() => setConfirmSave(false)} disabled={savingEdit} style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid var(--mt-line)', background: '#fff', cursor: 'pointer', fontSize: 'var(--fs-small)', color: 'var(--mt-ink)' }}>ยกเลิก</button>
+                    <button className="mt-btn" onClick={saveExpense} disabled={savingEdit}>{savingEdit ? 'กำลังบันทึก…' : 'ยืนยันแก้ไข'}</button>
                   </div>
                 </div>
               </div>
@@ -981,13 +981,13 @@ export default function AccountingPage() {
             {delExp && (
               <div {...delDialog} aria-label="ยืนยันการลบรายจ่าย" onClick={() => !deleting && setDelExp(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
                 <div onClick={ev => ev.stopPropagation()} style={{ background: '#fff', borderRadius: 14, padding: 22, maxWidth: 420, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,.3)' }}>
-                  <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--sann-ink)', marginBottom: 8 }}>ยืนยันการลบรายจ่าย?</div>
-                  <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginBottom: 12 }}>{CAT_LABEL[delExp.category] ?? delExp.category} · {THB(delExp.amount)} · {fmtDay(delExp.date)}{delExp.note ? ' · ' + delExp.note : ''}</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)', marginBottom: 4 }}>หมายเหตุ / เหตุผลที่ลบ <span style={{ color: '#B91C1C' }}>*</span></div>
+                  <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--mt-ink)', marginBottom: 8 }}>ยืนยันการลบรายจ่าย?</div>
+                  <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginBottom: 12 }}>{CAT_LABEL[delExp.category] ?? delExp.category} · {THB(delExp.amount)} · {fmtDay(delExp.date)}{delExp.note ? ' · ' + delExp.note : ''}</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', marginBottom: 4 }}>หมายเหตุ / เหตุผลที่ลบ <span style={{ color: '#B91C1C' }}>*</span></div>
                   <textarea value={delReason} onChange={ev => setDelReason(ev.target.value)} rows={2} placeholder="เช่น คีย์ซ้ำ / ใส่ผิด" style={{ ...inp, width: '100%', resize: 'vertical', marginBottom: 12, fontFamily: 'inherit' }} />
                   <div style={{ fontSize: 'var(--fs-caption)', color: '#B91C1C', marginBottom: 16 }}>ลบแล้วกู้คืนไม่ได้</div>
                   <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-                    <button onClick={() => setDelExp(null)} disabled={deleting} style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid var(--sann-line)', background: '#fff', cursor: 'pointer', fontSize: 'var(--fs-small)', color: 'var(--sann-ink)' }}>ยกเลิก</button>
+                    <button onClick={() => setDelExp(null)} disabled={deleting} style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid var(--mt-line)', background: '#fff', cursor: 'pointer', fontSize: 'var(--fs-small)', color: 'var(--mt-ink)' }}>ยกเลิก</button>
                     <button onClick={confirmDelete} disabled={deleting || !delReason.trim()} style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: '#B91C1C', color: '#fff', cursor: 'pointer', fontSize: 'var(--fs-small)', fontWeight: 600, opacity: (deleting || !delReason.trim()) ? 0.5 : 1 }}>{deleting ? 'กำลังลบ…' : 'ยืนยันลบ'}</button>
                   </div>
                 </div>
@@ -1003,8 +1003,8 @@ export default function AccountingPage() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
                 <div>
                   <div style={lbl}>ยอดค้างรับทั้งหมด · ทุกช่องทาง</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>เงินที่ยังไม่เข้าบัญชีบริษัท</div>
-                  <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display)', color: 'var(--sann-terracotta)', marginTop: 4 }}>{THB2(data.city_ledger.total)}</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>เงินที่ยังไม่เข้าบัญชีบริษัท</div>
+                  <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display)', color: 'var(--mt-terracotta)', marginTop: 4 }}>{THB2(data.city_ledger.total)}</div>
                   <div style={{ display: 'flex', gap: 16, marginTop: 8, fontSize: 'var(--fs-caption)', flexWrap: 'wrap' }}>
                     <span style={{ color: '#0E7490' }}>💳 Paid online · รอรับเข้าบัญชี <b style={{ fontFamily: 'var(--ff-mono)' }}>{THB2(ledgerPaidOnline)}</b></span>
                     <span style={{ color: '#B45309' }}>🟡 รอลูกค้าโอน <b style={{ fontFamily: 'var(--ff-mono)' }}>{THB2(ledgerUnpaid)}</b></span>
@@ -1015,7 +1015,7 @@ export default function AccountingPage() {
                     <div key={s.source} style={{ textAlign: 'right' }}>
                       <div style={{ fontSize: 'var(--fs-caption)', color: src(s.source).c, fontWeight: 700 }}><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: src(s.source).c, marginRight: 6 }} />{src(s.source).l}</div>
                       <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)' }}>{THB2(s.amount)}</div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{s.count} จอง</div>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{s.count} จอง</div>
                     </div>
                   ))}
                 </div>
@@ -1031,11 +1031,11 @@ export default function AccountingPage() {
                 <span style={{ fontSize: 18 }}>📥</span>
                 <span style={{ flex: 1 }}>
                   <span style={{ fontWeight: 700, fontSize: 'var(--fs-body)' }}>นำเข้าไฟล์ Payout — รับเงินเข้าบัญชีอัตโนมัติ</span>
-                  <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
+                  <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
                     Booking.com (PDF) · Trip.com (XLS) · Beam (CSV) — จับคู่ให้เอง พร้อมเช็กรายการซ้ำ
                   </span>
                 </span>
-                <span style={{ color: 'var(--sann-terracotta)', fontSize: 'var(--fs-small)' }}>{importOpen ? '▾ ซ่อน' : '▸ เปิด'}</span>
+                <span style={{ color: 'var(--mt-terracotta)', fontSize: 'var(--fs-small)' }}>{importOpen ? '▾ ซ่อน' : '▸ เปิด'}</span>
               </button>
               {importOpen && (
                 <div style={{ marginTop: 16 }}>
@@ -1061,21 +1061,21 @@ export default function AccountingPage() {
               </div>
 
               {ledgerRows.length === 0 ? (
-                <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)', padding: '24px 0', textAlign: 'center' }}>🎉 ไม่มียอดค้างรับ — เงินเข้าครบแล้ว</div>
+                <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)', padding: '24px 0', textAlign: 'center' }}>🎉 ไม่มียอดค้างรับ — เงินเข้าครบแล้ว</div>
               ) : (
                 <div style={{ overflowX: 'auto', marginTop: 12 }}>
                   <table className="admin-table--xwide" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
-                    <thead><tr style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', textAlign: 'left' }}>
+                    <thead><tr style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', textAlign: 'left' }}>
                       <th style={{ width: 30 }}><input type="checkbox" checked={ledgerRows.length > 0 && ledgerRows.every(b => sel.has(b.id))} onChange={selectAllVisible} /></th>
                       <th>เลขจอง</th><th>แขก</th><th>ช่องทาง</th><th>สถานะ</th><th>เช็กอิน</th><th>เช็กเอาต์</th><th style={{ textAlign: 'right' }}>ค้างรับ</th>
                     </tr></thead>
                     <tbody>
                       {ledgerRows.map(b => (
-                        <tr key={b.id} style={{ borderTop: '1px solid var(--sann-line)', background: sel.has(b.id) ? '#FBF1EA' : undefined }}>
+                        <tr key={b.id} style={{ borderTop: '1px solid var(--mt-line)', background: sel.has(b.id) ? '#FBF1EA' : undefined }}>
                           <td><input type="checkbox" checked={sel.has(b.id)} onChange={() => toggle(b.id)} /></td>
                           <td style={{ padding: '8px 8px 8px 0', fontFamily: 'var(--ff-mono)', whiteSpace: 'nowrap' }}>
-                            <Link href={`/admin/bookings/${b.id}`} title="เปิดการจอง" style={{ color: 'var(--sann-terracotta)', textDecoration: 'none', borderBottom: '1px dotted var(--sann-terracotta)' }}>{b.booking_ref}</Link>
-                            {b.ota_res && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }} title="OTA Reservation No.">OTA: {b.ota_res}</div>}
+                            <Link href={`/admin/bookings/${b.id}`} title="เปิดการจอง" style={{ color: 'var(--mt-terracotta)', textDecoration: 'none', borderBottom: '1px dotted var(--mt-terracotta)' }}>{b.booking_ref}</Link>
+                            {b.ota_res && <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }} title="OTA Reservation No.">OTA: {b.ota_res}</div>}
                           </td>
                           <td>
                             {b.guest}
@@ -1091,7 +1091,7 @@ export default function AccountingPage() {
                               ? <span title="ลูกค้าจ่ายช่องทางออนไลน์แล้ว · รอรับเข้าบัญชี" style={{ fontSize: 'var(--fs-caption)', padding: '2px 8px', borderRadius: 6, background: '#0E74901A', color: '#0E7490', fontWeight: 600, whiteSpace: 'nowrap' }}>💳 Paid online</span>
                               : <span title="ลูกค้ายังไม่ได้โอนเข้าบัญชี" style={{ fontSize: 'var(--fs-caption)', padding: '2px 8px', borderRadius: 6, background: '#B453091A', color: '#B45309', fontWeight: 600, whiteSpace: 'nowrap' }}>🟡 รอลูกค้าโอน</span>}
                           </td>
-                          <td style={{ whiteSpace: 'nowrap', color: 'var(--sann-muted)' }}>{fmtDay(b.check_in)}</td>
+                          <td style={{ whiteSpace: 'nowrap', color: 'var(--mt-muted)' }}>{fmtDay(b.check_in)}</td>
                           <td style={{ whiteSpace: 'nowrap' }}>{fmtDay(b.check_out)}</td>
                           <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', fontWeight: 600 }}>{THB2(b.owed)}</td>
                         </tr>
@@ -1104,23 +1104,23 @@ export default function AccountingPage() {
 
             {/* Settle bar — appears when rows selected */}
             {sel.size > 0 && (
-              <div style={{ ...card, marginTop: 16, borderColor: 'var(--sann-terracotta)', background: 'var(--sann-bg-2, #FAEEE1)' }}>
+              <div style={{ ...card, marginTop: 16, borderColor: 'var(--mt-terracotta)', background: 'var(--mt-bg-2, #FAEEE1)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
                   <div style={{ fontWeight: 700 }}>รับเงินเข้าบัญชี {sel.size} รายการ{selectedSrc ? ` · ${src(selectedSrc).l}` : ''}</div>
-                  <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>รวมค้างรับ <span style={{ fontFamily: 'var(--ff-mono)', fontWeight: 700, color: 'var(--sann-ink)' }}>{THB2(selectedSum)}</span></div>
+                  <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>รวมค้างรับ <span style={{ fontFamily: 'var(--ff-mono)', fontWeight: 700, color: 'var(--mt-ink)' }}>{THB2(selectedSum)}</span></div>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-                  <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>วันที่เงินเข้า
+                  <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>วันที่เงินเข้า
                     <input type="date" value={payDate} onChange={e => setPayDate(e.target.value)} style={{ ...inp, marginLeft: 6, width: 150 }} />
                   </label>
-                  <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>ยอดเข้าบัญชีจริง
+                  <label style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>ยอดเข้าบัญชีจริง
                     <input type="number" value={payAmt} onChange={e => setPayAmt(e.target.value)} placeholder="฿" style={{ ...inp, marginLeft: 6, width: 130, fontFamily: 'var(--ff-mono)' }} />
                   </label>
                   <input value={payRef} onChange={e => setPayRef(e.target.value)} placeholder="อ้างอิง / เลขที่โอน (ถ้ามี)" style={{ ...inp, flex: 1, minWidth: 160 }} />
-                  <button className="sann-btn" onClick={settle} disabled={settling} style={{ background: 'var(--sann-terracotta)' }}>{settling ? '…' : '✓ รับเงินเข้าบัญชี'}</button>
-                  <button className="sann-btn secondary" onClick={() => setSel(new Set())}>ยกเลิก</button>
+                  <button className="mt-btn" onClick={settle} disabled={settling} style={{ background: 'var(--mt-terracotta)' }}>{settling ? '…' : '✓ รับเงินเข้าบัญชี'}</button>
+                  <button className="mt-btn secondary" onClick={() => setSel(new Set())}>ยกเลิก</button>
                 </div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 8 }}>ระบบจะบันทึกเป็น “เงินเข้าบัญชีแล้ว” → นับเป็นรายได้ในงบ P&amp;L + เข้า Cash Flow ตามวันที่เงินเข้า</div>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 8 }}>ระบบจะบันทึกเป็น “เงินเข้าบัญชีแล้ว” → นับเป็นรายได้ในงบ P&amp;L + เข้า Cash Flow ตามวันที่เงินเข้า</div>
               </div>
             )}
           </>
@@ -1134,36 +1134,36 @@ export default function AccountingPage() {
                 <div>
                   <div style={lbl}>ยอดคงเหลือในบัญชีธนาคาร (วันนี้)</div>
                   <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display)', marginTop: 4, color: (cf.bankToday ?? cf.balanceToday) >= 0 ? '#16A34A' : '#B91C1C' }}>{THB2(cf.bankToday ?? cf.balanceToday)}</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>ควรตรงกับยอดใน statement ธนาคาร</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>ควรตรงกับยอดใน statement ธนาคาร</div>
                   {/* Cash taken at the desk is in the books but not in the
                       bank until someone deposits it. */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
-                    <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-ink)' }}>
-                      เงินสดในมือ <b style={{ fontFamily: 'var(--ff-mono)', color: (cf.cashOnHand ?? 0) > 0 ? '#B45309' : 'var(--sann-muted)' }}>{THB2(cf.cashOnHand ?? 0)}</b>
+                    <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-ink)' }}>
+                      เงินสดในมือ <b style={{ fontFamily: 'var(--ff-mono)', color: (cf.cashOnHand ?? 0) > 0 ? '#B45309' : 'var(--mt-muted)' }}>{THB2(cf.cashOnHand ?? 0)}</b>
                     </span>
-                    <button className="sann-btn secondary" style={{ padding: '5px 12px', fontSize: 'var(--fs-caption)' }}
+                    <button className="mt-btn secondary" style={{ padding: '5px 12px', fontSize: 'var(--fs-caption)' }}
                       onClick={() => { setDepAmt((cf.cashOnHand ?? 0) > 0 ? String(cf.cashOnHand) : ''); setDepOpen(o => !o) }}>
                       🏦 นำเงินสดฝากธนาคาร
                     </button>
-                    <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>รวมเงินสด + ธนาคาร {THB2(cf.balanceToday)}</span>
+                    <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>รวมเงินสด + ธนาคาร {THB2(cf.balanceToday)}</span>
                   </div>
                   {depOpen && (
-                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 10, padding: 10, borderRadius: 10, background: 'var(--sann-bg-2)' }}>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 10, padding: 10, borderRadius: 10, background: 'var(--mt-bg-2)' }}>
                       <input type="date" value={depDate} onChange={e => setDepDate(e.target.value)} style={{ ...inp, width: 150 }} title="วันที่ฝากเงิน (ตาม slip ธนาคาร)" />
                       <input type="number" value={depAmt} onChange={e => setDepAmt(e.target.value)} placeholder="จำนวนเงิน ฿" style={{ ...inp, width: 130 }} />
                       <input value={depNote} onChange={e => setDepNote(e.target.value)} placeholder="หมายเหตุ เช่น เลข slip / การจองที่รวมอยู่" style={{ ...inp, flex: 1, minWidth: 180 }} />
-                      <button className="sann-btn" onClick={addDeposit} disabled={depSaving}>{depSaving ? '…' : 'บันทึกการฝาก'}</button>
-                      <div style={{ flexBasis: '100%', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>
+                      <button className="mt-btn" onClick={addDeposit} disabled={depSaving}>{depSaving ? '…' : 'บันทึกการฝาก'}</button>
+                      <div style={{ flexBasis: '100%', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>
                         ย้ายเงินจากเงินสดในมือเข้าบัญชีธนาคาร ยอดรวมไม่เปลี่ยน ไม่นับเป็นรายได้ซ้ำ · ลงวันที่ตาม slip ฝากเงิน
                       </div>
                     </div>
                   )}
                 </div>
                 <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', textAlign: 'right' }}>
-                  <div><div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>ยอดยกมา</div><div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)' }}>{THB2(cf.opening)}</div></div>
+                  <div><div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>ยอดยกมา</div><div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)' }}>{THB2(cf.opening)}</div></div>
                   <div><div style={{ fontSize: 'var(--fs-caption)', color: '#16A34A' }}>เงินเข้าเดือนนี้</div><div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', color: '#16A34A' }}>+{THB2(cf.inTotal)}</div></div>
                   <div><div style={{ fontSize: 'var(--fs-caption)', color: '#B91C1C' }}>เงินออกเดือนนี้</div><div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', color: '#B91C1C' }}>−{THB2(cf.outTotal)}</div></div>
-                  <div><div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>ยอดปลายเดือน</div><div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', fontWeight: 700 }}>{THB2(cf.closing)}</div></div>
+                  <div><div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>ยอดปลายเดือน</div><div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-heading)', fontWeight: 700 }}>{THB2(cf.closing)}</div></div>
                 </div>
               </div>
             </div>
@@ -1173,7 +1173,7 @@ export default function AccountingPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
                   <div>
                     <div style={lbl}>ค้างจ่ายกรรมการ (สำรองจ่าย)</div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>ยอดที่บริษัทต้องคืนกรรมการ — เวลาคืนเงินใช้ฟอร์มล่าง: เงินออก (−) + เลือกกรรมการ</div>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>ยอดที่บริษัทต้องคืนกรรมการ — เวลาคืนเงินใช้ฟอร์มล่าง: เงินออก (−) + เลือกกรรมการ</div>
                   </div>
                   <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-sm)', color: '#7C3AED' }}>{THB2(cf.director_payable.reduce((s, d) => s + d.amount, 0))}</div>
                 </div>
@@ -1190,7 +1190,7 @@ export default function AccountingPage() {
 
             <div style={{ ...card, marginBottom: 16 }}>
               <div style={lbl}>ปรับยอด / รายการธนาคาร</div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>ใช้สำหรับ “ยอดยกมา”, ค่าธรรมเนียมธนาคาร, เจ้าของถอน/เติมเงิน, คืนเงินกรรมการ — เพื่อให้ยอดชนกับ statement · (รับชำระจาก City Ledger + รายจ่าย จะเข้ามาเองอัตโนมัติ)</div>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>ใช้สำหรับ “ยอดยกมา”, ค่าธรรมเนียมธนาคาร, เจ้าของถอน/เติมเงิน, คืนเงินกรรมการ — เพื่อให้ยอดชนกับ statement · (รับชำระจาก City Ledger + รายจ่าย จะเข้ามาเองอัตโนมัติ)</div>
               <div ref={cashFormRef} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 12 }}>
                 <input type="date" value={cfDate} onChange={e => setCfDate(e.target.value)} style={{ ...inp, width: 150 }} />
                 <select value={cfDir} onChange={e => setCfDir(e.target.value as 'in' | 'out')} style={{ ...inp, width: 130 }}>
@@ -1199,13 +1199,13 @@ export default function AccountingPage() {
                 </select>
                 <input type="number" value={cfAmt} onChange={e => setCfAmt(e.target.value)} placeholder="จำนวนเงิน ฿" style={{ ...inp, width: 130 }} />
                 {cfDir === 'out' && (
-                  <select value={cfDirector} onChange={e => setCfDirector(e.target.value)} style={{ ...inp, width: 185, color: cfDirector ? '#7C3AED' : 'var(--sann-muted)' }} title="ถ้าเป็นการคืนเงินกรรมการ">
+                  <select value={cfDirector} onChange={e => setCfDirector(e.target.value)} style={{ ...inp, width: 185, color: cfDirector ? '#7C3AED' : 'var(--mt-muted)' }} title="ถ้าเป็นการคืนเงินกรรมการ">
                     <option value="">— ไม่ใช่การคืนกรรมการ —</option>
                     {DIRECTORS.map(d => <option key={d.key} value={d.key}>↩ คืนเงิน {d.name}</option>)}
                   </select>
                 )}
                 <input value={cfLabel} onChange={e => setCfLabel(e.target.value)} placeholder="รายการ เช่น ยอดยกมา / ค่าธรรมเนียม / คืนกรรมการ" style={{ ...inp, flex: 1, minWidth: 160 }} />
-                <button className="sann-btn" onClick={addCash} disabled={cfAdding}>{cfAdding ? '…' : '+ เพิ่ม'}</button>
+                <button className="mt-btn" onClick={addCash} disabled={cfAdding}>{cfAdding ? '…' : '+ เพิ่ม'}</button>
               </div>
             </div>
 
@@ -1213,19 +1213,19 @@ export default function AccountingPage() {
               <div style={lbl}>เดินบัญชี (statement) · {fmtMonth(month)}</div>
               <div style={{ overflowX: 'auto', marginTop: 12 }}>
                 <table className="admin-table--wide" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)' }}>
-                  <thead><tr style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', textAlign: 'left' }}>
+                  <thead><tr style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', textAlign: 'left' }}>
                     <th style={{ padding: '4px 0' }}>วันที่</th><th>รายการ</th><th style={{ textAlign: 'right' }}>เข้า</th><th style={{ textAlign: 'right' }}>ออก</th><th style={{ textAlign: 'right' }} title="รวมเงินสดในมือ">คงเหลือ (รวมเงินสด)</th><th style={{ width: 30 }}></th>
                   </tr></thead>
                   <tbody>
-                    <tr style={{ color: 'var(--sann-muted)' }}><td style={{ padding: '7px 0' }} colSpan={4}>ยอดยกมาต้นเดือน</td><td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)' }}>{THB2(cf.opening)}</td><td></td></tr>
-                    {cf.entries.length === 0 && <tr><td colSpan={6} style={{ color: 'var(--sann-muted)', padding: '10px 0' }}>ไม่มีรายการเดือนนี้</td></tr>}
+                    <tr style={{ color: 'var(--mt-muted)' }}><td style={{ padding: '7px 0' }} colSpan={4}>ยอดยกมาต้นเดือน</td><td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)' }}>{THB2(cf.opening)}</td><td></td></tr>
+                    {cf.entries.length === 0 && <tr><td colSpan={6} style={{ color: 'var(--mt-muted)', padding: '10px 0' }}>ไม่มีรายการเดือนนี้</td></tr>}
                     {cf.entries.map((m, i) => (
-                      <tr key={m.kind + m.id + i} style={{ borderTop: '1px solid var(--sann-line)' }}>
-                        <td style={{ padding: '7px 0', whiteSpace: 'nowrap', color: 'var(--sann-muted)' }}>{fmtDay(m.date)}</td>
+                      <tr key={m.kind + m.id + i} style={{ borderTop: '1px solid var(--mt-line)' }}>
+                        <td style={{ padding: '7px 0', whiteSpace: 'nowrap', color: 'var(--mt-muted)' }}>{fmtDay(m.date)}</td>
                         <td>
-                          {m.booking_id ? <Link href={`/admin/bookings/${m.booking_id}`} style={{ color: 'var(--sann-ink)', textDecoration: 'none', borderBottom: '1px dotted var(--sann-muted)' }}>{m.label}</Link> : m.label}
-                          {m.sub && <span style={{ color: 'var(--sann-muted)', marginLeft: 6, fontSize: 'var(--fs-caption)' }}>{m.sub}</span>}
-                          <span style={{ marginLeft: 8, fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>{m.kind === 'payout' ? 'รับชำระ' : m.kind === 'expense' ? 'รายจ่าย' : 'ปรับมือ'}</span>
+                          {m.booking_id ? <Link href={`/admin/bookings/${m.booking_id}`} style={{ color: 'var(--mt-ink)', textDecoration: 'none', borderBottom: '1px dotted var(--mt-muted)' }}>{m.label}</Link> : m.label}
+                          {m.sub && <span style={{ color: 'var(--mt-muted)', marginLeft: 6, fontSize: 'var(--fs-caption)' }}>{m.sub}</span>}
+                          <span style={{ marginLeft: 8, fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>{m.kind === 'payout' ? 'รับชำระ' : m.kind === 'expense' ? 'รายจ่าย' : 'ปรับมือ'}</span>
                         </td>
                         <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: '#16A34A' }}>{m.inAmt ? '+' + THB2(m.inAmt) : ''}</td>
                         <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: '#B91C1C' }}>{m.outAmt ? '−' + THB2(m.outAmt) : ''}</td>
@@ -1242,7 +1242,7 @@ export default function AccountingPage() {
                           {m.kind === 'payout' && (
                             <>
                               <button onClick={() => movePayout(m.id, m.date, m.label)} title="แก้วันที่เงินเข้า"
-                                style={{ border: 'none', background: 'none', color: 'var(--sann-muted)', cursor: 'pointer', fontSize: 13 }}>📅</button>
+                                style={{ border: 'none', background: 'none', color: 'var(--mt-muted)', cursor: 'pointer', fontSize: 13 }}>📅</button>
                               <button onClick={() => undoPayout(m.id, m.date, m.label, m.inAmt)} title="ยกเลิกการรับเงิน"
                                 style={{ border: 'none', background: 'none', color: '#B91C1C', cursor: 'pointer', fontSize: 13 }}>↩</button>
                             </>
@@ -1250,7 +1250,7 @@ export default function AccountingPage() {
                         </td>
                       </tr>
                     ))}
-                    <tr style={{ borderTop: '2px solid var(--sann-line)', fontWeight: 700 }}><td style={{ padding: '7px 0' }} colSpan={4}>ยอดปลายเดือน</td><td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)' }}>{THB2(cf.closing)}</td><td></td></tr>
+                    <tr style={{ borderTop: '2px solid var(--mt-line)', fontWeight: 700 }}><td style={{ padding: '7px 0' }} colSpan={4}>ยอดปลายเดือน</td><td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)' }}>{THB2(cf.closing)}</td><td></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1263,7 +1263,7 @@ export default function AccountingPage() {
           <>
             <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
               {([['pnl', 'กำไรขาดทุน'], ['bs', 'งบดุล'], ['tb', 'งบทดลอง']] as const).map(([k, l]) => (
-                <button key={k} onClick={() => setFinView(k)} style={{ padding: '7px 14px', borderRadius: 8, fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', border: '1px solid var(--sann-line)', background: finView === k ? 'var(--sann-terracotta)' : '#fff', color: finView === k ? '#fff' : 'var(--sann-ink)' }}>{l}</button>
+                <button key={k} onClick={() => setFinView(k)} style={{ padding: '7px 14px', borderRadius: 8, fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer', border: '1px solid var(--mt-line)', background: finView === k ? 'var(--mt-terracotta)' : '#fff', color: finView === k ? '#fff' : 'var(--mt-ink)' }}>{l}</button>
               ))}
             </div>
 
@@ -1271,33 +1271,33 @@ export default function AccountingPage() {
               <div style={card}>
                 <div style={lbl}>งบกำไรขาดทุน (P&amp;L)</div>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)', marginTop: 12 }}>
-                  <thead><tr style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', textAlign: 'right' }}>
+                  <thead><tr style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', textAlign: 'right' }}>
                     <th style={{ textAlign: 'left', padding: '4px 0' }}>รายการ</th><th>{fmtMonth(month)}</th><th>YTD</th>
                   </tr></thead>
                   <tbody>
-                    <tr style={{ borderTop: '1px solid var(--sann-line)' }}>
+                    <tr style={{ borderTop: '1px solid var(--mt-line)' }}>
                       <td style={{ padding: '7px 0' }}>รายได้ค่าห้อง</td>
                       <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: '#16A34A' }}>{THB2(fin.pnl.period.income)}</td>
                       <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: '#16A34A' }}>{THB2(fin.pnl.ytd.income)}</td>
                     </tr>
-                    <tr><td colSpan={3} style={{ padding: '8px 0 2px', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>หัก ค่าใช้จ่าย</td></tr>
+                    <tr><td colSpan={3} style={{ padding: '8px 0 2px', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>หัก ค่าใช้จ่าย</td></tr>
                     {Object.entries(fin.pnl.period.byCat).map(([k, v]) => (
-                      <tr key={k}><td style={{ padding: '4px 0 4px 14px', color: 'var(--sann-muted)' }}>{CAT_LABEL[k] ?? k}</td>
+                      <tr key={k}><td style={{ padding: '4px 0 4px 14px', color: 'var(--mt-muted)' }}>{CAT_LABEL[k] ?? k}</td>
                         <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)' }}>{THB2(v)}</td><td /></tr>
                     ))}
-                    <tr style={{ borderTop: '1px solid var(--sann-line)' }}>
+                    <tr style={{ borderTop: '1px solid var(--mt-line)' }}>
                       <td style={{ padding: '7px 0' }}>รวมรายจ่าย</td>
                       <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: '#B91C1C' }}>−{THB2(fin.pnl.period.expense)}</td>
                       <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)', color: '#B91C1C' }}>−{THB2(fin.pnl.ytd.expense)}</td>
                     </tr>
-                    <tr style={{ borderTop: '2px solid var(--sann-line)', fontWeight: 700 }}>
+                    <tr style={{ borderTop: '2px solid var(--mt-line)', fontWeight: 700 }}>
                       <td style={{ padding: '9px 0' }}>กำไร (ขาดทุน) สุทธิ</td>
                       <td style={{ textAlign: 'right', fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-heading)', color: fin.pnl.period.net >= 0 ? '#16A34A' : '#B91C1C' }}>{THB2(fin.pnl.period.net)}</td>
                       <td style={{ textAlign: 'right', fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-heading)', color: fin.pnl.ytd.net >= 0 ? '#16A34A' : '#B91C1C' }}>{THB2(fin.pnl.ytd.net)}</td>
                     </tr>
                   </tbody>
                 </table>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 10 }}>เกณฑ์คงค้าง (accrual) · รับรู้รายได้เมื่อเช็กเอาต์</div>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 10 }}>เกณฑ์คงค้าง (accrual) · รับรู้รายได้เมื่อเช็กเอาต์</div>
               </div>
             )}
 
@@ -1310,12 +1310,12 @@ export default function AccountingPage() {
                       <tbody>
                         <tr><td colSpan={2} style={{ fontWeight: 700, paddingBottom: 4 }}>{title}</td></tr>
                         {rows.map(a => (
-                          <tr key={a.name} style={{ borderTop: '1px solid var(--sann-line)' }}>
-                            <td style={{ padding: '6px 0 6px 14px', color: 'var(--sann-muted)' }}>{a.name}</td>
+                          <tr key={a.name} style={{ borderTop: '1px solid var(--mt-line)' }}>
+                            <td style={{ padding: '6px 0 6px 14px', color: 'var(--mt-muted)' }}>{a.name}</td>
                             <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)' }}>{THB2(a.amount)}</td>
                           </tr>
                         ))}
-                        <tr style={{ borderTop: '1px solid var(--sann-line)', fontWeight: 700 }}>
+                        <tr style={{ borderTop: '1px solid var(--mt-line)', fontWeight: 700 }}>
                           <td style={{ padding: '7px 0' }}>{totalLabel}</td>
                           <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)' }}>{THB2(total)}</td>
                         </tr>
@@ -1326,7 +1326,7 @@ export default function AccountingPage() {
                     {section('สินทรัพย์', fin.balanceSheet.assets, fin.balanceSheet.assetsTotal, 'รวมสินทรัพย์')}
                     {section('หนี้สิน', fin.balanceSheet.liabilities, fin.balanceSheet.liabilitiesTotal, 'รวมหนี้สิน')}
                     {section('ส่วนของเจ้าของ', fin.balanceSheet.equity, fin.balanceSheet.equityTotal, 'รวมส่วนของเจ้าของ')}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 14, paddingTop: 12, borderTop: '2px solid var(--sann-line)', fontWeight: 700 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 14, paddingTop: 12, borderTop: '2px solid var(--mt-line)', fontWeight: 700 }}>
                       <span>รวมหนี้สินและส่วนของเจ้าของ</span>
                       <span style={{ fontFamily: 'var(--ff-mono)' }}>{THB2(fin.balanceSheet.liabilitiesTotal + fin.balanceSheet.equityTotal)}</span>
                     </div>
@@ -1342,18 +1342,18 @@ export default function AccountingPage() {
               <div style={card}>
                 <div style={lbl}>งบทดลอง (Trial Balance) · ณ วันนี้</div>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-small)', marginTop: 12 }}>
-                  <thead><tr style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)' }}>
+                  <thead><tr style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)' }}>
                     <th style={{ textAlign: 'left', padding: '4px 0' }}>บัญชี</th><th style={{ textAlign: 'right' }}>เดบิต</th><th style={{ textAlign: 'right' }}>เครดิต</th>
                   </tr></thead>
                   <tbody>
                     {fin.trialBalance.rows.map(r => (
-                      <tr key={r.name} style={{ borderTop: '1px solid var(--sann-line)' }}>
+                      <tr key={r.name} style={{ borderTop: '1px solid var(--mt-line)' }}>
                         <td style={{ padding: '6px 0' }}>{r.name}</td>
                         <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)' }}>{r.dr ? THB2(r.dr) : ''}</td>
                         <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)' }}>{r.cr ? THB2(r.cr) : ''}</td>
                       </tr>
                     ))}
-                    <tr style={{ borderTop: '2px solid var(--sann-line)', fontWeight: 700 }}>
+                    <tr style={{ borderTop: '2px solid var(--mt-line)', fontWeight: 700 }}>
                       <td style={{ padding: '8px 0' }}>รวม</td>
                       <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)' }}>{THB2(fin.trialBalance.drTotal)}</td>
                       <td style={{ textAlign: 'right', fontFamily: 'var(--ff-mono)' }}>{THB2(fin.trialBalance.crTotal)}</td>
@@ -1376,10 +1376,10 @@ export default function AccountingPage() {
             {/* Google Sheet live-sync — the recommended way to hand data to the accountant */}
             <div style={{ border: '1px solid #B7DFC4', background: '#F0FDF4', borderRadius: 12, padding: 16, marginBottom: 18 }}>
               <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)', color: '#15803D' }}>🟢 Google Sheet สด (แนะนำสำหรับส่งสำนักงานบัญชี)</div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-ink)', marginTop: 6, lineHeight: 1.6 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-ink)', marginTop: 6, lineHeight: 1.6 }}>
                 เชื่อม Google Sheet ให้ดึงข้อมูลทุกรายงานเข้าแท็บอัตโนมัติทุกเดือน · <b>ในแท็บ “ค่าใช้จ่าย” มีลิงก์บิล/ใบเสร็จให้กดเปิดดูได้เลย</b> (ลิงก์ถาวร ไม่หมดอายุ) · แชร์ชีตให้สำนักงานบัญชีได้ทันที
               </div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 10, lineHeight: 1.7 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 10, lineHeight: 1.7 }}>
                 <b>ตั้งครั้งเดียว:</b> 1) สร้าง Google Sheet ใหม่ 2) เมนู Extensions → Apps Script วางสคริปต์จากไฟล์ <code>docs/accounting-google-sheet.gs</code> 3) ตั้ง <code>BACKUP_TOKEN</code> ใน Vercel ให้ตรงกับในสคริปต์ 4) กดเมนู “📊 SANN บัญชี → ดึงข้อมูล” หรือ “ตั้งดึงอัตโนมัติทุกต้นเดือน”
               </div>
             </div>
@@ -1388,30 +1388,30 @@ export default function AccountingPage() {
                 firm can archive it as-is, no links to click and nothing that
                 stops working if our server is down. */}
             <a href={`/api/admin/accounting/package?month=${month}${branchQS}`} target="_blank" rel="noreferrer"
-              style={{ display: 'block', border: '1px solid var(--sann-terracotta)', background: '#FDF3EE', borderRadius: 12, padding: 16, marginBottom: 18, textDecoration: 'none', color: 'var(--sann-ink)' }}>
-              <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)', color: 'var(--sann-terracotta)' }}>📦 โหลดทั้งเดือนเป็นไฟล์เดียว (.zip) — แนบบิลตัวจริงมาด้วย</div>
+              style={{ display: 'block', border: '1px solid var(--mt-terracotta)', background: '#FDF3EE', borderRadius: 12, padding: 16, marginBottom: 18, textDecoration: 'none', color: 'var(--mt-ink)' }}>
+              <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)', color: 'var(--mt-terracotta)' }}>📦 โหลดทั้งเดือนเป็นไฟล์เดียว (.zip) — แนบบิลตัวจริงมาด้วย</div>
               <div style={{ fontSize: 'var(--fs-caption)', marginTop: 6, lineHeight: 1.6 }}>
                 ได้ CSV ครบทั้ง 6 รายงาน + โฟลเดอร์ <code>bills/</code> ที่มีไฟล์บิล/ใบเสร็จตัวจริง ·
                 ในไฟล์ค่าใช้จ่ายมีคอลัมน์บอกว่าแต่ละรายการคือบิลไฟล์ไหน · ส่งต่อสำนักงานบัญชีได้เลย
               </div>
-              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)', marginTop: 8, fontWeight: 600 }}>
+              <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)', marginTop: 8, fontWeight: 600 }}>
                 ⬇ ดาวน์โหลด SANN-accounting-{month}.zip
               </div>
             </a>
 
             <div style={lbl}>หรือดาวน์โหลด CSV แยกไฟล์ · {fmtMonth(month)}</div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4, marginBottom: 16 }}>ดาวน์โหลด CSV แยกไฟล์ส่งสำนักงานบัญชี (ภาษาไทย เปิดใน Excel ได้) · เลือกเดือนด้านบนก่อนโหลด · ยังไม่จด VAT จึงไม่มีภาษีซื้อ/ขาย</div>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4, marginBottom: 16 }}>ดาวน์โหลด CSV แยกไฟล์ส่งสำนักงานบัญชี (ภาษาไทย เปิดใน Excel ได้) · เลือกเดือนด้านบนก่อนโหลด · ยังไม่จด VAT จึงไม่มีภาษีซื้อ/ขาย</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 12 }}>
               {EXPORTS.map(r => (
                 <a key={r.key} href={`/api/admin/accounting/export?month=${month}&report=${r.key}${branchQS}`} target="_blank" rel="noreferrer"
-                  style={{ display: 'block', border: '1px solid var(--sann-line)', borderRadius: 12, padding: '14px 16px', textDecoration: 'none', color: 'var(--sann-ink)', background: '#fff' }}>
+                  style={{ display: 'block', border: '1px solid var(--mt-line)', borderRadius: 12, padding: '14px 16px', textDecoration: 'none', color: 'var(--mt-ink)', background: '#fff' }}>
                   <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)' }}>📄 {r.label}</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 3 }}>{r.desc}</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)', marginTop: 8, fontWeight: 600 }}>⬇ ดาวน์โหลด CSV</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 3 }}>{r.desc}</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)', marginTop: 8, fontWeight: 600 }}>⬇ ดาวน์โหลด CSV</div>
                 </a>
               ))}
             </div>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 16 }}>💡 รายงานรายได้/P&amp;L มีทั้งเกณฑ์คงค้าง (accrual) และเงินสด (cash) · ไฟล์ CSV ค่าใช้จ่ายก็มีลิงก์บิลเหมือนใน Google Sheet</div>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 16 }}>💡 รายงานรายได้/P&amp;L มีทั้งเกณฑ์คงค้าง (accrual) และเงินสด (cash) · ไฟล์ CSV ค่าใช้จ่ายก็มีลิงก์บิลเหมือนใน Google Sheet</div>
           </div>
         )}
       </div>

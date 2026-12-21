@@ -112,7 +112,7 @@ export default function VoucherPage() {
       <Shell>
         <div style={{ textAlign: 'center', padding: '30px 0' }}>
           <div style={{
-            width: 66, height: 66, borderRadius: '50%', background: 'var(--sann-success)', color: '#fff',
+            width: 66, height: 66, borderRadius: '50%', background: 'var(--mt-success)', color: '#fff',
             fontSize: 32, display: 'flex', alignItems: 'center', justifyContent: 'center',
             margin: '0 auto 16px',
           }}>✓</div>
@@ -122,11 +122,11 @@ export default function VoucherPage() {
               tells the desk, and nothing goes to the guest. Saying otherwise
               had people waiting for a message that never came, and with a ฿30
               balance on the screen that matters more than it used to. */}
-          <p style={{ color: 'var(--sann-muted)', marginTop: 6, fontSize: 'var(--fs-small)' }}>
+          <p style={{ color: 'var(--mt-muted)', marginTop: 6, fontSize: 'var(--fs-small)' }}>
             บันทึกเลขการจองนี้ไว้ หรือถ่ายหน้าจอเก็บไว้ได้เลยครับ</p>
           <div style={{
             fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-display-sm)', letterSpacing: '.1em',
-            background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)',
+            background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)',
             borderRadius: 16, padding: 12, marginTop: 14, fontWeight: 600,
           }}>{done.bookingRef}</div>
         </div>
@@ -146,16 +146,16 @@ export default function VoucherPage() {
         {(done.balanceDue ?? 0) > 0 && (
           <Card>
             <div style={LABEL}>ค่าเข้าพักคืนวันหยุด</div>
-            <p style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', lineHeight: 1.7, margin: '6px 0 12px' }}>
+            <p style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', lineHeight: 1.7, margin: '6px 0 12px' }}>
               การจองของท่านยืนยันแล้ว เตียงถูกจองไว้ให้เรียบร้อย
-              เหลือค่าเข้าพักคืนวันศุกร์/เสาร์อีก <b style={{ color: 'var(--sann-ink)' }}>฿{done.balanceDue}</b> —
+              เหลือค่าเข้าพักคืนวันศุกร์/เสาร์อีก <b style={{ color: 'var(--mt-ink)' }}>฿{done.balanceDue}</b> —
               ชำระตอนนี้ด้วย QR พร้อมเพย์ หรือชำระที่เคาน์เตอร์ตอนเช็คอินก็ได้
             </p>
             {done.payUrl ? (
               <a href={done.payUrl} target="_blank" rel="noreferrer" style={{
                 display: 'block', textAlign: 'center', textDecoration: 'none',
                 border: 0, borderRadius: 16, padding: 16,
-                background: 'var(--sann-terracotta)', color: '#fff',
+                background: 'var(--mt-terracotta)', color: '#fff',
                 fontFamily: 'inherit', fontSize: 'var(--fs-heading)', fontWeight: 600,
               }}>ชำระ ฿{done.balanceDue} ด้วย QR พร้อมเพย์</a>
             ) : (
@@ -170,19 +170,19 @@ export default function VoucherPage() {
         {done.checkinUrl && (
           <Card>
             <div style={LABEL}>เข้าพักคืนนี้</div>
-            <p style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', lineHeight: 1.7, margin: '6px 0 12px' }}>
+            <p style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', lineHeight: 1.7, margin: '6px 0 12px' }}>
               เช็คอินออนไลน์ได้เลยตอนนี้ ไม่ต้องรออีเมล — รหัสประตูจะแสดงเมื่อเช็คอินเสร็จ
             </p>
             <a href={done.checkinUrl} target="_blank" rel="noreferrer" style={{
               display: 'block', textAlign: 'center', textDecoration: 'none',
               border: 0, borderRadius: 16, padding: 16,
-              background: 'var(--sann-terracotta)', color: '#fff',
+              background: 'var(--mt-terracotta)', color: '#fff',
               fontFamily: 'inherit', fontSize: 'var(--fs-heading)', fontWeight: 600,
             }}>เช็คอินออนไลน์</a>
           </Card>
         )}
 
-        <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textAlign: 'center', marginTop: 18, lineHeight: 1.7 }}>
+        <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'center', marginTop: 18, lineHeight: 1.7 }}>
           เช็คอิน {times} · เช็คเอาท์ {timesOut}
           {!done.checkinUrl && <><br />รหัสประตูจะส่งให้ก่อนวันเข้าพัก</>}
         </p>
@@ -196,7 +196,7 @@ export default function VoucherPage() {
         <Ticket v={d.voucher} />
         <Msg bad>{d.blocker}</Msg>
         {d.voucher.status === 'redeemed' && (
-          <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textAlign: 'center', marginTop: 12 }}>
+          <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'center', marginTop: 12 }}>
             หากต้องการเปลี่ยนวันเข้าพัก กรุณาติดต่อที่พักโดยตรง
           </p>
         )}
@@ -226,14 +226,14 @@ export default function VoucherPage() {
 
       <Card>
         <h2 style={H2}>เลือกวันเข้าพัก</h2>
-        <p style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', marginBottom: 14 }}>
-          เลือกได้เฉพาะคืน <b style={{ color: 'var(--sann-ink)' }}>
+        <p style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginBottom: 14 }}>
+          เลือกได้เฉพาะคืน <b style={{ color: 'var(--mt-ink)' }}>
             {d.voucher.stayDows.map(n => TH_DOW[n % 7]).join(' ')}
           </b> ตามเงื่อนไขโปรโมชั่น
           {extra > 0 && (
-            <> · คืนวัน<b style={{ color: 'var(--sann-ink)' }}>
+            <> · คืนวัน<b style={{ color: 'var(--mt-ink)' }}>
               {(d.voucher.surchargeDows ?? []).map(n => TH_DOW[n % 7]).join(' ')}
-            </b> เลือกได้ โดยชำระเพิ่ม <b style={{ color: 'var(--sann-ink)' }}>฿{extra}</b></>
+            </b> เลือกได้ โดยชำระเพิ่ม <b style={{ color: 'var(--mt-ink)' }}>฿{extra}</b></>
           )}
         </p>
 
@@ -249,7 +249,7 @@ export default function VoucherPage() {
           {['จ','อ','พ','พฤ','ศ','ส','อา'].map((x, i) => (
             <span key={x} style={{
               textAlign: 'center', fontSize: 'var(--fs-micro)', fontWeight: 700, padding: '3px 0',
-              color: i > 3 ? 'var(--sann-line)' : 'var(--sann-muted)',
+              color: i > 3 ? 'var(--mt-line)' : 'var(--mt-muted)',
             }}>{x}</span>
           ))}
         </div>
@@ -276,11 +276,11 @@ export default function VoucherPage() {
                   aspectRatio: '1', border: 0, borderRadius: 11, fontFamily: 'inherit', fontSize: 'var(--fs-body)',
                   display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2,
                   cursor: inWindow && !full ? 'pointer' : 'default',
-                  ...(on ? { background: 'var(--sann-terracotta)', color: '#fff', fontWeight: 600 }
-                    : full ? { color: 'var(--sann-muted)', border: '1px solid var(--sann-line)',
-                        background: 'repeating-linear-gradient(-45deg,transparent,transparent 4px,var(--sann-bg-2) 4px,var(--sann-bg-2) 8px)' }
-                    : inWindow ? { background: 'var(--sann-card)', border: '1px solid var(--sann-line)', fontWeight: 600, color: 'var(--sann-ink)' }
-                    : { background: 'transparent', color: 'var(--sann-line)' }),
+                  ...(on ? { background: 'var(--mt-terracotta)', color: '#fff', fontWeight: 600 }
+                    : full ? { color: 'var(--mt-muted)', border: '1px solid var(--mt-line)',
+                        background: 'repeating-linear-gradient(-45deg,transparent,transparent 4px,var(--mt-bg-2) 4px,var(--mt-bg-2) 8px)' }
+                    : inWindow ? { background: 'var(--mt-card)', border: '1px solid var(--mt-line)', fontWeight: 600, color: 'var(--mt-ink)' }
+                    : { background: 'transparent', color: 'var(--mt-line)' }),
                 }}>
                 <span>{i + 1}</span>
                 {inWindow && free > 0 && (
@@ -290,7 +290,7 @@ export default function VoucherPage() {
                   <span style={{
                     fontSize: 9, lineHeight: 1, fontWeight: 700,
                     color: on ? 'rgba(255,255,255,.9)'
-                      : paysExtra ? 'var(--sann-warning-ink, #845D1E)' : 'var(--sann-success)',
+                      : paysExtra ? 'var(--mt-warning-ink, #845D1E)' : 'var(--mt-success)',
                   }}>
                     {paysExtra ? `+฿${extra}` : `${free} เตียง`}
                   </span>
@@ -325,14 +325,14 @@ export default function VoucherPage() {
           width: '100%', border: 0, borderRadius: 16, padding: 16, marginTop: 14,
           fontFamily: 'inherit', fontSize: 'var(--fs-heading)', fontWeight: 600,
           cursor: ready && !busy ? 'pointer' : 'default',
-          background: ready && !busy ? 'var(--sann-terracotta)' : 'var(--sann-line)',
-          color: ready && !busy ? '#fff' : 'var(--sann-muted)',
+          background: ready && !busy ? 'var(--mt-terracotta)' : 'var(--mt-line)',
+          color: ready && !busy ? '#fff' : 'var(--mt-muted)',
         }}>
           {busy ? 'กำลังจอง…' : !sel ? 'เลือกวันเข้าพักก่อน' : !name.trim() ? 'กรอกชื่อผู้เข้าพัก' : 'ยืนยันการจอง'}
         </button>
       </Card>
 
-      <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textAlign: 'center', marginTop: 16, lineHeight: 1.7 }}>
+      <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textAlign: 'center', marginTop: 16, lineHeight: 1.7 }}>
         เช็คอิน {times} · เช็คเอาท์ {timesOut}<br />
         รหัสประตูและรายละเอียดจะส่งให้ทางอีเมลก่อนวันเข้าพัก
       </p>
@@ -353,16 +353,16 @@ const H2: React.CSSProperties = {
 }
 const LABEL: React.CSSProperties = {
   fontSize: 'var(--fs-micro)', letterSpacing: '.14em', textTransform: 'uppercase',
-  color: 'var(--sann-muted)', fontWeight: 700, marginBottom: 8,
+  color: 'var(--mt-muted)', fontWeight: 700, marginBottom: 8,
 }
 const INPUT: React.CSSProperties = {
   width: '100%', padding: '12px 13px', borderRadius: 16, fontFamily: 'inherit', fontSize: 'var(--fs-body)',
-  border: '1px solid var(--sann-line)', background: 'var(--sann-card)', color: 'var(--sann-ink)',
+  border: '1px solid var(--mt-line)', background: 'var(--mt-card)', color: 'var(--mt-ink)',
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <main style={{ background: 'var(--sann-bg)', minHeight: '100vh' }}>
+    <main style={{ background: 'var(--mt-bg)', minHeight: '100vh' }}>
       <div style={{ maxWidth: 460, margin: '0 auto', padding: '18px 16px 60px' }}>{children}</div>
     </main>
   )
@@ -370,7 +370,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 function Card({ children }: { children: React.ReactNode }) {
   return <div style={{
-    background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 20,
+    background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 20,
     padding: 18, marginTop: 14,
   }}>{children}</div>
 }
@@ -378,7 +378,7 @@ function Card({ children }: { children: React.ReactNode }) {
 function Ticket({ v }: { v: Loaded['voucher'] }) {
   return (
     <div style={{
-      background: 'linear-gradient(135deg,var(--sann-terracotta),var(--sann-terracotta-2))', color: '#fff', borderRadius: 20,
+      background: 'linear-gradient(135deg,var(--mt-terracotta),var(--mt-terracotta-2))', color: '#fff', borderRadius: 20,
       padding: 20, position: 'relative', overflow: 'hidden',
     }}>
       <div style={{ fontSize: 'var(--fs-micro)', letterSpacing: '.24em', textTransform: 'uppercase', opacity: .75, fontWeight: 700 }}>
@@ -404,10 +404,10 @@ function Row({ k, v, ok, bold, mono }: { k: string; v: string; ok?: boolean; bol
     <div style={{
       display: 'flex', justifyContent: 'space-between', gap: 12, padding: '7px 0',
       fontSize: bold ? 16 : 14, fontWeight: bold ? 600 : 400,
-      ...(bold ? { borderTop: '1px solid var(--sann-line)', marginTop: 6, paddingTop: 12 } : {}),
+      ...(bold ? { borderTop: '1px solid var(--mt-line)', marginTop: 6, paddingTop: 12 } : {}),
     }}>
-      <span style={{ color: 'var(--sann-muted)' }}>{k}</span>
-      <b style={{ color: ok ? 'var(--sann-success)' : 'var(--sann-ink)', fontWeight: 600, ...(mono ? { fontFamily: 'var(--ff-mono)' } : {}) }}>{v}</b>
+      <span style={{ color: 'var(--mt-muted)' }}>{k}</span>
+      <b style={{ color: ok ? 'var(--mt-success)' : 'var(--mt-ink)', fontWeight: 600, ...(mono ? { fontFamily: 'var(--ff-mono)' } : {}) }}>{v}</b>
     </div>
   )
 }
@@ -424,8 +424,8 @@ function Field({ label, id, children }: { label: string; id: string; children: R
 function NavBtn({ children, disabled, onClick }: { children: React.ReactNode; disabled?: boolean; onClick: () => void }) {
   return (
     <button type="button" disabled={disabled} onClick={onClick} style={{
-      width: 32, height: 32, borderRadius: '50%', border: '1px solid var(--sann-line)',
-      background: 'var(--sann-card)', color: 'var(--sann-ink)', fontFamily: 'inherit', fontSize: 'var(--fs-body)',
+      width: 32, height: 32, borderRadius: '50%', border: '1px solid var(--mt-line)',
+      background: 'var(--mt-card)', color: 'var(--mt-ink)', fontFamily: 'inherit', fontSize: 'var(--fs-body)',
       cursor: disabled ? 'default' : 'pointer', opacity: disabled ? .3 : 1,
     }}>{children}</button>
   )
@@ -434,8 +434,8 @@ function NavBtn({ children, disabled, onClick }: { children: React.ReactNode; di
 function Msg({ children, bad }: { children: React.ReactNode; bad?: boolean }) {
   return <div style={{
     fontSize: 'var(--fs-small)', textAlign: 'center', marginTop: 12, padding: '11px 13px', borderRadius: 14,
-    color: bad ? 'var(--sann-danger)' : 'var(--sann-muted)',
-    background: bad ? 'var(--sann-bg-2)' : 'transparent',
-    border: bad ? '1px solid var(--sann-danger)' : 0,
+    color: bad ? 'var(--mt-danger)' : 'var(--mt-muted)',
+    background: bad ? 'var(--mt-bg-2)' : 'transparent',
+    border: bad ? '1px solid var(--mt-danger)' : 0,
   }}>{children}</div>
 }

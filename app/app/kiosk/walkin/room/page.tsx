@@ -52,8 +52,8 @@ export default function WalkRoomPage() {
 
       <div style={{ position: 'absolute', top: 74, left: 64, right: 64, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span className="sann-chip" style={{ background: 'var(--sann-terracotta-soft)', color: 'var(--sann-terracotta)', borderColor: 'transparent' }}>Walk-in booking</span>
-          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>Step 2 of 5 · Room type</span>
+          <span className="mt-chip" style={{ background: 'var(--mt-terracotta-soft)', color: 'var(--mt-terracotta)', borderColor: 'transparent' }}>Walk-in booking</span>
+          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>Step 2 of 5 · Room type</span>
         </div>
         <StepDots total={5} current={1} labels={STEPS} />
       </div>
@@ -62,28 +62,28 @@ export default function WalkRoomPage() {
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <div>
             <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 38, lineHeight: 1.1 }}>Pick your <em>room type</em></div>
-            <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)', marginTop: 6 }}>{state.nights} nights · prices per night, taxes included</div>
+            <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)', marginTop: 6 }}>{state.nights} nights · prices per night, taxes included</div>
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
-            <span className="sann-chip dot" style={{ color: 'var(--sann-success)' }}>Available</span>
-            <span className="sann-chip dot" style={{ color: 'var(--sann-muted)' }}>Sold out</span>
+            <span className="mt-chip dot" style={{ color: 'var(--mt-success)' }}>Available</span>
+            <span className="mt-chip dot" style={{ color: 'var(--mt-muted)' }}>Sold out</span>
           </div>
         </div>
 
         {state_ === 'loading' && (
-          <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-heading)' }}>Loading room types…</div>
+          <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-heading)' }}>Loading room types…</div>
         )}
         {state_ === 'failed' && (
           <div style={{
             padding: '16px 20px', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-body)', lineHeight: 1.6,
-            background: 'rgba(168,69,59,.07)', border: '1px solid rgba(168,69,59,.35)', color: 'var(--sann-danger)',
+            background: 'rgba(168,69,59,.07)', border: '1px solid rgba(168,69,59,.35)', color: 'var(--mt-danger)',
           }}>
             Could not load the room types. Check the connection and try again — or take this
             booking at the desk.
           </div>
         )}
         {state_ === 'ready' && rooms.length === 0 && (
-          <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-heading)' }}>
+          <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-heading)' }}>
             No room types are set up for this property yet.
           </div>
         )}
@@ -94,8 +94,8 @@ export default function WalkRoomPage() {
             const isSelected = selected?.id === room.id
             return (
               <button key={room.id} onClick={() => setSelected(room)} style={{
-                background: 'var(--sann-card)', borderRadius: 'var(--r-lg)', padding: 0,
-                border: '1px solid ' + (isSelected ? 'var(--sann-terracotta)' : 'var(--sann-line)'),
+                background: 'var(--mt-card)', borderRadius: 'var(--r-lg)', padding: 0,
+                border: '1px solid ' + (isSelected ? 'var(--mt-terracotta)' : 'var(--mt-line)'),
                 boxShadow: isSelected ? '0 0 0 3px rgba(178,61,29,.08), var(--shadow-sm)' : 'var(--shadow-sm)',
                 display: 'grid', gridTemplateColumns: '140px 1fr', overflow: 'hidden', cursor: 'pointer',
                 textAlign: 'left', transition: 'all .15s',
@@ -111,19 +111,19 @@ export default function WalkRoomPage() {
                   <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
                     <div>
                       <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 500 }}>{meta.name}</div>
-                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{meta.sub}</div>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{meta.sub}</div>
                     </div>
-                    {meta.badge && <span className="sann-chip" style={{ background: 'var(--sann-terracotta-soft)', color: 'var(--sann-terracotta)', borderColor: 'transparent', fontSize: 'var(--fs-micro)' }}>{meta.badge}</span>}
+                    {meta.badge && <span className="mt-chip" style={{ background: 'var(--mt-terracotta-soft)', color: 'var(--mt-terracotta)', borderColor: 'transparent', fontSize: 'var(--fs-micro)' }}>{meta.badge}</span>}
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                    {meta.tags.map(t => <span key={t} style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>· {t}</span>)}
+                    {meta.tags.map(t => <span key={t} style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>· {t}</span>)}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 'auto' }}>
                     <div>
                       <span style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-title)', fontWeight: 500 }}>฿ {room.price_per_night}</span>
-                      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginLeft: 4 }}>/night</span>
+                      <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginLeft: 4 }}>/night</span>
                     </div>
-                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-success)' }}>Available</div>
+                    <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-success)' }}>Available</div>
                   </div>
                 </div>
               </button>
@@ -133,9 +133,9 @@ export default function WalkRoomPage() {
       </div>
 
       <KioskFooter
-        left={<button className="sann-btn ghost" onClick={() => router.back()}><ArrowLIcon size={18} /> Back</button>}
+        left={<button className="mt-btn ghost" onClick={() => router.back()}><ArrowLIcon size={18} /> Back</button>}
         right={
-          <button className="sann-btn primary" disabled={!selected} onClick={proceed}>
+          <button className="mt-btn primary" disabled={!selected} onClick={proceed}>
             {selected ? `${ROOM_META[selected.type as RoomType]?.name} · ฿ ${selected.price_per_night * state.nights}` : 'Select a room'} <ArrowRIcon size={18} color="#fff" />
           </button>
         }

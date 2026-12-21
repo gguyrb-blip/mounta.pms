@@ -105,18 +105,18 @@ export default function PendingCheckoutAlert() {
       }}>
       <div onClick={e => e.stopPropagation()} style={{
         width: '100%', maxWidth: 460, maxHeight: '85vh', overflowY: 'auto',
-        background: 'var(--sann-card, #fff)', borderRadius: 16,
-        border: '1px solid var(--sann-line, #E5DED4)',
+        background: 'var(--mt-card, #fff)', borderRadius: 16,
+        border: '1px solid var(--mt-line, #E5DED4)',
         boxShadow: '0 24px 60px rgba(0,0,0,.28)',
       }}>
-        <div style={{ padding: '18px 20px 14px', borderBottom: '1px solid var(--sann-line, #E5DED4)' }}>
+        <div style={{ padding: '18px 20px 14px', borderBottom: '1px solid var(--mt-line, #E5DED4)' }}>
           <div style={{ fontSize: 'var(--fs-body)', fontWeight: 700, color: '#B45309', display: 'flex', alignItems: 'center', gap: 8 }}>
             ⏰ ยังมีห้องค้าง Check out
           </div>
-          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted, #8B8178)', marginTop: 6, lineHeight: 1.6 }}>
+          <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted, #8B8178)', marginTop: 6, lineHeight: 1.6 }}>
             ตอนนี้เลย 15:00 น. แล้ว — เวลาที่แขกใหม่เข้าพักได้
             <br />
-            ยังมี <b style={{ color: 'var(--sann-ink, #2B2118)' }}>{rows.length} ห้อง</b> ที่ยังไม่ได้กดเช็คเอาต์
+            ยังมี <b style={{ color: 'var(--mt-ink, #2B2118)' }}>{rows.length} ห้อง</b> ที่ยังไม่ได้กดเช็คเอาต์
             {overdue > 0 && <> · <b style={{ color: '#B91C1C' }}>{overdue} ห้องเลยกำหนดมาแล้ว</b></>}
           </div>
         </div>
@@ -133,13 +133,13 @@ export default function PendingCheckoutAlert() {
                 }}>
                 <span style={{
                   minWidth: 44, fontWeight: 700, fontSize: 'var(--fs-body)',
-                  color: r.days_late > 0 ? '#B91C1C' : 'var(--sann-ink, #2B2118)',
+                  color: r.days_late > 0 ? '#B91C1C' : 'var(--mt-ink, #2B2118)',
                 }}>{r.unit}</span>
                 <span style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ display: 'block', fontSize: 'var(--fs-small)', color: 'var(--sann-ink, #2B2118)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <span style={{ display: 'block', fontSize: 'var(--fs-small)', color: 'var(--mt-ink, #2B2118)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {r.guest}
                   </span>
-                  <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted, #8B8178)', marginTop: 2 }}>
+                  <span style={{ display: 'block', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted, #8B8178)', marginTop: 2 }}>
                     {r.ref} · ออก {r.check_out}
                     {r.days_late > 0 && <span style={{ color: '#B91C1C', fontWeight: 700 }}> · เลย {r.days_late} วัน</span>}
                   </span>
@@ -163,13 +163,13 @@ export default function PendingCheckoutAlert() {
           </div>
         )}
 
-        <div style={{ display: 'flex', gap: 8, padding: '12px 16px 16px', borderTop: '1px solid var(--sann-line, #E5DED4)' }}>
+        <div style={{ display: 'flex', gap: 8, padding: '12px 16px 16px', borderTop: '1px solid var(--mt-line, #E5DED4)' }}>
           <button onClick={() => dismiss('/admin/room-board')}
-            className="sann-btn"
+            className="mt-btn"
             style={{ flex: 1, padding: '10px 14px', borderRadius: 10, fontSize: 'var(--fs-small)', fontWeight: 600, cursor: 'pointer' }}>
             ไปที่ Room Board
           </button>
-          <button onClick={() => dismiss()} className="sann-btn secondary"
+          <button onClick={() => dismiss()} className="mt-btn secondary"
             style={{ padding: '10px 16px', borderRadius: 10, fontSize: 'var(--fs-small)', cursor: 'pointer' }}>
             ไว้ก่อน
           </button>

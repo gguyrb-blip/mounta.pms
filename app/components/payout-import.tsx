@@ -97,8 +97,8 @@ const STATE: Record<LineState, { label: string; bg: string; fg: string; selectab
 }
 
 const box: React.CSSProperties = {
-  border: '1px solid var(--sann-line)', borderRadius: 12,
-  background: 'var(--sann-card)', padding: 16, marginBottom: 14,
+  border: '1px solid var(--mt-line)', borderRadius: 12,
+  background: 'var(--mt-card)', padding: 16, marginBottom: 14,
 }
 
 export default function PayoutImport({ onSettled }: { onSettled?: () => void }) {
@@ -182,14 +182,14 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
       {/* ── Upload ─────────────────────────────────────────────────── */}
       {!pv && (
         <div style={{
-          border: '2px dashed var(--sann-line)', borderRadius: 14, padding: '24px 20px',
-          textAlign: 'center', background: 'var(--sann-card)', marginBottom: 16,
+          border: '2px dashed var(--mt-line)', borderRadius: 14, padding: '24px 20px',
+          textAlign: 'center', background: 'var(--mt-card)', marginBottom: 16,
         }}
           onDragOver={e => e.preventDefault()}
           onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files?.[0]; if (f) void preview(f) }}>
           <div style={{ fontSize: 28, marginBottom: 6 }}>📥</div>
           <div style={{ fontSize: 'var(--fs-body)', fontWeight: 600, marginBottom: 4 }}>นำเข้าไฟล์ Payout → รับเงินเข้าบัญชีอัตโนมัติ</div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.75, marginBottom: 14 }}>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.75, marginBottom: 14 }}>
             <b>Booking.com</b> — Finance → Payout statement (PDF) ·{' '}
             <b>Trip.com</b> — Past Payouts → Prepay statement (XLS)
             <br /><b>Airbnb</b> — Earnings → ดาวน์โหลด CSV ·{' '}
@@ -198,7 +198,7 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
           </div>
           <input ref={fileRef} type="file" accept=".pdf,.csv,.xls,.xlsx,application/pdf,text/csv" style={{ display: 'none' }}
             onChange={e => { const f = e.target.files?.[0]; if (f) void preview(f) }} />
-          <button className="sann-btn" disabled={busy} onClick={() => fileRef.current?.click()}
+          <button className="mt-btn" disabled={busy} onClick={() => fileRef.current?.click()}
             style={{ padding: '10px 22px', borderRadius: 10, fontSize: 'var(--fs-body)', fontWeight: 600 }}>
             {busy ? 'กำลังอ่านไฟล์…' : 'เลือกไฟล์'}
           </button>
@@ -223,8 +223,8 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
             <span style={{ fontSize: 'var(--fs-body)', fontWeight: 700 }}>
               {PROVIDER[pv.provider]?.icon ?? '📄'} {PROVIDER[pv.provider]?.label ?? pv.provider}
             </span>
-            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{file?.name}</span>
-            <button className="sann-btn secondary" onClick={reset} style={{ marginLeft: 'auto', fontSize: 'var(--fs-caption)' }}>เลือกไฟล์อื่น</button>
+            <span style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{file?.name}</span>
+            <button className="mt-btn secondary" onClick={reset} style={{ marginLeft: 'auto', fontSize: 'var(--fs-caption)' }}>เลือกไฟล์อื่น</button>
           </div>
 
           {pv.warnings.map((w, i) => (
@@ -234,7 +234,7 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
           ))}
 
           {pv.groups.length === 0 && (
-            <div style={{ ...box, textAlign: 'center', color: 'var(--sann-muted)', fontSize: 'var(--fs-small)' }}>
+            <div style={{ ...box, textAlign: 'center', color: 'var(--mt-muted)', fontSize: 'var(--fs-small)' }}>
               อ่านไฟล์ได้ แต่ไม่พบรายการที่รับเงินได้ในนั้น
             </div>
           )}
@@ -245,17 +245,17 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
                 <div>
                   <div style={{ fontSize: 'var(--fs-body)', fontWeight: 700, fontFamily: 'var(--ff-mono)' }}>{g.reference ?? 'ไม่มีเลขอ้างอิงในไฟล์'}</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 4, display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 4, display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                     <span>วันที่เงินเข้าบัญชี</span>
                     <input type="date" value={dates[g.key] ?? ''}
                       onChange={e => setDates(d => ({ ...d, [g.key]: e.target.value }))}
                       style={{
                         padding: '5px 8px', borderRadius: 7, fontSize: 'var(--fs-caption)', fontFamily: 'inherit',
-                        border: `1px solid ${missingDate.includes(g) ? '#DC2626' : 'var(--sann-line)'}`,
+                        border: `1px solid ${missingDate.includes(g) ? '#DC2626' : 'var(--mt-line)'}`,
                       }} />
                     {g.payoutDate && dates[g.key] !== g.payoutDate && (
                       <button onClick={() => setDates(d => ({ ...d, [g.key]: g.payoutDate! }))}
-                        style={{ border: 0, background: 'none', padding: 0, cursor: 'pointer', font: 'inherit', fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)' }}>
+                        style={{ border: 0, background: 'none', padding: 0, cursor: 'pointer', font: 'inherit', fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)' }}>
                         ↺ ไฟล์ระบุ {g.payoutDate}
                       </button>
                     )}
@@ -264,7 +264,7 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-title)' }}>{THB(g.fileTotal)}</div>
-                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>ยอดรวมในไฟล์</div>
+                  <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>ยอดรวมในไฟล์</div>
                 </div>
               </div>
 
@@ -290,7 +290,7 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
               )}
 
               {g.alreadySeen && (
-                <div style={{ marginTop: 10, padding: '9px 12px', borderRadius: 8, background: '#F3F4F6', border: '1px solid var(--sann-line)', color: '#4B5563', fontSize: 'var(--fs-caption)' }}>
+                <div style={{ marginTop: 10, padding: '9px 12px', borderRadius: 8, background: '#F3F4F6', border: '1px solid var(--mt-line)', color: '#4B5563', fontSize: 'var(--fs-caption)' }}>
                   ℹ เคยนำเข้าก้อนนี้แล้วเมื่อ {g.alreadySeen} — รายการที่รับไปแล้วจะไม่ถูกรับซ้ำ
                 </div>
               )}
@@ -311,7 +311,7 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
               <div style={{ overflowX: 'auto', marginTop: 12 }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-caption)' }}>
                   <thead>
-                    <tr style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-caption)', textAlign: 'left' }}>
+                    <tr style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', textAlign: 'left' }}>
                       <th style={{ width: 28, paddingBottom: 6 }}>
                         <input type="checkbox"
                           checked={readyRows.length > 0 && readyRows.every(r => picked.has(r.key))}
@@ -333,42 +333,42 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
                       return (
                         <React.Fragment key={r.key}>
                         <tr style={{
-                          borderTop: '1px solid var(--sann-line)',
+                          borderTop: '1px solid var(--mt-line)',
                           background: on ? '#F0FDF4' : undefined,
                           opacity: st.selectable || r.state === 'already' ? 1 : 0.95,
                         }}>
                           <td style={{ padding: '8px 0' }}>
                             {st.selectable
                               ? <input type="checkbox" checked={on} onChange={() => toggle(r.key)} />
-                              : <span style={{ color: 'var(--sann-line)' }}>—</span>}
+                              : <span style={{ color: 'var(--mt-line)' }}>—</span>}
                           </td>
                           <td style={{ padding: '8px 8px 8px 0', fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', whiteSpace: 'nowrap' }}>
                             {r.line.otaReservationNo ?? r.line.bookingRef ?? '—'}
                             {r.line.isRefund && <span style={{ marginLeft: 6, fontSize: 'var(--fs-micro)', padding: '1px 5px', borderRadius: 4, background: '#FEE2E2', color: '#991B1B', fontWeight: 700 }}>คืนเงิน</span>}
                           </td>
                           <td style={{ padding: '8px 8px 8px 0' }}>
-                            {r.line.guestName ?? <span style={{ color: 'var(--sann-muted)' }}>—</span>}
+                            {r.line.guestName ?? <span style={{ color: 'var(--mt-muted)' }}>—</span>}
                             {(r.line.checkIn || r.line.checkOut) && (
-                              <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>{r.line.checkIn ?? '?'} → {r.line.checkOut ?? '?'}</div>
+                              <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>{r.line.checkIn ?? '?'} → {r.line.checkOut ?? '?'}</div>
                             )}
                           </td>
                           <td style={{ padding: '8px 8px 8px 0', whiteSpace: 'nowrap' }}>
                             {r.bookingId ? (
-                              <Link href={`/admin/bookings/${r.bookingId}`} style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-terracotta)', textDecoration: 'none', borderBottom: '1px dotted var(--sann-terracotta)' }}>
+                              <Link href={`/admin/bookings/${r.bookingId}`} style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-terracotta)', textDecoration: 'none', borderBottom: '1px dotted var(--mt-terracotta)' }}>
                                 {r.bookingRef}
                               </Link>
                             ) : r.candidates?.length ? (
                               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                                 {r.candidates.map(c => (
                                   <Link key={c.id} href={`/admin/bookings/${c.id}`} title={`สถานะ ${c.status}`}
-                                    style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-terracotta)', textDecoration: 'none', borderBottom: '1px dotted var(--sann-terracotta)' }}>
+                                    style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-terracotta)', textDecoration: 'none', borderBottom: '1px dotted var(--mt-terracotta)' }}>
                                     {c.ref}
                                   </Link>
                                 ))}
                               </div>
-                            ) : <span style={{ color: 'var(--sann-muted)' }}>—</span>}
+                            ) : <span style={{ color: 'var(--mt-muted)' }}>—</span>}
                             {r.propertyName && g.byProperty.length > 1 && (
-                              <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>{r.propertyName}</div>
+                              <div style={{ fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>{r.propertyName}</div>
                             )}
                           </td>
                           <td style={{ padding: '8px 8px 8px 0' }}>
@@ -385,7 +385,7 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
                         {note && (
                           <tr style={{ background: on ? '#F0FDF4' : undefined }}>
                             <td />
-                            <td colSpan={5} style={{ padding: '0 0 9px', fontSize: 'var(--fs-caption)', color: st.selectable ? 'var(--sann-muted)' : st.fg, lineHeight: 1.55 }}>
+                            <td colSpan={5} style={{ padding: '0 0 9px', fontSize: 'var(--fs-caption)', color: st.selectable ? 'var(--mt-muted)' : st.fg, lineHeight: 1.55 }}>
                               {note}
                             </td>
                           </tr>
@@ -410,20 +410,20 @@ export default function PayoutImport({ onSettled }: { onSettled?: () => void }) 
           {/* ── Confirm ────────────────────────────────────────────── */}
           <div style={{
             ...box, position: 'sticky', bottom: 12, marginBottom: 0,
-            borderColor: 'var(--sann-terracotta)', background: 'var(--sann-bg-2, #FAEEE1)',
+            borderColor: 'var(--mt-terracotta)', background: 'var(--mt-bg-2, #FAEEE1)',
           }}>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
               <div>
                 <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)' }}>รับเงินเข้าบัญชี {pickedRows.length} รายการ</div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', marginTop: 2 }}>
-                  รวม <b style={{ fontFamily: 'var(--ff-mono)', color: 'var(--sann-ink)' }}>{THB(pickedSum)}</b>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', marginTop: 2 }}>
+                  รวม <b style={{ fontFamily: 'var(--ff-mono)', color: 'var(--mt-ink)' }}>{THB(pickedSum)}</b>
                   {' '}— บันทึกตามวันที่เงินเข้าบัญชีที่กรอกไว้แต่ละก้อน และเคลียร์ออกจาก City Ledger
                 </div>
               </div>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-                <button className="sann-btn" onClick={confirm}
+                <button className="mt-btn" onClick={confirm}
                   disabled={busy || pickedRows.length === 0 || needsDate}
-                  style={{ background: 'var(--sann-terracotta)', opacity: busy || pickedRows.length === 0 || needsDate ? 0.5 : 1 }}>
+                  style={{ background: 'var(--mt-terracotta)', opacity: busy || pickedRows.length === 0 || needsDate ? 0.5 : 1 }}>
                   {busy ? '…' : `✓ รับเงินเข้าบัญชี ${THB(pickedSum)}`}
                 </button>
               </div>

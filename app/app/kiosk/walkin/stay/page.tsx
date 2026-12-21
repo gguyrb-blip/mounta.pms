@@ -42,8 +42,8 @@ export default function WalkStayPage() {
 
       <div style={{ position: 'absolute', top: 74, left: 64, right: 64, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span className="sann-chip" style={{ background: 'var(--sann-terracotta-soft)', color: 'var(--sann-terracotta)', borderColor: 'transparent' }}>Walk-in booking</span>
-          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>Step 1 of 5 · Stay</span>
+          <span className="mt-chip" style={{ background: 'var(--mt-terracotta-soft)', color: 'var(--mt-terracotta)', borderColor: 'transparent' }}>Walk-in booking</span>
+          <span style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>Step 1 of 5 · Stay</span>
         </div>
         <StepDots total={5} current={0} labels={STEPS} />
       </div>
@@ -52,19 +52,19 @@ export default function WalkStayPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div>
             <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 44, lineHeight: 1.1 }}>How many <em>nights</em>?</div>
-            <div style={{ color: 'var(--sann-muted)', fontSize: 'var(--fs-body)', marginTop: 10, maxWidth: 480 }}>
+            <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-body)', marginTop: 10, maxWidth: 480 }}>
               No reservation needed. Pick your stay, we'll find you a bed.
             </div>
           </div>
 
-          <div style={{ background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 24, display: 'flex', flexDirection: 'column', gap: 18 }}>
-            <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.12em' }}>Nights</div>
+          <div style={{ background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 24, display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.12em' }}>Nights</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 10 }}>
               {[1, 2, 3, 4].map(n => (
                 <button key={n} onClick={() => setNights(n)} style={{
                   padding: '18px 0', borderRadius: 14, cursor: 'pointer', border: 0,
-                  background: n === nights ? 'var(--sann-terracotta)' : 'var(--sann-bg-2)',
-                  color: n === nights ? '#fff' : 'var(--sann-ink)',
+                  background: n === nights ? 'var(--mt-terracotta)' : 'var(--mt-bg-2)',
+                  color: n === nights ? '#fff' : 'var(--mt-ink)',
                   boxShadow: n === nights ? '0 8px 20px -8px rgba(178,61,29,.5)' : 'none',
                   transition: 'all .15s',
                 }}>
@@ -74,25 +74,25 @@ export default function WalkStayPage() {
               ))}
             </div>
 
-            <div style={{ height: 1, background: 'var(--sann-line)' }} />
+            <div style={{ height: 1, background: 'var(--mt-line)' }} />
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
               <div>
-                <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.12em' }}>Check in</div>
+                <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.12em' }}>Check in</div>
                 <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 500, marginTop: 6 }}>Tonight</div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>{fmt(checkIn)} · from now</div>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{fmt(checkIn)} · from now</div>
               </div>
               <div>
-                <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.12em' }}>Check out</div>
+                <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.12em' }}>Check out</div>
                 <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 500, marginTop: 6 }}>{fmt(checkOut)}</div>
-                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)' }}>by 11:00</div>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>by 11:00</div>
               </div>
             </div>
           </div>
 
-          <div style={{ background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
-            <HelpIcon size={18} color="var(--sann-muted)" />
-            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)' }}>Already booked online? Go <b style={{ color: 'var(--sann-ink)' }}>Back</b> and choose <b style={{ color: 'var(--sann-ink)' }}>Check in</b>.</div>
+          <div style={{ background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
+            <HelpIcon size={18} color="var(--mt-muted)" />
+            <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)' }}>Already booked online? Go <b style={{ color: 'var(--mt-ink)' }}>Back</b> and choose <b style={{ color: 'var(--mt-ink)' }}>Check in</b>.</div>
           </div>
         </div>
 
@@ -106,24 +106,24 @@ export default function WalkStayPage() {
               <div style={{ fontFamily: 'var(--ff-serif)', fontStyle: 'italic', fontSize: 'var(--fs-heading)' }}>Warm light, kind beds.</div>
             </div>
           </div>
-          <div style={{ background: 'var(--sann-bg-2)', border: '1px solid var(--sann-line)', borderRadius: 'var(--r-lg)', padding: 22, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', textTransform: 'uppercase', letterSpacing: '.12em' }}>Tonight</div>
+          <div style={{ background: 'var(--mt-bg-2)', border: '1px solid var(--mt-line)', borderRadius: 'var(--r-lg)', padding: 22, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', textTransform: 'uppercase', letterSpacing: '.12em' }}>Tonight</div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
               <span style={{ fontFamily: 'var(--ff-mono)', fontSize: 'var(--fs-display)', fontWeight: 500 }}>12</span>
-              <span style={{ fontSize: 'var(--fs-body)', color: 'var(--sann-muted)' }}>beds open</span>
+              <span style={{ fontSize: 'var(--fs-body)', color: 'var(--mt-muted)' }}>beds open</span>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
-              <span className="sann-chip">Mixed dorm · ฿ 490</span>
-              <span className="sann-chip">Female dorm · ฿ 540</span>
-              <span className="sann-chip">Private twin · ฿ 1,090</span>
+              <span className="mt-chip">Mixed dorm · ฿ 490</span>
+              <span className="mt-chip">Female dorm · ฿ 540</span>
+              <span className="mt-chip">Private twin · ฿ 1,090</span>
             </div>
           </div>
         </div>
       </div>
 
       <KioskFooter
-        left={<button className="sann-btn ghost" onClick={() => router.push('/kiosk')}><ArrowLIcon size={18} /> Back to welcome</button>}
-        right={<button className="sann-btn primary" onClick={proceed}>Continue · {nights} night{nights !== 1 ? 's' : ''} <ArrowRIcon size={18} color="#fff" /></button>}
+        left={<button className="mt-btn ghost" onClick={() => router.push('/kiosk')}><ArrowLIcon size={18} /> Back to welcome</button>}
+        right={<button className="mt-btn primary" onClick={proceed}>Continue · {nights} night{nights !== 1 ? 's' : ''} <ArrowRIcon size={18} color="#fff" /></button>}
       />
     </KioskFrame>
   )

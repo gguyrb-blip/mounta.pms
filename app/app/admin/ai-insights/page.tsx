@@ -3,7 +3,7 @@ import Link from 'next/link'
 import React, { useCallback, useEffect, useState } from 'react'
 import { useAdminProperty, AdminTopbar } from '../admin-shell'
 import { SparkIcon } from '@/components/kiosk/icons'
-import { SannLoader } from '@/components/sann-loader'
+import { BrandLoader } from '@/components/brand-loader'
 
 interface Insight {
   title: string
@@ -36,7 +36,7 @@ const TONE_STYLE: Record<string, { bg: string; border: string; icon: string }> =
   warn:  { bg: '#FFF7ED', border: '#F59E0B', icon: '⚠' },
   tip:   { bg: '#EFF6FF', border: '#3B82F6', icon: '💡' },
   good:  { bg: '#F0FDF4', border: '#22C55E', icon: '✅' },
-  default: { bg: 'var(--sann-card)', border: 'var(--sann-line)', icon: '🔍' },
+  default: { bg: 'var(--mt-card)', border: 'var(--mt-line)', icon: '🔍' },
 }
 
 function Card({ ins }: { ins: Insight }) {
@@ -49,7 +49,7 @@ function Card({ ins }: { ins: Insight }) {
       <div style={{ fontSize: 'var(--fs-title)', flexShrink: 0 }}>{style.icon}</div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontWeight: 700, fontSize: 'var(--fs-body)', marginBottom: 4 }}>{ins.title}</div>
-        <div style={{ fontSize: 'var(--fs-small)', color: 'var(--sann-muted)', lineHeight: 1.6 }}>{ins.body}</div>
+        <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', lineHeight: 1.6 }}>{ins.body}</div>
         {ins.action && (
           <div style={{ marginTop: 8, fontSize: 'var(--fs-caption)', fontWeight: 600 }}>→ {ins.action}</div>
         )}
@@ -59,8 +59,8 @@ function Card({ ins }: { ins: Insight }) {
             {ins.evidence.map((e, i) => (
               <span key={i} style={{
                 fontSize: 'var(--fs-micro)', fontFamily: 'var(--ff-mono)',
-                background: 'rgba(0,0,0,.05)', border: '1px solid var(--sann-line)',
-                borderRadius: 6, padding: '2px 7px', color: 'var(--sann-ink)',
+                background: 'rgba(0,0,0,.05)', border: '1px solid var(--mt-line)',
+                borderRadius: 6, padding: '2px 7px', color: 'var(--mt-ink)',
               }}>{e}</span>
             ))}
           </div>
@@ -117,7 +117,7 @@ export default function AIInsightsPage() {
       <div className="admin-content">
         <div className="admin-page-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <SparkIcon size={20} style={{ color: 'var(--sann-terracotta)' }} />
+            <SparkIcon size={20} style={{ color: 'var(--mt-terracotta)' }} />
             <div>
               <h1>AI insights</h1>
               <div className="sub">
@@ -129,7 +129,7 @@ export default function AIInsightsPage() {
             onClick={() => runAi(true)} disabled={aiLoading}
             style={{
               fontSize: 'var(--fs-caption)', padding: '7px 14px', borderRadius: 8,
-              border: '1px solid var(--sann-line)', background: 'var(--sann-card)',
+              border: '1px solid var(--mt-line)', background: 'var(--mt-card)',
               cursor: aiLoading ? 'default' : 'pointer', fontWeight: 600, opacity: aiLoading ? .5 : 1,
             }}>
             {aiLoading ? 'กำลังวิเคราะห์…' : '↻ วิเคราะห์ใหม่'}
@@ -137,13 +137,13 @@ export default function AIInsightsPage() {
         </div>
 
         {aiLoading ? (
-          <SannLoader label="กำลังอ่านตัวเลขและวิเคราะห์…" />
+          <BrandLoader label="กำลังอ่านตัวเลขและวิเคราะห์…" />
         ) : ai?.ok ? (
           <>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {ai.findings.map((f, i) => <Card key={i} ins={f} />)}
             </div>
-            <div style={{ marginTop: 12, fontSize: 'var(--fs-micro)', color: 'var(--sann-muted)' }}>
+            <div style={{ marginTop: 12, fontSize: 'var(--fs-micro)', color: 'var(--mt-muted)' }}>
               {ai.model} · วิเคราะห์เมื่อ {fmtWhen(ai.generatedAt)}
               {ai.cached && ' · ผลที่เก็บไว้ กด “วิเคราะห์ใหม่” เพื่อคำนวณรอบใหม่'}
               {' · '}ตัวเลขทั้งหมดมาจากระบบ ไม่ได้ให้โมเดลคำนวณเอง
@@ -152,14 +152,14 @@ export default function AIInsightsPage() {
         ) : (
           <div style={{
             padding: '18px 20px', borderRadius: 12,
-            background: ai?.disabled ? 'var(--sann-card)' : '#FFF7ED',
-            border: `1px solid ${ai?.disabled ? 'var(--sann-line)' : '#F59E0B'}`,
+            background: ai?.disabled ? 'var(--mt-card)' : '#FFF7ED',
+            border: `1px solid ${ai?.disabled ? 'var(--mt-line)' : '#F59E0B'}`,
             fontSize: 'var(--fs-small)', lineHeight: 1.7,
           }}>
             <b>{ai?.disabled ? 'ยังไม่ได้เปิดใช้งาน' : 'วิเคราะห์ไม่สำเร็จ'}</b>
-            <div style={{ color: 'var(--sann-muted)', marginTop: 4 }}>{ai?.error}</div>
+            <div style={{ color: 'var(--mt-muted)', marginTop: 4 }}>{ai?.error}</div>
             {ai?.disabled && (
-              <div style={{ color: 'var(--sann-muted)', marginTop: 8 }}>
+              <div style={{ color: 'var(--mt-muted)', marginTop: 8 }}>
                 ตั้งค่า <code>ANTHROPIC_API_KEY</code> ใน Vercel แล้ว redeploy —
                 ตัวอ่านพาสปอร์ตตอนเช็คอินใช้คีย์เดียวกันนี้
               </div>
@@ -170,7 +170,7 @@ export default function AIInsightsPage() {
         {/* Rule-based cards, under their real name. */}
         {rules.length > 0 && (
           <div style={{ marginTop: 28 }}>
-            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', fontWeight: 600, marginBottom: 10 }}>
+            <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', fontWeight: 600, marginBottom: 10 }}>
               ตัวเลขเดือนนี้ (กฎพื้นฐาน ไม่ใช่โมเดล)
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -179,12 +179,12 @@ export default function AIInsightsPage() {
           </div>
         )}
 
-        <div style={{ marginTop: 28, padding: '16px 20px', background: 'var(--sann-card)', border: '1px solid var(--sann-line)', borderRadius: 12 }}>
+        <div style={{ marginTop: 28, padding: '16px 20px', background: 'var(--mt-card)', border: '1px solid var(--mt-line)', borderRadius: 12 }}>
           <div style={{ fontWeight: 700, fontSize: 'var(--fs-small)', marginBottom: 6 }}>ตัวเลขเต็ม ๆ อยู่ที่ไหน</div>
-          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--sann-muted)', lineHeight: 1.7 }}>
-            <Link href="/admin/insights/business-review" style={{ color: 'var(--sann-terracotta)' }}>Business review</Link>
+          <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.7 }}>
+            <Link href="/admin/insights/business-review" style={{ color: 'var(--mt-terracotta)' }}>Business review</Link>
             {' '}สำหรับห้องและเงินของทั้งสองที่พัก หรือ{' '}
-            <Link href="/admin/reports" style={{ color: 'var(--sann-terracotta)' }}>Reports</Link>
+            <Link href="/admin/reports" style={{ color: 'var(--mt-terracotta)' }}>Reports</Link>
             {' '}เพื่อออกรายงานรายเดือน
           </div>
         </div>
