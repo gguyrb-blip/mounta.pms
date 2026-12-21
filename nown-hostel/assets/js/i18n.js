@@ -175,7 +175,7 @@
     }
   };
 
-  const saved = localStorage.getItem('nown.lang');
+  let saved = null; try { saved = localStorage.getItem('nown.lang'); } catch (e) { /* storage blocked */ }
   let lang = saved || ((navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en');
   const vars = { in: C.checkInFrom, out: C.checkOutBy, n: C.maxNights };
 
@@ -194,7 +194,7 @@
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   }
   function set(l) {
-    lang = l; localStorage.setItem('nown.lang', l); apply();
+    lang = l; try { localStorage.setItem('nown.lang', l); } catch (e) { /* storage blocked */ } apply();
     document.dispatchEvent(new CustomEvent('langchange', { detail: l }));
   }
   function L(obj) { return obj ? (obj[lang] || obj.en) : ''; }

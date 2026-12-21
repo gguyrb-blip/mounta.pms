@@ -49,7 +49,7 @@
               <b>${I.money(r.price)}</b> <span class="caption-2 muted">${r.unitKind === 'bed' ? I.t('room.perbed') : I.t('room.night')}</span>
               ${r.priceConfirmed ? '' : `<br><span class="sample caption-4">${I.t('room.sample')}</span>`}
             </div>
-            <a class="btn btn-dark button-sm" href="book/?room=${r.id}">${I.t('room.book')}${icon('arrow-right')}</a>
+            <a class="btn btn-dark button-sm" href="book/index.html?room=${r.id}">${I.t('room.book')}${icon('arrow-right')}</a>
           </div>
         </div>
       </article>`).join('');
@@ -103,7 +103,7 @@
       else if ((new Date(co.value) - new Date(ci.value)) / 864e5 > C.maxNights) msg = 'search.err.long';
       if (msg) { err.querySelector('span').dataset.i18n = msg; err.querySelector('span').textContent = I.t(msg); err.hidden = false; return; }
       err.hidden = true;
-      location.href = `book/?checkin=${ci.value}&checkout=${co.value}&guests=${f.querySelector('[name=guests]').value}`;
+      location.href = `book/index.html?checkin=${ci.value}&checkout=${co.value}&guests=${f.querySelector('[name=guests]').value}`;
     });
   });
 

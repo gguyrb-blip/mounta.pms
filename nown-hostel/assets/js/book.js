@@ -137,7 +137,7 @@
     if (err) { box.querySelector('span').innerHTML = err; box.hidden = false; return; }
     box.hidden = true;
     S.checkin = ci.value; S.checkout = co.value;
-    history.replaceState(null, '', `?checkin=${S.checkin}&checkout=${S.checkout}&guests=${S.guests}`);
+    try { history.replaceState(null, '', `?checkin=${S.checkin}&checkout=${S.checkout}&guests=${S.guests}`); } catch (e) { /* sandboxed frame */ }
     $('#search').classList.remove('open'); $('#edit-search').setAttribute('aria-expanded', 'false');
     paintDates();
     if (S.step !== 1) go(1);
@@ -361,7 +361,7 @@
     setTimeout(() => {
       const code = 'NWN' + Math.random().toString(36).slice(2, 8).toUpperCase();
       S.booking = { code, checkin: S.checkin, checkout: S.checkout, guests: S.guests, sel: Object.assign({}, S.sel), total: total(), guest: S.guest, pay: S.pay, createdAt: new Date().toISOString() };
-      const all = saved(); all.push(S.booking); localStorage.setItem(KEY, JSON.stringify(all));
+      const all = saved(); all.push(S.booking); try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) { /* storage blocked */ }
       btn.disabled = false; btn.querySelector('span').textContent = I.t('bk.confirm');
       renderDone(); go(4);
     }, 900);
@@ -380,7 +380,7 @@
         ${C.rooms.filter(r => b.sel[r.id]).map(r => `<li class="body-6"><span>${b.sel[r.id]} × ${roomName(r)}</span><span class="body-5">${I.money(b.sel[r.id] * r.price * n)}</span></li>`).join('')}
       </ul><div class="sum-total"><span class="title-3">${I.t('bk.total')}</span><b>${I.money(b.total)}</b></div>
       <p class="caption-2 muted" style="margin-top:var(--s-100)">${b.pay === 'promptpay' ? I.t('bk.done.paid', { amt: I.money(b.total) }) : I.t('bk.done.payhostel', { amt: I.money(b.total) })}</p></div>
-      <div class="row"><a class="btn btn-dark button-md" href="../">${I.t('bk.done.home')}</a><a class="btn btn-ghost button-md" href="?">${I.t('bk.done.new')}</a></div>`;
+      <div class="row"><a class="btn btn-dark button-md" href="../index.html">${I.t('bk.done.home')}</a><a class="btn btn-ghost button-md" href="index.html">${I.t('bk.done.new')}</a></div>`;
   }
 
   /* footer contact from config */
