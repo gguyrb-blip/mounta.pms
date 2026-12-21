@@ -18,6 +18,7 @@ interface PropertyFull {
   wifi_name: string | null
   wifi_password: string | null
   lockbox_code: string | null
+  ttlock_lock_id: string | number | null
   property_type: string
   description: string | null
   base_price_per_night: number | null
@@ -183,6 +184,7 @@ export default function SettingsPage() {
                 { label: 'WiFi name', key: 'wifi_name' as const, type: 'text' },
                 { label: 'WiFi password (shown to guests on the check-in page)', key: 'wifi_password' as const, type: 'text' },
                 { label: 'Lockbox code (front-door key box · change anytime for security)', key: 'lockbox_code' as const, type: 'text' },
+                { label: 'TTLock lock ID (front door · used when a room has no lock of its own)', key: 'ttlock_lock_id' as const, type: 'text' },
                 { label: 'Description', key: 'description' as const, type: 'textarea' },
               ].map(f => (
                 <label key={f.key} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>

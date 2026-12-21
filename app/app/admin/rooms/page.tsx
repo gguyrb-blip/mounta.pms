@@ -25,6 +25,7 @@ interface RoomData {
   active: boolean
   key_box_code: string | null
   key_box_number: string | null   // the number printed on the box (migration 055)
+  ttlock_lock_id: number | string | null
   ota_allotment: number | null // dorm: beds the OTAs may sell (see migration 048)
   photos: string[] | null      // public storage paths shown on /book (migration 050)
   amenities: string[] | null   // amenity keys shown on /book
@@ -391,6 +392,7 @@ function RoomModal({ propertyId, room, onClose, onSaved }: {
   const [price, setPrice] = useState(room?.price_per_night != null ? String(room.price_per_night) : '')
   const [boxCode, setBoxCode] = useState(room?.key_box_code ?? '')
   const [boxNumber, setBoxNumber] = useState(room?.key_box_number ?? '')
+  const [lockId, setLockId] = useState(room?.ttlock_lock_id != null ? String(room.ttlock_lock_id) : '')
   const [bedInfo, setBedInfo] = useState(room?.bed_info ?? '')
   const [desc, setDesc] = useState(room?.description ?? '')
   const [amenities, setAmenities] = useState<string[]>(
@@ -416,14 +418,14 @@ function RoomModal({ propertyId, room, onClose, onSaved }: {
       if (isNew) {
         await call('POST', {
           property_id: propertyId, room_number: num, floor, type, capacity,
-          price_per_night: price, key_box_code: boxCode, key_box_number: boxNumber,
+          price_per_night: price, key_box_code: boxCode, key_box_number: boxNumber, ttlock_lock_id: lockId,
           bed_info: bedInfo, description: desc, amenities,
           bed_count: dorm ? Number(bedCount) || 0 : 0,
         })
       } else {
         await call('PATCH', {
           id: room!.id, room_number: num, floor, type, capacity,
-          price_per_night: price, key_box_code: boxCode, key_box_number: boxNumber,
+          price_per_night: price, key_box_code: boxCode, key_box_number: boxNumber, ttlock_lock_id: lockId,
           bed_info: bedInfo, description: desc, amenities,
         })
       }
@@ -510,6 +512,12 @@ function RoomModal({ propertyId, room, onClose, onSaved }: {
             </Field>
           </div>
         )}
+        {/* The guest's door code is issued on this lock; empty = the property's front-door lock (Settings). */}
+        <div style={{ marginTop: 12 }}>
+          <Field label="TTLock lock ID (room door · empty = use the property's front door)">
+            <input style={inp} inputMode="numeric" value={lockId} onChange={e => setLockId(e.target.value.replace(/\D/g, ''))} placeholder="e.g. 12345678" />
+          </Field>
+        </div>
         {isNew && dorm && (
           <div style={{ marginTop: 12 }}>
             <Field label="Number of beds (created automatically · odd = lower, even = upper)">

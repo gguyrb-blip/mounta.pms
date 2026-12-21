@@ -147,19 +147,21 @@ const DOOR_GRACE_UNTIL = '12:00'
 
 const MAX_WINDOW_MS = 180 * 24 * 3_600_000
 
-// Which physical lock a property's door codes are programmed on. One TTLock app
+// Which physical lock a booking's door code is programmed on. One TTLock app
 // account owns every lock, so the API credentials are account-level and only the
-// lockId differs per building.
-interface LockConfig { lockId: number; envVar: string }
+// lockId differs: a room's own lock if it has one, otherwise the property's
+// front-door lock (rooms.ttlock_lock_id, properties.ttlock_lock_id — set in Rooms
+// and Settings). The booking row carries room_id, or bed_id for a dorm bed.
+const LOCK_SELECT = 'rooms(ttlock_lock_id), beds(rooms(ttlock_lock_id)), properties(ttlock_lock_id)'
 
-function lockConfigFor(propertyName: string): LockConfig | null {
-  if (/thungsao/i.test(propertyName)) {
-    return { lockId: Number(process.env.TTLOCK_THUNGSAO_LOCK_ID) || 0, envVar: 'TTLOCK_THUNGSAO_LOCK_ID' }
-  }
-  if (/hatyai/i.test(propertyName)) {
-    return { lockId: Number(process.env.TTLOCK_HATYAI_LOCK_ID) || 0, envVar: 'TTLOCK_HATYAI_LOCK_ID' }
-  }
-  return null
+const one = <T,>(v: unknown): T | null => ((Array.isArray(v) ? v[0] : v) ?? null) as T | null
+
+function lockIdFor(b: { rooms?: unknown; beds?: unknown; properties?: unknown } | null | undefined): number {
+  if (!b) return 0
+  const room = one<{ ttlock_lock_id?: number | string | null }>(b.rooms)
+  const bedRoom = one<{ ttlock_lock_id?: number | string | null }>(one<{ rooms?: unknown }>(b.beds)?.rooms)
+  const prop = one<{ ttlock_lock_id?: number | string | null }>(b.properties)
+  return Number(room?.ttlock_lock_id || bedRoom?.ttlock_lock_id || prop?.ttlock_lock_id || 0) || 0
 }
 
 // Issue (or re-issue) the TTLock door passcode for a booking on its property's lock,
@@ -187,7 +189,7 @@ async function bookingLockContext(
   supabase: SB, bookingId: string, opts?: IssueOptions,
 ): Promise<LockContext | { ok: false; reason: string; skip?: boolean }> {
   const { data: b, error: bErr } = await supabase.from('bookings')
-    .select('id, booking_ref, check_in_date, check_out_date, ttlock_passcode_id, ttlock_lock_id, properties(name, check_in_time, check_out_time)')
+    .select(`id, booking_ref, check_in_date, check_out_date, ttlock_passcode_id, ttlock_lock_id, properties(name, check_in_time, check_out_time, ttlock_lock_id), rooms(ttlock_lock_id), beds(rooms(ttlock_lock_id))`)
     .eq('id', bookingId).maybeSingle()
   // Surface the real DB error (e.g. a missing column when migration 040 hasn't
   // run) instead of masking it as "booking not found".
@@ -196,9 +198,8 @@ async function bookingLockContext(
 
   const propRaw = b.properties as unknown
   const prop = ((Array.isArray(propRaw) ? propRaw[0] : propRaw) ?? {}) as { name?: string; check_in_time?: string; check_out_time?: string }
-  const cfg = lockConfigFor(prop.name || '')
-  if (!cfg) return { ok: false, reason: 'ที่พักนี้ยังไม่ได้ผูกกับล็อก TTLock', skip: true }
-  if (!cfg.lockId) return { ok: false, reason: `ยังไม่ได้ตั้งค่า ${cfg.envVar}`, skip: true }
+  const lockId = lockIdFor(b)
+  if (!lockId) return { ok: false, reason: 'ห้องหรือที่พักนี้ยังไม่ได้ผูกกับล็อก TTLock (ตั้งค่าเลข Lock ID ที่หน้า Rooms หรือ Settings)', skip: true }
   if (!b.check_in_date || !b.check_out_date) return { ok: false, reason: 'การจองยังไม่มีวันเช็คอิน/เช็คเอาต์' }
 
   // A manual window (early arrival / late checkout) wins over the property defaults.
@@ -227,8 +228,8 @@ async function bookingLockContext(
 
   const oldPwd = b.ttlock_passcode_id ? Number(b.ttlock_passcode_id) : 0
   return {
-    lockId: cfg.lockId, startMs, endMs, bookingRef: b.booking_ref,
-    oldPwd, oldLockId: b.ttlock_lock_id ? Number(b.ttlock_lock_id) : cfg.lockId,
+    lockId, startMs, endMs, bookingRef: b.booking_ref,
+    oldPwd, oldLockId: b.ttlock_lock_id ? Number(b.ttlock_lock_id) : lockId,
   }
 }
 
@@ -327,17 +328,13 @@ export async function revokeBookingPasscode(
   if (!ttlockEnabled()) return { revoked: false }
   try {
     const { data: b } = await supabase.from('bookings')
-      .select('ttlock_passcode_id, ttlock_lock_id, properties(name)').eq('id', bookingId).maybeSingle()
+      .select(`ttlock_passcode_id, ttlock_lock_id, ${LOCK_SELECT}`).eq('id', bookingId).maybeSingle()
     const pwdId = b?.ttlock_passcode_id ? Number(b.ttlock_passcode_id) : 0
     // Prefer the lock the code was actually issued on. Only fall back to the
-    // property's configured lock (never a hardcoded one — that could delete a
+    // room's or property's configured lock (never a hardcoded one — that could delete a
     // passcode on the wrong building's door).
     let lockId = b?.ttlock_lock_id ? Number(b.ttlock_lock_id) : 0
-    if (!lockId) {
-      const propRaw = b?.properties as unknown
-      const prop = ((Array.isArray(propRaw) ? propRaw[0] : propRaw) ?? {}) as { name?: string }
-      lockId = lockConfigFor(prop.name || '')?.lockId ?? 0
-    }
+    if (!lockId) lockId = lockIdFor(b)
     if (!pwdId || !lockId) return { revoked: false }
 
     // The dangerous one. This runs on a cancel, a no-show and an undo-check-in,

@@ -133,7 +133,7 @@ export async function POST(req: NextRequest, { params }: Params) {
 
   // Self check-in: auto-issue the door code on the property's TTLock lock, so staff
   // don't have to press the button in admin. Applies to every property that has a
-  // lock configured (see lockConfigFor); others are a soft no-op. Best-effort — it
+  // lock configured (see lockIdFor); others are a soft no-op. Best-effort — it
   // never blocks check-in, a failure just leaves the code for staff to issue later.
   let doorCode: string | null = null
   try {

@@ -12,6 +12,9 @@ import { createClient } from '@/lib/supabase/server'
 import { isAmenityKey } from '@/lib/room-amenities'
 import { audit, auditChanges, diffFields } from '@/lib/audit'
 
+/** A TTLock lockId is a plain integer; anything else clears it. */
+const lockIdOf = (v: unknown) => { const n = Number(String(v ?? '').replace(/\D/g, '')); return n > 0 ? n : null }
+
 const ROOM_TYPES = ['mixed_dorm', 'female_dorm', 'male_dorm', 'private_twin', 'private_queen']
 
 export async function GET(req: NextRequest) {
@@ -23,7 +26,7 @@ export async function GET(req: NextRequest) {
 
   const { data: rooms, error } = await supabase
     .from('rooms')
-    .select('id, room_number, floor, type, capacity, price_per_night, active, key_box_code, key_box_number, bed_info, description, ota_allotment, photos, amenities')
+    .select('id, room_number, floor, type, capacity, price_per_night, active, key_box_code, key_box_number, ttlock_lock_id, bed_info, description, ota_allotment, photos, amenities')
     .eq('property_id', propertyId)
     .order('floor').order('room_number')
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
@@ -86,6 +89,7 @@ export async function POST(req: NextRequest) {
     price_per_night: price,
     key_box_code: body.key_box_code?.toString().trim() || null,
     key_box_number: body.key_box_number?.toString().trim() || null,
+    ttlock_lock_id: lockIdOf(body.ttlock_lock_id),
     // Guest-facing copy shown on the website booking engine (migration 046)
     bed_info: body.bed_info?.toString().trim() || null,
     description: body.description?.toString().trim() || null,
@@ -171,6 +175,7 @@ export async function PATCH(req: NextRequest) {
   if (body.price_per_night !== undefined) patch.price_per_night = Number(body.price_per_night) || 0
   if (body.key_box_code !== undefined) patch.key_box_code = body.key_box_code?.toString().trim() || null
   if (body.key_box_number !== undefined) patch.key_box_number = body.key_box_number?.toString().trim() || null
+  if (body.ttlock_lock_id !== undefined) patch.ttlock_lock_id = lockIdOf(body.ttlock_lock_id)
   if (body.bed_info !== undefined) patch.bed_info = body.bed_info?.toString().trim() || null
   if (body.description !== undefined) patch.description = body.description?.toString().trim() || null
   // Dorm only: beds the OTAs may sell. Blank clears the cap.
