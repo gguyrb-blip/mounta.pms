@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+
+  "regions": ["sin1"],
+
+  "crons": [
+    {
+      "path": "/api/cron/daily-report",
+      "schedule": "0 16 * * *"
+    },
+    {
+      "path": "/api/cron/sync-ical",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/cron/pre-arrival",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/expire-door-codes",
+      "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/cron/expire-passport-photos",
+      "schedule": "30 20 * * *"
+    }
+  ]
+}

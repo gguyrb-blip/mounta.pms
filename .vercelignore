@@ -1,0 +1,3 @@
+# The PMS app in app/ is deployed by its own Vercel project.
+# Keep its source out of the static website deployment.
+/app

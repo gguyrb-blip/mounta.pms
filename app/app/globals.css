@@ -1,0 +1,374 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600&display=swap');
+
+:root {
+  --sann-bg: #F8F6F2;
+  --sann-bg-2: #FAEEE1;
+  --sann-card: #FFFFFF;
+  --sann-ink: #4A342E;
+  --sann-ink-2: #4A342E;
+  /* Darkened from #8B8178 on 2026-10-05. The old value measured 3.53:1 on
+     --sann-bg and 3.81:1 on white — below the 4.5:1 WCAG AA needs for normal
+     text — and it is the colour of every caption, field label and Thai gloss
+     in the app, 762 of them. This value clears 4.5:1 on all three surfaces
+     (--sann-bg, --sann-card, --sann-bg-2). */
+  --sann-muted: #696057;
+  /* The old muted, kept for genuinely decorative marks that carry no
+     information: hairline separators, a disabled chevron, a watermark. */
+  --sann-muted-soft: #8B8178;
+  --sann-line: #ECDFCF;
+  --sann-line-2: #F4E5D3;
+  --sann-beige: #ECDFCF;
+  --sann-terracotta: #B23D1D;
+  --sann-terracotta-2: #8E2F12;
+  --sann-terracotta-soft: #F8D9C8;
+  --sann-success: #5C7A4F;
+  /* #C68F3E measures 2.84:1 against white in BOTH directions — it fails as
+     text and it fails as a background behind white text, so there was no
+     legible way to use it. It stays as the fill; text goes in -ink.
+     admin.css had already worked around this by hand at .admin-pill. */
+  --sann-warning: #C68F3E;
+  --sann-warning-soft: #F6E9D4;
+  --sann-warning-ink: #845D1E;
+  --sann-danger: #A8453B;
+
+  /* ── Type scale ──────────────────────────────────────────────────────
+     Nine steps. New work uses these; existing inline sizes are migrated
+     as each file is next edited, not in one sweep.
+
+     The two display-sm/md steps were added once /stay was migrated: the
+     scale ran 20px straight to 32px, and that page alone used nine sizes
+     in the gap — fares, night counts, door codes, serif headings. Those
+     are a real tier of their own (a number you read across the room), not
+     a heading, and the pages still to migrate carry the same thing. */
+  --fs-display: 32px;      /* page <h1>, Instrument Serif */
+  --fs-display-md: 28px;   /* hero figure — door code, amount due */
+  --fs-display-sm: 24px;   /* secondary figure — nights, guests, a total */
+  --fs-title: 20px;     /* card or panel title */
+  --fs-heading: 16px;   /* section <h2> */
+  --fs-body: 14px;      /* running text, table cells, inputs */
+  --fs-small: 13px;     /* secondary text */
+  --fs-caption: 12px;   /* captions, helper text */
+  --fs-micro: 10px;     /* eyebrow labels, mono — a LABEL, never a heading */
+
+  /* ── Spacing ─────────────────────────────────────────────────────────
+     4px base. Replaces 141 distinct padding strings in /admin. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* Content widths: data-dense screens and reading/form screens. */
+  --w-wide: 1200px;
+  --w-read: 820px;
+
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-2xl: 36px;
+
+  --shadow-sm: 0 1px 2px rgba(74,52,46,.06), 0 1px 1px rgba(74,52,46,.04);
+  --shadow-md: 0 8px 24px -8px rgba(74,52,46,.12), 0 2px 6px rgba(74,52,46,.05);
+  --shadow-lg: 0 24px 60px -20px rgba(74,52,46,.22), 0 4px 12px rgba(74,52,46,.06);
+
+  /* Latin face first, Thai face second: the browser takes each glyph from the
+     first family that has it, so Latin stays Geist and Thai gets a face drawn
+     for it instead of an OS fallback. */
+  --ff-sans: "Geist", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --ff-mono: "Geist Mono", "Noto Sans Thai", "SF Mono", ui-monospace, monospace;
+  --ff-serif: "Instrument Serif", "Noto Serif Thai", "Times New Roman", serif;
+}
+
+/* ── LINE Seed Sans TH on the guest pages ───────────────────────────────────
+   The Thai face of every page a guest sees (/stay and the Stay Pass, the
+   check-in form, /checkin, vouchers, privacy, unsubscribe) — the owner's choice,
+   and the face sannstay.com already sets its Thai in. Staff screens keep Noto.
+   Self-hosted (public/fonts/line-seed, SIL OFL 1.1 beside the files), so a
+   guest's phone fetches nothing from a third party for it.
+   Thai only: Latin stays Geist / Instrument Serif, which come first in each
+   stack, and Thai glyphs fall through to LINE Seed — headings included, in
+   place of Noto Serif Thai. Regular, Bold and ExtraBold are what the files
+   hold; a 500 renders Regular, a 600 Bold. */
+@font-face { font-family: "LINE Seed Sans TH"; src: url("/fonts/line-seed/LINESeedSansTH_W_Rg.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "LINE Seed Sans TH"; src: url("/fonts/line-seed/LINESeedSansTH_W_Bd.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "LINE Seed Sans TH"; src: url("/fonts/line-seed/LINESeedSansTH_W_XBd.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+
+.guest-font {
+  --ff-sans: "Geist", "LINE Seed Sans TH", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --ff-mono: "Geist Mono", "LINE Seed Sans TH", "SF Mono", ui-monospace, monospace;
+  --ff-serif: "Instrument Serif", "LINE Seed Sans TH", "Times New Roman", serif;
+  /* Text that only inherits its face (no var of its own) must change too. */
+  font-family: var(--ff-sans);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--sann-bg);
+  font-family: var(--ff-sans);
+  color: var(--sann-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+/* Thai line breaking depends on <html lang>, which is now "th". This only
+   catches the leftovers: an unbroken URL or reference number in a narrow
+   card wraps instead of widening the page. */
+body { overflow-wrap: anywhere; word-break: normal; line-break: normal; }
+
+/* One focus ring for the whole app.
+   :focus-visible rather than :focus, so it appears for keyboard and switch
+   users and not on every mouse click. Two rules below (.sann-field input,
+   .admin-search input) switch the outline off to style a wrapper instead;
+   they now light the wrapper up with :focus-within. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--sann-terracotta);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Kiosk scaling: always 1280×800, scale to fit viewport */
+.kiosk-viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--sann-bg);
+}
+
+.kiosk-frame {
+  width: 1280px;
+  height: 800px;
+  position: relative;
+  background: var(--sann-bg);
+  overflow: hidden;
+  flex-shrink: 0;
+  transform-origin: center center;
+}
+
+/* Animated welcome background */
+@keyframes sann-bg-shift {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+.sann-welcome-bg {
+  background:
+    radial-gradient(60% 50% at 80% 20%, rgba(178,61,29,.18), transparent 60%),
+    radial-gradient(50% 50% at 10% 90%, rgba(250,238,225,.6), transparent 60%),
+    linear-gradient(180deg, #F8F6F2 0%, #FAEEE1 100%);
+  background-size: 200% 200%;
+  animation: sann-bg-shift 18s ease-in-out infinite;
+}
+
+@keyframes sann-spin { to { transform: rotate(360deg); } }
+@keyframes sann-pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.06);opacity:.85} }
+@keyframes sann-rise { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SANN loader ───────────────────────────────────────────────────────────
+   The logo is a wide wordmark, so rotating it just renders the brand upside
+   down. Instead the wordmark breathes while the wave that the mark is built
+   from draws itself underneath — same motif, still legible as SANN.        */
+@keyframes sann-load-breathe {
+  0%, 100% { opacity: .45; }
+  50%      { opacity: 1; }
+}
+/* 136 = getTotalLength() of the wave path in components/sann-loader.tsx.
+   The dash must match the path exactly or the stroke never fully clears. */
+@keyframes sann-load-draw {
+  0%   { stroke-dashoffset: 136; }
+  50%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -136; }
+}
+@keyframes sann-load-track {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+.sann-loader { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.sann-loader .mark {
+  height: 30px; width: auto; display: block;
+  animation: sann-load-breathe 1.8s ease-in-out infinite;
+}
+.sann-loader .wave path {
+  stroke-dasharray: 136;
+  animation: sann-load-draw 2.2s cubic-bezier(.65,0,.35,1) infinite;
+}
+.sann-loader .label {
+  font-size: 12.5px; color: var(--sann-muted); letter-spacing: .04em;
+}
+
+/* Inline spinner for buttons and table cells */
+.sann-spin-ring {
+  display: inline-block; border-radius: 50%;
+  border: 2px solid var(--sann-line);
+  border-top-color: var(--sann-terracotta);
+  animation: sann-spin .7s linear infinite;
+}
+/* On a filled terracotta/ink button the default ring disappears into it */
+.sann-spin-ring.light {
+  border-color: rgba(255,255,255,.35);
+  border-top-color: #fff;
+}
+
+/* Compact variant — guest screens on a phone, where the full-size mark and a
+   220px block would push the actual content off the fold. */
+.sann-loader.compact { gap: 9px; }
+.sann-loader.compact .mark { height: 19px; }
+.sann-loader.compact .label { font-size: 11.5px; }
+
+/* Skeleton shimmer for content that has a known shape */
+.sann-skeleton {
+  position: relative; overflow: hidden;
+  background: var(--sann-bg-2); border-radius: 8px;
+}
+.sann-skeleton::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);
+  animation: sann-load-track 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sann-loader .mark,
+  .sann-loader .wave path,
+  .sann-spin-ring,
+  .sann-skeleton::after { animation: none; }
+  .sann-loader .mark { opacity: 1; }
+}
+
+.sann-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--sann-bg-2);
+  border: 1px solid var(--sann-line);
+  font-size: 12px;
+  color: var(--sann-ink-2);
+  font-weight: 500;
+  font-family: var(--ff-sans);
+}
+
+.sann-chip.dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sann-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: var(--r-md);
+  background: var(--sann-card);
+  border: 1px solid var(--sann-line);
+  font-size: 18px;
+  font-family: var(--ff-sans);
+}
+
+.sann-field:focus-within {
+  border-color: var(--sann-terracotta);
+  box-shadow: 0 0 0 3px rgba(178, 61, 29, .18);
+}
+
+.sann-field input {
+  border: 0;
+  background: transparent;
+  /* The ring is drawn on .sann-field above, where the visible border is. */
+  outline: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  flex: 1;
+  min-width: 0;
+}
+
+.sann-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 24px;
+  border-radius: var(--r-md);
+  font-family: var(--ff-sans);
+  font-size: 17px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s;
+  user-select: none;
+  text-decoration: none;
+}
+.sann-btn:active { transform: translateY(1px); }
+.sann-btn.primary {
+  background: var(--sann-terracotta);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px rgba(178,61,29,.6);
+}
+.sann-btn.primary:hover { background: var(--sann-terracotta-2); }
+.sann-btn.secondary {
+  background: var(--sann-card);
+  color: var(--sann-ink);
+  border-color: var(--sann-line);
+}
+.sann-btn.ghost {
+  background: transparent;
+  color: var(--sann-ink);
+  border-color: transparent;
+}
+.sann-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Hide scrollbars inside kiosk */
+.kiosk-frame *::-webkit-scrollbar { display: none; }
+.kiosk-frame * { scrollbar-width: none; }
+
+/* ── Stop iOS zooming into a focused field ───────────────────────────────
+   iOS Safari zooms the page whenever a focused input's text is under 16px,
+   and it does not zoom back out. Reception filling a booking one-handed had
+   to pinch out after every field.
+
+   Thirty-five inputs across thirteen admin files sit at 12–14px, because
+   that density is the point on a desktop: a rate grid, a row of per-night
+   boxes, a filter bar. Raising them everywhere would wreck those screens for
+   the people who use them most.
+
+   So raise them only where the zoom actually happens — a touch device. A
+   mouse-driven browser never does this, and keeps its dense layout.
+
+   16px is a literal, not --fs-heading, for the same reason it is a literal
+   on /stay: this is the threshold Safari enforces, not a type step. Someone
+   retuning the scale must not silently re-break the forms.
+
+   Not solved with maximum-scale=1 on the viewport: that stops the zoom by
+   taking pinch-zoom away from everyone, which is an accessibility loss and
+   iOS ignores it anyway from version 10 on.
+
+   !important because every one of these fields carries its size in an inline
+   style attribute, which no stylesheet rule can outrank without it.
+   ───────────────────────────────────────────────────────────────────────── */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px !important; }
+  /* …but a checkbox has no text to zoom into, and sizing it here would
+     stretch the box itself. */
+  input[type="checkbox"], input[type="radio"] { font-size: inherit !important; }
+}
