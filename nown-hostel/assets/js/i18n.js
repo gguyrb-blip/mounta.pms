@@ -57,7 +57,7 @@
 
       'cta.title': 'Your bed is waiting', 'cta.sub': 'Only 15 units, so weekends fill up early.',
       'foot.policies': 'Policies', 'foot.privacy': 'Privacy', 'foot.terms': 'Booking terms', 'foot.rights': 'All rights reserved.',
-      'foot.powered': 'Booking engine by Mounta',
+      'foot.powered': 'Powered by',
 
       /* booking engine */
       'bk.title': 'Book your stay', 'bk.back': 'Back to website',
@@ -143,7 +143,7 @@
 
       'cta.title': 'เตียงของคุณรออยู่', 'cta.sub': 'มีเพียง 15 ยูนิต วันหยุดเต็มเร็ว',
       'foot.policies': 'นโยบาย', 'foot.privacy': 'ความเป็นส่วนตัว', 'foot.terms': 'เงื่อนไขการจอง', 'foot.rights': 'สงวนลิขสิทธิ์',
-      'foot.powered': 'ระบบจองโดย Mounta',
+      'foot.powered': 'Powered by',
 
       'bk.title': 'จองที่พัก', 'bk.back': 'กลับไปหน้าเว็บไซต์',
       'bk.step1': 'วันที่', 'bk.step2': 'ห้องพัก', 'bk.step3': 'ข้อมูล', 'bk.step4': 'ชำระเงิน', 'bk.step5': 'เสร็จสิ้น',
@@ -200,7 +200,8 @@
   function L(obj) { return obj ? (obj[lang] || obj.en) : ''; }
   function money(n) { return '฿' + Number(n).toLocaleString('en-US'); }
 
-  window.I18N = { t, apply, set, L, money, get lang() { return lang; } };
+  function add(x) { Object.keys(x).forEach(l => Object.assign(D[l], x[l])); }
+  window.I18N = { t, apply, set, L, money, add, get lang() { return lang; } };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-lang]');
     if (b) set(b.dataset.lang);

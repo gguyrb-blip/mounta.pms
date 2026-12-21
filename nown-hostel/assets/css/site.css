@@ -261,3 +261,6 @@ section { scroll-margin-top: 96px; }
   .reveal { transform: none; }
   .mobile-menu a { transform: none; }
 }
+
+.powered a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.powered a:hover { color: var(--orange-press); text-decoration: underline; }
