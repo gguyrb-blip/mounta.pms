@@ -430,7 +430,17 @@ const thDate = (s, o = {day:'numeric', month:'short', year:'2-digit'}) => s ? ne
 const thLong = s => new Date(s + 'T00:00').toLocaleDateString('th-TH', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
 const toMin = t => { const [h, m] = t.split(':').map(Number); return h*60 + m; };
 const toHM = m => `${z(Math.floor(m/60))}:${z(m%60)}`;
-const nowHM = () => { const d = new Date(); return `${z(d.getHours())}:${z(d.getMinutes())}`; };
+/* Demo clock: outside 11:00-18:00 the demo runs on a simulated afternoon, so there is always a live queue to try. */
+let demoClock = null;
+const CLOCK_KEY = 'mounta_demo_clock';
+const realMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const nowHM = () => toHM(demoClock ? Math.min(19 * 60, Math.floor(demoClock.min + (Date.now() - demoClock.at) / 6e4)) : realMin());
+function setDemoClock() {
+  const r = realMin(); demoClock = null;
+  if (r >= 660 && r <= 1080) return;
+  try { demoClock = JSON.parse(localStorage.getItem(CLOCK_KEY)); } catch {}
+  if (!demoClock || demoClock.date !== today() || Date.now() - demoClock.at > 3 * 36e5 || Date.now() < demoClock.at) { demoClock = {date:today(), at:Date.now(), min:840}; localStorage.setItem(CLOCK_KEY, JSON.stringify(demoClock)); }
+}
 const monthOf = s => s.slice(0, 7);
 const age = dob => { if (!dob) return ''; const d = new Date(dob), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
 
@@ -454,8 +464,9 @@ let db;
 function save() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
 async function load() {
   try { db = JSON.parse(localStorage.getItem(DB_KEY)); } catch { db = null; }
+  setDemoClock();
   if (!db || !db.customers) db = seed();
-  await ensureAuthData(); migrate(); save();
+  await ensureAuthData(); migrate(); demoRefresh(); save();
 }
 function resetDemo() {
   if (!can('data.reset')) return deny();
@@ -517,7 +528,7 @@ function audit(action, detail = '') {
 
 function demoReset() {
   if (!confirm('รีเซ็ตข้อมูลเดโมทั้งหมดกลับเป็นค่าเริ่มต้น?')) return;
-  localStorage.removeItem(DB_KEY); sessionStorage.removeItem(SESS_KEY); location.href = location.pathname;
+  localStorage.removeItem(DB_KEY); localStorage.removeItem(CLOCK_KEY); sessionStorage.removeItem(SESS_KEY); location.href = location.pathname;
 }
 function showLogin(msg = '', kind = 'info') {
   document.body.classList.add('locked'); closeModal();
@@ -730,7 +741,57 @@ function applyTheme(k) {
 
 /* ================= Seed ================= */
 function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+/* One day of sample appointments. For today, two customers are always late and two are always waiting. */
+function sampleDay(date, d, now, R, services, customers, keep = []) {
+  const pick = a => a[Math.floor(R() * a.length)], ri = (a, b) => a + Math.floor(R() * (b - a + 1)), out = [];
+  const slot = d === 0 ? Math.min(DAY_END - 60, Math.max(DAY_START, Math.floor((now - 8) / 30) * 30)) : null;
+  const fill = d === 0 ? .85 : d > 0 ? .55 - d * .04 : .7;
+  ['s1', 's2', 's3', 's4'].forEach(sid => {
+    const doc = sid === 's1' || sid === 's2', pool = services.filter(s => ['Injection', 'Laser', 'Facial', 'Body'].includes(s.cat) && (doc ? s.cat === 'Injection' || (s.cat === 'Laser' && s.id !== 'sv8') : s.cat === 'Facial' || s.cat === 'Body' || s.id === 'sv8'));
+    if (!pool.length) return;
+    let cur = DAY_START + ri(0, 3) * 30; if (slot !== null) cur = Math.min(cur, slot);
+    while (cur < DAY_END - 30) {
+      const forced = cur === slot;
+      if (!forced && R() >= fill) { cur += 30; continue; }
+      const s = pick(pool), dur = Math.ceil(s.duration / 30) * 30;
+      if (cur + dur > DAY_END) break;
+      if (slot !== null && cur < slot && cur + dur > slot) { cur += 30; continue; }
+      let status = 'booked', x = {};
+      if (d < 0) status = R() < .92 ? 'done' : 'cancel';
+      if (forced) { status = sid === 's1' || sid === 's3' ? 'arrived' : 'booked'; if (status === 'arrived') x = {arrivedAt:toHM(Math.min(now, slot + ri(-10, 5)))}; }
+      else if (d === 0 && cur < slot) { status = R() < .93 ? 'done' : 'cancel'; if (status === 'cancel') x = {noShow:true}; }
+      if (!keep.some(k => k.staffId === sid && k.status !== 'cancel' && toMin(k.time) < cur + dur && toMin(k.time) + k.duration > cur))
+        out.push({id:uid(), date, time:toHM(cur), duration:dur, customerId:pick(customers).id, staffId:sid, serviceId:s.id, status, ...x, note:R() < .2 ? pick(['ลูกค้าขอห้อง VIP', 'มาพร้อมเพื่อน', 'ติดตามผลครั้งก่อน', 'ขอยาชาเพิ่ม']) : ''});
+      const nx = cur + dur + ri(0, 1) * 30; cur = slot !== null && cur < slot && nx > slot ? slot : nx;
+    }
+  });
+  if (d === 0) out.filter(a => a.status === 'done' || a.status === 'arrived').sort((a, b) => (a.arrivedAt || a.time).localeCompare(b.arrivedAt || b.time)).forEach((a, i) => a.queueNo = 'A-' + String(i + 1).padStart(3, '0'));
+  return out;
+}
+/* Coming back on a later day: move the whole demo forward so the schedule, charts and expiry dates stay current.
+   What the visitor added (own bookings, OPD records, bills) is kept. */
+function demoRefresh() {
+  const T = today(), now = toMin(nowHM()), day = db.demoDay || db.invoices.reduce((m, i) => i.date > m ? i.date : m, '') || T;
+  const delta = Math.round((new Date(T + 'T00:00') - new Date(day + 'T00:00')) / 864e5);
+  if (delta > 0) {
+    const mv = s => s ? addDays(s, delta) : s, code = s => String(s || '').replace(/(INV|OPD)(\d\d)(\d\d)(\d\d)/g, (_, p, y, m, d) => p + mv(`20${y}-${m}-${d}`).replace(/-/g, '').slice(2));
+    ['invoices', 'credits', 'usages', 'appointments', 'treatments', 'stockLog'].forEach(k => db[k].forEach(x => { x.date = mv(x.date); if (x.no) x.no = code(x.no); if (x.note) x.note = code(x.note); }));
+    db.customers.forEach(c => c.createdAt = mv(c.createdAt));
+    db.products.forEach(p => p.lots.forEach(l => l.exp = mv(l.exp)));
+    db.treatments.forEach(t => t.materials.forEach(m => m.lots.forEach(l => l.exp = mv(l.exp))));
+  }
+  if (delta || db.demoNow === undefined || now < db.demoNow - 5) {
+    const own = a => a.createdBy || a.treatmentId || a.unpaid || a.bomDone, keep = db.appointments.filter(a => a.date === T && own(a));
+    db.appointments = db.appointments.filter(a => a.date !== T || own(a)).concat(sampleDay(T, 0, now, Math.random, db.services, db.customers, keep));
+    keep.forEach(a => { delete a.queueNo; if (a.arrivedAt > toHM(now)) a.arrivedAt = toHM(now); });
+    let q = db.appointments.filter(a => a.date === T && (a.status === 'done' || a.status === 'arrived')).sort((a, b) => (a.arrivedAt || a.time).localeCompare(b.arrivedAt || b.time));
+    q.forEach((a, i) => a.queueNo = 'A-' + String(i + 1).padStart(3, '0'));
+    [...db.invoices, ...db.treatments].forEach(x => { if (x.date === T && x.time > toHM(now)) x.time = toHM(DAY_START + (toMin(x.time) % Math.max(30, now - DAY_START))); });
+  }
+  db.demoDay = T; db.demoNow = now;
+}
 function seed() {
+  const now = toMin(nowHM());
   const R = rng(Date.now() % 100000), pick = a => a[Math.floor(R() * a.length)], ri = (a, b) => a + Math.floor(R() * (b - a + 1));
   const T = today();
   const staff = [
@@ -810,7 +871,7 @@ function seed() {
       const sub = items.reduce((a, b) => a + b.price * b.qty, 0);
       const discount = R() < .22 ? Math.round(sub * .1 / 100) * 100 : 0;
       const staffId = doc ? pick(doctors) : pick(thera);
-      const inv = {id:uid(), no:`INV${date.replace(/-/g,'').slice(2)}-${z(++seq % 100)}`, date, time:toHM(ri(20, 38) * 30), customerId:cu.id, staffId, items, discount, total:sub - discount, method:pick(METHODS)};
+      const inv = {id:uid(), no:`INV${date.replace(/-/g,'').slice(2)}-${z(++seq % 100)}`, date, time:toHM(ri(20, d === 0 ? Math.max(20, Math.floor(now / 30) - 1) : 38) * 30), customerId:cu.id, staffId, items, discount, total:sub - discount, method:pick(METHODS)};
       invoices.push(inv);
       items.forEach(it => {
         if (it.type === 'service') usages.push({id:uid(), date, customerId:cu.id, serviceId:it.refId, staffId, source:'paid'});
@@ -830,26 +891,7 @@ function seed() {
     }
   }
   // appointments
-  const now = new Date().getHours() * 60 + new Date().getMinutes();
-  for (let d = -3; d <= 7; d++) {
-    const date = addDays(T, d);
-    ['s1','s2','s3','s4'].forEach(sid => {
-      let cur = DAY_START + ri(0, 3) * 30;
-      const pool = services.filter(s => doctors.includes(sid) ? isDocSvc(s) : !isDocSvc(s));
-      const fill = d === 0 ? .85 : d > 0 ? .55 - d * .04 : .7;
-      while (cur < DAY_END - 60) {
-        if (R() < fill) {
-          const s = pick(pool), dur = Math.ceil(s.duration / 30) * 30;
-          if (cur + dur > DAY_END) break;
-          let status = 'booked';
-          if (d < 0) status = R() < .92 ? 'done' : 'cancel';
-          if (d === 0) status = cur + dur <= now ? (R() < .93 ? 'done' : 'cancel') : cur <= now ? 'arrived' : 'booked';
-          appointments.push({id:uid(), date, time:toHM(cur), duration:dur, customerId:pick(customers).id, staffId:sid, serviceId:s.id, status, note:R() < .2 ? pick(['ลูกค้าขอห้อง VIP','มาพร้อมเพื่อน','ติดตามผลครั้งก่อน','ขอยาชาเพิ่ม']) : ''});
-          cur += dur + ri(0, 1) * 30;
-        } else cur += 30;
-      }
-    });
-  }
+  for (let d = -3; d <= 7; d++) appointments.push(...sampleDay(addDays(T, d), d, now, R, services, customers));
   products.forEach(p => p.lots.forEach(l => stockLog.push({id:uid(), date:addDays(T, -30), productId:p.id, qty:l.qty, type:'in', lot:l.lot, note:'ยอดยกมา', cost:p.cost, by:'system'})));
   // treatment records (OPD) with face-diagram marks for past injection procedures
   const treatments = [], bm = {};
@@ -888,12 +930,12 @@ function seed() {
       materials:svc.bom.map(x => { const p = products.find(q => q.id === x.productId), l = p.lots.slice().sort(lotSort)[0]; return {productId:p.id, name:p.name, unit:p.unit, qty:x.qty, lots:l ? [{lot:l.lot, exp:l.exp, qty:x.qty}] : [], cost:p.cost}; })};
     u.txId = t.id; treatments.push(t);
   });
-  return {staff, services, courses, products, customers, invoices, credits, usages, appointments, stockLog, treatments, settings:{...DEFAULT_CLINIC}, permsVersion:2};
+  return {staff, services, courses, products, customers, invoices, credits, usages, appointments, stockLog, treatments, settings:{...DEFAULT_CLINIC}, permsVersion:2, demoDay:T, demoNow:now};
 }
 
 /* ================= Modal helpers ================= */
 function openModal({title, body, foot = '', wide = false}) {
-  const m = $('#modal'); m.className = 'modal' + (wide ? ' wide' : ''); m.dataset.sticky = '';
+  const m = $('#modal'); m.style.maxWidth = ''; m.className = 'modal' + (wide ? ' wide' : ''); m.dataset.sticky = '';
   m.innerHTML = `<div class="mh"><h2>${title}</h2><button class="x" onclick="closeModal()">×</button></div><div class="mb">${body}</div>${foot ? `<div class="mf">${foot}</div>` : ''}`;
   $('#mback').classList.add('show');
   setTimeout(() => m.querySelector('input:not([type=hidden]),select')?.focus(), 30);
@@ -1012,7 +1054,7 @@ function tintLogo() {
 }
 function ini(n) { const w = String(n || '').replace(/^(พญ\.|นพ\.|ทพ\.|ทพญ\.|คุณ|ดร\.)\s*/, '').trim().split(/\s+/).filter(Boolean); const f = s => /^[เแโใไ]/.test(s) ? s.slice(0, 2) : s[0]; return w.length ? (f(w[0]) + (w[1] ? f(w[1]) : '')) : '?'; }
 const shortAddr = a => { const m = String(a || '').match(/(อ\.\S+)\s*(จ\.\S+)/); return m ? `${m[1]} ${m[2]}` : String(a || '').slice(0, 32); };
-function greet() { const h = new Date().getHours(); return h < 12 ? 'สวัสดีตอนเช้า' : h < 17 ? 'สวัสดีตอนบ่าย' : 'สวัสดีตอนเย็น'; }
+function greet() { const h = Math.floor(toMin(nowHM()) / 60); return h < 12 ? 'สวัสดีตอนเช้า' : h < 17 ? 'สวัสดีตอนบ่าย' : 'สวัสดีตอนเย็น'; }
 function renderShell() {
   const S = db.settings, T = today();
   document.title = `Mounta Cloud · ${S.name}`;
@@ -1028,13 +1070,14 @@ function renderShell() {
   $('#bell').innerHTML = IC.bell + (n ? `<span class="n">${n}</span>` : '');
   tick();
 }
-function tick() { const c = $('#clock'); if (c && me) c.innerHTML = `${IC.cal}${new Date().toLocaleDateString('th-TH', {weekday:'short', day:'numeric', month:'short'})} <span>· ${nowHM()} น.</span>`; }
+function tick() { const c = $('#clock'); if (c && me) c.innerHTML = `${IC.cal}${new Date().toLocaleDateString('th-TH', {weekday:'short', day:'numeric', month:'short'})} <span>· ${nowHM()} น.${demoClock ? ' (เวลาจำลอง)' : ''}</span>`; c.title = demoClock ? 'เดโมจำลองเวลาช่วงบ่าย เพื่อให้มีคิวและลูกค้ารอเช็คอินให้ลองเสมอ' : ''; }
 setInterval(tick, 30000);
 const waitMin = a => Math.max(0, toMin(nowHM()) - toMin(a.arrivedAt || a.time));
 function qLabel(a) { if (a.queueNo) return a.queueNo; const l = db.appointments.filter(x => x.date === a.date && x.status !== 'booked' && x.status !== 'cancel').sort((x, y) => x.time.localeCompare(y.time)); return 'A-' + String(Math.max(0, l.indexOf(a)) + 1).padStart(3, '0'); }
 function alertsList() {
   const out = [], T = today();
   if (can('appt.view')) db.appointments.filter(a => a.date === T && a.status === 'arrived' && waitMin(a) > 20).forEach(a => out.push({cls:'warn', ic:'clock', t:`${custName(a.customerId)} รอนาน ${waitMin(a)} นาที`, s:`${svcName(a.serviceId)} · ${staffName(a.staffId)}`, go:`openAppt('${a.id}')`}));
+  if (can('appt.view')) db.appointments.filter(a => lateMin(a) >= 15).forEach(a => out.push({cls:'bad', ic:'clock', t:`${custName(a.customerId)} ยังไม่มา สาย ${durTH(lateMin(a))}`, s:`นัด ${a.time} · ${svcName(a.serviceId)}`, go:'openCheckin()'}));
   if (can('pos.sell')) unpaidAppts().forEach(a => out.push({cls:'bad', ic:'cash', t:`รอชำระเงิน · ${custName(a.customerId)}`, s:`${svcName(a.serviceId)} · ${thDate(a.date)}`, go:`payAppt('${a.id}')`}));
   if (can('stock.view')) {
     db.products.filter(p => p.stock <= p.min).forEach(p => out.push({cls:'warn', ic:'pkg', t:`สต็อกใกล้หมด · ${p.name}`, s:`เหลือ ${fmtNum(p.stock)} ${p.unit} (ขั้นต่ำ ${fmtNum(p.min)})`, go:`openLots('${p.id}')`}));
@@ -1046,10 +1089,64 @@ function openAlerts() {
   const al = alertsList();
   openModal({title:`การแจ้งเตือน (${al.length})`, body:al.map(a => `<div class="list-row click" onclick="${a.go}"><span class="kic ${a.cls}">${IC[a.ic]}</span><div class="grow"><b class="ell" style="display:block">${esc(a.t)}</b><div class="small muted ell">${esc(a.s)}</div></div></div>`).join('') || '<div class="empty">ไม่มีการแจ้งเตือน</div>'});
 }
+const lateMin = a => a.status === 'booked' && a.date === today() ? Math.max(0, toMin(nowHM()) - toMin(a.time)) : 0;
+const durTH = m => m < 60 ? `${m} นาที` : `${Math.floor(m / 60)} ชม.${m % 60 ? ` ${m % 60} นาที` : ''}`;
+const lateChip = a => lateMin(a) >= 5 ? `<span class="chip bad xs">สาย ${durTH(lateMin(a))}</span>` : '';
 function openCheckin() {
   if (!can('appt.status')) return deny();
-  const list = db.appointments.filter(a => a.date === today() && a.status === 'booked').sort((a, b) => a.time.localeCompare(b.time));
-  openModal({title:'เช็คอินลูกค้า', body:list.map(a => `<div class="list-row"><div class="time">${a.time}</div><div class="grow"><b class="ell" style="display:block">${esc(custName(a.customerId))}</b><div class="small muted ell">${esc(svcName(a.serviceId))} · ${esc(staffName(a.staffId))}</div></div><button class="btn sm r" onclick="setStatus('${a.id}','arrived')">เช็คอิน</button></div>`).join('') || '<div class="empty">ไม่มีนัดที่รอเช็คอินวันนี้</div>'});
+  const ed = can('appt.edit'), T = today(), byTime = (a, b) => a.time.localeCompare(b.time);
+  const list = db.appointments.filter(a => a.date === T && a.status === 'booked').sort(byTime);
+  const gone = db.appointments.filter(a => a.date === T && a.noShow).sort(byTime);
+  const row = (a, btns, chip = '') => `<div class="list-row"><div class="time">${a.time}</div><div class="grow"><div style="display:flex;gap:6px;align-items:center"><b class="ell">${esc(custName(a.customerId))}</b>${chip}</div><div class="small muted ell">${esc(svcName(a.serviceId))} · ${esc(staffName(a.staffId))}</div></div>${btns}</div>`;
+  const inBtn = a => `<button class="btn sm r" onclick="setStatus('${a.id}','arrived')">เช็คอิน</button>`;
+  openModal({title:'เช็คอินลูกค้า', body:`${list.map(a => row(a, `${ed && lateMin(a) >= 5 ? `<button class="btn sm ghost" onclick="openApptForm(byId('appointments','${a.id}'))">เลื่อนนัด</button><button class="btn sm ghost danger" onclick="markNoShow('${a.id}')">ไม่มา</button>` : ''}${inBtn(a)}`, lateChip(a))).join('') || `<div class="empty">ไม่มีนัดที่รอเช็คอินวันนี้${ed ? '<br>ลูกค้าที่ไม่ได้นัดไว้ กด "+ ลูกค้า walk-in"' : ''}</div>`}
+    ${gone.length ? `<div class="lbl" style="margin-top:16px">ไม่มาตามนัดวันนี้ (ถ้ามาทีหลังยังเช็คอินได้)</div>${gone.map(a => row(a, inBtn(a))).join('')}` : ''}`,
+    foot:`${ed ? '<button class="btn" onclick="openWalkin()">+ ลูกค้า walk-in</button>' : ''}<div class="sp"></div><button class="btn p" onclick="closeModal()">ปิด</button>`});
+  $('#modal').style.maxWidth = '640px';
+}
+function markNoShow(id) {
+  if (!can('appt.edit')) return deny();
+  const a = byId('appointments', id); a.status = 'cancel'; a.noShow = true;
+  audit('ไม่มาตามนัด', `${custName(a.customerId)} ${a.date} ${a.time}`);
+  save(); route(); openCheckin(); toast('บันทึกว่าไม่มาตามนัด ช่วงเวลานี้ว่างแล้ว');
+}
+/* walk-in: book the earliest free slot from now on and check in straight away */
+const svcProviders = s => db.staff.filter(x => s?.cat === 'Injection' ? x.role === 'แพทย์' : x.role === 'แพทย์' || x.role === 'Therapist');
+function freeSlot(staffId, dur) {
+  const busy = db.appointments.filter(a => a.date === today() && a.staffId === staffId && a.status !== 'cancel');
+  for (let m = Math.max(DAY_START, Math.floor(toMin(nowHM()) / 30) * 30); m + dur <= DAY_END; m += 30) if (!busy.some(a => toMin(a.time) < m + dur && toMin(a.time) + a.duration > m)) return m;
+  return null;
+}
+function walkinStaff() {
+  const ps = svcProviders(byId('services', $('#modal [name=serviceId]').value));
+  $('#modal [name=staffId]').innerHTML = `<option value="">ใครว่างก่อน</option>${ps.map(s => opt(s.id, s.name, '')).join('')}`;
+}
+function openWalkin() {
+  if (!can('appt.edit') || !can('appt.status')) return deny();
+  const custs = db.customers.slice().sort((x, y) => x.name.localeCompare(y.name, 'th')), nw = can('cust.edit');
+  openModal({title:'ลูกค้า walk-in', body:`<form class="form" onsubmit="event.preventDefault();saveWalkin()">
+    <label class="full">ลูกค้า<select class="inp" name="customerId" required onchange="$('#wiNew').hidden=this.value!=='new';document.querySelectorAll('#wiNew [data-req]').forEach(i=>i.required=this.value==='new')"><option value="">— เลือกลูกค้า —</option>${nw ? '<option value="new">+ ลูกค้าใหม่</option>' : ''}${custs.map(c => opt(c.id, `${c.hn} · ${c.name}${c.nick ? ' (' + c.nick + ')' : ''} · ${c.phone}`, '')).join('')}</select></label>
+    <div class="full" id="wiNew" hidden><div class="form"><label>ชื่อ *<input class="inp" name="first" data-req></label><label>นามสกุล<input class="inp" name="last"></label><label>เบอร์โทรศัพท์ *<input class="inp" name="phone" data-req></label><label>แพ้ยา<input class="inp" name="allergy" placeholder="เว้นว่างถ้าไม่มี"></label></div></div>
+    <label class="full">บริการ<select class="inp" name="serviceId" onchange="walkinStaff()">${CATS.map(cat => `<optgroup label="${CAT_TH[cat]}">${db.services.filter(s => s.cat === cat).map(s => opt(s.id, `${s.name} (${s.duration} นาที)`, '')).join('')}</optgroup>`).join('')}</select></label>
+    <label class="full">แพทย์ / ผู้ให้บริการ<select class="inp" name="staffId"></select></label><button hidden></button></form>`,
+    foot:`<button class="btn" onclick="openCheckin()">กลับ</button><button class="btn p" onclick="$('#modal form').requestSubmit()">เช็คอิน</button>`});
+  walkinStaff();
+}
+function saveWalkin() {
+  if (!can('appt.edit') || !can('appt.status')) return deny();
+  const f = formData(), s = byId('services', f.serviceId), dur = Math.ceil(s.duration / 30) * 30;
+  const best = (f.staffId ? [byId('staff', f.staffId)] : svcProviders(s)).map(p => ({p, m:freeSlot(p.id, dur)})).filter(x => x.m !== null).sort((x, y) => x.m - y.m)[0];
+  if (!best) return toast('วันนี้ไม่มีช่วงเวลาว่างก่อนปิดคลินิกแล้ว', 'bad');
+  let cid = f.customerId;
+  if (cid === 'new') {
+    if (!can('cust.edit')) return deny();
+    cid = uid(); const hn = 'HN' + (Math.max(1000, ...db.customers.map(c => Number(c.hn.slice(2)) || 0)) + 1);
+    db.customers.push({id:cid, hn, name:`${f.first.trim()} ${f.last.trim()}`.trim(), nick:'', phone:f.phone.trim(), allergy:f.allergy.trim(), createdAt:today(), createdBy:me.username});
+    audit('ลงทะเบียนลูกค้าใหม่', `${hn} ${f.first} ${f.last}`.trim());
+  }
+  const a = {id:uid(), date:today(), time:toHM(best.m), duration:dur, customerId:cid, staffId:best.p.id, serviceId:s.id, status:'booked', note:'Walk-in', createdBy:me.username};
+  db.appointments.push(a); setStatus(a.id, 'arrived');
+  toast(`คิว ${a.queueNo} · ${best.p.name} เวลา ${a.time}`, 'ok');
 }
 /* global search (⌘K / Ctrl+K) */
 let gSel = 0, gRes = [];
@@ -1111,7 +1208,7 @@ const statusChip = s => `<span class="chip ${STATUS[s][1]}">${STATUS[s][0]}</spa
 function viewDashboard() {
   const T = today(), M = monthOf(T), rev = can('revenue.view'), inv = db.invoices;
   const appts = db.appointments.filter(a => a.date === T).sort((a, b) => a.time.localeCompare(b.time));
-  const active = appts.filter(a => a.status !== 'cancel'), arrived = active.filter(a => a.status === 'arrived'), done = active.filter(a => a.status === 'done'), booked = active.filter(a => a.status === 'booked');
+  const active = appts.filter(a => a.status !== 'cancel'), arrived = active.filter(a => a.status === 'arrived').sort((a, b) => (a.arrivedAt || a.time).localeCompare(b.arrivedAt || b.time) || a.time.localeCompare(b.time)), done = active.filter(a => a.status === 'done'), booked = active.filter(a => a.status === 'booked');
   const walkin = active.filter(a => /^Walk-in/.test(a.note || '')).length, up = unpaidAppts();
   $('#pageTitle').textContent = `${greet()}, ${me.name}`;
   $('#pageSub').textContent = `นัดวันนี้ ${active.length} คิว · รออยู่ในคลินิก ${arrived.length} คน${can('pos.sell') && up.length ? ` · รอชำระเงิน ${up.length} ราย` : ''}`;
@@ -1120,7 +1217,7 @@ function viewDashboard() {
   const k = (ic, cls, l, v, unit, d) => `<div class="card kpi"><div class="l"><span class="kic ${cls}">${IC[ic]}</span>${l}</div><div class="v">${v}${unit ? `<small>${unit}</small>` : ''}</div><div class="d">${d}</div></div>`;
   const revToday = inv.filter(i => i.date === T).reduce((a, b) => a + b.total, 0);
   const kpis = [
-    k('cal', '', 'นัดหมายวันนี้', active.length, 'คิว', walkin ? `+${walkin} walk-in` : `ยกเลิก ${appts.length - active.length} คิว`),
+    k('cal', '', 'นัดหมายวันนี้', active.length, 'คิว', [walkin && `+${walkin} walk-in`, `ยกเลิก ${appts.filter(a => a.status === 'cancel' && !a.noShow).length}`, `ไม่มา ${appts.filter(a => a.noShow).length}`].filter(Boolean).join(' · ')),
     k('check', 'ok', 'รับบริการแล้ว', done.length, '', `${active.length ? Math.round(done.length / active.length * 100) : 0}% ของวันนี้`),
     k('users', 'warn', 'รอในคลินิก', arrived.length, 'คน', 'เช็คอินแล้ว รอเข้าห้อง'),
     k('clock', 'vio', 'เวลารอเฉลี่ย', avgWait, 'นาที', 'เป้าหมายไม่เกิน 20 นาที'),
@@ -1134,7 +1231,7 @@ function viewDashboard() {
   const queue = `<div class="card"><h3>คิวในคลินิก <span class="chip warn">${arrived.length} รอ</span></h3>
     ${serving ? `<div class="serving" onclick="openAppt('${serving.id}')"><small>กำลังให้บริการ · ${esc(staffName(serving.staffId))}</small><div class="q">${qLabel(serving)}</div><div class="r">${esc(custName(serving.customerId).split(' (')[0])}<span>ตั้งแต่ ${serving.arrivedAt || serving.time}</span></div></div>` : `<div class="empty" style="padding:18px 0">ยังไม่มีลูกค้ารอในคลินิก</div>`}
     ${arrived.slice(1).map(a => qRow(a, `<b>${waitMin(a)} นาที</b>รอ`)).join('')}
-    ${booked.length ? `<div class="lbl" style="margin-top:14px">นัดถัดไป</div>${booked.slice(0, 4).map(a => qRow(a, `<b>${a.time}</b>${a.duration} นาที`, a.time)).join('')}` : ''}
+    ${booked.length ? `<div class="lbl" style="margin-top:14px">นัดถัดไป</div>${booked.slice(0, 4).map(a => qRow(a, lateChip(a) || `<b>${a.time}</b>${a.duration} นาที`, a.time)).join('')}` : ''}
     ${can('pos.sell') && up.length ? `<div class="lbl" style="margin-top:14px">รอชำระเงิน</div>${up.slice(0, 4).map(a => `<div class="qrow" onclick="payAppt('${a.id}')"><span class="qno">฿</span><div class="grow"><b class="ell" style="display:block">${esc(custName(a.customerId))}</b><div class="small muted ell">${esc(svcName(a.serviceId))}</div></div><span class="lnk">เก็บเงิน →</span></div>`).join('')}` : ''}
   </div>`;
   let chart;
@@ -1239,12 +1336,12 @@ function openAppt(id) {
   const act = [], ed = can('appt.edit'), st = can('appt.status');
   if (a.treatmentId && can('opd.view')) act.push(`<button class="btn" onclick="openTreatment('${a.treatmentId}')">ดูบันทึกการรักษา</button>`);
   else if (!a.treatmentId && can('opd.write') && a.status !== 'cancel') act.push(`<button class="btn p" onclick="openTreatmentForm({apptId:'${id}'})">บันทึกการรักษา (OPD)</button>`);
-  if (st && a.status === 'booked') act.push(`<button class="btn" onclick="setStatus('${id}','arrived')">✓ ลูกค้ามาถึงแล้ว</button>`);
+  if (st && (a.status === 'booked' || a.noShow)) act.push(`<button class="btn" onclick="setStatus('${id}','arrived')">✓ ลูกค้ามาถึงแล้ว</button>`);
   if (st && (a.status === 'booked' || a.status === 'arrived')) act.push(`<button class="btn r" onclick="completeAppt('${id}')">${can('pos.sell') ? 'เสร็จสิ้น / ชำระเงิน' : 'ปิดเคส'}</button>`);
   if (a.unpaid && can('pos.sell')) act.push(`<button class="btn r" onclick="payAppt('${id}')">รับชำระเงิน</button>`);
   openModal({title:'รายละเอียดนัดหมาย', body:`
     <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="avatar lg">${esc((c?.nick || c?.name || '?')[0])}</div>
-      <div class="grow"><div style="font-size:17px;font-weight:600">${esc(custName(a.customerId))}</div><div class="muted small">${c?.hn || ''} · ${c?.phone || ''}</div></div>${a.unpaid ? '<span class="chip warn">รอชำระเงิน</span> ' : ''}${statusChip(a.status)}</div>
+      <div class="grow"><div style="font-size:17px;font-weight:600">${esc(custName(a.customerId))}</div><div class="muted small">${c?.hn || ''} · ${c?.phone || ''}</div></div>${a.unpaid ? '<span class="chip warn">รอชำระเงิน</span> ' : ''}${lateChip(a)} ${a.noShow ? '<span class="chip bad">ไม่มาตามนัด</span>' : statusChip(a.status)}</div>
     ${c?.allergy ? `<div class="alert">⚠ ประวัติแพ้: ${esc(c.allergy)}</div>` : ''}
     <dl class="kv"><dt>บริการ</dt><dd>${esc((a.serviceIds || [a.serviceId]).map(svcName).join(', '))}</dd><dt>วันเวลา</dt><dd>${thLong(a.date)} · ${a.time}–${toHM(toMin(a.time) + a.duration)}</dd>
     <dt>ผู้ให้บริการ</dt><dd>${esc(staffName(a.staffId))}</dd><dt>หมายเหตุ</dt><dd>${esc(a.note) || '-'}</dd>
@@ -1255,8 +1352,8 @@ function openAppt(id) {
 }
 function setStatus(id, st) {
   if (!can(st === 'cancel' ? 'appt.edit' : 'appt.status')) return deny();
-  const a = byId('appointments', id); a.status = st;
-  if (st === 'arrived' && !a.queueNo) { a.arrivedAt = nowHM(); a.queueNo = 'A-' + String(db.appointments.filter(x => x.date === a.date && x.queueNo).length + 1).padStart(3, '0'); }
+  const a = byId('appointments', id); a.status = st; delete a.noShow;
+  if (st === 'arrived' && !a.queueNo) { a.arrivedAt = nowHM(); a.queueNo = 'A-' + String(Math.max(0, ...db.appointments.filter(x => x.date === a.date && x !== a && x.status !== 'booked' && x.status !== 'cancel').map(x => Number(qLabel(x).slice(2)) || 0)) + 1).padStart(3, '0'); }
   audit(st === 'cancel' ? 'ยกเลิกนัดหมาย' : 'เช็คอินลูกค้า', `${custName(a.customerId)} ${a.date} ${a.time}`);
   save(); closeModal(); route(); toast('อัปเดตสถานะ: ' + STATUS[st][0], st === 'cancel' ? 'bad' : 'ok');
 }
