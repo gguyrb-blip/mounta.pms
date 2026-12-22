@@ -1955,11 +1955,11 @@ function opdPage(c, visits) {
 }
 
 /* ================= POS ================= */
-const newPos = () => ({customerId:'', staffId:'', items:[], discount:0, method:METHODS[0], apptId:null, tab:'service', q:'', split:false, pay:{}});
+const newPos = () => ({customerId:'', staffId:'', items:[], discount:0, method:METHODS[0], apptId:null, tab:'service', q:'', split:false, pay:{}, addTo:null});
 let pos = newPos();
 function viewPOS() {
   const custs = db.customers.slice().sort((a, b) => a.name.localeCompare(b.name, 'th'));
-  const up = unpaidAppts(), old = replacedBill();
+  const up = unpaidAppts(), old = replacedBill(), tgt = pos.addTo && byId('invoices', pos.addTo);
   $('#topActions').innerHTML = can('bill.view') ? `<a class="btn" href="#bills">${IC.hist}ประวัติบิล</a>` : '';
   $('#view').innerHTML = `<div class="pos">
     <div>
@@ -1969,12 +1969,13 @@ function viewPOS() {
       <div id="catalog"></div>
     </div>
     <div class="card cart">
-      <h3>รายการขาย ${old ? `<span class="chip warn">ออกแทน ${old.no}</span>` : pos.apptId ? '<span class="chip info">จากนัดหมาย</span>' : ''}</h3>
+      <h3>${tgt ? 'เพิ่มรายการในบิล' : 'รายการขาย'} ${tgt ? `<span class="chip teal">${tgt.no}</span>` : old ? `<span class="chip warn">ออกแทน ${old.no}</span>` : pos.apptId ? '<span class="chip info">จากนัดหมาย</span>' : ''}</h3>
       <div class="form" style="grid-template-columns:1fr">
-        <label>ลูกค้า<select class="inp" onchange="pos.customerId=this.value;viewPOS()"><option value="">— เลือกลูกค้า —</option>${custs.map(c => opt(c.id, `${c.hn} · ${c.name}${c.nick ? ' (' + c.nick + ')' : ''}`, pos.customerId)).join('')}</select></label>
-        <label>ผู้ขาย / ผู้ให้บริการ (คิดค่าคอม)<select class="inp" onchange="pos.staffId=this.value"><option value="">— ไม่ระบุ —</option>${db.staff.map(s => opt(s.id, `${s.name} (${s.role})`, pos.staffId)).join('')}</select></label>
+        <label>ลูกค้า<select class="inp" ${tgt ? 'disabled' : ''} onchange="pos.customerId=this.value;viewPOS()"><option value="">— เลือกลูกค้า —</option>${custs.map(c => opt(c.id, `${c.hn} · ${c.name}${c.nick ? ' (' + c.nick + ')' : ''}`, pos.customerId)).join('')}</select></label>
+        <label>ผู้ขาย / ผู้ให้บริการ (คิดค่าคอม)<select class="inp" ${tgt ? 'disabled' : ''} onchange="pos.staffId=this.value"><option value="">— ไม่ระบุ —</option>${db.staff.map(s => opt(s.id, `${s.name} (${s.role})`, pos.staffId)).join('')}</select></label>
       </div>
       ${pos.customerId ? custInfoBox(pos.customerId) : ''}
+      ${tgt ? `<div class="card" style="margin-top:12px;padding:10px 14px;box-shadow:none;background:#f7fbfc"><div class="lbl">อยู่ในบิลแล้ว</div>${tgt.items.map(x => `<div class="sumrow small"><span>${esc(x.name)}${x.qty > 1 ? ' ×' + x.qty : ''}</span><span>${baht(x.price * x.qty)}</span></div>`).join('')}${tgt.discount ? `<div class="sumrow small muted"><span>ส่วนลด</span><span>-${baht(tgt.discount)}</span></div>` : ''}<div class="sumrow small"><b>ยอดบิลเดิม</b><b>${baht(tgt.total)}</b></div></div><div class="small muted" style="margin-top:8px">ถ้าคนขายรายการที่เพิ่มเป็นคนละคน ให้ออกบิลใหม่ <a class="lnk" onclick="pos=newPos();showReceipt('${tgt.id}');viewPOS()">เลิกเพิ่มรายการ</a></div>` : ''}
       <div id="cartLines" style="margin-top:10px"></div>
     </div></div>`;
   renderCatalog(); renderCart();
@@ -2019,7 +2020,7 @@ function renderCart() {
       ${can('pos.discount') ? `<div class="sumrow" style="align-items:center"><span class="muted">ส่วนลด (บาท)</span><span style="display:flex;gap:6px;align-items:center">
         <button class="btn sm" onclick="setDisc(Math.floor(${sub}*${Math.min(10, can('pos.discountAny') ? 10 : db.settings.discCap)}/100),${sub})">${Math.min(10, can('pos.discountAny') ? 10 : db.settings.discCap)}%</button>
         <input class="inp" type="number" min="0" style="width:96px;text-align:right;padding:5px 8px" value="${pos.discount || ''}" placeholder="0" onchange="setDisc(this.value,${sub})"></span></div>` : `<div class="sumrow small muted"><span>ส่วนลด</span><span>ต้องให้ผู้มีสิทธิ์เป็นผู้ให้ส่วนลด</span></div>`}
-      <div class="sumrow" style="margin-top:8px;align-items:baseline"><b>ยอดชำระ</b><span class="total">${baht(total)}</span></div>
+      <div class="sumrow" style="margin-top:8px;align-items:baseline"><b>${pos.addTo ? 'ยอดที่เพิ่ม' : 'ยอดชำระ'}</b><span class="total">${baht(total)}</span></div>${pos.addTo ? `<div class="sumrow muted small"><span>ยอดบิลใหม่</span><span>${baht(byId('invoices', pos.addTo).total + total)}</span></div>` : ''}
     </div>
     ${payBox(total)}
     <div style="display:flex;gap:8px"><button class="btn" onclick="pos=newPos();viewPOS()">ล้าง</button><button class="btn p" style="flex:1;justify-content:center;padding:12px" onclick="checkout()" ${pos.items.length ? '' : 'disabled'}>${sumAmt(payPlan(total)) < total ? `บันทึกบิล ค้าง ${baht(total - sumAmt(payPlan(total)))}` : `ชำระเงิน ${baht(total)}`}</button></div>`;
@@ -2027,6 +2028,8 @@ function renderCart() {
 function checkout() {
   if (!can('pos.sell')) return deny();
   if (lockedToday()) return;
+  const tgt = pos.addTo ? byId('invoices', pos.addTo) : null; if (tgt && !canAddTo(tgt)) return toast('บิลนี้เพิ่มรายการไม่ได้แล้ว ให้ออกบิลใหม่', 'bad');
+  const lines = pos.items.map(x => ({...x}));
   if (!pos.items.length) return toast('ยังไม่มีรายการ', 'bad');
   if (!pos.customerId) return toast('กรุณาเลือกลูกค้า', 'bad');
   for (const it of pos.items) if (it.type === 'product') { const p = byId('products', it.refId); if (availQty(p) < it.qty) return toast(`${p.name} สต็อกไม่พอ`, 'bad'); }
@@ -2036,11 +2039,16 @@ function checkout() {
   const payments = payPlan(total).map(p => ({...p, date:T, time:nowHM(), by:me.username}));
   const n = Math.max(0, ...db.invoices.filter(i => i.date === T).map(i => Number(i.no.split('-')[1]) || 0)) + 1;
   const old = replacedBill(), kept = old?.void.performed ? db.usages.filter(u => u.invoiceId === old.id) : [], keptSvc = [];
-  const inv = {id:uid(), no:`INV${T.replace(/-/g, '').slice(2)}-${z(n)}`, date:T, time:nowHM(), customerId:pos.customerId, staffId:pos.staffId, items:pos.items.map(x => ({...x})), discount:pos.discount, total, payments, method:payLabel(payments, round2(total - sumAmt(payments))), ...(vat ? {vat} : {}), cashier:me.username, commRate:byId('staff', pos.staffId)?.commission ?? 0, ...(pos.apptId ? {apptId:pos.apptId} : {}), ...(old ? {replaces:old.id} : {})};
+  if (tgt) billUsages(tgt).forEach(u => u.invoiceId = tgt.id);
+  const inv = tgt || {id:uid(), no:`INV${T.replace(/-/g, '').slice(2)}-${z(n)}`, date:T, time:nowHM(), customerId:pos.customerId, staffId:pos.staffId, items:pos.items.map(x => ({...x})), discount:pos.discount, total, payments, method:payLabel(payments, round2(total - sumAmt(payments))), ...(vat ? {vat} : {}), cashier:me.username, commRate:byId('staff', pos.staffId)?.commission ?? 0, ...(pos.apptId ? {apptId:pos.apptId} : {}), ...(old ? {replaces:old.id} : {})};
   if (old) old.replacedBy = inv.id;
-  db.invoices.push(inv);
+  if (tgt) {
+    const was = tgt.total, ps = paysOf(tgt); tgt.items = tgt.items.concat(lines); tgt.discount = round2((tgt.discount || 0) + pos.discount); tgt.total = round2(was + total);
+    tgt.payments = ps.concat(payments); tgt.method = payLabel(tgt.payments, oweOf(tgt)); if (tgt.vat) tgt.vat = vatFor(tgt.items, tgt.total) || tgt.vat;
+    (tgt.edits ||= []).push({at:new Date().toISOString(), by:me.username, what:`เพิ่มรายการ: ${lines.map(x => x.name + (x.qty > 1 ? ' ×' + x.qty : '')).join(', ')}`, reason:`ยอดบิล ${baht(was)} → ${baht(tgt.total)}`});
+  } else db.invoices.push(inv);
   payments.filter(p => p.method === DEP).forEach(p => spendDeposit(inv.customerId, p.amount, inv));
-  inv.items.forEach(it => {
+  lines.forEach(it => {
     if (it.type === 'product') takeStock(byId('products', it.refId), it.qty, 'sale', inv.no, inv.id);
     if (it.type === 'course') { const c = courseOf(it.refId); for (let q = 0; q < it.qty; q++) db.credits.push({id:uid(), customerId:inv.customerId, courseId:c.id, total:c.sessions, used:0, date:T, invoiceId:inv.id, value:round2(it.price * (sub ? total / sub : 0) / c.sessions), ...(c.validDays ? {exp:addDays(T, c.validDays)} : {})}); }
     if (it.type === 'service') for (let q = 0; q < it.qty; q++) {
@@ -2050,12 +2058,12 @@ function checkout() {
     }
   });
   const ap = pos.apptId ? byId('appointments', pos.apptId) : null, apSvc = ap ? (ap.serviceIds || [ap.serviceId]) : [], skip = ap && (ap.treatmentId || ap.bomDone);
-  const bomIds = inv.items.filter(it => it.type === 'service').flatMap(it => Array(it.qty).fill(it.refId)).filter(id => !(skip && apSvc.includes(id) && !bomPending(ap, id))).filter(id => { const k = keptSvc.indexOf(id); if (k < 0) return true; keptSvc.splice(k, 1); return false; });
+  const bomIds = lines.filter(it => it.type === 'service').flatMap(it => Array(it.qty).fill(it.refId)).filter(id => !(skip && apSvc.includes(id) && !bomPending(ap, id))).filter(id => { const k = keptSvc.indexOf(id); if (k < 0) return true; keptSvc.splice(k, 1); return false; });
   db.usages = db.usages.filter(u => !kept.includes(u)); // services taken off the corrected bill
   if (bomIds.length) deductBOM(bomIds, `${inv.no} · ${byId('customers', inv.customerId)?.hn}`, inv.id);
   if (ap) { ap.status = 'done'; delete ap.unpaid; if (!ap.treatmentId) ap.bomDone = true; delete ap.bomNeed; }
-  audit('รับชำระเงิน', `${inv.no} · ${custName(inv.customerId)} · ${baht(inv.total)}${inv.discount ? ` (ส่วนลด ${baht(inv.discount)})` : ''} · ${inv.method}`);
-  save(); pos = newPos(); viewPOS(); showReceipt(inv.id); toast('ชำระเงินเรียบร้อย', 'ok');
+  audit(tgt ? 'เพิ่มรายการในบิล' : 'รับชำระเงิน', `${inv.no} · ${custName(inv.customerId)} · ${tgt ? `เพิ่ม ${baht(total)} เป็น ` : ''}${baht(inv.total)}${inv.discount ? ` (ส่วนลด ${baht(inv.discount)})` : ''} · ${inv.method}`);
+  save(); pos = newPos(); viewPOS(); showReceipt(inv.id); toast(tgt ? 'เพิ่มรายการแล้ว' : 'ชำระเงินเรียบร้อย', 'ok');
 }
 function showReceipt(id) {
   const i = byId('invoices', id), c = byId('customers', i.customerId);
@@ -2450,8 +2458,16 @@ function billActions(i) {
   if (oweOf(i) > 0 && can('pos.sell')) B('r', 'openPayMore', 'รับชำระเพิ่ม');
   if (canTax(i)) B('', 'openTax', i.tax ? 'ใบกำกับภาษี' : 'ออกใบกำกับภาษี');
   if (can('bill.void')) B('danger', 'openVoidBill', 'ยกเลิกบิล'); else if (can('bill.edit')) B('danger', 'openVoidBill', 'ขอยกเลิกบิล');
+  if (canAddTo(i)) B('', 'addToBill', '+ เพิ่มรายการ');
   if (canEditBill(i)) B('', 'openEditBill', 'แก้ไข');
   return b.join('');
+}
+/* Adding only raises the total, so cashiers may do it on today's bills; anything that lowers a bill still needs a void. */
+const canAddTo = i => can('pos.sell') && !i.void && !i.voidReq && !i.tax && isToday(i) && !dayClosed(i.date);
+function addToBill(id) {
+  const i = byId('invoices', id); if (!canAddTo(i)) return deny();
+  pos = newPos(); Object.assign(pos, {customerId:i.customerId, staffId:i.staffId, addTo:id, method:paysOf(i).findLast(p => p.method !== DEP)?.method || METHODS[0]});
+  closeModal(); goPOS();
 }
 function openEditBill(id) {
   const i = byId('invoices', id); if (!canEditBill(i)) return deny();
@@ -2459,7 +2475,7 @@ function openEditBill(id) {
     ${paysOf(i).map((p, k) => p.method === DEP ? '' : `<label>${baht2(p.amount)} ชำระโดย<select class="inp" name="pm${k}">${METHODS.map(m => opt(m, m, p.method)).join('')}</select></label>`).join('')}
     <label>ผู้ขาย / ผู้ให้บริการ (คิดค่าคอม)<select class="inp" name="staffId"><option value="">— ไม่ระบุ —</option>${db.staff.map(s => opt(s.id, s.name, i.staffId)).join('')}</select></label>
     <label class="full">เหตุผลที่แก้ *<input class="inp" name="reason" required placeholder="เช่น กดช่องทางชำระผิด"></label>
-    <div class="full small muted">ถ้ารายการ ราคา ส่วนลด หรือลูกค้าผิด ให้ยกเลิกบิลแล้วออกบิลใหม่ เพื่อให้ตรวจสอบย้อนหลังได้</div><button hidden></button></form>`,
+    <div class="full small muted">${canAddTo(i) ? `ขายเพิ่ม: <a class="lnk" onclick="addToBill('${id}')">+ เพิ่มรายการในบิลนี้</a><br>` : i.tax ? 'บิลนี้ออกใบกำกับภาษีเต็มรูปแล้ว ถ้าขายเพิ่มให้ออกบิลใหม่<br>' : 'เพิ่มรายการได้เฉพาะบิลของวันนี้ ถ้าขายเพิ่มให้ออกบิลใหม่<br>'}ถ้าต้องลบรายการ ลดราคา หรือลูกค้าผิด ให้ยกเลิกบิลแล้วออกบิลใหม่ เพื่อให้ตรวจสอบย้อนหลังได้</div><button hidden></button></form>`,
     foot:`<button class="btn" onclick="showReceipt('${id}')">กลับ</button><button class="btn p" onclick="$('#modal form').requestSubmit()">บันทึก</button>`});
 }
 function saveEditBill(id) {
