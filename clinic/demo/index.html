@@ -275,6 +275,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f7fbfc}
 .mf .sp{flex:1}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form .full{grid-column:1/-1}
+.form [hidden]{display:none}
 .form label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#6b7c85;font-weight:600}
 .form .inp{color:var(--ink);font-size:14px;width:100%;font-weight:400}
 .form.f3{grid-template-columns:repeat(3,1fr)} .form.f4{grid-template-columns:repeat(4,1fr)}
@@ -1121,12 +1122,47 @@ function walkinStaff() {
   const ps = svcProviders(byId('services', $('#modal [name=serviceId]').value));
   $('#modal [name=staffId]').innerHTML = `<option value="">ใครว่างก่อน</option>${ps.map(s => opt(s.id, s.name, '')).join('')}`;
 }
+/* customer picker shared by walk-in and booking forms: choose an existing customer or register a new one in place */
+const custOptions = sel => db.customers.slice().sort((x, y) => x.name.localeCompare(y.name, 'th')).map(c => opt(c.id, `${c.hn} · ${c.name}${c.nick ? ' (' + c.nick + ')' : ''} · ${c.phone}`, sel)).join('');
+function custPicker(sel = '', allowNew = can('cust.edit')) {
+  return `<input type="hidden" name="custMode" value="old">
+    ${allowNew ? `<div class="full tabs" id="cpTabs" style="display:flex"><button type="button" class="on" style="flex:1" onclick="setCustMode('old')">ลูกค้าเดิม</button><button type="button" style="flex:1" onclick="setCustMode('new')">+ ลูกค้าใหม่</button></div>` : ''}
+    <label class="full" id="cpOld">ลูกค้า<select class="inp" name="customerId" required><option value="">— เลือกลูกค้า —</option>${custOptions(sel)}</select></label>
+    ${allowNew ? `<div class="full" id="cpNew" hidden><div class="form">
+      <label>ชื่อ *<input class="inp" name="first" data-req></label><label>นามสกุล<input class="inp" name="last"></label>
+      <label>เบอร์โทรศัพท์ *<input class="inp" name="phone" type="tel" data-req oninput="custDup()"></label><label>ชื่อเล่น<input class="inp" name="nick"></label>
+      <label>แพ้ยา<input class="inp" name="allergy" placeholder="เว้นว่างถ้าไม่มี"></label><label>โรคประจำตัว<input class="inp" name="disease" placeholder="เว้นว่างถ้าไม่มี"></label>
+      <div class="full small" id="cpDup"></div>
+      <div class="full small muted">ระบบออก HN ให้อัตโนมัติ ข้อมูลอื่น เช่น บัตรประชาชน ที่อยู่ เติมทีหลังได้ที่หน้าลูกค้า</div></div></div>` : ''}`;
+}
+function setCustMode(m) {
+  const f = $('#modal form'); f.custMode.value = m;
+  [...$('#cpTabs').children].forEach((b, i) => b.classList.toggle('on', (m === 'new') === (i === 1)));
+  $('#cpOld').hidden = m === 'new'; $('#cpNew').hidden = m !== 'new';
+  f.customerId.required = m === 'old'; document.querySelectorAll('#cpNew [data-req]').forEach(i => i.required = m === 'new');
+  (m === 'new' ? f.first : f.customerId).focus();
+}
+const digits = s => String(s || '').replace(/\D/g, '');
+const samePhone = ph => digits(ph).length >= 9 ? db.customers.find(c => digits(c.phone) === digits(ph)) : null;
+function custDup() {
+  const c = samePhone($('#modal [name=phone]').value);
+  $('#cpDup').innerHTML = c ? `<div class="alert warn" style="margin:0;align-items:center"><div class="grow">เบอร์นี้เป็นของ ${esc(custName(c.id))} · ${c.hn}</div><button type="button" class="btn sm" onclick="setCustMode('old');$('#modal form').customerId.value='${c.id}'">ใช้ลูกค้าคนนี้</button></div>` : '';
+}
+/* returns the customer id, registering the new customer when that tab is open */
+function custFromForm(f) {
+  if (f.custMode !== 'new') return f.customerId;
+  if (!can('cust.edit')) return void deny();
+  const name = `${f.first.trim()} ${f.last.trim()}`.trim();
+  if (!f.first.trim() || !f.phone.trim()) return void toast('กรุณากรอกชื่อและเบอร์โทรศัพท์', 'bad');
+  const id = uid(), hn = 'HN' + (Math.max(1000, ...db.customers.map(c => Number(c.hn.slice(2)) || 0)) + 1);
+  db.customers.push({id, hn, name, nick:f.nick.trim(), phone:f.phone.trim(), allergy:f.allergy.trim(), disease:f.disease.trim(), createdAt:today(), createdBy:me.username});
+  audit('ลงทะเบียนลูกค้าใหม่', `${hn} ${name}`);
+  return id;
+}
 function openWalkin() {
   if (!can('appt.edit') || !can('appt.status')) return deny();
-  const custs = db.customers.slice().sort((x, y) => x.name.localeCompare(y.name, 'th')), nw = can('cust.edit');
   openModal({title:'ลูกค้า walk-in', body:`<form class="form" onsubmit="event.preventDefault();saveWalkin()">
-    <label class="full">ลูกค้า<select class="inp" name="customerId" required onchange="$('#wiNew').hidden=this.value!=='new';document.querySelectorAll('#wiNew [data-req]').forEach(i=>i.required=this.value==='new')"><option value="">— เลือกลูกค้า —</option>${nw ? '<option value="new">+ ลูกค้าใหม่</option>' : ''}${custs.map(c => opt(c.id, `${c.hn} · ${c.name}${c.nick ? ' (' + c.nick + ')' : ''} · ${c.phone}`, '')).join('')}</select></label>
-    <div class="full" id="wiNew" hidden><div class="form"><label>ชื่อ *<input class="inp" name="first" data-req></label><label>นามสกุล<input class="inp" name="last"></label><label>เบอร์โทรศัพท์ *<input class="inp" name="phone" data-req></label><label>แพ้ยา<input class="inp" name="allergy" placeholder="เว้นว่างถ้าไม่มี"></label></div></div>
+    ${custPicker()}
     <label class="full">บริการ<select class="inp" name="serviceId" onchange="walkinStaff()">${CATS.map(cat => `<optgroup label="${CAT_TH[cat]}">${db.services.filter(s => s.cat === cat).map(s => opt(s.id, `${s.name} (${s.duration} นาที)`, '')).join('')}</optgroup>`).join('')}</select></label>
     <label class="full">แพทย์ / ผู้ให้บริการ<select class="inp" name="staffId"></select></label><button hidden></button></form>`,
     foot:`<button class="btn" onclick="openCheckin()">กลับ</button><button class="btn p" onclick="$('#modal form').requestSubmit()">เช็คอิน</button>`});
@@ -1137,13 +1173,7 @@ function saveWalkin() {
   const f = formData(), s = byId('services', f.serviceId), dur = Math.ceil(s.duration / 30) * 30;
   const best = (f.staffId ? [byId('staff', f.staffId)] : svcProviders(s)).map(p => ({p, m:freeSlot(p.id, dur)})).filter(x => x.m !== null).sort((x, y) => x.m - y.m)[0];
   if (!best) return toast('วันนี้ไม่มีช่วงเวลาว่างก่อนปิดคลินิกแล้ว', 'bad');
-  let cid = f.customerId;
-  if (cid === 'new') {
-    if (!can('cust.edit')) return deny();
-    cid = uid(); const hn = 'HN' + (Math.max(1000, ...db.customers.map(c => Number(c.hn.slice(2)) || 0)) + 1);
-    db.customers.push({id:cid, hn, name:`${f.first.trim()} ${f.last.trim()}`.trim(), nick:'', phone:f.phone.trim(), allergy:f.allergy.trim(), createdAt:today(), createdBy:me.username});
-    audit('ลงทะเบียนลูกค้าใหม่', `${hn} ${f.first} ${f.last}`.trim());
-  }
+  const cid = custFromForm(f); if (!cid) return;
   const a = {id:uid(), date:today(), time:toHM(best.m), duration:dur, customerId:cid, staffId:best.p.id, serviceId:s.id, status:'booked', note:'Walk-in', createdBy:me.username};
   db.appointments.push(a); setStatus(a.id, 'arrived');
   toast(`คิว ${a.queueNo} · ${best.p.name} เวลา ${a.time}`, 'ok');
@@ -1303,9 +1333,8 @@ function openApptForm(a = {}) {
   if (!can('appt.edit')) return deny();
   const ed = !!a.id;
   const prov = db.staff.filter(s => s.role === 'แพทย์' || s.role === 'Therapist');
-  const custs = db.customers.slice().sort((x, y) => x.name.localeCompare(y.name, 'th'));
   openModal({title: ed ? 'แก้ไขนัดหมาย' : 'เพิ่มนัดหมาย', body:`<form class="form" onsubmit="event.preventDefault();saveAppt('${a.id || ''}')">
-    <label class="full">ลูกค้า<select class="inp" name="customerId" required><option value="">— เลือกลูกค้า —</option>${custs.map(c => opt(c.id, `${c.hn} · ${c.name}${c.nick ? ' (' + c.nick + ')' : ''} · ${c.phone}`, a.customerId)).join('')}</select></label>
+    ${custPicker(a.customerId, !ed && !a.customerId && can('cust.edit'))}
     <label class="full">บริการ<select class="inp" name="serviceId" required>${CATS.map(cat => `<optgroup label="${CAT_TH[cat]}">${db.services.filter(s => s.cat === cat).map(s => opt(s.id, `${s.name} (${s.duration} นาที)`, a.serviceId)).join('')}</optgroup>`).join('')}</select></label>
     <label>แพทย์ / ผู้ให้บริการ<select class="inp" name="staffId" required>${prov.map(s => opt(s.id, s.name, a.staffId)).join('')}</select></label>
     <label>วันที่<input class="inp" type="date" name="date" value="${a.date || today()}" required></label>
@@ -1323,9 +1352,11 @@ function saveAppt(id) {
   if (en > DAY_END) return toast('เวลานัดเกินเวลาปิดคลินิก (20:00)', 'bad');
   const clash = db.appointments.find(a => a.id !== id && a.date === f.date && a.staffId === f.staffId && a.status !== 'cancel' && toMin(a.time) < en && toMin(a.time) + a.duration > st);
   if (clash) return toast(`ชนกับคิว ${clash.time} ของ ${custName(clash.customerId)}`, 'bad');
-  if (id) Object.assign(byId('appointments', id), {...f, duration});
-  else db.appointments.push({id:uid(), ...f, duration, status:'booked', createdBy:me.username});
-  audit(id ? 'แก้ไขนัดหมาย' : 'สร้างนัดหมาย', `${custName(f.customerId)} ${f.date} ${f.time}`);
+  const customerId = custFromForm(f); if (!customerId) return;
+  const rec = {customerId, serviceId:f.serviceId, staffId:f.staffId, date:f.date, time:f.time, note:f.note, duration};
+  if (id) Object.assign(byId('appointments', id), rec);
+  else db.appointments.push({id:uid(), ...rec, status:'booked', createdBy:me.username});
+  audit(id ? 'แก้ไขนัดหมาย' : 'สร้างนัดหมาย', `${custName(customerId)} ${f.date} ${f.time}`);
   save(); closeModal(); apptDate = f.date;
   toast('บันทึกนัดหมายแล้ว', 'ok');
   if (location.hash !== '#appointments') location.hash = '#appointments'; else route();
