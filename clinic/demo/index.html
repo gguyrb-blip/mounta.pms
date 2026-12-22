@@ -427,6 +427,17 @@ svg.thumb{width:52px;height:auto;flex:none;border:1px solid var(--line);border-r
 }
 .sched.compact .gcol{min-width:150px}.sched.compact .ghead{height:50px}
 .sched.compact .ablock{padding:2px 8px;font-size:11.5px;justify-content:center}.sched.compact .ablock span{font-size:10.5px}
+
+/* treatment pass */
+.pass{max-width:460px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;color:var(--ink);font-size:14.5px;line-height:1.6}
+.pass .ph{background:var(--plum);color:#fff;padding:20px 22px}.pass .ph small{opacity:.8}.pass .ph h2{margin:4px 0 0;font-size:20px;color:#fff}
+.pass section{padding:16px 22px;border-top:1px solid var(--line)}.pass h4{margin:0 0 8px;font-size:14px}.pass svg.face{max-width:250px;display:block;margin:0 auto;height:auto}
+.pass .md{padding:9px 0;border-bottom:1px dashed var(--line)}.pass .md:last-child{border:0}.pass .care{white-space:pre-wrap}
+body.passview{display:block;background:var(--bg);overflow:auto;height:auto;padding:16px 12px 40px}
+.rc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}.rc.bad{border-color:var(--warn);background:var(--warn-l)}
+.rc .rw{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.rc .rw>*{flex:1 1 170px;min-width:0}
+#txMats{overflow-x:auto}
+@media print{.pass{border:0;max-width:none}.pass section{break-inside:avoid}}
 </style>
 </head>
 <body class="locked">
@@ -760,6 +771,7 @@ function migrate() {
   if (!db.products.some(p => p.kind === 'supply')) db.products.push(...defaultSupplies(T));
   db.services.forEach(s => { if (!s.bom) s.bom = (DEFAULT_BOM[s.id] || []).filter(([pid]) => byId('products', pid)).map(([productId, qty]) => ({productId, qty})); });
   ['deposits', 'closings', 'leaves', 'holidays'].forEach(k => db[k] ||= []);
+  db.reconOk ||= {}; db.settings.reconFrom ??= T;
   if ((db.permsVersion || 1) < 4 && db.rolePerms) db.rolePerms.reception = [...new Set([...(db.rolePerms.reception || []), 'pos.debt', 'cash.close'])];
   if ((db.permsVersion || 1) < 3 && db.rolePerms) db.rolePerms.reception = [...new Set([...(db.rolePerms.reception || []), 'bill.view', 'bill.edit'])];
   if ((db.permsVersion || 1) < 2) {
@@ -839,7 +851,22 @@ function demoRefresh() {
   }
   if (!db.sampleV) sampleMoney(T, now);
   if (db.sampleV < 2) sampleDF(T);
+  if (db.sampleV < 3) sampleRecon();
   db.demoDay = T; db.demoNow = now;
+}
+/* sample drug use: units cut match the units marked, except three visits left for the owner to check */
+function sampleRecon() {
+  const T = today(), sys = db.treatments.filter(t => t.by === 'system').sort((a, b) => b.date.localeCompare(a.date));
+  const setQ = (t, k, q) => t.materials.filter(m => byId('products', m.productId)?.markType === k).forEach(m => { m.qty = q; m.lots.forEach(l => l.qty = q); });
+  sys.forEach(t => { const x = markTotals(t.marks); Object.keys(RC).forEach(k => { if (x[k]?.v) setQ(t, k, x[k].v); });
+    t.materials.forEach(m => m.lots.forEach(l => { if (l.exp && l.exp < t.date) { const n = byId('products', m.productId)?.lots.filter(y => y.exp > T).sort(lotSort)[0]; if (n) { l.lot = n.lot; l.exp = n.exp; } } })); });
+  const bx = sys.filter(t => t.serviceIds.includes('sv1')), fl = sys.filter(t => t.serviceIds.includes('sv2')), v = t => markTotals(t.marks);
+  if (bx[0]) { setQ(bx[0], 'botox', v(bx[0]).botox.v + 12); }
+  if (bx[1]) { setQ(bx[1], 'botox', v(bx[1]).botox.v + 2); bx[1].recon = {botox:{why:RC_WHY[0], note:''}}; }
+  if (fl[0]) setQ(fl[0], 'filler', round2(v(fl[0]).filler.v + 1));
+  const lots = lotIndex(), first = sys.at(-1)?.date; /* opening stock = what is left + what was used */
+  db.stockLog.filter(l => l.type === 'in' && l.note === 'ยอดยกมา').forEach(l => { const x = lots.find(y => y.productId === l.productId && y.lot === l.lot); if (x) l.qty = round2(x.left + x.uses.reduce((s, u) => s + u.qty, 0)); if (first && first < l.date) l.date = first; });
+  db.settings.reconFrom = ''; db.sampleV = 3;
 }
 /* sample doctor fees: one doctor by procedure with a daily guarantee, one flat per case plus a daily fee */
 function sampleDF(T) {
@@ -1171,6 +1198,7 @@ function alertsList() {
   if (can('pos.sell')) { const o = bills().filter(i => oweOf(i) > 0); if (o.length) out.push({cls:'warn', ic:'cash', t:`ลูกค้าค้างชำระ ${o.length} บิล`, s:`รวม ${baht(o.reduce((a, i) => a + oweOf(i), 0))}`, go:"billF.st='due';closeModal();location.hash='#bills';if(location.hash==='#bills')route()"}); }
   if (can('bill.void')) db.invoices.filter(i => i.voidReq && !i.void).forEach(i => out.push({cls:'bad', ic:'cash', t:`ขอยกเลิกบิล ${i.no} · ${baht(i.total)}`, s:`${i.voidReq.reason} · ${userName(i.voidReq.by)}`, go:`showReceipt('${i.id}')`}));
   if (can('pos.sell')) unpaidAppts().forEach(a => out.push({cls:'bad', ic:'cash', t:`รอชำระเงิน · ${custName(a.customerId)}`, s:`${svcName(a.serviceId)} · ${thDate(a.date)}`, go:`payAppt('${a.id}')`}));
+  if (canRecon()) { const n = reconTodo().length; if (n) out.push({cls:'bad', ic:'alert', t:`ยอดยาไม่ตรง ${n} รายการ`, s:'จำนวนที่มาร์กไม่เท่ากับยาที่ตัด', go:"goInv('recon')"}); }
   if (can('stock.view')) {
     db.products.filter(p => p.stock <= p.min).forEach(p => out.push({cls:'warn', ic:'pkg', t:`สต็อกใกล้หมด · ${p.name}`, s:`เหลือ ${fmtNum(p.stock)} ${p.unit} (ขั้นต่ำ ${fmtNum(p.min)})`, go:`openLots('${p.id}')`}));
     db.products.forEach(p => p.lots.filter(l => l.qty > 0 && expState(l.exp)).forEach(l => out.push({cls:expState(l.exp) === 'expired' ? 'bad' : 'warn', ic:'alert', t:`${expState(l.exp) === 'expired' ? 'หมดอายุแล้ว' : 'ใกล้หมดอายุ'} · ${p.name}`, s:`Lot ${l.lot} · ${fmtNum(l.qty)} ${p.unit} · Exp ${thDate(l.exp)}`, go:`openLots('${p.id}')`})));
@@ -1791,7 +1819,7 @@ function eraseAt(p) {
 function fxUndo() { const s = fx.undo.pop(); if (!s) return; Object.assign(fx, JSON.parse(s)); renderPad('face'); renderTools(); }
 function fxClear() { if (!fx.marks.length && !fx.strokes.length) return; pushUndo(); fx.marks = []; fx.strokes = []; renderPad('face'); renderTools(); }
 function renderPad(k) {
-  if (k === 'face') { $('#faceEd .fx-layer').innerHTML = overlay(fx.marks, fx.strokes); $('#fxSum').innerHTML = sumChips(fx.marks, '<span class="small muted">เลือกเครื่องมือ แล้วคลิก/แตะบนใบหน้าเพื่อมาร์กตำแหน่ง</span>'); }
+  if (k === 'face') { $('#faceEd .fx-layer').innerHTML = overlay(fx.marks, fx.strokes); $('#fxSum').innerHTML = sumChips(fx.marks, '<span class="small muted">เลือกเครื่องมือ แล้วคลิก/แตะบนใบหน้าเพื่อมาร์กตำแหน่ง</span>'); renderFxRecon(); }
   else $('#' + k + 'L').innerHTML = strokesSVG(fx[k]);
 }
 function renderTools() {
@@ -1817,7 +1845,7 @@ function openTreatmentForm({customerId, apptId, date, serviceIds, retro, usageId
   const prov = db.staff.filter(s => ['แพทย์', 'Therapist', 'พยาบาล'].includes(s.role));
   const staffId = a?.staffId || me.staffId || prov[0]?.id;
   const svcIds = a ? (a.serviceIds || [a.serviceId]) : (serviceIds || []);
-  fx = {customerId, apptId:apptId || '', marks:[], strokes:[], tool:'botox', amt:{botox:4, filler:0.1, thread:1}, note:'', color:'#d23c3c', undo:[], sigP:[], sigD:[], mats:[], retro:!!retro, usageId:usageId || ''};
+  fx = {customerId, apptId:apptId || '', marks:[], strokes:[], tool:'botox', amt:{botox:4, filler:0.1, thread:1}, note:'', color:'#d23c3c', undo:[], sigP:[], sigD:[], mats:[], why:{}, retro:!!retro, usageId:usageId || ''};
   openModal({wide:true, title:`${retro ? 'บันทึก OPD ย้อนหลัง' : 'บันทึกการรักษา'} · ${esc(c.name)} (${c.hn})`, body:`
    ${retro ? '<div class="alert warn" style="margin-top:0">บันทึกย้อนหลังของการรับบริการที่ผ่านมาแล้ว — ระบบจะบันทึกยาและวัสดุไว้เป็นประวัติเท่านั้น ไม่ตัดสต็อกซ้ำ</div>' : ''}
    <div class="fx-wrap">
@@ -1835,7 +1863,7 @@ function openTreatmentForm({customerId, apptId, date, serviceIds, retro, usageId
         <label class="full">อาการ / ความต้องการของผู้รับบริการ<textarea class="inp" name="complaint" rows="2"></textarea></label>
         <label class="full">รายละเอียดการรักษา / คำแนะนำหลังทำ<textarea class="inp" name="note" rows="2"></textarea></label>
       </div>
-      <div class="lbl" style="margin-top:16px">ยาและวัสดุที่ใช้ — ดึงจาก BOM ของหัตถการ (ตัดสต็อกเมื่อบันทึก)</div><div id="txMats"></div>
+      <div class="lbl" style="margin-top:16px">ยาและวัสดุที่ใช้ — ดึงจาก BOM ของหัตถการ (ตัดสต็อกเมื่อบันทึก)</div><div id="txMats"></div><div id="fxRecon"></div>
       <div class="sig-wrap" style="margin-top:16px">${sigPad('sigP', 'ลายมือชื่อผู้รับบริการ')}${sigPad('sigD', 'ลายมือชื่อแพทย์ / ผู้ทำหัตถการ *')}</div>
     </form></div>`,
    foot:`<button class="btn" onclick="cancelTx()">ยกเลิก</button><div class="sp"></div><span class="small muted">บันทึกแล้วแก้ไขไม่ได้ (เพิ่มบันทึกเพิ่มเติมได้)</span><button class="btn p" onclick="saveTreatment()">${retro ? 'บันทึก OPD ย้อนหลัง' : a && a.status !== 'done' && can('appt.status') ? 'บันทึกและปิดเคส' : 'บันทึกการรักษา'}</button>`});
@@ -1859,6 +1887,7 @@ function renderMats() {
       <td><button type="button" class="btn sm ghost" onclick="fx.mats.splice(${i},1);renderMats()">✕</button></td></tr>`;
   }).join('') || '<tr><td colspan="4" class="empty">ยังไม่มีวัสดุ — เลือกหัตถการหรือเพิ่มเอง</td></tr>'}</tbody></table>
   <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><select class="inp" id="matAdd" style="flex:1;min-width:200px"><option value="">+ เพิ่มยา / วัสดุอื่น</option>${db.products.filter(p => p.kind === 'supply').map(p => opt(p.id, `${p.name} (${p.unit})`, '')).join('')}</select><button type="button" class="btn sm" onclick="addMat()">เพิ่ม</button><button type="button" class="btn sm" onclick="matsFromChart()" title="ใช้ยอดรวมจากจุดที่มาร์กบนใบหน้า">⇄ ใช้ยอดจากแผนภาพ</button></div>`;
+  renderFxRecon();
 }
 function addMat() { const pid = $('#matAdd').value; if (!pid) return; if (!fx.mats.some(m => m.productId === pid)) fx.mats.push({productId:pid, qty:1, lotId:fefoLot(byId('products', pid))?.id || ''}); renderMats(); }
 function matsFromChart() {
@@ -1881,9 +1910,11 @@ function saveTreatment() {
   if (!fx.sigD.length) return toast('กรุณาลงลายมือชื่อแพทย์ / ผู้ทำหัตถการ', 'bad');
   const mats = fx.mats.filter(m => m.qty > 0);
   if (!fx.retro) for (const m of mats) { const p = byId('products', m.productId); if (m.qty > availQty(p)) return toast(`${p.name} สต็อกไม่พอ (เหลือ ${fmtNum(availQty(p))} ${p.unit})`, 'bad'); }
+  const re = fxReconError(); if (re) { $('#fxRecon').scrollIntoView({block:'center'}); return toast(re, 'bad'); }
   const c = byId('customers', fx.customerId);
   const t = {id:uid(), no:`OPD${f.date.replace(/-/g, '').slice(2)}-${z(db.treatments.filter(x => x.date === f.date).length + 1)}`, date:f.date, time:nowHM(), customerId:fx.customerId, apptId:fx.apptId, staffId:f.staffId, serviceIds,
     weight:f.weight, height:f.height, complaint:f.complaint.trim(), note:f.note.trim(), marks:fx.marks, strokes:fx.strokes, sigP:fx.sigP, sigD:fx.sigD, materials:[], addenda:[], fv:2, by:me.username, at:new Date().toISOString()};
+  fxDiffs().filter(d => rcOff(d.k, d.diff)).forEach(d => (t.recon ||= {})[d.k] = {...fx.why[d.k]});
   mats.forEach(m => { const p = byId('products', m.productId), cost = p.cost;
     if (fx.retro) { const l = p.lots.find(x => x.id === m.lotId); t.materials.push({productId:p.id, name:p.name, unit:p.unit, qty:m.qty, lots:l ? [{lot:l.lot, exp:l.exp, qty:m.qty}] : [], cost}); return; }
     const r = takeStock(p, m.qty, 'use', `${t.no} · ${c.hn}`, t.id, m.lotId); t.materials.push({productId:p.id, name:p.name, unit:p.unit, qty:m.qty, lots:r.used, cost}); });
@@ -1925,7 +1956,7 @@ function openTreatment(id) {
       ${can('opd.write') ? `<div style="display:flex;gap:8px;margin-top:8px"><input class="inp" id="addText" style="flex:1" placeholder="เช่น ติดตามผล 2 สัปดาห์ ผลดี ไม่มีภาวะแทรกซ้อน"><button class="btn sm" onclick="addAddendum('${id}')">เพิ่ม</button></div>` : ''}
       <div class="small muted" style="margin-top:12px">บันทึกโดย ${esc(t.by)} · ${new Date(t.at).toLocaleString('th-TH', {dateStyle:'medium', timeStyle:'short'})}</div>
     </div></div>`,
-    foot:`${can('cust.view') ? `<button class="btn ghost" onclick="openCustomer('${t.customerId}')">ข้อมูลลูกค้า</button><a class="btn ghost" href="#history/${t.customerId}" onclick="closeModal()">ประวัติทั้งหมด</a>` : ''}<div class="sp"></div><button class="btn" onclick="printOPD('${t.customerId}',['${id}'])">พิมพ์ใบประวัติการรักษา</button><button class="btn p" onclick="closeModal()">ปิด</button>`});
+    foot:`${can('cust.view') ? `<button class="btn ghost" onclick="openCustomer('${t.customerId}')">ข้อมูลลูกค้า</button><a class="btn ghost" href="#history/${t.customerId}" onclick="closeModal()">ประวัติทั้งหมด</a>` : ''}<div class="sp"></div><button class="btn" onclick="printOPD('${t.customerId}',['${id}'])">พิมพ์ใบประวัติการรักษา</button><button class="btn p" onclick="openPass('${id}')">Treatment Pass</button>`});
 }
 function addAddendum(id) {
   const text = $('#addText').value.trim(); if (!text || !can('opd.write')) return;
@@ -2674,6 +2705,7 @@ function openSvcForm(s = {}) {
     <label>ค่ามือต่อเคสตัดคอร์ส<div style="display:flex;gap:6px"><input class="inp" type="number" name="feeV" min="0" step="any" value="${s.fee?.v || ''}" placeholder="0" style="flex:1"><select class="inp" name="feeT" style="width:auto">${opt('baht', 'บาท/ครั้ง', s.fee?.type)}${opt('pct', '% ของราคาคอร์สต่อครั้ง', s.fee?.type)}</select></div></label>
     <label>ค่า DF ต่อเคส (ค่ากลาง)<div style="display:flex;gap:6px"><input class="inp" type="number" name="dfV" min="0" step="any" value="${s.df?.v || ''}" placeholder="0" style="flex:1"><select class="inp" name="dfT" style="width:auto">${opt('baht', 'บาท/เคส', s.df?.type)}${opt('pct', '% ของราคา', s.df?.type)}</select></div></label>
     <div class="full small muted">ค่ามือให้คนทั่วไปเฉพาะเคสตัดคอร์ส ส่วน DF ให้คนที่ตั้งเป็น "DF ตามหัตถการ" ทุกเคส การเปลี่ยนตรงนี้มีผลกับเคสใหม่เท่านั้น</div>
+    <label class="full">คำแนะนำหลังทำ (แสดงใน Treatment Pass บรรทัดละ 1 ข้อ)<textarea class="inp" name="care" rows="3">${esc(s.id ? careOf(s) : '')}</textarea></label>
     <div class="full"><div class="lbl">วัสดุที่ใช้ต่อการทำ 1 ครั้ง (BOM) — ตัดสต็อกอัตโนมัติ</div><div id="bomRows">${(s.bom || []).map(bomRow).join('')}</div>
       <button type="button" class="btn sm" onclick="$('#bomRows').insertAdjacentHTML('beforeend', bomRow())">+ เพิ่มวัสดุ</button></div>
     <button hidden></button></form>`,
@@ -2681,7 +2713,7 @@ function openSvcForm(s = {}) {
 }
 function saveSvc(id) {
   if (!can('catalog.edit')) return deny();
-  const f = formData(); f.price = Number(f.price); f.duration = Number(f.duration);
+  const f = formData(); f.price = Number(f.price); f.duration = Number(f.duration); f.care = f.care.replace(/\r/g, '').trim(); if (!id && !f.care) delete f.care;
   f.fee = {type:f.feeT, v:Math.max(0, Number(f.feeV) || 0)}; f.df = {type:f.dfT, v:Math.max(0, Number(f.dfV) || 0)}; ['feeT', 'feeV', 'dfT', 'dfV'].forEach(k => delete f[k]); if (f.df.type === 'pct' && f.df.v > 100) return toast('เปอร์เซ็นต์ DF ต้องไม่เกิน 100', 'bad'); if (f.fee.type === 'pct' && f.fee.v > 100) return toast('เปอร์เซ็นต์ค่ามือต้องไม่เกิน 100', 'bad');
   const agg = {};
   document.querySelectorAll('#bomRows .bom-row').forEach(r => { const pid = r.querySelector('select').value, q = Number(r.querySelector('input').value) || 0; if (pid && q > 0) agg[pid] = round2((agg[pid] || 0) + q); });
@@ -2721,6 +2753,8 @@ let invTab = 'supply', invQ = '', logType = '';
 const LOG_TYPE = {in:['รับเข้า', 'ok'], sale:['ขาย', 'info'], use:['ใช้ในหัตถการ', 'mute'], adjust:['ปรับลด', 'bad']};
 const ADJ_REASONS = ['หมดอายุ', 'ชำรุด / ปนเปื้อน', 'ใช้ภายในคลินิก', 'นับสต็อกไม่ตรง', 'อื่นๆ'];
 function viewInventory() {
+  if (invTab === 'recon' && !canRecon() || invTab === 'trace' && !canTrace()) invTab = 'supply';
+  if (invTab === 'recon') return viewRecon(); if (invTab === 'trace') return viewTrace();
   const ce = can('catalog.edit'), sc = can('stock.cost');
   $('#topActions').innerHTML = ce ? `<button class="btn p" onclick="openProdForm({kind:'${invTab === 'retail' ? 'retail' : 'supply'}'})">+ เพิ่มรายการ</button>` : '';
   const low = db.products.filter(p => p.stock <= p.min).length;
@@ -2730,7 +2764,7 @@ function viewInventory() {
   kpis.push(`<div class="card kpi"><div class="l">ต่ำกว่าจุดสั่งซื้อ</div><div class="v" style="color:${low ? 'var(--bad)' : 'inherit'}">${low}</div><div class="d">รายการ</div></div>`,
     `<div class="card kpi"><div class="l">ล็อตหมดอายุ / ใกล้หมด (60 วัน)</div><div class="v" style="color:${expLots.length ? 'var(--warn)' : 'inherit'}">${expLots.length}</div><div class="d">ระบบใช้ล็อตที่หมดอายุก่อนเสมอ (FEFO)</div></div>`);
   $('#view').innerHTML = `<div class="grid ${kpis.length === 4 ? 'g4' : 'g3'}" style="margin-bottom:18px">${kpis.join('')}</div>
-    <div class="toolbar"><div class="tabs">${[['supply', 'ยา / วัสดุหัตถการ'], ['retail', 'สินค้าขายหน้าร้าน'], ['log', 'ความเคลื่อนไหว']].map(([k, l]) => `<button class="${invTab === k ? 'on' : ''}" onclick="invTab='${k}';route()">${l}</button>`).join('')}</div>
+    <div class="toolbar">${invTabsHTML()}
     ${invTab !== 'log' ? `<input class="inp search" placeholder="ค้นหาชื่อ / SKU" value="${esc(invQ)}" oninput="invQ=this.value;renderInvTable()">` : `<select class="inp" onchange="logType=this.value;renderStockLog()"><option value="">ทุกประเภท</option>${Object.entries(LOG_TYPE).map(([k, [l]]) => opt(k, l, logType)).join('')}</select>`}</div>
     <div class="card" style="padding:6px 8px" id="invBody"></div>`;
   invTab === 'log' ? renderStockLog() : renderInvTable();
@@ -2758,7 +2792,7 @@ function openLots(id) {
   const bom = db.services.filter(s => (s.bom || []).some(b => b.productId === id));
   openModal({wide:true, title:esc(p.name), body:`<div class="muted" style="margin-bottom:14px">${esc(p.sku)} · ${KIND_TH[p.kind]} · คงเหลือ <b style="color:var(--ink)">${fmtNum(p.stock)} ${esc(p.unit)}</b> (ใช้ได้ ${fmtNum(availQty(p))}) · จุดสั่งซื้อ ${fmtNum(p.min)}${can('stock.cost') ? ` · ทุนเฉลี่ย ${baht2(p.cost)}/${esc(p.unit)}` : ''}</div>
     ${bom.length ? `<div class="small" style="margin-bottom:14px">ใช้ใน BOM: ${bom.map(s => `<span class="chip mute">${esc(s.name)} · ${fmtNum(s.bom.find(b => b.productId === id).qty)} ${esc(p.unit)}</span>`).join(' ')}</div>` : ''}
-    <div class="grid g2"><div><div class="lbl">ล็อตคงเหลือ (เรียงตามวันหมดอายุ)</div><table><thead><tr><th>ล็อต</th><th>วันหมดอายุ</th><th class="num">คงเหลือ</th></tr></thead><tbody>${p.lots.slice().sort(lotSort).map(l => { const es = expState(l.exp); return `<tr><td><b>${esc(l.lot)}</b></td><td>${l.exp ? thDate(l.exp) : '-'} ${es ? `<span class="chip ${es === 'expired' ? 'bad' : 'warn'}">${es === 'expired' ? 'หมดอายุ' : 'ใกล้หมดอายุ'}</span>` : ''}</td><td class="num">${fmtNum(l.qty)}</td></tr>`; }).join('') || '<tr><td colspan="3" class="empty">ไม่มีสต็อก</td></tr>'}</tbody></table></div>
+    <div class="grid g2"><div><div class="lbl">ล็อตคงเหลือ (เรียงตามวันหมดอายุ)</div><table><thead><tr><th>ล็อต</th><th>วันหมดอายุ</th><th class="num">คงเหลือ</th></tr></thead><tbody>${p.lots.slice().sort(lotSort).map(l => { const es = expState(l.exp); return `<tr><td><b>${esc(l.lot)}</b>${canTrace() && l.lot !== '-' ? `<br><a class="small" style="cursor:pointer;color:var(--rose-d)" data-lot="${esc(l.lot)}" onclick="traceLot('${id}',this.dataset.lot)">ใครได้รับ</a>` : ''}</td><td>${l.exp ? thDate(l.exp) : '-'} ${es ? `<span class="chip ${es === 'expired' ? 'bad' : 'warn'}">${es === 'expired' ? 'หมดอายุ' : 'ใกล้หมดอายุ'}</span>` : ''}</td><td class="num">${fmtNum(l.qty)}</td></tr>`; }).join('') || '<tr><td colspan="3" class="empty">ไม่มีสต็อก</td></tr>'}</tbody></table></div>
     <div><div class="lbl">ความเคลื่อนไหวล่าสุด</div>${logs.map(l => `<div class="list-row"><div class="grow"><div class="small"><span class="chip ${LOG_TYPE[l.type]?.[1] || 'mute'}">${LOG_TYPE[l.type]?.[0] || esc(l.type)}</span> ${esc(l.lot || '')}</div><div class="small muted ell">${thDate(l.date)} · ${esc(l.note || '')}${l.by ? ' · ' + esc(l.by) : ''}</div></div><b style="color:${l.qty > 0 ? 'var(--ok)' : 'var(--bad)'}">${l.qty > 0 ? '+' : ''}${fmtNum(l.qty)}</b></div>`).join('') || '<div class="empty">-</div>'}</div></div>`,
     foot:`<div class="sp"></div>${can('stock.adjust') ? `<button class="btn" onclick="openAdjust('${id}')">ปรับลด</button>` : ''}${can('stock.in') ? `<button class="btn p" onclick="openStockIn('${id}')">+ รับเข้า</button>` : ''}`});
 }
@@ -2774,6 +2808,7 @@ function openProdForm(p = {}) {
     <label>ราคาทุนต่อหน่วย<input class="inp" type="number" min="0" step="any" name="cost" value="${p.cost ?? ''}" required></label>
     <label>ราคาขาย (เฉพาะสินค้าขาย)<input class="inp" type="number" min="0" name="price" value="${p.price ?? 0}"></label>
     <label class="full">ผูกกับแผนภาพใบหน้า<select class="inp" name="markType"><option value="">— ไม่ผูก —</option>${['botox', 'filler'].map(k => opt(k, `${MARK_TYPES[k].label} — ดึงยอด ${MARK_TYPES[k].unit} จากจุดที่มาร์ก`, p.markType)).join('')}</select></label>
+    <label class="full" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="pass" ${p.id && onPass(p) ? 'checked' : ''}>แสดงชื่อและเลขล็อตให้ลูกค้าเห็นใน Treatment Pass</label>
     ${isNew ? `<label>เลขล็อตเริ่มต้น<input class="inp" name="lot"></label><label>วันหมดอายุ<input class="inp" type="date" name="exp"></label><label>จำนวนเริ่มต้น<input class="inp" type="number" min="0" step="any" name="qty" value="0"></label>` : ''}
     <button hidden></button></form>`,
     foot:`${p.id ? `<button class="btn danger" onclick="delItem('products','${p.id}')">ลบ</button><div class="sp"></div>` : ''}<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="$('#modal form').requestSubmit()">บันทึก</button>`});
@@ -2781,7 +2816,7 @@ function openProdForm(p = {}) {
 function saveProd(id) {
   if (!can('catalog.edit')) return deny();
   const f = formData(); ['cost', 'price', 'min'].forEach(k => f[k] = Number(f[k]) || 0);
-  const base = {kind:f.kind, sku:f.sku, name:f.name, unit:f.unit, min:f.min, cost:f.cost, price:f.price, markType:f.markType};
+  const base = {kind:f.kind, sku:f.sku, name:f.name, unit:f.unit, min:f.min, cost:f.cost, price:f.price, markType:f.markType, pass:f.pass === 'on' || (!id && !!f.markType)};
   if (id) Object.assign(byId('products', id), base);
   else { const p = {id:uid(), ...base, lots:[], stock:0}; db.products.push(p); if (Number(f.qty) > 0) addLot(p, {lot:f.lot, exp:f.exp, qty:Number(f.qty)}, 'ยอดเริ่มต้น'); invTab = f.kind; }
   audit(id ? 'แก้ไขรายการสต็อก' : 'เพิ่มรายการสต็อก', f.name);
@@ -3046,8 +3081,208 @@ function delUser(id) {
   }, 'ลบ');
 }
 
+
+/* ================= Drug ledger: every unit that left stock for a procedure, joined to its OPD ================= */
+/* A bill or appointment can cut stock before the OPD exists, so those movements are matched to the OPD here. */
+function drugUse() {
+  const ids = new Set(db.treatments.map(t => t.id)), refs = {}, of = {}, groups = new Set();
+  db.stockLog.forEach(l => { if (l.type === 'use' && l.ref && !ids.has(l.ref)) (refs[l.ref] ||= []).push(l); });
+  db.treatments.forEach(t => { const g = {id:t.id, date:t.date, customerId:t.customerId, staffId:t.staffId, sids:t.serviceIds, tx:[t], cut:[]}; of[t.id] = g; groups.add(g); });
+  Object.entries(refs).forEach(([ref, logs]) => {
+    const a = byId('appointments', ref), i = a ? null : byId('invoices', ref), src = a || i; if (!src) return;
+    const us = db.usages.filter(u => u.apptId === ref || u.invoiceId === ref), sids = a ? a.serviceIds || [a.serviceId] : us.map(u => u.serviceId);
+    const cut = logs.map(l => ({productId:l.productId, lot:l.lot, exp:l.exp || '', qty:-l.qty}));
+    const ts = db.treatments.filter(t => us.some(u => u.txId === t.id) || t.apptId === ref || (t.customerId === src.customerId && t.date === src.date && t.serviceIds.some(s => sids.includes(s))));
+    if (!ts.length) return groups.add({id:ref, date:src.date, customerId:src.customerId, staffId:us[0]?.staffId || src.staffId, sids, tx:[], cut});
+    const g = of[ts[0].id]; g.cut.push(...cut);
+    ts.slice(1).forEach(t => { const o = of[t.id]; if (o === g || !t.retro) return; g.tx.push(...o.tx); g.cut.push(...o.cut); g.sids = [...new Set([...g.sids, ...o.sids])]; o.tx.forEach(x => of[x.id] = g); groups.delete(o); });
+  });
+  return [...groups].map(g => {
+    const m = {}, add = (productId, lot, exp, qty) => { const x = m[productId + '|' + lot] ||= {productId, lot, exp, qty:0}; x.qty = round2(x.qty + qty); };
+    g.tx.filter(t => !(t.retro && g.cut.length)).forEach(t => t.materials.forEach(x => x.lots.length ? x.lots.forEach(l => add(x.productId, l.lot, l.exp || '', l.qty)) : add(x.productId, '', '', x.qty)));
+    g.cut.forEach(x => add(x.productId, x.lot || '', x.exp, x.qty));
+    return {...g, items:Object.values(m).filter(x => x.qty > 0.0001)};
+  });
+}
+
+/* ---- reconciliation: units marked on the face against units cut from stock ---- */
+const RC = {botox:{tol:.5, unit:/^(u|iu|unit|units|ยูนิต)$/i}, filler:{tol:.05, unit:/^(ml|cc|มล\.?|ซีซี)$/i}};
+const RC_WHY = ['ยาเหลือทิ้งหลังเปิดขวด', 'ใช้ยาที่เปิดไว้แล้ว', 'ฉีดตำแหน่งอื่นที่ไม่ใช่ใบหน้า', 'มาร์กไม่ครบทุกจุด', 'ยาหกหรือเสียหาย', 'อื่น ๆ (ระบุ)'];
+const rcOff = (k, d) => Math.abs(d) > RC[k].tol + 1e-9;
+const rcUnitBad = p => !!RC[p?.markType] && !RC[p.markType].unit.test(String(p.unit).trim());
+const rcSay = (k, d) => !rcOff(k, d) ? 'ตรงกัน' : d > 0 ? `ตัดยาเกินที่มาร์ก ${fmtNum(d)} ${MARK_TYPES[k].unit}` : `มาร์กเกินยาที่ตัด ${fmtNum(-d)} ${MARK_TYPES[k].unit}`;
+function reconRows() {
+  const from = db.settings.reconFrom || '', out = [];
+  drugUse().filter(g => g.date >= from).forEach(g => Object.keys(RC).forEach(k => {
+    const its = g.items.map(x => ({...x, p:byId('products', x.productId)})).filter(x => x.p?.markType === k); if (its.some(x => rcUnitBad(x.p)) || (!its.length && db.products.some(p => p.markType === k && rcUnitBad(p)))) return;
+    const used = round2(its.reduce((s, x) => s + x.qty, 0)), marked = round2(g.tx.reduce((s, t) => s + (markTotals(t.marks)[k]?.v || 0), 0)); if (!used && !marked) return;
+    const diff = round2(used - marked), off = rcOff(k, diff), key = g.id + ':' + k, rv = db.reconOk[key], ok = rv && rv.diff === diff ? rv : null;
+    out.push({key, g, k, its, used, marked, diff, off, ok, why:g.tx.map(t => t.recon?.[k]).find(Boolean), todo:off && !ok, cost:its[0]?.p.cost || db.products.find(p => p.markType === k)?.cost || 0});
+  }));
+  return out.sort((a, b) => b.g.date.localeCompare(a.g.date));
+}
+const reconTodo = () => reconRows().filter(r => r.todo && (r.g.tx.length || r.g.date < today()));
+function fxDiffs() {
+  if (!fx || fx.retro) return [];
+  const tot = markTotals(fx.marks);
+  return Object.keys(RC).map(k => {
+    const ms = fx.mats.filter(m => m.qty > 0 && byId('products', m.productId)?.markType === k); if (ms.some(m => rcUnitBad(byId('products', m.productId)))) return null;
+    const used = round2(ms.reduce((s, m) => s + m.qty, 0)), marked = tot[k]?.v || 0; return used || marked ? {k, used, marked, diff:round2(used - marked)} : null;
+  }).filter(Boolean);
+}
+function renderFxRecon() {
+  const el = $('#fxRecon'); if (!el) return;
+  el.innerHTML = fxDiffs().map(({k, used, marked, diff}) => { const off = rcOff(k, diff), w = fx.why[k] || {}; return `<div class="rc ${off ? 'bad' : ''}"><b>${MARK_TYPES[k].label}</b> · มาร์ก ${fmtNum(marked)} ${MARK_TYPES[k].unit} · ตัดยา ${fmtNum(used)} ${MARK_TYPES[k].unit} · <b>${rcSay(k, diff)}</b>
+    ${off ? `<div class="rw"><select class="inp" onchange="(fx.why['${k}'] ||= {}).why=this.value"><option value="">เลือกเหตุผล *</option>${RC_WHY.map(x => opt(x, x, w.why)).join('')}</select><input class="inp" placeholder="รายละเอียดเพิ่มเติม" value="${esc(w.note || '')}" onchange="(fx.why['${k}'] ||= {}).note=this.value.trim()"></div>` : ''}</div>`; }).join('');
+}
+function fxReconError() {
+  for (const d of fxDiffs()) if (rcOff(d.k, d.diff)) { const w = fx.why[d.k] || {};
+    if (!w.why) return `${MARK_TYPES[d.k].label}: ${rcSay(d.k, d.diff)} กรุณาเลือกเหตุผล`;
+    if (w.why === RC_WHY.at(-1) && !w.note) return `${MARK_TYPES[d.k].label}: กรุณาระบุรายละเอียดของเหตุผล`; }
+  return '';
+}
+const canRecon = () => can('stock.adjust'), canTrace = () => can('stock.view') && can('opd.view');
+const invTabsHTML = () => `<div class="tabs">${[['supply', 'ยา / วัสดุหัตถการ'], ['retail', 'สินค้าขายหน้าร้าน'], ['log', 'ความเคลื่อนไหว'], canRecon() && ['recon', 'จับยาหาย'], canTrace() && ['trace', 'ค้นจากล็อต']].filter(Boolean).map(([k, l]) => `<button class="${invTab === k ? 'on' : ''}" onclick="invTab='${k}';traceSel='';route()">${l}</button>`).join('')}</div>`;
+const goInv = tab => { invTab = tab; closeModal(); if (location.hash === '#inventory') route(); else location.hash = '#inventory'; };
+let reconM = monthOf(today()), reconAll = false;
+function viewRecon() {
+  if (!canRecon()) return deny();
+  const all = reconRows(), rows = all.filter(r => monthOf(r.g.date) === reconM), old = all.filter(r => r.todo && monthOf(r.g.date) !== reconM).length, sc = can('stock.cost'), todo = rows.filter(r => r.todo);
+  const sum = (k, f) => round2(rows.filter(r => r.k === k).reduce((s, r) => s + r[f], 0)), over = rows.filter(r => r.off && r.diff > 0);
+  const kp = k => `<div class="card kpi"><div class="l">${MARK_TYPES[k].label} ตัด / มาร์ก</div><div class="v">${fmtNum(sum(k, 'used'))}<small>/ ${fmtNum(sum(k, 'marked'))} ${MARK_TYPES[k].unit}</small></div><div class="d">ต่างกัน ${fmtNum(sum(k, 'diff'))} ${MARK_TYPES[k].unit}</div></div>`;
+  const docs = {}; rows.forEach(r => { const d = docs[r.g.staffId] ||= {n:0, off:0, v:0, botox:0, filler:0}; d.n++; if (r.off) d.off++; if (r.off && r.diff > 0) { d[r.k] = round2(d[r.k] + r.diff); d.v += r.diff * r.cost; } });
+  const bad = db.products.filter(rcUnitBad), show = reconAll ? rows : todo;
+  $('#topActions').innerHTML = `<input type="month" class="inp" value="${reconM}" onchange="reconM=this.value||monthOf(today());route()">`;
+  $('#view').innerHTML = `<div class="toolbar">${invTabsHTML()}</div>
+    ${bad.length ? `<div class="alert warn"><div>เทียบไม่ได้: ${bad.map(p => `${esc(p.name)} (หน่วย ${esc(p.unit)})`).join(', ')}<small>Botox ต้องนับเป็น U และ Filler เป็น ml</small></div></div>` : ''}
+    <div class="grid g4" style="margin-bottom:18px">${kp('botox')}${kp('filler')}<div class="card kpi"><div class="l">รอตรวจ</div><div class="v" style="color:${todo.length ? 'var(--bad)' : 'inherit'}">${todo.length}<small>รายการ</small></div><div class="d">${old ? `เดือนอื่นอีก ${old} รายการ` : 'ในเดือนที่เลือก'}</div></div>
+      ${sc ? `<div class="card kpi"><div class="l">มูลค่ายาที่ตัดเกินจุดมาร์ก</div><div class="v">${baht(over.reduce((s, r) => s + r.diff * r.cost, 0))}</div><div class="d">ตามราคาทุน · ${over.length} รายการ</div></div>` : ''}</div>
+    <div class="toolbar"><div class="tabs"><button class="${reconAll ? '' : 'on'}" onclick="reconAll=false;route()">รอตรวจ (${todo.length})</button><button class="${reconAll ? 'on' : ''}" onclick="reconAll=true;route()">ทั้งหมด (${rows.length})</button></div></div>
+    <div class="card" style="padding:6px 8px"><table><thead><tr><th>วันที่</th><th>ลูกค้า</th><th>ยา</th><th class="num">มาร์ก</th><th class="num">ตัดยา</th><th class="num">ต่าง</th><th>เหตุผล</th><th>ผู้ทำ</th><th></th></tr></thead><tbody>${show.map(r => `<tr class="click" onclick="openRecon('${r.key}')"><td class="small muted" style="white-space:nowrap">${thDate(r.g.date)}</td><td>${esc(custName(r.g.customerId))}<div class="small muted">${r.g.tx.map(t => t.no).join(', ') || '<span class="chip bad xs">ไม่มีบันทึก OPD</span>'}</div></td><td>${MARK_TYPES[r.k].label}</td><td class="num">${fmtNum(r.marked)}</td><td class="num">${fmtNum(r.used)}</td><td class="num"><b style="color:${r.off ? 'var(--bad)' : 'var(--ok)'}">${r.diff > 0 ? '+' : ''}${fmtNum(r.diff)}</b></td><td class="small">${esc(r.why ? r.why.why + (r.why.note ? ' · ' + r.why.note : '') : r.off ? 'ไม่ได้ระบุ' : '-')}</td><td class="small">${esc(staffName(r.g.staffId))}</td><td class="num">${r.ok ? '<span class="chip ok">ตรวจแล้ว</span>' : r.off ? '<span class="chip warn">รอตรวจ</span>' : '<span class="chip mute">ตรงกัน</span>'}</td></tr>`).join('') || `<tr><td colspan="9" class="empty">${reconAll ? 'ไม่มีการใช้ Botox / Filler ในเดือนนี้' : 'ไม่มีรายการรอตรวจในเดือนนี้'}</td></tr>`}</tbody></table></div>
+    ${Object.keys(docs).length ? `<div class="card" style="margin-top:18px;padding:16px 8px 6px"><h3 style="padding:0 12px">แยกตามผู้ทำ</h3><table><thead><tr><th>ผู้ทำ</th><th class="num">รายการ</th><th class="num">ไม่ตรง</th><th class="num">Botox เกิน (U)</th><th class="num">Filler เกิน (cc)</th>${sc ? '<th class="num">มูลค่า</th>' : ''}</tr></thead><tbody>${Object.entries(docs).sort((a, b) => b[1].v - a[1].v).map(([id, d]) => `<tr><td>${esc(staffName(id))}</td><td class="num">${d.n}</td><td class="num">${d.off}</td><td class="num">${fmtNum(d.botox)}</td><td class="num">${fmtNum(d.filler)}</td>${sc ? `<td class="num">${baht(d.v)}</td>` : ''}</tr>`).join('')}</tbody></table></div>` : ''}
+    <p class="small muted">ยอดต่างบอกว่าควรตรวจ ไม่ได้แปลว่ายาหายเสมอไป${db.settings.reconFrom ? ` · เริ่มเทียบตั้งแต่ ${thDate(db.settings.reconFrom)}` : ''}</p>`;
+}
+function openRecon(key) {
+  const r = reconRows().find(x => x.key === key); if (!canRecon() || !r) return deny();
+  openModal({title:`${MARK_TYPES[r.k].label} · ${esc(custName(r.g.customerId))}`, body:`<div class="muted small">${thLong(r.g.date)} · ${esc(staffName(r.g.staffId))} · ${esc(r.g.sids.map(svcName).join(', '))}</div>
+    <div class="rc ${r.off ? 'bad' : ''}">มาร์ก ${fmtNum(r.marked)} · ตัดยา ${fmtNum(r.used)} · <b>${rcSay(r.k, r.diff)}</b>${r.g.tx.length ? '' : '<br>มีการตัดยา แต่ยังไม่มีบันทึก OPD'}</div>
+    <div class="lbl" style="margin-top:14px">ยาที่ตัด</div><table class="mat"><tbody>${r.its.map(x => `<tr><td>${esc(x.p.name)}</td><td class="num">${fmtNum(x.qty)} ${esc(x.p.unit)}</td><td class="small muted">Lot ${esc(x.lot || '-')}</td></tr>`).join('') || '<tr><td class="empty">ไม่ได้ตัดยา</td></tr>'}</tbody></table>
+    <p class="small"><b>เหตุผลจากผู้ทำ:</b> ${esc(r.why ? r.why.why + (r.why.note ? ' · ' + r.why.note : '') : 'ไม่ได้ระบุ')}</p>
+    ${r.ok ? `<div class="small muted">ตรวจแล้วโดย ${esc(userName(r.ok.by))} · ${thDate(r.ok.date)} · ${esc(r.ok.note)}</div>` : r.off ? `<form class="form" style="grid-template-columns:1fr" onsubmit="event.preventDefault();saveRecon('${key}')"><label>ผลการตรวจ *<input class="inp" name="note" required placeholder="เช่น ตรวจขวดแล้ว เหลือทิ้งจริง"></label><button hidden></button></form>` : ''}`,
+    foot:`${r.g.tx[0] && can('opd.view') ? `<button class="btn" onclick="openTreatment('${r.g.tx[0].id}')">ดู OPD</button>` : ''}<div class="sp"></div><button class="btn" onclick="closeModal()">ปิด</button>${r.todo ? `<button class="btn p" onclick="$('#modal form').requestSubmit()">ตรวจแล้ว</button>` : ''}`});
+}
+function saveRecon(key) {
+  const r = reconRows().find(x => x.key === key), note = formData().note.trim(); if (!canRecon() || !r?.todo) return deny(); if (!note) return toast('กรุณาระบุผลการตรวจ', 'bad');
+  db.reconOk[key] = {by:me.username, date:today(), note, diff:r.diff};
+  audit('ตรวจยอดยาไม่ตรง', `${custName(r.g.customerId)} · ${thDate(r.g.date)} · ${MARK_TYPES[r.k].label} ${rcSay(r.k, r.diff)} · ${note}`); save(); closeModal(); route(); toast('บันทึกผลการตรวจแล้ว', 'ok');
+}
+
+/* ---- lot trace: who received a given lot ---- */
+let traceQ = '', traceSel = '';
+function lotIndex() {
+  const m = {}, get = (productId, lot, exp) => { const x = m[productId + '|' + lot] ||= {key:productId + '|' + lot, productId, lot, exp:exp || '', inQty:0, left:0, uses:[]}; x.exp ||= exp || ''; return x; };
+  const real = l => l && l !== '-';
+  db.products.forEach(p => p.lots.forEach(l => { if (real(l.lot)) { const x = get(p.id, l.lot, l.exp); x.left = round2(x.left + l.qty); } }));
+  const sales = {};
+  db.stockLog.forEach(l => { if (!real(l.lot)) return; const x = get(l.productId, l.lot, l.exp); if (l.type === 'in') x.inQty = round2(x.inQty + l.qty); if (l.type === 'sale' && l.ref) { const s = sales[l.ref + '|' + x.key] ||= {x, ref:l.ref, qty:0}; s.qty = round2(s.qty - l.qty); } });
+  drugUse().forEach(g => g.items.forEach(i => { if (real(i.lot)) get(i.productId, i.lot, i.exp).uses.push({date:g.date, customerId:g.customerId, staffId:g.staffId, what:g.sids.map(svcName).join(', '), qty:i.qty, tx:g.tx[0]}); }));
+  Object.values(sales).forEach(s => { const i = byId('invoices', s.ref); if (i && s.qty > 0) s.x.uses.push({date:i.date, customerId:i.customerId, staffId:i.staffId, what:`ซื้อสินค้า ${i.no}`, qty:s.qty, sale:true}); });
+  return Object.values(m);
+}
+const lotPeople = x => new Set(x.uses.map(u => u.customerId)).size;
+function traceLot(pid, lot) { if (!canTrace()) return deny(); traceSel = pid + '|' + lot; goInv('trace'); }
+function viewTrace() {
+  if (!canTrace()) return deny();
+  $('#topActions').innerHTML = '';
+  const x = traceSel && lotIndex().find(l => l.key === traceSel);
+  if (!x) {
+    $('#view').innerHTML = `<div class="toolbar">${invTabsHTML()}<input class="inp search" placeholder="พิมพ์เลขล็อต หรือชื่อยา" value="${esc(traceQ)}" oninput="traceQ=this.value;renderTrace()"></div><div class="card" style="padding:6px 8px" id="invBody"></div>`;
+    return renderTrace();
+  }
+  const p = byId('products', x.productId), u = esc(p?.unit || ''), es = expState(x.exp), us = x.uses.slice().sort((a, b) => b.date.localeCompare(a.date));
+  $('#view').innerHTML = `<div class="toolbar">${invTabsHTML()}</div>
+    <div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="grow" style="flex:1;min-width:200px"><h3 style="margin:0">Lot ${esc(x.lot)}</h3><div class="muted">${esc(p?.name || '(สินค้าถูกลบ)')}${x.exp ? ` · หมดอายุ ${thDate(x.exp)}` : ''} ${es ? `<span class="chip ${es === 'expired' ? 'bad' : 'warn'}">${es === 'expired' ? 'หมดอายุแล้ว' : 'ใกล้หมดอายุ'}</span>` : ''}</div></div>
+      <button class="btn" onclick="traceSel='';route()">← ทุกล็อต</button>${us.length ? '<button class="btn" onclick="exportTrace()">⬇ CSV</button><button class="btn p" onclick="printTrace()">พิมพ์รายชื่อ</button>' : ''}</div></div>
+    <div class="grid g4" style="margin:18px 0">${[['ลูกค้าที่ได้รับ', `${lotPeople(x)}<small>คน</small>`], ['ใช้ / ขายไป', `${fmtNum(us.reduce((s, y) => s + y.qty, 0))}<small>${u}</small>`], ['คงเหลือในคลัง', `${fmtNum(x.left)}<small>${u}</small>`], ['รับเข้า', `${fmtNum(x.inQty)}<small>${u}</small>`]].map(([l, v]) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('')}</div>
+    <div class="card" style="padding:6px 8px"><div style="overflow-x:auto">${traceTable(us, u, true)}</div></div>`;
+}
+const traceTable = (us, u, act) => `<table class="${act ? '' : 'mat'}"><thead><tr><th>วันที่</th><th>ลูกค้า</th><th>โทรศัพท์</th><th>รายการ</th><th>ผู้ทำ / ผู้ขาย</th><th class="num">จำนวน</th>${act ? '<th></th>' : ''}</tr></thead><tbody>${us.map(y => { const c = byId('customers', y.customerId); return `<tr><td style="white-space:nowrap">${thDate(y.date)}</td><td>${esc(custName(y.customerId))}<div class="small muted">${esc(c?.hn || '')}</div></td><td style="white-space:nowrap">${esc(c?.phone || '-')}</td><td class="small">${esc(y.what)}</td><td class="small">${esc(staffName(y.staffId))}</td><td class="num" style="white-space:nowrap">${fmtNum(y.qty)} ${u}</td>${act ? `<td class="num">${y.tx ? `<button class="btn sm ghost" onclick="openTreatment('${y.tx.id}')">${y.tx.no}</button>` : y.sale ? '' : '<span class="chip warn">ไม่มี OPD</span>'}</td>` : ''}</tr>`; }).join('') || `<tr><td colspan="7" class="empty">ยังไม่มีลูกค้าได้รับล็อตนี้</td></tr>`}</tbody></table>`;
+function renderTrace() {
+  const q = traceQ.trim().toLowerCase(), rows = lotIndex().map(x => ({...x, p:byId('products', x.productId)})).filter(x => !q || (x.lot + ' ' + (x.p?.name || '')).toLowerCase().includes(q)).sort((a, b) => (a.p?.name || '').localeCompare(b.p?.name || '', 'th') || (a.exp || '9999').localeCompare(b.exp || '9999'));
+  $('#invBody').innerHTML = `<table><thead><tr><th>ล็อต</th><th>ยา / สินค้า</th><th>วันหมดอายุ</th><th class="num">ลูกค้าที่ได้รับ</th><th class="num">คงเหลือ</th></tr></thead><tbody>${rows.map(x => `<tr class="click" data-pid="${esc(x.productId)}" data-lot="${esc(x.lot)}" onclick="traceLot(this.dataset.pid,this.dataset.lot)"><td><b>${esc(x.lot)}</b></td><td>${esc(x.p?.name || '(สินค้าถูกลบ)')}</td><td class="small">${x.exp ? thDate(x.exp) : '-'}</td><td class="num">${lotPeople(x)} คน</td><td class="num">${fmtNum(x.left)} ${esc(x.p?.unit || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">ไม่พบล็อตนี้</td></tr>'}</tbody></table>`;
+}
+function traceNow(act) { const x = lotIndex().find(l => l.key === traceSel); if (!canTrace() || !x) { deny(); return null; } audit(act, `${byId('products', x.productId)?.name || ''} · Lot ${x.lot} · ${lotPeople(x)} คน`); save(); x.uses.sort((a, b) => b.date.localeCompare(a.date)); return x; }
+function exportTrace() { const x = traceNow('ส่งออกรายชื่อตามล็อต'); if (!x) return; downloadCSV(`lot-${x.lot.replace(/[^\w-]+/g, '_')}.csv`, [['วันที่', 'HN', 'ลูกค้า', 'โทรศัพท์', 'รายการ', 'ผู้ทำ', 'จำนวน', 'OPD'], ...x.uses.map(u => { const c = byId('customers', u.customerId); return [u.date, c?.hn, custName(u.customerId), c?.phone, u.what, staffName(u.staffId), u.qty, u.tx?.no || '']; })]); }
+function printTrace() { const x = traceNow('พิมพ์รายชื่อตามล็อต'), p = x && byId('products', x.productId); if (x) printHTML(`<h2 style="margin:0 0 4px">รายชื่อผู้ได้รับยา Lot ${esc(x.lot)}</h2><p>${esc(p?.name || '')}${x.exp ? ` · หมดอายุ ${thDate(x.exp)}` : ''} · ${lotPeople(x)} คน · พิมพ์ ${thDate(today())} โดย ${esc(me.name)}</p>${traceTable(x.uses, esc(p?.unit || ''), false)}`, 'size:A4;margin:12mm'); }
+
+/* ================= Treatment Pass: what the customer sees after a visit ================= */
+const PASS_LINK = true; // the demo carries sample data inside the link; real records wait for the cloud version
+const CARE = {
+  botox:'งดนวดหรือกดบริเวณที่ฉีด และไม่นอนราบ 4 ชั่วโมงหลังทำ\nงดออกกำลังกายหนัก ซาวน่า และแอลกอฮอล์ 24 ชั่วโมง\nหากกลืนหรือหายใจลำบาก หรือกล้ามเนื้ออ่อนแรงผิดปกติ ให้ไปโรงพยาบาลทันที',
+  filler:'งดกด นวด หรือนอนทับบริเวณที่ฉีด\nงดความร้อน ออกกำลังกายหนัก และแอลกอฮอล์ 48 ชั่วโมง\nหากปวดมาก ผิวซีดหรือคล้ำเป็นลาย หรือตามัว ให้ติดต่อคลินิกและไปโรงพยาบาลทันที',
+  Injection:'งดกดหรือนวดบริเวณที่ฉีด และงดแต่งหน้าทับรอยเข็มในวันที่ทำ\nงดความร้อนและออกกำลังกายหนัก 24 ชั่วโมง\nหากบวมแดงมากขึ้น ปวดมาก หรือมีไข้ ให้ติดต่อคลินิก',
+  Laser:'ทากันแดด SPF 30 ขึ้นไปทุกวัน และเลี่ยงแดดจัด\nงดสครับและผลิตภัณฑ์ผลัดเซลล์ผิว 1 สัปดาห์\nหากแสบมาก พอง หรือสีผิวเปลี่ยน ให้ติดต่อคลินิก',
+  Facial:'ล้างหน้าอย่างอ่อนโยนและทากันแดดทุกวัน\nงดสครับและผลิตภัณฑ์ผลัดเซลล์ผิว 2–3 วัน\nหากผื่นขึ้นหรือระคายเคืองมาก ให้ติดต่อคลินิก',
+  Body:'หากมีผื่น บวม ใจสั่น หรือหายใจลำบาก ให้ไปโรงพยาบาลทันที\nหากมีข้อสงสัยหรืออาการผิดปกติอื่น ให้ติดต่อคลินิก',
+};
+const careOf = s => !s ? '' : s.care ?? (/โบท|botox/i.test(s.name) ? CARE.botox : /ฟิลเลอร์|filler/i.test(s.name) ? CARE.filler : CARE[s.cat] || '');
+const onPass = p => p?.pass ?? (!!p?.markType || /botulinum|filler|profhilo|meso|vitamin|วิตามิน/i.test(p?.name || ''));
+function passData(t) {
+  const c = byId('customers', t.customerId), S = db.settings, g = t.retro && drugUse().find(x => x.tx.length === 1 && x.tx[0] === t && x.cut.length);
+  /* dose shown = what was marked on the face; lots = what really left stock */
+  const tot = markTotals(t.marks), meds = t.materials.filter(m => onPass(byId('products', m.productId) || m)).map(m => {
+    const k = byId('products', m.productId)?.markType, one = RC[k] && t.materials.filter(x => byId('products', x.productId)?.markType === k).length === 1, w = t.recon?.[k]?.why, lots = g ? g.items.filter(x => x.productId === m.productId) : m.lots;
+    return {...m, lots, qty:one && tot[k]?.v && !rcUnitBad(byId('products', m.productId)) && w !== RC_WHY[2] && w !== RC_WHY[3] ? tot[k].v : m.qty};
+  });
+  const nx = db.appointments.filter(a => a.customerId === t.customerId && a.status === 'booked' && a.date >= today() && a.date > t.date).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+  const care = {}; t.serviceIds.forEach(id => { const x = careOf(byId('services', id)); if (x) (care[x] ||= []).push(svcName(id)); });
+  return {c:S.name, p:S.phone, n:c?.nick || nameParts(c?.name || '')[0] || '', d:t.date, s:t.serviceIds.map(svcName), r:staffName(t.staffId),
+    m:t.marks.map(m => [m.t, Math.round(m.x), Math.round(m.y), m.v || 0, m.note || '']), k:t.strokes.map(s => [s.c, s.w || 2.5, s.pts.map(q => q.map(Math.round))]),
+    e:meds.map(m => [m.name, m.qty, m.unit, m.lots.filter(l => l.lot && l.lot !== '-').map(l => [l.lot, l.exp || ''])]), a:Object.entries(care).map(([x, n]) => [n.join(', '), x]),
+    u:creditsOf(t.customerId).map(x => [courseOf(x.courseId)?.name || '-', x.total - x.used, x.total, x.exp || '']), x:nx ? [nx.date, nx.time, (nx.serviceIds || [nx.serviceId]).map(svcName).join(', ')] : null};
+}
+/* d may come from a link, so everything is escaped or forced to a number here */
+function passHTML(d) {
+  const L = x => Array.isArray(x) ? x : [], N = v => Number(v) || 0, D = s => /^\d{4}-\d\d-\d\d$/.test(s) ? thDate(s, {day:'numeric', month:'long', year:'numeric'}) : '-';
+  const marks = L(d.m).slice(0, 300).map(m => ({t:MARK_TYPES.hasOwnProperty(m[0]) ? m[0] : 'mark', x:N(m[1]), y:N(m[2]), v:N(m[3]), note:String(m[4] || '')}));
+  const strokes = L(d.k).slice(0, 200).map(s => ({c:/^#[0-9a-f]{3,8}$/i.test(s[0]) ? s[0] : '#d23c3c', w:N(s[1]) || 2.5, pts:L(s[2]).map(q => [N(q[0]), N(q[1])])})).filter(s => s.pts.length);
+  const tel = String(d.p || '').replace(/[^\d+]/g, '');
+  return `<div class="pass"><div class="ph"><small>${esc(d.c)}</small><h2>Treatment Pass</h2><div>คุณ${esc(String(d.n || '').replace(/^คุณ/, ''))} · ${D(d.d)}</div></div>
+    <section><h4>สิ่งที่ทำในครั้งนี้</h4><b>${esc(L(d.s).join(', '))}</b><div class="small muted">โดย ${esc(d.r)}</div></section>
+    ${marks.length || strokes.length ? `<section><h4>ตำแหน่งที่ทำ</h4>${faceSVG(overlay(marks, strokes))}${marks.length ? `<div class="fx-sum" style="justify-content:center">${sumChips(marks)}</div>` : ''}</section>` : ''}
+    ${L(d.e).length ? `<section><h4>ยาที่ใช้</h4>${L(d.e).map(m => `<div class="md"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(m[0])}</b><span style="white-space:nowrap">${fmtNum(N(m[1]))} ${esc(m[2])}</span></div>${L(m[3]).map(l => `<div class="small muted">Lot ${esc(l[0])}${l[1] ? ` · หมดอายุ ${D(l[1])}` : ''}</div>`).join('')}</div>`).join('')}</section>` : ''}
+    ${L(d.a).length ? `<section><h4>ดูแลตัวเองหลังทำ</h4>${L(d.a).map(a => `${L(d.a).length > 1 ? `<div class="small muted">${esc(a[0])}</div>` : ''}<ul style="margin:0 0 8px;padding-left:20px">${String(a[1]).split('\n').filter(x => x.trim()).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>` : ''}
+    ${L(d.u).length ? `<section><h4>คอร์สคงเหลือ</h4>${L(d.u).map(u => `<div class="md" style="display:flex;justify-content:space-between;gap:10px"><span>${esc(u[0])}${u[3] ? `<div class="small muted">ใช้ได้ถึง ${D(u[3])}</div>` : ''}</span><b style="white-space:nowrap">${N(u[1])} / ${N(u[2])} ครั้ง</b></div>`).join('')}</section>` : ''}
+    ${d.x ? `<section><h4>นัดครั้งถัดไป</h4><b>${D(d.x[0])} เวลา ${esc(d.x[1])} น.</b><div class="small muted">${esc(d.x[2])}</div></section>` : ''}
+    <section><h4>ติดต่อคลินิก</h4>${tel ? `<a class="lnk" style="float:none;margin:0" href="tel:${tel}">${esc(d.p)}</a>` : '-'}</section></div>`;
+}
+const pipeBytes = async (bytes, tr) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(tr)).arrayBuffer());
+async function passURL(d) { const b = await pipeBytes(new TextEncoder().encode(JSON.stringify(d)), new CompressionStream('deflate-raw')); let s = ''; b.forEach(x => s += String.fromCharCode(x)); return `${location.origin}${location.pathname}#pass=${btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`; }
+async function openPass(id) {
+  const t = byId('treatments', id); if (!can('opd.view') || !t) return deny();
+  const d = passData(t), url = PASS_LINK ? await passURL(d) : '';
+  openModal({title:'Treatment Pass', width:560, body:`${PASS_LINK ? `<div class="alert warn" style="margin-top:0"><div>เดโม: ข้อมูลอยู่ในตัวลิงก์ จึงใช้กับข้อมูลสมมติเท่านั้น<small>ระบบจริงบนคลาวด์จะใช้ลิงก์เฉพาะคน ที่หมดอายุและยกเลิกได้</small></div></div>` : `<div class="alert warn" style="margin-top:0"><div>ตอนนี้พิมพ์หรือบันทึกเป็น PDF ให้ลูกค้าได้<small>ลิงก์ส่งทาง LINE จะใช้ได้เมื่อระบบขึ้นคลาวด์</small></div></div>`}${passHTML(d)}`,
+    foot:`<button class="btn" onclick="printPass('${id}')">พิมพ์ / PDF</button><div class="sp"></div>${PASS_LINK ? `<a class="btn" target="_blank" rel="noopener" href="${url}">เปิดหน้าลูกค้า</a><button class="btn p" onclick="copyPass('${id}')">คัดลอกข้อความส่ง LINE</button>` : ''}`});
+}
+async function copyPass(id) {
+  const t = byId('treatments', id); if (!can('opd.view') || !t) return deny();
+  const d = passData(t), text = `${d.c}\nสรุปการรักษาวันที่ ${thDate(d.d)} และวิธีดูแลหลังทำ\n${await passURL(d)}`;
+  try { await navigator.clipboard.writeText(text); } catch { return toast('คัดลอกไม่ได้ ให้กด "เปิดหน้าลูกค้า" แล้วคัดลอกลิงก์แทน', 'bad'); }
+  audit('คัดลอก Treatment Pass', `${t.no} · ${byId('customers', t.customerId)?.hn || ''}`); save(); toast('คัดลอกแล้ว วางใน LINE ได้เลย', 'ok');
+}
+function printPass(id) { const t = byId('treatments', id); if (!can('opd.view') || !t) return deny(); audit('พิมพ์ Treatment Pass', `${t.no} · ${byId('customers', t.customerId)?.hn || ''}`); save(); printHTML(passHTML(passData(t)), 'size:A4;margin:12mm'); }
+async function showPassPage() {
+  let html;
+  try { const s = atob(location.hash.slice(6).replace(/-/g, '+').replace(/_/g, '/')); html = passHTML(JSON.parse(new TextDecoder().decode(await pipeBytes(Uint8Array.from(s, c => c.charCodeAt(0)), new DecompressionStream('deflate-raw'))))); }
+  catch { html = '<div class="pass"><section><b>เปิดลิงก์นี้ไม่ได้</b><div class="muted">ลิงก์อาจถูกคัดลอกมาไม่ครบ กรุณาติดต่อคลินิก</div></section></div>'; }
+  document.title = 'Treatment Pass'; document.body.className = 'passview';
+  document.body.innerHTML = `<div class="small" style="text-align:center;margin-bottom:12px"><span class="chip warn">ตัวอย่างจากเวอร์ชันทดลอง · ข้อมูลสมมติ</span></div>${html}`;
+}
+
 /* ================= Boot ================= */
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#pass=')) location.reload(); });
 (async () => {
+  if (location.hash.startsWith('#pass=')) return showPassPage();
   if (!window.crypto?.subtle) { $('#login').innerHTML = '<div class="lg-card" style="padding:40px;display:block">ต้องเปิดโปรแกรมผ่าน https หรือ localhost เพื่อใช้ระบบเข้าสู่ระบบ</div>'; return; }
   await load(); applyTheme(db.settings.theme);
   const qp = new URLSearchParams(location.search), role = qp.get('role'), open = qp.get('open');
