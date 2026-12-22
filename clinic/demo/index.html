@@ -238,6 +238,14 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f7fbfc}
 @media (max-width:900px){.tl-body{grid-template-columns:1fr}}
 .demo-pill{background:var(--warn-l);color:var(--warn);font-size:11.5px;font-weight:700;border-radius:99px;padding:4px 11px;white-space:nowrap}
 @media (max-width:1180px){.demo-pill{display:none}}
+/* roster, day close, split payment */
+.roster th,.roster td{text-align:center;padding:8px 5px}.roster th:first-child,.roster td:first-child{text-align:left;padding-left:12px;min-width:200px}.roster th.now{color:var(--rose-d)}
+.rcell{width:100%;min-width:92px;border:1px solid var(--line);border-radius:10px;background:#f7fbfc;padding:7px 5px;font-size:12px;font-weight:600;cursor:pointer;line-height:1.35}
+.rcell small{display:block;color:var(--mute);font-weight:400;font-size:11px}.rcell:disabled{cursor:default}.rcell.off{background:#eef1f3;color:var(--mute)}.rcell.leave{background:var(--warn-l);border-color:#f0d9ab;color:var(--warn)}
+.offday{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,#eef2f4 0 7px,#e3e9ec 7px 14px);opacity:.85;pointer-events:none;display:flex;justify-content:center;padding-top:14px}.offday span{font-size:12px;font-weight:600;color:#62737c;background:#fff;border-radius:99px;padding:2px 10px;height:max-content;max-width:94%;text-align:center}
+.payrow{display:flex;gap:6px;align-items:center;margin-bottom:7px}.payrow .inp{width:112px;text-align:right;padding:7px 9px}
+.denoms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.denoms label{display:flex;align-items:center;gap:8px;font-size:13px}.denoms span{width:44px;text-align:right;font-weight:600;flex:none}.denoms .inp{width:100%;padding:7px 9px}
+.taxdoc{color:#1c2a33}
 /* POS */
 .pos{display:grid;grid-template-columns:1fr 400px;gap:18px;align-items:start}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
@@ -271,7 +279,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f7fbfc}
 .mh h2{margin:0;font-size:17px;font-weight:700}
 .mh .x{border:none;background:none;font-size:22px;cursor:pointer;color:var(--mute);line-height:1}
 .mb{padding:20px 22px;max-height:74vh;overflow:auto}
-.mf{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:14px 22px;border-top:1px solid var(--line);background:#f8fbfc;border-radius:0 0 20px 20px}
+.mf{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding:14px 22px;border-top:1px solid var(--line);background:#f8fbfc;border-radius:0 0 20px 20px}
 .mf .sp{flex:1}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form .full{grid-column:1/-1}
@@ -377,15 +385,45 @@ svg.thumb{width:52px;height:auto;flex:none;border:1px solid var(--line);border-r
   body.print-mode > *:not(#printArea){display:none!important}
   body.print-mode #printArea{display:block}
 }
-@media (max-width:1280px){.g5{grid-template-columns:repeat(3,1fr)}.pt-grid{grid-template-columns:1fr}}
+@media (max-width:1200px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1280px){.pt-grid{grid-template-columns:1fr}}
 @media (max-width:1180px){.g4{grid-template-columns:repeat(2,1fr)}.pos{grid-template-columns:1fr}.cart{position:static}.g21{grid-template-columns:1fr}.datechip span{display:none}}
 @media (max-width:900px){
   .side{width:72px;padding:14px 8px}.brand .wm,.tenant,.nav .sec,.nav a span,.nav .bd,.duty,.side-foot .who,.side-foot .ibtn.hide-sm{display:none}
   .brand{justify-content:center}.nav a{justify-content:center}.nav a.on:before{left:-8px}.side-foot{flex-direction:column}
-  .g3,.g2,.g12,.g5,.fx-wrap,.form.f4,.form.f3{grid-template-columns:1fr}
+  .g3,.g2,.g12,.g21,.fx-wrap,.tl-body{grid-template-columns:minmax(0,1fr)!important}.fx-card{position:static}
   #view,.phead,.topbar{padding-left:16px;padding-right:16px}.datechip{display:none}
 }
 @media (max-width:760px){.lg-card{grid-template-columns:1fr}.lg-brand{display:none}}
+/* small screens: nothing may push past its container */
+.demo-pill i{font-style:normal}
+.gsearch{min-width:210px}.tenant .grow{min-width:0}.tenant small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1400px){.datechip span{display:none}.demo-pill i{display:none}.demo-pill{overflow:visible}}
+@media (max-height:900px){.duty{display:none}}
+.grid>*,.pt-grid>*,.pos>*,.fx-wrap>*,.tl-body>*,.form>*{min-width:0}
+.vits{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
+.card:has(> table),.card > div:has(> table),#invBody{overflow-x:auto}
+.toolbar .tabs{max-width:100%;overflow-x:auto}.tabs button{white-space:nowrap}
+@media (max-width:1280px){.pt-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1180px){.g21,.pos{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .vits,.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.card .sched{margin:0}
+  .topbar{gap:8px}.topbar .btn.ghost{display:none}.gsearch{flex:1 1 auto;min-width:0}.gsearch kbd{display:none}.gsearch input{padding-right:12px}
+  .search{min-width:0;flex:1 1 180px}
+}
+@media (max-width:640px){
+  body{display:block}
+  .side{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;height:60px;flex-direction:row;align-items:center;gap:4px;padding:6px 8px;border-right:0;border-top:1px solid var(--line);z-index:40}
+  .side #brandBox{display:none}.nav{display:flex;gap:2px;margin:0;padding:0;overflow-x:auto;overflow-y:hidden}.nav a{padding:12px 13px;margin:0;flex:none}.nav a.on:before{display:none}.side-foot{padding:0;flex:none;flex-direction:row}.side-foot .av{display:none}.nav{flex:1;min-width:0}
+  main{height:calc(100dvh - 60px)}
+  .topbar{padding:10px 14px}#newApptBtn .btn{font-size:0;gap:0;padding:10px}.phead{padding:18px 14px 2px}#view{padding:14px 14px 28px}.phead h1{font-size:21px}
+  .card{padding:16px}.vits,.g5,.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpi{padding:13px 14px}.kpi .v,.vit .v{font-size:21px;overflow-wrap:anywhere}
+  .form,.form.f3,.form.f4{grid-template-columns:minmax(0,1fr)}.form .s2,.form .s3{grid-column:auto}.sig-wrap,.stat3,.theme-pick{grid-template-columns:minmax(0,1fr)}.denoms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mback{padding:10px 8px 70px}.mh,.mb,.mf{padding-left:16px;padding-right:16px}.mb .list-row{flex-wrap:wrap}.mb .list-row .grow{min-width:55%}
+  .kv{grid-template-columns:92px minmax(0,1fr)!important}.chip{white-space:normal}.mb{overflow-x:auto}.donut-wrap{flex-wrap:wrap}.tl:before{display:none}.tl-m{margin-left:0}.tl-item{grid-template-columns:52px minmax(0,1fr);gap:10px}.tl-dot{display:none}.tl-date{text-align:left}
+  .bval,.bars .blab{font-size:8px}.bars{gap:2px}.bom-row{flex-wrap:wrap}.bom-row select{flex:1 1 100%}
+  .lg-form{padding:28px 20px}.card h3{flex-wrap:wrap}.topbar .sp{display:none}
+}
 .sched.compact .gcol{min-width:150px}.sched.compact .ghead{height:50px}
 .sched.compact .ablock{padding:2px 8px;font-size:11.5px;justify-content:center}.sched.compact .ablock span{font-size:10.5px}
 </style>
@@ -402,7 +440,7 @@ svg.thumb{width:52px;height:auto;flex:none;border:1px solid var(--line);border-r
 <main>
   <header class="topbar">
     <div class="gsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" placeholder="ค้นหาลูกค้า, HN หรือเบอร์โทร" autocomplete="off" oninput="gSearch()" onkeydown="gKey(event)" onfocus="gSearch()" onblur="setTimeout(()=>$('#gres').classList.remove('show'),150)"><kbd>⌘K</kbd><div class="gres" id="gres"></div></div>
-    <span class="demo-pill">DEMO · ข้อมูลสมมติทั้งหมด</span><a class="btn sm ghost" href="../">← หน้าเว็บ Mounta Cloud</a><button class="btn sm ghost" onclick="demoReset()">รีเซ็ตเดโม</button>
+    <span class="demo-pill" title="ข้อมูลสมมติทั้งหมด">DEMO<i> · ข้อมูลสมมติทั้งหมด</i></span><a class="btn sm ghost" href="../">← หน้าเว็บ Mounta Cloud</a><button class="btn sm ghost" onclick="demoReset()">รีเซ็ตเดโม</button>
     <div class="sp"></div>
     <div class="datechip" id="clock"></div>
     <button class="ibtn" title="การแจ้งเตือน" onclick="openAlerts()" id="bell"></button>
@@ -473,16 +511,16 @@ function resetDemo() {
   if (!can('data.reset')) return deny();
   confirmBox('รีเซ็ตข้อมูลตัวอย่าง', 'ข้อมูลลูกค้า นัดหมาย การขาย และสต็อกจะถูกแทนที่ด้วยข้อมูลตัวอย่างชุดใหม่ (บัญชีผู้ใช้และสิทธิ์ยังคงเดิม) ต้องการดำเนินการต่อหรือไม่?', () => {
     const keep = {users:db.users, rolePerms:db.rolePerms, audit:db.audit, settings:db.settings, permsVersion:db.permsVersion};
-    db = {...seed(), ...keep}; audit('รีเซ็ตข้อมูลตัวอย่าง'); save(); closeModal(); route(); toast('รีเซ็ตข้อมูลแล้ว', 'ok');
+    db = {...seed(), ...keep}; migrate(); demoRefresh(); audit('รีเซ็ตข้อมูลตัวอย่าง'); save(); closeModal(); route(); toast('รีเซ็ตข้อมูลแล้ว', 'ok');
   }, 'รีเซ็ต');
 }
 
 /* ================= Auth & permissions ================= */
 const PERM_GROUPS = [
-  ['นัดหมาย', [['appt.view','ดูตารางนัดหมาย'], ['appt.edit','สร้าง / แก้ไข / ยกเลิกนัด'], ['appt.status','เช็คอิน / ปิดเคส / ตัดคอร์ส']]],
+  ['นัดหมาย', [['appt.view','ดูตารางนัดหมาย'], ['appt.edit','สร้าง / แก้ไข / ยกเลิกนัด'], ['appt.status','เช็คอิน / ปิดเคส / ตัดคอร์ส'], ['roster.edit','จัดตารางเวร วันลา และวันหยุดคลินิก']]],
   ['ลูกค้า', [['cust.view','ดูข้อมูลลูกค้าและประวัติการรักษา'], ['cust.edit','ลงทะเบียน / แก้ไขข้อมูลลูกค้า'], ['cust.spend','ดูยอดใช้จ่ายและประวัติการซื้อ']]],
   ['การรักษา (OPD)', [['opd.view','ดูบันทึกการรักษา แผนภาพใบหน้า และพิมพ์ใบประวัติ'], ['opd.write','บันทึกการรักษา / มาร์กแผนภาพ / ลงนาม']]],
-  ['การเงิน', [['pos.sell','ขายและรับชำระเงิน'], ['pos.discount','ให้ส่วนลดในบิล'], ['bill.view','ดูประวัติบิลและพิมพ์ใบเสร็จซ้ำ'], ['bill.edit','แก้วิธีชำระ / ผู้ขายของบิลวันนี้ และขอยกเลิกบิล'], ['bill.void','ยกเลิกบิล อนุมัติคำขอ และแก้บิลย้อนหลัง'], ['revenue.view','ดูรายได้บนหน้าภาพรวม'], ['reports.view','ดูรายงานและส่งออกข้อมูล']]],
+  ['การเงิน', [['pos.sell','ขายและรับชำระเงิน'], ['pos.discount','ให้ส่วนลดในบิล'], ['pos.discountAny','ให้ส่วนลดเกินเพดานที่ตั้งไว้'], ['pos.debt','ให้ลูกค้าค้างชำระ'], ['cash.close','ปิดยอดสิ้นวันและนับเงินสด'], ['bill.view','ดูประวัติบิลและพิมพ์ใบเสร็จซ้ำ'], ['bill.edit','แก้วิธีชำระ / ผู้ขายของบิลวันนี้ และขอยกเลิกบิล'], ['bill.void','ยกเลิกบิล อนุมัติคำขอ และแก้บิลย้อนหลัง'], ['revenue.view','ดูรายได้บนหน้าภาพรวม'], ['reports.view','ดูรายงานและส่งออกข้อมูล']]],
   ['บริการ & คลัง', [['catalog.view','ดูรายการบริการ คอร์ส และราคา'], ['catalog.edit','เพิ่ม / แก้ไข / ลบ บริการ คอร์ส สินค้า และราคา'], ['stock.view','ดูคลังสินค้า'], ['stock.in','รับสินค้าเข้าคลัง'], ['stock.adjust','ปรับลดสต็อก (หมดอายุ / เสียหาย)'], ['stock.cost','ดูต้นทุนและมูลค่าสต็อก']]],
   ['พนักงาน & ระบบ', [['staff.view','ดูยอดเคสและค่าคอมของตัวเอง'], ['staff.all','ดูยอดและค่าคอมของพนักงานทุกคน'], ['users.manage','จัดการผู้ใช้ สิทธิ์ และข้อมูลพนักงาน'], ['data.reset','รีเซ็ตข้อมูลระบบ']]],
 ];
@@ -492,9 +530,9 @@ const DEFAULT_ROLE_PERMS = {
   admin: ALL_PERMS,
   doctor: ['appt.view','appt.edit','appt.status','cust.view','cust.edit','opd.view','opd.write','catalog.view','stock.view','staff.view'],
   therapist: ['appt.view','appt.status','cust.view','opd.view','opd.write','catalog.view','stock.view','staff.view'],
-  reception: ['appt.view','appt.edit','appt.status','cust.view','cust.edit','cust.spend','pos.sell','pos.discount','bill.view','bill.edit','catalog.view','stock.view','stock.in'],
+  reception: ['appt.view','appt.edit','appt.status','cust.view','cust.edit','cust.spend','pos.sell','pos.discount','pos.debt','cash.close','bill.view','bill.edit','catalog.view','stock.view','stock.in'],
 };
-const PAGE_PERM = {dashboard:null, customer:'cust.view', history:'cust.view', appointments:'appt.view', customers:'cust.view', pos:'pos.sell', bills:'bill.view', services:'catalog.view', inventory:'stock.view', staff:'staff.view', reports:'reports.view', users:'users.manage'};
+const PAGE_PERM = {dashboard:null, customer:'cust.view', history:'cust.view', appointments:'appt.view', customers:'cust.view', pos:'pos.sell', bills:'bill.view', close:'cash.close', roster:'appt.view', services:'catalog.view', inventory:'stock.view', staff:'staff.view', reports:'reports.view', users:'users.manage'};
 // Demo accounts for the prototype only — remove before real use.
 const DEMO_USERS = [
   {id:'u1', username:'admin', name:'ผู้จัดการคลินิก', role:'admin', staffId:'', pw:'admin1234'},
@@ -618,11 +656,11 @@ const bills = () => db.invoices.filter(i => !i.void);
 function spendMap() { const m = {}; bills().forEach(i => m[i.customerId] = (m[i.customerId] || 0) + i.total); return m; }
 function tierOf(spend) { return spend >= 100000 ? 'Platinum' : spend >= 40000 ? 'Gold' : spend >= 10000 ? 'Silver' : 'Member'; }
 function lastVisitMap() { const m = {}; db.usages.forEach(u => { if (!m[u.customerId] || u.date > m[u.customerId]) m[u.customerId] = u.date; }); bills().forEach(i => { if (!m[i.customerId] || i.date > m[i.customerId]) m[i.customerId] = i.date; }); return m; }
-const creditsOf = cid => db.credits.filter(c => c.customerId === cid && c.used < c.total);
+const creditsOf = cid => db.credits.filter(c => c.customerId === cid && c.used < c.total && !creditDead(c));
 
 /* ================= Stock engine (lots / FEFO / BOM) ================= */
 const KIND_TH = {supply:'ยา / วัสดุหัตถการ', retail:'สินค้าขายหน้าร้าน'};
-const DEFAULT_CLINIC = {name:'Mounta Demo Aesthetic Clinic', address:'99/9 อาคารตัวอย่าง ถ.สาธิต เขตตัวอย่าง จ.กรุงเทพฯ', phone:'02-000-0000', license:'', theme:'teal'};
+const DEFAULT_CLINIC = {name:'Mounta Demo Aesthetic Clinic', address:'99/9 อาคารตัวอย่าง ถ.สาธิต เขตตัวอย่าง จ.กรุงเทพฯ', phone:'02-000-0000', license:'', theme:'teal', discCap:10, cashFloat:2000, vatOn:false, vatRate:7, taxId:'', branch:'สำนักงานใหญ่', vatTypes:['service', 'course', 'product'], closedDays:[]};
 // id, sku, name, unit, cost/unit, min, markType, lots [lot, days-to-expiry, qty]
 const DEFAULT_SUPPLIES = [
   ['m1','MD-001','Botulinum Toxin Type A (100U/vial)','U',45,200,'botox',[['BTX2409A',150,300],['BTX2411B',420,400]]],
@@ -720,12 +758,14 @@ function migrate() {
   });
   if (!db.products.some(p => p.kind === 'supply')) db.products.push(...defaultSupplies(T));
   db.services.forEach(s => { if (!s.bom) s.bom = (DEFAULT_BOM[s.id] || []).filter(([pid]) => byId('products', pid)).map(([productId, qty]) => ({productId, qty})); });
+  ['deposits', 'closings', 'leaves', 'holidays'].forEach(k => db[k] ||= []);
+  if ((db.permsVersion || 1) < 4 && db.rolePerms) db.rolePerms.reception = [...new Set([...(db.rolePerms.reception || []), 'pos.debt', 'cash.close'])];
   if ((db.permsVersion || 1) < 3 && db.rolePerms) db.rolePerms.reception = [...new Set([...(db.rolePerms.reception || []), 'bill.view', 'bill.edit'])];
   if ((db.permsVersion || 1) < 2) {
     const add = (r, ps) => db.rolePerms[r] = [...new Set([...(db.rolePerms[r] || []), ...ps])];
     add('doctor', ['opd.view', 'opd.write', 'stock.view']); add('therapist', ['opd.view', 'opd.write', 'stock.view']);
   }
-  db.permsVersion = 3;
+  db.permsVersion = 4;
 }
 
 /* ================= Themes ================= */
@@ -778,20 +818,44 @@ function demoRefresh() {
   const delta = Math.round((new Date(T + 'T00:00') - new Date(day + 'T00:00')) / 864e5);
   if (delta > 0) {
     const mv = s => s ? addDays(s, delta) : s, code = s => String(s || '').replace(/(INV|OPD)(\d\d)(\d\d)(\d\d)/g, (_, p, y, m, d) => p + mv(`20${y}-${m}-${d}`).replace(/-/g, '').slice(2));
-    ['invoices', 'credits', 'usages', 'appointments', 'treatments', 'stockLog'].forEach(k => db[k].forEach(x => { x.date = mv(x.date); if (x.no) x.no = code(x.no); if (x.note) x.note = code(x.note); }));
+    ['invoices', 'credits', 'usages', 'appointments', 'treatments', 'stockLog', 'deposits', 'closings', 'holidays'].forEach(k => db[k].forEach(x => { x.date = mv(x.date); if (x.no) x.no = code(x.no); if (x.note) x.note = code(x.note); }));
     db.customers.forEach(c => c.createdAt = mv(c.createdAt));
+    db.invoices.forEach(i => { i.payments?.forEach(p => p.date = mv(p.date)); if (i.void?.date) i.void.date = mv(i.void.date); });
+    db.credits.forEach(c => { if (c.exp) c.exp = mv(c.exp); });
+    db.leaves.forEach(l => { l.from = mv(l.from); l.to = mv(l.to); });
+    db.closings = db.closings.filter(c => c.date < T);
     db.products.forEach(p => p.lots.forEach(l => l.exp = mv(l.exp)));
     db.treatments.forEach(t => t.materials.forEach(m => m.lots.forEach(l => l.exp = mv(l.exp))));
   }
   if (delta || db.demoNow === undefined || now < db.demoNow - 5) {
     const own = a => a.createdBy || a.treatmentId || a.unpaid || a.bomDone, keep = db.appointments.filter(a => a.date === T && own(a));
-    db.appointments = db.appointments.filter(a => a.date !== T || own(a)).concat(sampleDay(T, 0, now, Math.random, db.services, db.customers, keep));
+    db.appointments = db.appointments.filter(a => a.date !== T || own(a)).concat(sampleDay(T, 0, now, Math.random, db.services, db.customers, keep).filter(a => !staffOff(a.staffId, T)));
     keep.forEach(a => { delete a.queueNo; if (a.arrivedAt > toHM(now)) a.arrivedAt = toHM(now); });
     let q = db.appointments.filter(a => a.date === T && (a.status === 'done' || a.status === 'arrived')).sort((a, b) => (a.arrivedAt || a.time).localeCompare(b.arrivedAt || b.time));
     q.forEach((a, i) => a.queueNo = 'A-' + String(i + 1).padStart(3, '0'));
     [...db.invoices, ...db.treatments].forEach(x => { if (x.date === T && x.time > toHM(now)) x.time = toHM(DAY_START + (toMin(x.time) % Math.max(30, now - DAY_START))); });
   }
+  if (!db.sampleV) sampleMoney(T, now);
   db.demoDay = T; db.demoNow = now;
+}
+/* sample deposits, debts, hand fees, course expiry, leave and 14 closed days */
+function sampleMoney(T, now) {
+  const fee = {sv5:200, sv8:100, sv9:200, sv10:150, sv12:100}, days = {c1:120, c2:180, c3:180, c4:90, c5:120};
+  db.services.forEach(s => { if (!s.fee) s.fee = {type:'baht', v:fee[s.id] || 0}; });
+  db.courses.forEach(c => { if (c.validDays === undefined) c.validDays = days[c.id] || 0; });
+  db.credits.forEach(c => { const v = courseOf(c.courseId)?.validDays; if (v && !c.exp) c.exp = addDays(c.date, v); });
+  db.usages.forEach(u => { if (u.source === 'course' && u.fee === undefined) u.fee = db.services.find(s => s.id === u.serviceId)?.fee?.v || 0; });
+  db.leaves.push({id:uid(), staffId:'s2', from:addDays(T, 2), to:addDays(T, 3), reason:'ประชุมวิชาการ'}, {id:uid(), staffId:'s4', from:addDays(T, 5), to:addDays(T, 5), reason:'พักร้อน'});
+  db.appointments = db.appointments.filter(a => a.createdBy || a.date <= T || a.status !== 'booked' || !leaveOf(a.staffId, a.date));
+  const past = db.invoices.filter(i => !i.void && !i.payments && i.date < T && i.date >= addDays(T, -9) && i.total >= 5000).slice(-3);
+  past.forEach((i, k) => { const half = Math.round(i.total / 2 / 100) * 100, p = (method, amount) => ({method, amount, date:i.date, time:i.time, by:'beam'}); i.payments = k < 2 ? [p(METHODS[1], half)] : [p(METHODS[0], half), p(METHODS[2], i.total - half)]; i.method = payLabel(i.payments, oweOf(i)); });
+  const next = db.appointments.filter(a => a.date > T && a.status === 'booked').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).filter((a, k, l) => l.findIndex(x => x.customerId === a.customerId) === k).slice(0, 2);
+  next.forEach((a, k) => { const d = addDays(T, k - 1); db.deposits.push({id:uid(), no:`DEP${d.replace(/-/g, '').slice(2)}-01`, customerId:a.customerId, apptId:a.id, date:d, time:toHM(Math.max(600, now - 90)), amount:[2000, 1000][k], method:METHODS[1 - k], kind:'in', memo:`มัดจำ ${svcName(a.serviceId)}`, by:'beam'}); });
+  if (!db.closings.length) for (let n = 14; n >= 1; n--) {
+    const d = addDays(T, -n), exp = byMethod(cashMoves(d, d)), expected = {...exp, [METHODS[0]]:exp[METHODS[0]] + 2000}, off = n === 6 ? -100 : 0;
+    db.closings.push({id:uid(), date:d, float:2000, payout:0, payNote:'', expected, counted:{...expected, [METHODS[0]]:expected[METHODS[0]] + off}, diff:{[METHODS[0]]:off, [METHODS[1]]:0, [METHODS[2]]:0}, note:off ? 'ทอนเงินเกิน 100 บาท' : '', by:'beam', time:'20:15'});
+  }
+  db.sampleV = 1;
 }
 function seed() {
   const now = toMin(nowHM());
@@ -933,12 +997,12 @@ function seed() {
       materials:svc.bom.map(x => { const p = products.find(q => q.id === x.productId), l = p.lots.slice().sort(lotSort)[0]; return {productId:p.id, name:p.name, unit:p.unit, qty:x.qty, lots:l ? [{lot:l.lot, exp:l.exp, qty:x.qty}] : [], cost:p.cost}; })};
     u.txId = t.id; treatments.push(t);
   });
-  return {staff, services, courses, products, customers, invoices, credits, usages, appointments, stockLog, treatments, settings:{...DEFAULT_CLINIC}, permsVersion:3, demoDay:T, demoNow:now};
+  return {staff, services, courses, products, customers, invoices, credits, usages, appointments, stockLog, treatments, settings:{...DEFAULT_CLINIC}, permsVersion:4, demoDay:T, demoNow:now};
 }
 
 /* ================= Modal helpers ================= */
-function openModal({title, body, foot = '', wide = false}) {
-  const m = $('#modal'); m.style.maxWidth = ''; m.className = 'modal' + (wide ? ' wide' : ''); m.dataset.sticky = '';
+function openModal({title, body, foot = '', wide = false, width = 0}) {
+  const m = $('#modal'); m.style.maxWidth = width ? width + 'px' : ''; m.className = 'modal' + (wide ? ' wide' : ''); m.dataset.sticky = '';
   m.innerHTML = `<div class="mh"><h2>${title}</h2><button class="x" onclick="closeModal()">×</button></div><div class="mb">${body}</div>${foot ? `<div class="mf">${foot}</div>` : ''}`;
   $('#mback').classList.add('show');
   setTimeout(() => m.querySelector('input:not([type=hidden]),select')?.focus(), 30);
@@ -955,6 +1019,7 @@ const opt = (v, label, sel) => `<option value="${esc(v)}" ${v === sel ? 'selecte
 
 /* ================= Router ================= */
 const ICON = {
+  roster:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5H10"/><circle cx="17" cy="17" r="4.5"/><path d="M17 15v2l1.5 1"/>',
   bills:'<path d="M5 2.5v19l2.3-1.6 2.4 1.6 2.3-1.6 2.3 1.6 2.4-1.6 2.3 1.6v-19z"/><path d="M9 8h6M9 12h6"/>',
   dash:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',
   appt:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
@@ -970,6 +1035,7 @@ const PAGES = [
   {sec:'คลินิก'},
   {k:'dashboard', t:'วันนี้', i:'dash', f:viewDashboard},
   {k:'appointments', t:'ตารางนัดหมาย', i:'appt', f:viewAppts},
+  {k:'roster', t:'ตารางเวร', i:'roster', f:viewRoster},
   {k:'customers', t:'ลูกค้า / OPD', i:'cust', f:viewCustomers},
   {k:'pos', t:'ขาย / ชำระเงิน', i:'pos', f:viewPOS},
   {k:'bills', t:'ประวัติบิล', i:'bills', f:viewBills},
@@ -980,6 +1046,7 @@ const PAGES = [
   {k:'staff', t:'พนักงาน & ค่าคอม', i:'staff', f:viewStaff},
   {k:'reports', t:'รายงาน', i:'rep', f:viewReports},
   {k:'users', t:'ผู้ใช้ & ตั้งค่า', i:'lock', f:viewUsers},
+  {k:'close', t:'ปิดยอดสิ้นวัน', f:viewClose, hidden:true, nav:'bills'},
   {k:'customer', t:'ข้อมูลผู้รับบริการ', f:viewCustomerPage, hidden:true, nav:'customers'},
   {k:'history', t:'ประวัติการรักษาแบบละเอียด', f:viewHistoryPage, hidden:true, nav:'customers'},
 ];
@@ -1084,6 +1151,10 @@ function alertsList() {
   const out = [], T = today();
   if (can('appt.view')) db.appointments.filter(a => a.date === T && a.status === 'arrived' && waitMin(a) > 20).forEach(a => out.push({cls:'warn', ic:'clock', t:`${custName(a.customerId)} รอนาน ${waitMin(a)} นาที`, s:`${svcName(a.serviceId)} · ${staffName(a.staffId)}`, go:`openAppt('${a.id}')`}));
   if (can('appt.view')) db.appointments.filter(a => lateMin(a) >= 15).forEach(a => out.push({cls:'bad', ic:'clock', t:`${custName(a.customerId)} ยังไม่มา สาย ${durTH(lateMin(a))}`, s:`นัด ${a.time} · ${svcName(a.serviceId)}`, go:'openCheckin()'}));
+  if (can('appt.edit') && conflicts().length) out.push({cls:'bad', ic:'cal', t:`${conflicts().length} นัดตรงกับวันหยุดหรือนอกเวร`, s:'ต้องเลื่อนนัดหรือเปลี่ยนผู้ให้บริการ', go:'openConflicts()'});
+  if (can('appt.edit') && expiring().length) out.push({cls:'warn', ic:'pkg', t:`คอร์สใกล้หมดอายุ ${expiring().length} รายการ`, s:'ภายใน 14 วัน โทรชวนลูกค้ามาใช้', go:'openExpiring()'});
+  if (can('cash.close')) { const d = missedClose(); if (d) out.push({cls:'bad', ic:'cash', t:`ยังไม่ได้ปิดยอดวันที่ ${thDate(d)}`, s:'นับเงินสดเทียบกับระบบ', go:`closeD='${d}';closeModal();location.hash='#close';if(location.hash==='#close')route()`}); }
+  if (can('pos.sell')) { const o = bills().filter(i => oweOf(i) > 0); if (o.length) out.push({cls:'warn', ic:'cash', t:`ลูกค้าค้างชำระ ${o.length} บิล`, s:`รวม ${baht(o.reduce((a, i) => a + oweOf(i), 0))}`, go:"billF.st='due';closeModal();location.hash='#bills';if(location.hash==='#bills')route()"}); }
   if (can('bill.void')) db.invoices.filter(i => i.voidReq && !i.void).forEach(i => out.push({cls:'bad', ic:'cash', t:`ขอยกเลิกบิล ${i.no} · ${baht(i.total)}`, s:`${i.voidReq.reason} · ${userName(i.voidReq.by)}`, go:`showReceipt('${i.id}')`}));
   if (can('pos.sell')) unpaidAppts().forEach(a => out.push({cls:'bad', ic:'cash', t:`รอชำระเงิน · ${custName(a.customerId)}`, s:`${svcName(a.serviceId)} · ${thDate(a.date)}`, go:`payAppt('${a.id}')`}));
   if (can('stock.view')) {
@@ -1121,7 +1192,7 @@ function markNoShow(id) {
 const svcProviders = s => db.staff.filter(x => s?.cat === 'Injection' ? x.role === 'แพทย์' : x.role === 'แพทย์' || x.role === 'Therapist');
 function freeSlot(staffId, dur) {
   const busy = db.appointments.filter(a => a.date === today() && a.staffId === staffId && a.status !== 'cancel');
-  for (let m = Math.max(DAY_START, Math.floor(toMin(nowHM()) / 30) * 30); m + dur <= DAY_END; m += 30) if (!busy.some(a => toMin(a.time) < m + dur && toMin(a.time) + a.duration > m)) return m;
+  for (let m = Math.max(DAY_START, Math.floor(toMin(nowHM()) / 30) * 30); m + dur <= DAY_END; m += 30) if (!offReason(staffId, today(), m, m + dur) && !busy.some(a => toMin(a.time) < m + dur && toMin(a.time) + a.duration > m)) return m;
   return null;
 }
 function walkinStaff() {
@@ -1306,7 +1377,7 @@ function scheduleHTML(d, prov, {sh = SH, compact = false, edit = false} = {}) {
   return `<div class="sched${compact ? ' compact' : ''}">
     <div class="tcol"><div class="ghead"></div><div style="position:relative;height:${slots * sh}px">${Array.from({length:slots + 1}, (_, i) => i % 2 === 0 ? `<div class="tslot" style="top:${i * sh}px">${toHM(DAY_START + i * 30)}</div>` : '').join('')}${nowY !== null ? `<div class="nowpill" style="top:${nowY}px">${nowHM()}</div>` : ''}</div></div>
     ${prov.map(s => `<div class="gcol"><div class="ghead"><span class="av sm" style="background:${s.color}1f;color:${s.color}">${esc(ini(s.name))}</span><div style="min-width:0"><b class="ell">${esc(s.name)}</b><small>${s.role} · ${list.filter(a => a.staffId === s.id && a.status !== 'cancel').length} คิว</small></div></div>
-      <div class="gbody ${edit ? '' : 'ro'}" style="height:${slots * sh}px;background-size:100% ${sh * 2}px" onclick="gridClick(event,'${s.id}',${sh},'${d}')">${nowY !== null ? `<div class="nowline" style="top:${nowY}px"></div>` : ''}
+      <div class="gbody ${edit ? '' : 'ro'}" style="height:${slots * sh}px;background-size:100% ${sh * 2}px" onclick="gridClick(event,'${s.id}',${sh},'${d}')">${nowY !== null ? `<div class="nowline" style="top:${nowY}px"></div>` : ''}${(() => { const o = staffOff(s.id, d), [h1, h2] = hoursOf(s.id), blk = (t, h, l = '') => h > 0 ? `<div class="offday" style="top:${t}px;height:${h}px">${l ? `<span>${esc(l)}</span>` : ''}</div>` : ''; return o ? blk(0, slots * sh, o) : blk(0, (h1 - DAY_START) / 30 * sh) + blk((h2 - DAY_START) / 30 * sh, (DAY_END - h2) / 30 * sh); })()}
       ${list.filter(a => a.staffId === s.id).map(a => { const top = (toMin(a.time) - DAY_START) / 30 * sh, h = Math.max(sh, a.duration / 30 * sh) - 4;
         return `<div class="ablock ${a.status}" style="top:${top + 2}px;height:${h}px" title="${a.time} ${esc(custName(a.customerId))} · ${esc(svcName(a.serviceId))}" onclick="event.stopPropagation();openAppt('${a.id}')"><b>${esc(custName(a.customerId).split(' (')[0])}${a.unpaid ? ' <span class="chip warn xs">รอชำระ</span>' : ''}</b>${h >= 34 ? `<span>${a.time}–${toHM(toMin(a.time) + a.duration)} · ${esc(svcName(a.serviceId))}</span>` : ''}</div>`; }).join('')}</div></div>`).join('')}
   </div>`;
@@ -1331,6 +1402,7 @@ function viewAppts() {
 function gridClick(e, sid, sh = SH, d = apptDate) {
   if (!can('appt.edit')) return;
   const r = e.currentTarget.getBoundingClientRect();
+  const no = staffOff(sid, d); if (no) return toast(`${staffName(sid)}: ${no}`, 'bad');
   const m = DAY_START + Math.floor((e.clientY - r.top) / sh) * 30;
   openApptForm({date:d, time:toHM(Math.min(m, DAY_END - 30)), staffId:sid});
 }
@@ -1341,14 +1413,16 @@ function openApptForm(a = {}) {
   const prov = db.staff.filter(s => s.role === 'แพทย์' || s.role === 'Therapist');
   openModal({title: ed ? 'แก้ไขนัดหมาย' : 'เพิ่มนัดหมาย', body:`<form class="form" onsubmit="event.preventDefault();saveAppt('${a.id || ''}')">
     ${custPicker(a.customerId, !ed && !a.customerId && can('cust.edit'))}
-    <label class="full">บริการ<select class="inp" name="serviceId" required>${CATS.map(cat => `<optgroup label="${CAT_TH[cat]}">${db.services.filter(s => s.cat === cat).map(s => opt(s.id, `${s.name} (${s.duration} นาที)`, a.serviceId)).join('')}</optgroup>`).join('')}</select></label>
-    <label>แพทย์ / ผู้ให้บริการ<select class="inp" name="staffId" required>${prov.map(s => opt(s.id, s.name, a.staffId)).join('')}</select></label>
-    <label>วันที่<input class="inp" type="date" name="date" value="${a.date || today()}" required></label>
-    <label>เวลา<select class="inp" name="time">${timeOptions(a.time || '10:00')}</select></label>
-    <label>ระยะเวลา (นาที)<select class="inp" name="duration"><option value="">ตามบริการ</option>${[30,60,90,120].map(m => opt(String(m), m + ' นาที', a.duration ? String(a.duration) : '')).join('')}</select></label>
+    <label class="full">บริการ<select class="inp" name="serviceId" required onchange="apptHint()">${CATS.map(cat => `<optgroup label="${CAT_TH[cat]}">${db.services.filter(s => s.cat === cat).map(s => opt(s.id, `${s.name} (${s.duration} นาที)`, a.serviceId)).join('')}</optgroup>`).join('')}</select></label>
+    <label>แพทย์ / ผู้ให้บริการ<select class="inp" name="staffId" required onchange="apptHint()">${prov.map(s => opt(s.id, s.name, a.staffId)).join('')}</select></label>
+    <label>วันที่<input class="inp" type="date" name="date" value="${a.date || today()}" required onchange="apptHint()"></label>
+    <label>เวลา<select class="inp" name="time" onchange="apptHint()">${timeOptions(a.time || '10:00')}</select></label>
+    <label>ระยะเวลา (นาที)<select class="inp" name="duration" onchange="apptHint()"><option value="">ตามบริการ</option>${[30,60,90,120].map(m => opt(String(m), m + ' นาที', a.duration ? String(a.duration) : '')).join('')}</select></label>
+    <div class="full" id="apptOff"></div>
     <label class="full">หมายเหตุ<textarea class="inp" name="note">${esc(a.note || '')}</textarea></label>
     <button hidden></button></form>`,
     foot:`<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="$('#modal form').requestSubmit()">บันทึกนัด</button>`});
+  apptHint();
 }
 function saveAppt(id) {
   if (!can('appt.edit')) return deny();
@@ -1358,6 +1432,8 @@ function saveAppt(id) {
   if (en > DAY_END) return toast('เวลานัดเกินเวลาปิดคลินิก (20:00)', 'bad');
   const clash = db.appointments.find(a => a.id !== id && a.date === f.date && a.staffId === f.staffId && a.status !== 'cancel' && toMin(a.time) < en && toMin(a.time) + a.duration > st);
   if (clash) return toast(`ชนกับคิว ${clash.time} ของ ${custName(clash.customerId)}`, 'bad');
+  const was = id && byId('appointments', id), off = offReason(f.staffId, f.date, st, en);
+  if (off && !(was && was.staffId === f.staffId && was.date === f.date && was.time === f.time && was.duration === duration)) return toast(`${staffName(f.staffId)} ไม่ว่าง: ${off}`, 'bad');
   const customerId = custFromForm(f); if (!customerId) return;
   const rec = {customerId, serviceId:f.serviceId, staffId:f.staffId, date:f.date, time:f.time, note:f.note, duration};
   if (id) Object.assign(byId('appointments', id), rec);
@@ -1376,13 +1452,13 @@ function openAppt(id) {
   if (st && (a.status === 'booked' || a.noShow)) act.push(`<button class="btn" onclick="setStatus('${id}','arrived')">✓ ลูกค้ามาถึงแล้ว</button>`);
   if (st && (a.status === 'booked' || a.status === 'arrived')) act.push(`<button class="btn r" onclick="completeAppt('${id}')">${can('pos.sell') ? 'เสร็จสิ้น / ชำระเงิน' : 'ปิดเคส'}</button>`);
   if (a.unpaid && can('pos.sell')) act.push(`<button class="btn r" onclick="payAppt('${id}')">รับชำระเงิน</button>`);
-  openModal({title:'รายละเอียดนัดหมาย', body:`
+  openModal({title:'รายละเอียดนัดหมาย', width:680, body:`
     <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="avatar lg">${esc((c?.nick || c?.name || '?')[0])}</div>
       <div class="grow"><div style="font-size:17px;font-weight:600">${esc(custName(a.customerId))}</div><div class="muted small">${c?.hn || ''} · ${c?.phone || ''}</div></div>${a.unpaid ? '<span class="chip warn">รอชำระเงิน</span> ' : ''}${lateChip(a)} ${a.noShow ? '<span class="chip bad">ไม่มาตามนัด</span>' : statusChip(a.status)}</div>
     ${c?.allergy ? `<div class="alert">⚠ ประวัติแพ้: ${esc(c.allergy)}</div>` : ''}
     <dl class="kv"><dt>บริการ</dt><dd>${esc((a.serviceIds || [a.serviceId]).map(svcName).join(', '))}</dd><dt>วันเวลา</dt><dd>${thLong(a.date)} · ${a.time}–${toHM(toMin(a.time) + a.duration)}</dd>
     <dt>ผู้ให้บริการ</dt><dd>${esc(staffName(a.staffId))}</dd><dt>หมายเหตุ</dt><dd>${esc(a.note) || '-'}</dd>
-    <dt>คอร์สคงเหลือ</dt><dd>${cr.length ? cr.map(x => `<span class="chip ok">${esc(courseOf(x.courseId).name)} เหลือ ${x.total - x.used}</span>`).join(' ') : '<span class="muted">ไม่มีคอร์สสำหรับบริการนี้</span>'}</dd></dl>`,
+    <dt>คอร์สคงเหลือ</dt><dd>${cr.length ? cr.map(x => `<span class="chip ok">${esc(courseOf(x.courseId).name)} เหลือ ${x.total - x.used}</span>`).join(' ') : '<span class="muted">ไม่มีคอร์สสำหรับบริการนี้</span>'}</dd>${can('pos.sell') ? `<dt>มัดจำ</dt><dd>${baht(depBal(a.customerId))}${a.status === 'booked' ? ` <a class="lnk" onclick="openDeposit('${a.customerId}','${id}')">+ รับมัดจำ</a>` : ''}</dd>` : ''}</dl>${a.status === 'done' || a.dueIds ? visitCtx(a.customerId, a.date, a.serviceIds || [a.serviceId]) : ''}`,
     foot:`${!ed ? '' : a.status !== 'cancel' && a.status !== 'done' ? `<button class="btn danger" onclick="setStatus('${id}','cancel')">ยกเลิกนัด</button>` : a.unpaid ? '' : `<button class="btn danger" onclick="delAppt('${id}')">ลบ</button>`}
       ${can('cust.view') ? `<button class="btn ghost" onclick="openCustomer('${a.customerId}')">ประวัติลูกค้า</button>` : ''}<div class="sp"></div>
       ${ed && a.status !== 'done' ? `<button class="btn" onclick='openApptForm(${JSON.stringify(a).replace(/'/g, "&#39;")})'>แก้ไข</button>` : ''}${act.join('')}`});
@@ -1414,10 +1490,11 @@ function completeAppt(id) {
 function useCredit(aid, cid) {
   if (!can('appt.status')) return deny();
   const a = byId('appointments', aid), cr = byId('credits', cid), sid = courseOf(cr.courseId)?.serviceId, due = dueOf(a).slice(), k = due.indexOf(sid);
-  if (k < 0 || cr.used >= cr.total) return toast('ตัดคอร์สนี้กับนัดนี้ไม่ได้', 'bad');
+  if (k < 0 || cr.used >= cr.total || creditDead(cr)) return toast('ตัดคอร์สนี้กับนัดนี้ไม่ได้', 'bad');
   due.splice(k, 1); a.dueIds = due; cr.used++;
-  if (!a.treatmentId && !a.bomDone) deductBOM([sid], `ตัดคอร์ส · ${byId('customers', a.customerId)?.hn}`, a.id);
-  db.usages.push({id:uid(), date:today(), customerId:a.customerId, serviceId:sid, staffId:a.staffId, source:'course', creditId:cid, apptId:aid, by:me.username});
+  if (bomPending(a, sid)) deductBOM([sid], `ตัดคอร์ส · ${byId('customers', a.customerId)?.hn}`, a.id);
+  if (a.bomNeed) a.bomNeed = a.bomNeed.filter(x => x !== sid);
+  db.usages.push({id:uid(), date:today(), customerId:a.customerId, serviceId:sid, staffId:byId('treatments', a.treatmentId)?.staffId || a.staffId, fee:feeFor(sid, cr), source:'course', creditId:cid, apptId:aid, by:me.username});
   audit('ตัดคอร์ส', `${custName(a.customerId)} · ${courseOf(cr.courseId)?.name} (เหลือ ${cr.total - cr.used})`);
   if (!due.length) { a.status = 'done'; a.bomDone = true; }
   save(); closeModal(); route(); toast(`ตัดคอร์สแล้ว เหลือ ${cr.total - cr.used} ครั้ง`, 'ok');
@@ -1427,7 +1504,7 @@ function payAppt(aid) {
   const a = byId('appointments', aid), s = byId('services', a.serviceId);
   if (!can('pos.sell')) {
     if (!can('appt.status')) return deny();
-    if (!a.treatmentId && !a.bomDone) { deductBOM(dueOf(a), `ปิดเคส · ${byId('customers', a.customerId)?.hn}`, a.id); a.bomDone = true; }
+    if (dueOf(a).some(x => bomPending(a, x))) { deductBOM(dueOf(a).filter(x => bomPending(a, x)), `ปิดเคส · ${byId('customers', a.customerId)?.hn}`, a.id); a.bomDone = true; delete a.bomNeed; }
     a.status = 'done'; a.unpaid = true;
     audit('ปิดเคส (ส่งแคชเชียร์)', `${custName(a.customerId)} · ${s?.name}`);
     save(); closeModal(); route(); return toast('ปิดเคสแล้ว ส่งต่อแคชเชียร์เพื่อเก็บเงิน', 'ok');
@@ -1515,7 +1592,7 @@ function visitCtx(cid, date, sids) {
   db.usages.filter(u => u.customerId === cid && u.date === date && sids.includes(u.serviceId) && u.source === 'course').forEach(u => {
     const cr = byId('credits', u.creditId), co = cr && courseOf(cr.courseId); if (!co) return;
     const n = db.usages.filter(x => x.creditId === u.creditId).sort((a, b) => a.date.localeCompare(b.date)).indexOf(u) + 1;
-    out.push(`<span class="chip ok">ตัดคอร์ส ${esc(co.name)} · ครั้งที่ ${n}/${cr.total}</span>`);
+    out.push(`<span class="chip ok">ตัดคอร์ส ${esc(co.name)} · ครั้งที่ ${n}/${cr.total}</span>${canUndoCut(u) ? `<a class="chip mute" style="cursor:pointer" onclick="event.stopPropagation();openUndoCut('${u.id}')">ยกเลิกการตัด</a>` : ''}`);
   });
   const inv = bills().find(i => i.customerId === cid && i.date === date && i.items.some(it => it.type === 'service' && sids.includes(it.refId)));
   if (inv) out.push(can('cust.spend') || can('pos.sell') ? `<a class="chip info" style="cursor:pointer" onclick="showReceipt('${inv.id}')">ชำระเงิน ${inv.no} · ${baht(inv.total)} ↗</a>` : '<span class="chip info">ชำระเงินแล้ว</span>');
@@ -1579,7 +1656,7 @@ function viewCustomerPage(id) {
   const us = db.usages.filter(u => u.customerId === id).sort((a, b) => b.date.localeCompare(a.date));
   const spend = inv.reduce((a, b) => a + b.total, 0), tier = tierOf(spend);
   const crs = db.credits.filter(x => x.customerId === id).sort((a, b) => (a.used >= a.total) - (b.used >= b.total));
-  const left = crs.reduce((a, x) => a + x.total - x.used, 0);
+  const left = creditsOf(id).reduce((a, x) => a + x.total - x.used, 0);
   const upc = db.appointments.filter(a => a.customerId === id && a.date >= T && a.status === 'booked').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   const tx = ov ? db.treatments.filter(x => x.customerId === id).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)) : [];
   const last = tx[0], lv = lastVisitMap()[id];
@@ -1606,10 +1683,10 @@ function viewCustomerPage(id) {
   const vit = (ic, l, v, unit, chip) => `<div class="card vit"><div class="l">${IC[ic].replace('<svg', '<svg width="15" height="15"')}${l}</div><div class="v">${v}${unit ? `<small> ${unit}</small>` : ''}</div>${chip ? `<span class="chip ${chip[1]}">${chip[0]}</span>` : ''}</div>`;
   const vits = [];
   if (ov) vits.push(vit('scale', 'น้ำหนัก', w || '-', w ? 'กก.' : '', last ? ['ล่าสุด ' + thDate(last.date), 'mute'] : null), vit('ruler', 'ส่วนสูง', hgt || '-', hgt ? 'ซม.' : '', null), vit('heart', 'BMI', bmi || '-', '', bmiS));
-  vits.push(vit('hist', 'มารับบริการ', us.length, 'ครั้ง', [lv ? 'ล่าสุด ' + thDate(lv) : 'ยังไม่เคย', 'mute']), vit('pkg', 'คอร์สเหลือ', left, 'ครั้ง', [crs.filter(x => x.used < x.total).length + ' คอร์ส', left ? 'ok' : 'mute']));
+  vits.push(vit('hist', 'มารับบริการ', us.length, 'ครั้ง', [lv ? 'ล่าสุด ' + thDate(lv) : 'ยังไม่เคย', 'mute']), vit('pkg', 'คอร์สเหลือ', left, 'ครั้ง', [creditsOf(id).length + ' คอร์ส', left ? 'ok' : 'mute']));
   const wpts = ov ? db.treatments.filter(x => x.customerId === id && Number(x.weight)).sort((a, b) => a.date.localeCompare(b.date)).map(x => ({l:thDate(x.date, {month:'short', year:'2-digit'}), v:Number(x.weight)})) : [];
   const trend = ov ? `<div class="card"><h3>แนวโน้มน้ำหนัก ${wpts.length > 1 ? `<span class="chip ${wpts.at(-1).v <= wpts[0].v ? 'ok' : 'warn'}">${wpts.at(-1).v - wpts[0].v > 0 ? '+' : ''}${fmtNum(wpts.at(-1).v - wpts[0].v)} กก. จากครั้งแรก</span>` : ''}</h3>${areaChart(wpts, {unit:'กก.'})}</div>` : '';
-  const courses = `<div class="card"><h3>คอร์สของลูกค้า <small>${crs.length} คอร์ส</small></h3>${crs.slice(0, 6).map(x => { const co = courseOf(x.courseId), l = x.total - x.used; return `<div class="list-row"><div class="grow"><b class="ell" style="display:block">${esc(co?.name || '-')}</b><span class="small muted">ใช้ ${x.used}/${x.total} · ซื้อ ${thDate(x.date)}</span></div><div class="prog" style="width:90px"><i style="width:${x.used / x.total * 100}%;${l ? '' : 'background:#c9d3d8'}"></i></div><b style="width:54px;text-align:right;color:${l ? 'var(--ok)' : 'var(--mute)'}">${l ? 'เหลือ ' + l : 'ครบ'}</b></div>`; }).join('') || '<div class="empty">ยังไม่มีคอร์ส</div>'}</div>`;
+  const courses = `<div class="card"><h3>คอร์สของลูกค้า <small>${crs.length} คอร์ส</small></h3>${crs.slice(0, 6).map(x => { const co = courseOf(x.courseId), l = x.total - x.used; return `<div class="list-row"><div class="grow"><b class="ell" style="display:block">${esc(co?.name || '-')}</b><span class="small muted">ใช้ ${x.used}/${x.total} · ซื้อ ${thDate(x.date)}${x.exp ? ` · ${creditDead(x) ? 'หมดอายุ' : 'ใช้ได้ถึง'} ${thDate(x.exp)}` : ''}</span>${x.exp && l && can('bill.void') ? ` <a class="lnk" onclick="openExtend('${x.id}')">ต่ออายุ</a>` : ''}</div><div class="prog" style="width:90px"><i style="width:${x.used / x.total * 100}%;${l ? '' : 'background:#c9d3d8'}"></i></div><b style="width:54px;text-align:right;color:${!l ? 'var(--mute)' : creditDead(x) ? 'var(--bad)' : 'var(--ok)'}">${!l ? 'ครบ' : creditDead(x) ? 'หมดอายุ' : 'เหลือ ' + l}</b></div>`; }).join('') || '<div class="empty">ยังไม่มีคอร์ส</div>'}</div>`;
   const note = ov ? `<div class="card" style="margin-top:18px"><h3>บันทึกการรักษาล่าสุด ${last ? `<span class="chip teal">${last.no}</span>` : ''}${last ? `<a class="lnk" style="margin-left:auto" onclick="openTreatment('${last.id}')">ดูทั้งหมด →</a>` : ''}</h3>
     ${last ? `<div style="display:flex;gap:18px;align-items:flex-start"><div class="grow">
       <div class="soap"><i>S</i><div>${esc(last.complaint) || '<span class="muted">-</span>'}</div></div>
@@ -1626,9 +1703,10 @@ function viewCustomerPage(id) {
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none"><span class="chip ${VSRC[v.src][1]}">${VSRC[v.src][0]}</span>${go ? `<span class="lnk small">${t ? t.no : 'รายละเอียด'} →</span>` : ''}</div></div>`;
   }).join('') || '<div class="empty">ยังไม่มีประวัติ</div>'}</div></div>`;
   const side = `<div class="card"><h3>นัดหมายที่จะถึง</h3>${upc.slice(0, 4).map(a => `<div class="list-row click" onclick="openAppt('${a.id}')"><span class="kic">${IC.cal}</span><div class="grow"><b>${thDate(a.date)} · ${a.time}</b><div class="small muted ell">${esc(svcName(a.serviceId))} · ${esc(staffName(a.staffId))}</div></div></div>`).join('') || '<div class="empty">ไม่มีนัด</div>'}
+    ${sp || can('pos.sell') ? custMoney(id) : ''}
     ${sp ? `<h3 style="margin-top:18px">ประวัติการซื้อ <small>${inv.length} บิล</small></h3><div style="max-height:220px;overflow:auto">${inv.map(i => `<div class="list-row click" onclick="showReceipt('${i.id}')"><div class="small muted" style="width:66px;flex:none">${thDate(i.date)}</div><div class="grow ell small">${esc(i.items.map(x => x.name).join(', '))}</div><b>${baht(i.total)}</b></div>`).join('') || '<div class="empty">ยังไม่มีการซื้อ</div>'}</div>` : ''}</div>`;
   $('#view').innerHTML = `<div class="pt-grid"><div>${profile}${mats}</div>
-    <div><div class="grid" style="grid-template-columns:repeat(${vits.length},minmax(0,1fr));gap:14px">${vits.join('')}</div>
+    <div><div class="grid vits" style="--n:${vits.length}">${vits.join('')}</div>
       <div class="grid ${ov ? 'g2' : ''}" style="margin-top:18px">${trend}${courses}</div>
       ${note}
       <div class="grid g2" style="margin-top:18px">${hist}${side}</div></div></div>`;
@@ -1877,7 +1955,7 @@ function opdPage(c, visits) {
 }
 
 /* ================= POS ================= */
-const newPos = () => ({customerId:'', staffId:'', items:[], discount:0, method:METHODS[0], apptId:null, tab:'service', q:''});
+const newPos = () => ({customerId:'', staffId:'', items:[], discount:0, method:METHODS[0], apptId:null, tab:'service', q:'', split:false, pay:{}});
 let pos = newPos();
 function viewPOS() {
   const custs = db.customers.slice().sort((a, b) => a.name.localeCompare(b.name, 'th'));
@@ -1903,7 +1981,7 @@ function viewPOS() {
 }
 function custInfoBox(id) {
   const c = byId('customers', id), cr = creditsOf(id), t = tierOf(spendMap()[id] || 0);
-  return `<div style="margin-top:10px;font-size:12px"><span class="tier ${t}">${t}</span> <span class="muted">${esc(c.phone)}</span>
+  return `<div style="margin-top:10px;font-size:12px"><span class="tier ${t}">${t}</span> <span class="muted">${esc(c.phone)}</span>${custOwe(id) ? ` <span class="chip bad">ค้างชำระ ${baht(custOwe(id))}</span>` : ''}
     ${c.allergy ? `<div class="alert" style="margin:8px 0 0;padding:6px 10px">⚠ ${esc(c.allergy)}</div>` : ''}
     ${cr.length ? `<div class="credit-box"><b>คอร์สคงเหลือ:</b> ${cr.map(x => `${esc(courseOf(x.courseId)?.name)} (${x.total - x.used})`).join(', ')}</div>` : ''}</div>`;
 }
@@ -1931,8 +2009,7 @@ function chQty(i, d) {
 }
 function renderCart() {
   const sub = pos.items.reduce((a, b) => a + b.price * b.qty, 0);
-  if (!can('pos.discount')) pos.discount = 0;
-  pos.discount = Math.min(pos.discount, sub);
+  pos.discount = Math.min(pos.discount, discLimit(sub));
   const total = sub - pos.discount;
   $('#cartLines').innerHTML = `
     ${pos.items.length ? pos.items.map((it, i) => `<div class="cline"><div class="grow"><div class="ell">${esc(it.name)}</div><div class="small muted">${TYPE_TH[it.type]} · ${baht(it.price)}</div></div>
@@ -1940,28 +2017,32 @@ function renderCart() {
     <div style="margin-top:12px">
       <div class="sumrow"><span class="muted">รวม</span><span>${baht(sub)}</span></div>
       ${can('pos.discount') ? `<div class="sumrow" style="align-items:center"><span class="muted">ส่วนลด (บาท)</span><span style="display:flex;gap:6px;align-items:center">
-        <button class="btn sm" onclick="pos.discount=Math.round(${sub}*.1);renderCart()">10%</button>
-        <input class="inp" type="number" min="0" style="width:96px;text-align:right;padding:5px 8px" value="${pos.discount || ''}" placeholder="0" onchange="pos.discount=Math.max(0,Number(this.value)||0);renderCart()"></span></div>` : `<div class="sumrow small muted"><span>ส่วนลด</span><span>ต้องให้ผู้มีสิทธิ์เป็นผู้ให้ส่วนลด</span></div>`}
+        <button class="btn sm" onclick="setDisc(Math.floor(${sub}*${Math.min(10, can('pos.discountAny') ? 10 : db.settings.discCap)}/100),${sub})">${Math.min(10, can('pos.discountAny') ? 10 : db.settings.discCap)}%</button>
+        <input class="inp" type="number" min="0" style="width:96px;text-align:right;padding:5px 8px" value="${pos.discount || ''}" placeholder="0" onchange="setDisc(this.value,${sub})"></span></div>` : `<div class="sumrow small muted"><span>ส่วนลด</span><span>ต้องให้ผู้มีสิทธิ์เป็นผู้ให้ส่วนลด</span></div>`}
       <div class="sumrow" style="margin-top:8px;align-items:baseline"><b>ยอดชำระ</b><span class="total">${baht(total)}</span></div>
     </div>
-    <div class="methods">${METHODS.map(m => `<button class="${pos.method === m ? 'on' : ''}" onclick="pos.method='${m}';renderCart()">${m}</button>`).join('')}</div>
-    <div style="display:flex;gap:8px"><button class="btn" onclick="pos=newPos();viewPOS()">ล้าง</button><button class="btn p" style="flex:1;justify-content:center;padding:12px" onclick="checkout()" ${pos.items.length ? '' : 'disabled'}>ชำระเงิน ${baht(total)}</button></div>`;
+    ${payBox(total)}
+    <div style="display:flex;gap:8px"><button class="btn" onclick="pos=newPos();viewPOS()">ล้าง</button><button class="btn p" style="flex:1;justify-content:center;padding:12px" onclick="checkout()" ${pos.items.length ? '' : 'disabled'}>${sumAmt(payPlan(total)) < total ? `บันทึกบิล ค้าง ${baht(total - sumAmt(payPlan(total)))}` : `ชำระเงิน ${baht(total)}`}</button></div>`;
 }
 function checkout() {
   if (!can('pos.sell')) return deny();
-  if (!can('pos.discount')) pos.discount = 0;
+  if (lockedToday()) return;
   if (!pos.items.length) return toast('ยังไม่มีรายการ', 'bad');
   if (!pos.customerId) return toast('กรุณาเลือกลูกค้า', 'bad');
   for (const it of pos.items) if (it.type === 'product') { const p = byId('products', it.refId); if (availQty(p) < it.qty) return toast(`${p.name} สต็อกไม่พอ`, 'bad'); }
   const T = today(), sub = pos.items.reduce((a, b) => a + b.price * b.qty, 0);
+  if (pos.discount > discLimit(sub)) return renderCart(), toast(`ให้ส่วนลดได้ไม่เกิน ${db.settings.discCap}%`, 'bad');
+  const total = sub - pos.discount, err = payError(total), vat = vatFor(pos.items, total); if (err) return toast(err, 'bad');
+  const payments = payPlan(total).map(p => ({...p, date:T, time:nowHM(), by:me.username}));
   const n = Math.max(0, ...db.invoices.filter(i => i.date === T).map(i => Number(i.no.split('-')[1]) || 0)) + 1;
   const old = replacedBill(), kept = old?.void.performed ? db.usages.filter(u => u.invoiceId === old.id) : [], keptSvc = [];
-  const inv = {id:uid(), no:`INV${T.replace(/-/g, '').slice(2)}-${z(n)}`, date:T, time:nowHM(), customerId:pos.customerId, staffId:pos.staffId, items:pos.items.map(x => ({...x})), discount:pos.discount, total:sub - pos.discount, method:pos.method, cashier:me.username, commRate:byId('staff', pos.staffId)?.commission ?? 0, ...(pos.apptId ? {apptId:pos.apptId} : {}), ...(old ? {replaces:old.id} : {})};
+  const inv = {id:uid(), no:`INV${T.replace(/-/g, '').slice(2)}-${z(n)}`, date:T, time:nowHM(), customerId:pos.customerId, staffId:pos.staffId, items:pos.items.map(x => ({...x})), discount:pos.discount, total, payments, method:payLabel(payments, round2(total - sumAmt(payments))), ...(vat ? {vat} : {}), cashier:me.username, commRate:byId('staff', pos.staffId)?.commission ?? 0, ...(pos.apptId ? {apptId:pos.apptId} : {}), ...(old ? {replaces:old.id} : {})};
   if (old) old.replacedBy = inv.id;
   db.invoices.push(inv);
+  payments.filter(p => p.method === DEP).forEach(p => spendDeposit(inv.customerId, p.amount, inv));
   inv.items.forEach(it => {
     if (it.type === 'product') takeStock(byId('products', it.refId), it.qty, 'sale', inv.no, inv.id);
-    if (it.type === 'course') { const c = courseOf(it.refId); for (let q = 0; q < it.qty; q++) db.credits.push({id:uid(), customerId:inv.customerId, courseId:c.id, total:c.sessions, used:0, date:T, invoiceId:inv.id}); }
+    if (it.type === 'course') { const c = courseOf(it.refId); for (let q = 0; q < it.qty; q++) db.credits.push({id:uid(), customerId:inv.customerId, courseId:c.id, total:c.sessions, used:0, date:T, invoiceId:inv.id, value:round2(it.price * (sub ? total / sub : 0) / c.sessions), ...(c.validDays ? {exp:addDays(T, c.validDays)} : {})}); }
     if (it.type === 'service') for (let q = 0; q < it.qty; q++) {
       const k = kept.findIndex(u => u.serviceId === it.refId);
       if (k >= 0) { const u = kept.splice(k, 1)[0]; u.invoiceId = inv.id; u.customerId = inv.customerId; if (!u.txId) u.staffId = inv.staffId; keptSvc.push(it.refId); }
@@ -1969,25 +2050,343 @@ function checkout() {
     }
   });
   const ap = pos.apptId ? byId('appointments', pos.apptId) : null, apSvc = ap ? (ap.serviceIds || [ap.serviceId]) : [], skip = ap && (ap.treatmentId || ap.bomDone);
-  const bomIds = inv.items.filter(it => it.type === 'service').flatMap(it => Array(it.qty).fill(it.refId)).filter(id => !(skip && apSvc.includes(id))).filter(id => { const k = keptSvc.indexOf(id); if (k < 0) return true; keptSvc.splice(k, 1); return false; });
+  const bomIds = inv.items.filter(it => it.type === 'service').flatMap(it => Array(it.qty).fill(it.refId)).filter(id => !(skip && apSvc.includes(id) && !bomPending(ap, id))).filter(id => { const k = keptSvc.indexOf(id); if (k < 0) return true; keptSvc.splice(k, 1); return false; });
   db.usages = db.usages.filter(u => !kept.includes(u)); // services taken off the corrected bill
   if (bomIds.length) deductBOM(bomIds, `${inv.no} · ${byId('customers', inv.customerId)?.hn}`, inv.id);
-  if (ap) { ap.status = 'done'; delete ap.unpaid; if (!ap.treatmentId) ap.bomDone = true; }
+  if (ap) { ap.status = 'done'; delete ap.unpaid; if (!ap.treatmentId) ap.bomDone = true; delete ap.bomNeed; }
   audit('รับชำระเงิน', `${inv.no} · ${custName(inv.customerId)} · ${baht(inv.total)}${inv.discount ? ` (ส่วนลด ${baht(inv.discount)})` : ''} · ${inv.method}`);
   save(); pos = newPos(); viewPOS(); showReceipt(inv.id); toast('ชำระเงินเรียบร้อย', 'ok');
 }
 function showReceipt(id) {
   const i = byId('invoices', id), c = byId('customers', i.customerId);
   const sub = i.items.reduce((a, b) => a + b.price * b.qty, 0);
-  openModal({title:`บิล ${i.no}`, body:`${billInfo(i)}<div class="receipt">${i.void ? '<div style="text-align:center;color:#d4574e;border:2px solid;border-radius:8px;padding:4px;font-weight:700;margin-bottom:12px">ยกเลิกแล้ว / VOID</div>' : ''}<div class="rh"><div class="logo">${esc(db.settings.name)}</div><div class="muted small">${esc(db.settings.address)}<br>โทร. ${esc(db.settings.phone)}</div></div>
+  openModal({title:`บิล ${i.no}`, body:`${billInfo(i)}<div class="receipt">${i.void ? '<div style="text-align:center;color:#d4574e;border:2px solid;border-radius:8px;padding:4px;font-weight:700;margin-bottom:12px">ยกเลิกแล้ว / VOID</div>' : ''}<div class="rh"><div class="logo">${esc(db.settings.name)}</div><div class="muted small">${esc(db.settings.address)}<br>โทร. ${esc(db.settings.phone)}${i.vat ? `<br>เลขประจำตัวผู้เสียภาษี ${esc(db.settings.taxId)}<br><b>ใบเสร็จรับเงิน / ใบกำกับภาษีอย่างย่อ</b>` : ''}</div></div>
     <dl class="kv" style="grid-template-columns:90px 1fr;font-size:13px"><dt>เลขที่</dt><dd>${i.no}</dd><dt>วันที่</dt><dd>${thDate(i.date, {day:'numeric', month:'long', year:'numeric'})} ${i.time || ''}</dd><dt>ลูกค้า</dt><dd>${esc(c?.name || '-')} (${c?.hn || ''})</dd><dt>ผู้ให้บริการ</dt><dd>${esc(staffName(i.staffId))}</dd>${i.cashier ? `<dt>ผู้รับเงิน</dt><dd>${esc(db.users.find(u => u.username === i.cashier)?.name || i.cashier)}</dd>` : ''}</dl>
     <table style="margin-top:12px"><thead><tr><th>รายการ</th><th class="num">จำนวน</th><th class="num">ราคา</th></tr></thead><tbody>
     ${i.items.map(x => `<tr><td>${esc(x.name)}<div class="small muted">${TYPE_TH[x.type]}</div></td><td class="num">${x.qty}</td><td class="num">${baht(x.price * x.qty)}</td></tr>`).join('')}</tbody></table>
     <div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px">
     <div class="sumrow"><span>รวม</span><span>${baht(sub)}</span></div>${i.discount ? `<div class="sumrow"><span>ส่วนลด</span><span>-${baht(i.discount)}</span></div>` : ''}
-    <div class="sumrow" style="font-size:17px"><b>ยอดสุทธิ</b><b>${baht(i.total)}</b></div><div class="sumrow muted"><span>ชำระโดย</span><span>${i.method}</span></div></div>
+    <div class="sumrow" style="font-size:17px"><b>ยอดสุทธิ</b><b>${baht(i.total)}</b></div>${i.vat ? `<div class="sumrow muted small"><span>รวม VAT ${i.vat.rate}% แล้ว</span><span>${baht2(i.vat.amount)}</span></div>` : ''}${paysOf(i).map(p => `<div class="sumrow muted"><span>${p.method}${p.date && p.date !== i.date ? ` · ${thDate(p.date)}` : ''}</span><span>${baht2(p.amount)}</span></div>`).join('')}${oweOf(i) > 0 ? `<div class="sumrow" style="color:var(--bad)"><b>ค้างชำระ</b><b>${baht2(oweOf(i))}</b></div>` : ''}</div>
     <p class="muted small" style="text-align:center;margin-top:16px">ขอบคุณที่ไว้วางใจ ${esc(db.settings.name)}</p></div>`,
     foot:`${billActions(i)}<div class="sp"></div><button class="btn" onclick="closeModal()">ปิด</button><button class="btn p" onclick="printHTML('<div style=&quot;max-width:80mm;margin:0 auto&quot;>'+$('#modal .receipt').outerHTML+'</div>')">พิมพ์ใบเสร็จ</button>`});
+}
+
+/* ================= Money: payments, deposits, debts, VAT, course value ================= */
+const DEP = 'มัดจำ', DEBT = 'ค้างชำระ';
+const sumAmt = a => round2(a.reduce((s, p) => s + p.amount, 0));
+const paysOf = i => i.payments || (i.total ? [{method:i.method, amount:i.total, date:i.date, time:i.time, by:i.cashier}] : []);
+const oweOf = i => i.void ? 0 : round2(i.total - sumAmt(paysOf(i)));
+const payLabel = (ps, owe = 0) => [...new Set(ps.map(p => p.method)), ...(owe > 0 ? [DEBT] : [])].join(' + ') || METHODS[0];
+const depBal = cid => sumAmt(db.deposits.filter(d => d.customerId === cid));
+const custOwe = cid => round2(bills().filter(i => i.customerId === cid).reduce((s, i) => s + oweOf(i), 0));
+const netOf = i => round2(i.total - (i.vat?.amount || 0));
+function vatFor(items, total) {
+  const S = db.settings; if (!S.vatOn) return null;
+  const sub = items.reduce((a, x) => a + x.price * x.qty, 0), base = items.filter(x => S.vatTypes.includes(x.type)).reduce((a, x) => a + x.price * x.qty, 0);
+  const gross = sub ? base * total / sub : 0;
+  return {rate:Number(S.vatRate), gross:round2(gross), amount:round2(gross * S.vatRate / (100 + Number(S.vatRate)))};
+}
+/* every baht that moved, by the day it moved: bill payments, deposits, refunds */
+function cashMoves(from, to) {
+  const out = [], add = (date, time, method, amount, label, by, ref) => { if (method !== DEP && date >= from && date <= to) out.push({date, time:time || '', method, amount, label, by, ref}); };
+  db.invoices.forEach(i => {
+    paysOf(i).forEach(p => add(p.date || i.date, p.time, p.method, p.amount, `รับชำระ ${i.no}`, p.by, i.id));
+    if (i.void) (i.void.back || paysOf(i).filter(p => p.method !== DEP)).forEach(p => add(i.void.date || i.date, '', p.method, -p.amount, `คืน/ยกเลิก ${i.no}`, i.void.by, i.id));
+  });
+  db.deposits.forEach(d => add(d.date, d.time, d.method, d.amount, d.kind === 'refund' ? `คืนมัดจำ ${d.no}` : `รับมัดจำ ${d.no}`, d.by));
+  return out;
+}
+const byMethod = mv => METHODS.reduce((o, m) => (o[m] = sumAmt(mv.filter(x => x.method === m)), o), {});
+const dayClosed = d => db.closings.find(c => c.date === d);
+const lockedToday = () => dayClosed(today()) && (toast('ปิดยอดวันนี้แล้ว ให้ผู้จัดการเปิดยอดใหม่ก่อน', 'bad'), true);
+/* discount limit for staff without the "any discount" permission */
+function discLimit(sub) {
+  if (!can('pos.discount')) return 0; if (can('pos.discountAny')) return sub;
+  return Math.min(sub, Math.max(Math.floor(sub * Number(db.settings.discCap) / 100), replacedBill()?.discount || 0));
+}
+function setDisc(v, sub) {
+  const lim = discLimit(sub); v = Math.max(0, Number(v) || 0);
+  if (v > lim) toast(`ให้ส่วนลดได้ไม่เกิน ${db.settings.discCap}% (${baht(lim)})`, 'bad');
+  pos.discount = Math.min(v, lim); renderCart();
+}
+/* ---- payment part of the cart ---- */
+const payPlan = total => pos.split ? [DEP, ...METHODS].map(m => ({method:m, amount:round2(pos.pay[m] || 0)})).filter(p => p.amount > 0) : total ? [{method:pos.method, amount:total}] : [];
+function payBox(total) {
+  const bal = pos.customerId ? depBal(pos.customerId) : 0; if ((pos.pay[DEP] || 0) > bal) pos.pay[DEP] = bal;
+  if (!pos.split) return `<div class="methods">${METHODS.map(m => `<button class="${pos.method === m ? 'on' : ''}" onclick="pos.method='${m}';renderCart()">${m}</button>`).join('')}</div>
+    ${bal > 0 ? `<div class="credit-box" style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span class="grow">มีมัดจำ <b>${baht(bal)}</b></span><button class="btn sm" onclick="useDeposit(${total})">ใช้มัดจำ</button></div>` : ''}
+    <div style="text-align:center;margin-bottom:12px"><a class="lnk" onclick="pos.split=true;pos.pay={[pos.method]:${total}};renderCart()">แบ่งจ่ายหลายช่องทาง / ค้างชำระ</a></div>`;
+  const rem = round2(total - sumAmt(payPlan(total)));
+  return `<div style="margin:12px 0;border-top:1px solid var(--line);padding-top:10px">${[...(bal > 0 ? [DEP] : []), ...METHODS].map(m => `<div class="payrow"><span class="grow">${m}${m === DEP ? `<div class="small muted">มี ${baht(bal)}</div>` : ''}</span><button class="btn sm ghost" onclick="fillPay('${m}',${total})">ที่เหลือ</button><input class="inp" type="number" min="0" step="any" aria-label="${m}" value="${pos.pay[m] || ''}" placeholder="0" onchange="pos.pay['${m}']=Math.max(0,Number(this.value)||0);renderCart()"></div>`).join('')}
+    <div class="sumrow" style="margin-top:6px"><b>${rem < 0 ? 'รับเกิน' : DEBT}</b><b style="color:${rem ? 'var(--bad)' : 'var(--ok)'}">${baht2(Math.abs(rem))}</b></div>
+    <div style="text-align:center;margin-top:6px"><a class="lnk" onclick="pos.split=false;renderCart()">กลับไปจ่ายช่องทางเดียว</a></div></div>`;
+}
+function useDeposit(total) { const u = Math.min(depBal(pos.customerId), total); pos.split = true; pos.pay = {[DEP]:u, [pos.method]:round2(total - u)}; renderCart(); }
+function fillPay(m, total) { const o = sumAmt(payPlan(total).filter(p => p.method !== m)), v = Math.max(0, round2(total - o)); pos.pay[m] = m === DEP ? Math.min(v, depBal(pos.customerId)) : v; renderCart(); }
+function payError(total) {
+  const plan = payPlan(total), rem = round2(total - sumAmt(plan));
+  if (rem < 0) return 'ยอดที่รับเกินยอดบิล';
+  if (rem > 0 && !can('pos.debt')) return `ยังขาดอีก ${baht2(rem)} และคุณไม่มีสิทธิ์ให้ลูกค้าค้างชำระ`;
+  if ((plan.find(p => p.method === DEP)?.amount || 0) > depBal(pos.customerId)) return 'มัดจำไม่พอ';
+  return '';
+}
+const spendDeposit = (cid, amount, inv) => db.deposits.push({id:uid(), no:inv.no, customerId:cid, date:today(), time:nowHM(), amount:-amount, method:DEP, kind:'use', ref:inv.id, by:me.username});
+/* ---- collect the rest of a bill ---- */
+function openPayMore(id) {
+  const i = byId('invoices', id), owe = oweOf(i), bal = depBal(i.customerId); if (!can('pos.sell') || owe <= 0) return deny();
+  openModal({title:`รับชำระเพิ่ม ${i.no}`, body:`<div style="margin-bottom:14px"><b>${esc(custName(i.customerId))}</b><div class="muted">ยอดบิล ${baht2(i.total)} · ค้าง <b style="color:var(--bad)">${baht2(owe)}</b></div></div><form class="form" onsubmit="event.preventDefault();savePayMore('${id}')">
+    <label>จำนวนเงิน<input class="inp" type="number" name="amt" min="0.01" max="${owe}" step="any" value="${owe}" required></label>
+    <label>ช่องทาง<select class="inp" name="via">${[...METHODS, ...(bal > 0 ? [DEP] : [])].map(m => opt(m, m === DEP ? `มัดจำ (มี ${fmt(bal)})` : m, '')).join('')}</select></label><button hidden></button></form>`,
+    foot:`<button class="btn" onclick="showReceipt('${id}')">กลับ</button><button class="btn p" onclick="$('#modal form').requestSubmit()">รับชำระ</button>`});
+}
+function savePayMore(id) {
+  const i = byId('invoices', id), f = formData(), v = round2(Number(f.amt)); if (!can('pos.sell')) return deny(); if (lockedToday()) return;
+  if (!(v > 0) || v > oweOf(i)) return toast('จำนวนเงินไม่ถูกต้อง', 'bad');
+  if (f.via === DEP && v > depBal(i.customerId)) return toast('มัดจำไม่พอ', 'bad');
+  i.payments = paysOf(i).concat({method:f.via, amount:v, date:today(), time:nowHM(), by:me.username}); i.method = payLabel(i.payments, oweOf(i));
+  if (f.via === DEP) spendDeposit(i.customerId, v, i);
+  audit('รับชำระเพิ่ม', `${i.no} · ${baht2(v)} · ${f.via} · ค้าง ${baht2(oweOf(i))}`); save(); route(); showReceipt(id); toast('รับชำระแล้ว', 'ok');
+}
+/* ---- deposits ---- */
+function openDeposit(cid, apptId = '') {
+  if (!can('pos.sell')) return deny();
+  openModal({title:'รับมัดจำ', body:`<div style="margin-bottom:14px"><b>${esc(custName(cid))}</b><div class="muted">มัดจำคงเหลือ ${baht(depBal(cid))}</div></div><form class="form" onsubmit="event.preventDefault();saveDeposit('${cid}','${apptId}')">
+    <label>จำนวนเงิน<input class="inp" type="number" name="amt" min="1" step="any" required></label><label>ช่องทาง<select class="inp" name="via">${METHODS.map(m => opt(m, m, '')).join('')}</select></label>
+    <label class="full">หมายเหตุ<input class="inp" name="memo" placeholder="เช่น มัดจำ Ulthera"></label><button hidden></button></form>`,
+    foot:`<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="$('#modal form').requestSubmit()">รับมัดจำ</button>`});
+}
+const depNo = () => { const p = `DEP${today().replace(/-/g, '').slice(2)}-`; return p + z(Math.max(0, ...db.deposits.filter(d => d.no.startsWith(p)).map(d => Number(d.no.slice(p.length)))) + 1); };
+function saveDeposit(cid, apptId) {
+  const f = formData(), v = round2(Number(f.amt)); if (!can('pos.sell')) return deny(); if (!(v > 0)) return; if (lockedToday()) return;
+  const d = {id:uid(), no:depNo(), customerId:cid, apptId, date:today(), time:nowHM(), amount:v, method:f.via, kind:'in', memo:f.memo, by:me.username};
+  db.deposits.push(d); audit('รับมัดจำ', `${d.no} · ${custName(cid)} · ${baht(v)} · ${f.via}`); save(); route(); showDeposit(d.id); toast('รับมัดจำแล้ว', 'ok');
+}
+function showDeposit(id) {
+  const d = byId('deposits', id), c = byId('customers', d.customerId), S = db.settings;
+  openModal({title:`${d.kind === 'refund' ? 'คืนมัดจำ' : 'ใบรับมัดจำ'} ${d.no}`, body:`<div class="receipt"><div class="rh"><div class="logo">${esc(S.name)}</div><div class="muted small">${esc(S.address)}<br>โทร. ${esc(S.phone)}</div></div><div style="text-align:center;font-weight:700;margin-bottom:10px">${d.kind === 'refund' ? 'ใบคืนเงินมัดจำ' : 'ใบรับเงินมัดจำ'}</div>
+    <dl class="kv" style="font-size:13px"><dt>เลขที่</dt><dd>${d.no}</dd><dt>วันที่</dt><dd>${thDate(d.date, {day:'numeric', month:'long', year:'numeric'})} ${d.time}</dd><dt>ลูกค้า</dt><dd>${esc(c?.name || '-')} (${c?.hn || ''})</dd><dt>หมายเหตุ</dt><dd>${esc(d.memo) || '-'}</dd><dt>ช่องทาง</dt><dd>${d.method}</dd><dt>ผู้ทำรายการ</dt><dd>${esc(userName(d.by))}</dd></dl>
+    <div class="sumrow" style="font-size:17px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b>จำนวนเงิน</b><b>${baht2(Math.abs(d.amount))}</b></div></div>`, foot:`<button class="btn" onclick="closeModal()">ปิด</button><button class="btn p" onclick="printSlip()">พิมพ์</button>`});
+}
+const printSlip = () => printHTML('<div style="max-width:80mm;margin:0 auto">' + $('#modal .receipt').outerHTML + '</div>');
+function openDepRefund(cid) {
+  if (!can('bill.void')) return deny(); const bal = depBal(cid);
+  openModal({title:'คืนมัดจำ', body:`<div style="margin-bottom:14px"><b>${esc(custName(cid))}</b><div class="muted">มัดจำคงเหลือ ${baht(bal)}</div></div><form class="form" onsubmit="event.preventDefault();saveDepRefund('${cid}')">
+    <label>จำนวนเงิน<input class="inp" type="number" name="amt" min="0.01" max="${bal}" step="any" value="${bal}" required></label><label>คืนทาง<select class="inp" name="via">${METHODS.map(m => opt(m, m, '')).join('')}</select></label>
+    <label class="full">เหตุผล *<input class="inp" name="memo" required></label><button hidden></button></form>`, foot:`<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn danger" onclick="$('#modal form').requestSubmit()">คืนมัดจำ</button>`});
+}
+function saveDepRefund(cid) {
+  const f = formData(), v = round2(Number(f.amt)); if (!can('bill.void')) return deny(); if (!(v > 0) || v > depBal(cid)) return toast('จำนวนเงินไม่ถูกต้อง', 'bad'); if (lockedToday()) return;
+  const d = {id:uid(), no:depNo(), customerId:cid, date:today(), time:nowHM(), amount:-v, method:f.via, kind:'refund', memo:f.memo, by:me.username};
+  db.deposits.push(d); audit('คืนมัดจำ', `${d.no} · ${custName(cid)} · ${baht(v)} · ${f.memo}`); save(); route(); showDeposit(d.id);
+}
+/* deposits and debts block on the customer page */
+function custMoney(id) {
+  const bal = depBal(id), owes = bills().filter(i => i.customerId === id && oweOf(i) > 0), ds = db.deposits.filter(d => d.customerId === id).slice().reverse();
+  return `<h3 style="margin-top:18px">มัดจำ <span style="display:flex;gap:8px;align-items:center"><b>${baht(bal)}</b>${bal > 0 && can('bill.void') ? `<button class="btn sm ghost" onclick="openDepRefund('${id}')">คืน</button>` : ''}${can('pos.sell') ? `<button class="btn sm" onclick="openDeposit('${id}')">+ รับมัดจำ</button>` : ''}</span></h3>
+    ${ds.slice(0, 5).map(d => `<div class="list-row ${d.kind === 'in' || d.kind === 'refund' ? 'click' : ''}" ${d.kind === 'in' || d.kind === 'refund' ? `onclick="showDeposit('${d.id}')"` : ''}><div class="small muted" style="width:66px;flex:none">${thDate(d.date)}</div><div class="grow small ell">${{in:'รับมัดจำ', use:'ใช้กับบิล ' + d.no, refund:'คืนมัดจำ', return:'คืนจากบิล ' + d.no}[d.kind]}${d.memo ? ' · ' + esc(d.memo) : ''}</div><b style="color:${d.amount > 0 ? 'var(--ok)' : 'var(--mute)'}">${d.amount > 0 ? '+' : '−'}${baht(Math.abs(d.amount))}</b></div>`).join('')}
+    ${owes.length ? `<h3 style="margin-top:18px">ค้างชำระ <b style="color:var(--bad)">${baht(custOwe(id))}</b></h3>${owes.map(i => `<div class="list-row click" onclick="showReceipt('${i.id}')"><div class="grow"><b>${i.no}</b><div class="small muted">${thDate(i.date)} · ยอดบิล ${baht(i.total)}</div></div><span class="chip bad">ค้าง ${baht(oweOf(i))}</span></div>`).join('')}` : ''}`;
+}
+/* ---- full tax invoice ---- */
+const canTax = i => i.vat && !i.void && (can('bill.edit') || can('bill.void'));
+function openTax(id) {
+  const i = byId('invoices', id), c = byId('customers', i.customerId); if (i.tax) return showTax(id); if (!canTax(i)) return deny();
+  openModal({title:`ใบกำกับภาษีเต็มรูป ${i.no}`, body:`<form class="form" onsubmit="event.preventDefault();saveTax('${id}')"><label class="full">ชื่อผู้ซื้อ / บริษัท *<input class="inp" name="buyer" value="${esc(c?.name)}" required></label><label class="full">ที่อยู่ *<textarea class="inp" name="addr" required>${esc(c?.address)}</textarea></label>
+    <label>เลขประจำตัวผู้เสียภาษี<input class="inp" name="tid" inputmode="numeric" placeholder="13 หลัก"></label><label>สาขา<input class="inp" name="br" placeholder="สำนักงานใหญ่"></label><div class="full small muted">ออกแล้วแก้ไขไม่ได้ กรุณาตรวจชื่อและที่อยู่ก่อนบันทึก</div><button hidden></button></form>`,
+    foot:`<button class="btn" onclick="showReceipt('${id}')">กลับ</button><button class="btn p" onclick="$('#modal form').requestSubmit()">ออกใบกำกับภาษี</button>`});
+}
+function saveTax(id) {
+  const i = byId('invoices', id), f = formData(); if (!canTax(i) || i.tax) return deny();
+  if (!db.settings.taxId) return toast('ยังไม่ได้ตั้งเลขผู้เสียภาษีของคลินิก (ผู้ใช้ & ตั้งค่า → การเงิน)', 'bad');
+  if (f.tid && digits(f.tid).length !== 13) return toast('เลขประจำตัวผู้เสียภาษีต้องมี 13 หลัก', 'bad');
+  const p = `TAX${today().replace(/-/g, '').slice(2, 6)}-`, n = Math.max(0, ...db.invoices.filter(x => x.tax?.no.startsWith(p)).map(x => Number(x.tax.no.slice(p.length)))) + 1;
+  i.tax = {no:p + String(n).padStart(4, '0'), date:today(), buyer:f.buyer.trim(), addr:f.addr.trim(), tid:digits(f.tid), br:f.br.trim(), by:me.username};
+  audit('ออกใบกำกับภาษี', `${i.tax.no} · ${i.no} · ${i.tax.buyer}`); save(); showTax(id);
+}
+function taxHTML(i) {
+  const S = db.settings, t = i.tax, sub = i.items.reduce((a, x) => a + x.price * x.qty, 0), ex = round2(i.total - i.vat.gross);
+  return `<div class="taxdoc"><div style="display:flex;justify-content:space-between;gap:20px"><div><b style="font-size:17px">${esc(S.name)}</b><div class="small">${esc(S.address)}<br>โทร. ${esc(S.phone)}<br>เลขประจำตัวผู้เสียภาษี ${esc(S.taxId)} · ${esc(S.branch || 'สำนักงานใหญ่')}</div></div><div style="text-align:right;flex:none"><b style="font-size:17px">ใบกำกับภาษี / ใบเสร็จรับเงิน</b><div class="small">${i.void ? '<b style="color:#d4574e">ยกเลิกแล้ว</b><br>' : ''}เลขที่ ${t.no}<br>วันที่ ${thDate(t.date, {day:'numeric', month:'long', year:'numeric'})}<br>อ้างอิง ${i.no}</div></div></div>
+    <div style="border:1px solid #cdd8dc;border-radius:8px;padding:10px 12px;margin:14px 0" class="small"><b>${esc(t.buyer)}</b><br>${esc(t.addr)}<br>เลขประจำตัวผู้เสียภาษี ${t.tid || '-'}${t.br ? ' · ' + esc(t.br) : ''}</div>
+    <table><thead><tr><th>รายการ</th><th class="num">จำนวน</th><th class="num">ราคา</th><th class="num">รวม</th></tr></thead><tbody>${i.items.map(x => `<tr><td>${esc(x.name)}</td><td class="num">${x.qty}</td><td class="num">${baht2(x.price)}</td><td class="num">${baht2(x.price * x.qty)}</td></tr>`).join('')}</tbody></table>
+    <div style="margin:10px 0 0 auto;max-width:320px"><div class="sumrow"><span>รวม</span><span>${baht2(sub)}</span></div>${i.discount ? `<div class="sumrow"><span>ส่วนลด</span><span>-${baht2(i.discount)}</span></div>` : ''}${ex > 0 ? `<div class="sumrow"><span>มูลค่าที่ไม่คิด VAT</span><span>${baht2(ex)}</span></div>` : ''}<div class="sumrow"><span>มูลค่าก่อน VAT</span><span>${baht2(round2(i.vat.gross - i.vat.amount))}</span></div><div class="sumrow"><span>VAT ${i.vat.rate}%</span><span>${baht2(i.vat.amount)}</span></div><div class="sumrow" style="font-size:17px"><b>รวมทั้งสิ้น</b><b>${baht2(i.total)}</b></div></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:44px"><div class="small" style="text-align:center;border-top:1px dotted #555;padding-top:4px;width:200px">ผู้รับเงิน</div></div></div>`;
+}
+function showTax(id) {
+  const i = byId('invoices', id);
+  openModal({wide:true, title:`ใบกำกับภาษี ${i.tax.no}`, body:taxHTML(i), foot:`<button class="btn" onclick="showReceipt('${id}')">กลับ</button><button class="btn p" onclick="printHTML(taxHTML(byId('invoices','${id}')),'size:A4;margin:14mm')">พิมพ์</button>`});
+}
+/* ================= Day close ================= */
+let closeD = '';
+const BILLS = [1000, 500, 100, 50, 20, 10, 5, 2, 1];
+function viewClose() {
+  const T = today(); closeD ||= T; const mv = cashMoves(closeD, closeD), exp = byMethod(mv), c = dayClosed(closeD), S = db.settings;
+  const sold = bills().filter(i => i.date === closeD), neg = -sumAmt(mv.filter(m => m.amount < 0)), later = sumAmt(db.invoices.flatMap(i => paysOf(i).filter(p => (p.date || i.date) === closeD && i.date !== closeD && p.method !== DEP)));
+  $('#pageSub').textContent = thLong(closeD);
+  $('#topActions').innerHTML = `<a class="btn ghost" href="#bills">${IC.back}ประวัติบิล</a><input type="date" class="inp" max="${T}" value="${closeD}" onchange="closeD=this.value||today();route()">${c ? `<button class="btn" onclick="printHTML($('#closeSlip').innerHTML)">${IC.print}พิมพ์ใบปิดยอด</button>` : ''}${c && can('bill.void') ? `<button class="btn danger" onclick="reopenDay('${closeD}')">เปิดยอดใหม่</button>` : ''}`;
+  const box = (l, v, d) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  const kpi = `<div class="grid g4">${box('ยอดขาย', baht(sold.reduce((a, i) => a + i.total, 0)), `${sold.length} บิล · ค้างชำระ ${baht(sold.reduce((a, i) => a + oweOf(i), 0))}`)}${box('เงินเข้าจริง', baht(sumAmt(mv)), 'หลังหักเงินคืน')}${box('รับหนี้ / มัดจำ', baht(later + sumAmt(db.deposits.filter(d => d.date === closeD && d.kind === 'in'))), `หนี้เก่า ${baht(later)}`)}${box('คืนเงิน / ยกเลิก', baht(neg), 'รวมบิลที่ยกเลิกแล้วออกใหม่')}</div>`;
+  const moves = `<div class="card" style="padding:16px 8px 6px;overflow:auto"><h3 style="padding:0 12px">เงินเข้า-ออก <small>${mv.length} รายการ</small></h3><table><thead><tr><th>เวลา</th><th>รายการ</th><th>ช่องทาง</th><th class="num">จำนวน</th></tr></thead><tbody>${mv.sort((a, b) => b.time.localeCompare(a.time)).map(m => `<tr ${m.ref ? `class="click" onclick="showReceipt('${m.ref}')"` : ''}><td class="muted">${m.time || '-'}</td><td>${esc(m.label)}<div class="small muted">${esc(userName(m.by))}</div></td><td class="small">${m.method}</td><td class="num"><b style="color:${m.amount < 0 ? 'var(--bad)' : 'inherit'}">${m.amount < 0 ? '−' : ''}${baht2(Math.abs(m.amount))}</b></td></tr>`).join('') || '<tr><td colspan="4" class="empty">ไม่มีเงินเข้า-ออก</td></tr>'}</tbody></table></div>`;
+  const diffChip = d => d ? `<span class="chip bad">${d > 0 ? 'เกิน' : 'ขาด'} ${baht2(Math.abs(d))}</span>` : '<span class="chip ok">ตรง</span>';
+  const left = c ? `<div class="card" id="closeSlip"><h3>ปิดยอดแล้ว ${diffChip(sumAmt(Object.values(c.diff).map(amount => ({amount}))))}</h3><div class="small muted" style="margin-bottom:12px">${thLong(c.date)} · โดย ${esc(userName(c.by))} ${c.time}</div>
+      <table><thead><tr><th>ช่องทาง</th><th class="num">ในระบบ</th><th class="num">นับได้</th><th></th></tr></thead><tbody>${METHODS.map(m => `<tr><td>${m}${m === METHODS[0] ? `<div class="small muted">รวมเงินทอนตั้งต้น ${baht(c.float)}${c.payout ? ` หักจ่ายออก ${baht(c.payout)}` : ''}</div>` : ''}</td><td class="num">${baht2(c.expected[m])}</td><td class="num">${baht2(c.counted[m])}</td><td class="num">${diffChip(c.diff[m])}</td></tr>`).join('')}</tbody></table>${c.payNote ? `<p class="small">จ่ายออก: ${esc(c.payNote)}</p>` : ''}${c.note ? `<p class="small">หมายเหตุ: ${esc(c.note)}</p>` : ''}</div>`
+    : `<form class="card" id="closeForm" oninput="calcClose()" onsubmit="event.preventDefault();saveClose()"><h3>นับเงินสดในลิ้นชัก</h3><div class="denoms">${BILLS.map(b => `<label><span>${fmt(b)}</span><input class="inp" type="number" min="0" data-bill="${b}" placeholder="0" aria-label="จำนวนแบงก์หรือเหรียญ ${b} บาท"></label>`).join('')}</div>
+      <div class="form" style="margin-top:14px"><label>เงินทอนตั้งต้น<input class="inp" type="number" min="0" step="any" name="float0" value="${S.cashFloat}"></label><label>เงินสดจ่ายออก<input class="inp" type="number" min="0" step="any" name="payout" placeholder="0"></label><label class="full">จ่ายออกเป็นค่าอะไร<input class="inp" name="payNote" placeholder="เช่น ค่าน้ำแข็ง ค่าส่งของ"></label></div>
+      <h3 style="margin-top:20px">เทียบกับระบบ</h3><div id="closeCmp"></div>
+      <div class="form" style="margin-top:6px">${METHODS.slice(1).map((m, k) => `<label>${m} ตามสลิป / เครื่องรูด<input class="inp" type="number" min="0" step="any" data-other="${k + 1}" value="${exp[m]}"></label>`).join('')}<label class="full">หมายเหตุ <span id="closeNeed"></span><input class="inp" name="memo"></label></div>
+      <button class="btn p" style="width:100%;justify-content:center;margin-top:16px;padding:12px">ปิดยอดวันที่ ${thDate(closeD)}</button></form>`;
+  const hist = db.closings.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 14);
+  $('#view').innerHTML = `${kpi}<div class="grid g2" style="margin-top:18px;align-items:start">${left}${moves}</div>
+    <div class="card" style="margin-top:18px;padding:16px 8px 6px;overflow:auto"><h3 style="padding:0 12px">ประวัติปิดยอด</h3><table><thead><tr><th>วันที่</th><th>ปิดโดย</th>${METHODS.map(m => `<th class="num">${m}</th>`).join('')}<th>ผลต่าง</th><th>หมายเหตุ</th></tr></thead><tbody>${hist.map(h => `<tr class="click" onclick="closeD='${h.date}';route()"><td>${thDate(h.date)}</td><td class="small">${esc(userName(h.by))}</td>${METHODS.map(m => `<td class="num">${baht(h.counted[m])}</td>`).join('')}<td>${diffChip(sumAmt(Object.values(h.diff).map(amount => ({amount}))))}</td><td class="small muted">${esc(h.note || '')}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">ยังไม่เคยปิดยอด</td></tr>'}</tbody></table></div>`;
+  if (!c) calcClose();
+}
+function closeNums() {
+  const f = $('#closeForm'), exp = byMethod(cashMoves(closeD, closeD)), n = x => Number(x) || 0, cash = METHODS[0];
+  const float = n(f.float0.value), payout = n(f.payout.value), counted = {[cash]:[...f.querySelectorAll('[data-bill]')].reduce((a, i) => a + n(i.value) * n(i.dataset.bill), 0)};
+  const expected = {...exp, [cash]:round2(exp[cash] + float - payout)};
+  f.querySelectorAll('[data-other]').forEach(i => counted[METHODS[i.dataset.other]] = n(i.value));
+  return {float, payout, expected, counted, diff:METHODS.reduce((o, m) => (o[m] = round2(counted[m] - expected[m]), o), {})};
+}
+function calcClose() {
+  const c = closeNums();
+  $('#closeCmp').innerHTML = `<table><tbody>${METHODS.map(m => `<tr><td>${m}</td><td class="num muted">ระบบ ${baht2(c.expected[m])}</td><td class="num"><b>${baht2(c.counted[m])}</b></td><td class="num">${c.diff[m] ? `<span class="chip bad">${c.diff[m] > 0 ? 'เกิน' : 'ขาด'} ${baht2(Math.abs(c.diff[m]))}</span>` : '<span class="chip ok">ตรง</span>'}</td></tr>`).join('')}</tbody></table>`;
+  $('#closeNeed').textContent = METHODS.some(m => c.diff[m]) ? '(ยอดไม่ตรง ต้องระบุสาเหตุ)' : '';
+}
+function saveClose() {
+  if (!can('cash.close')) return deny(); if (dayClosed(closeD)) return;
+  const c = closeNums(), f = $('#closeForm'), off = METHODS.some(m => c.diff[m]);
+  if (off && !f.memo.value.trim()) return toast('ยอดไม่ตรง กรุณาระบุสาเหตุในหมายเหตุ', 'bad');
+  if (c.payout && !f.payNote.value.trim()) return toast('กรุณาระบุว่าจ่ายเงินสดออกเป็นค่าอะไร', 'bad');
+  db.closings.push({id:uid(), date:closeD, ...c, payNote:f.payNote.value.trim(), note:f.memo.value.trim(), by:me.username, time:nowHM(), at:new Date().toISOString()});
+  audit('ปิดยอดสิ้นวัน', `${closeD} · ${off ? 'ยอดไม่ตรง ' + f.memo.value.trim() : 'ยอดตรง'}`); save(); route(); toast('ปิดยอดแล้ว', 'ok');
+}
+function reopenDay(d) {
+  if (!can('bill.void')) return deny();
+  confirmBox('เปิดยอดใหม่', `ใบปิดยอดวันที่ ${thDate(d)} จะถูกลบ และต้องนับเงินใหม่`, () => { db.closings = db.closings.filter(c => c.date !== d); audit('เปิดยอดใหม่', d); save(); closeModal(); route(); }, 'เปิดยอดใหม่');
+}
+/* newest earlier day with money that nobody closed; only once the clinic has started closing days */
+function missedClose() {
+  const T = today(), first = db.closings.reduce((m, c) => !m || c.date < m ? c.date : m, ''); if (!first) return '';
+  return cashMoves(first, addDays(T, -1)).reduce((m, x) => x.date > m && !dayClosed(x.date) ? x.date : m, '');
+}
+/* ================= Courses: value, expiry, hand fee, undo ================= */
+const creditDead = c => !!c.exp && c.exp < today();
+const perVal = cr => cr.value ?? (courseOf(cr.courseId)?.price || 0) / (cr.total || 1);
+const feeFor = (sid, cr) => { const f = byId('services', sid)?.fee; return !f?.v ? 0 : f.type === 'pct' ? round2(perVal(cr) * f.v / 100) : f.v; };
+const feeOf = u => u.source === 'course' ? u.fee || 0 : 0;
+const feeText = s => !s.fee?.v ? '-' : s.fee.type === 'pct' ? `${fmtNum(s.fee.v)}%` : baht(s.fee.v);
+const expiring = () => db.credits.filter(c => c.used < c.total && c.exp && !creditDead(c) && c.exp <= addDays(today(), 14)).sort((a, b) => a.exp.localeCompare(b.exp));
+function openExpiring() {
+  openModal({title:'คอร์สใกล้หมดอายุ (14 วัน)', body:expiring().map(c => `<div class="list-row click" onclick="openCustomer('${c.customerId}')"><div class="grow"><b>${esc(custName(c.customerId))}</b><div class="small muted">${esc(courseOf(c.courseId)?.name || '-')} · เหลือ ${c.total - c.used} ครั้ง · โทร ${esc(byId('customers', c.customerId)?.phone || '-')}</div></div><span class="chip warn">${thDate(c.exp)}</span></div>`).join('') || '<div class="empty">ไม่มี</div>'});
+}
+function openExtend(id) {
+  const c = byId('credits', id); if (!can('bill.void')) return deny();
+  openModal({title:'ต่ออายุคอร์ส', body:`<p style="margin-top:0"><b>${esc(courseOf(c.courseId)?.name || '')}</b> · ${esc(custName(c.customerId))}<br><span class="muted small">หมดอายุเดิม ${thDate(c.exp)}</span></p><form class="form" onsubmit="event.preventDefault();saveExtend('${id}')"><label>วันหมดอายุใหม่<input class="inp" type="date" name="until" min="${today()}" value="${addDays(today(), 60)}" required></label><label>เหตุผล *<input class="inp" name="why" required></label><button hidden></button></form>`,
+    foot:`<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="$('#modal form').requestSubmit()">ต่ออายุ</button>`});
+}
+function saveExtend(id) {
+  const c = byId('credits', id), f = formData(); if (!can('bill.void') || !f.why.trim()) return deny();
+  audit('ต่ออายุคอร์ส', `${custName(c.customerId)} · ${courseOf(c.courseId)?.name} · ${c.exp} → ${f.until} · ${f.why}`); c.exp = f.until; save(); closeModal(); route(); toast('ต่ออายุแล้ว', 'ok');
+}
+const canUndoCut = u => u?.source === 'course' && (can('bill.void') || (can('appt.status') && u.date === today()));
+/* materials of one service are still to be taken from stock for this visit */
+const bomPending = (a, sid) => !a.treatmentId && (!a.bomDone || !!a.bomNeed?.includes(sid));
+function openUndoCut(uid2) {
+  const u = byId('usages', uid2), cr = byId('credits', u?.creditId); if (!canUndoCut(u) || !cr) return deny();
+  const a = u.apptId ? byId('appointments', u.apptId) : null, opd = u.txId || a?.treatmentId;
+  const radio = (v, on, t, d) => `<label style="flex-direction:row;gap:10px;align-items:flex-start;color:var(--ink);cursor:pointer"><input type="radio" name="did" value="${v}" ${on ? 'checked' : ''} style="margin-top:3px"><span><b>${t}</b><br><span class="small muted" style="font-weight:400">${d}</span></span></label>`;
+  openModal({title:'ยกเลิกการตัดคอร์ส', body:`<p style="margin-top:0"><b>${esc(courseOf(cr.courseId)?.name || '')}</b> · ${esc(custName(u.customerId))}<br><span class="muted small">${thDate(u.date)} · คืนให้ลูกค้า 1 ครั้ง${feeOf(u) ? ` และหักค่ามือ ${baht(feeOf(u))} ของ ${esc(staffName(u.staffId))}` : ''}</span></p>
+    <form class="form" style="grid-template-columns:1fr" onsubmit="event.preventDefault();undoCut('${uid2}')">${a && !opd ? `${radio('1', true, 'ทำหัตถการไปแล้ว แต่ตัดผิดคอร์ส', 'นัดจะกลับไปรอปิดเคส เลือกคอร์สหรือเก็บเงินใหม่ได้ ไม่ตัดยาซ้ำ')}${radio('0', false, 'ยังไม่ได้ทำหัตถการ', 'คืนยาและวัสดุเข้าคลัง')}` : a ? '<div class="small muted">ครั้งนี้มีบันทึก OPD แล้ว นัดจะกลับไปรอปิดเคสใหม่ โดยไม่ตัดยาซ้ำ</div>' : '<div class="small muted">ครั้งนี้ไม่ได้มาจากนัดในระบบ ถ้าต้องเก็บเงินแทน ให้ออกบิลที่หน้าขาย</div>'}
+    <label>เหตุผล *<input class="inp" name="why" required placeholder="เช่น ตัดผิดคอร์ส"></label><button hidden></button></form>`,
+    foot:`<button class="btn" onclick="closeModal()">กลับ</button><button class="btn danger" onclick="$('#modal form').requestSubmit()">ยกเลิกการตัดคอร์ส</button>`});
+}
+function undoCut(uid2) {
+  const u = byId('usages', uid2), cr = byId('credits', u?.creditId), f = formData(); if (!canUndoCut(u) || !cr) return deny(); if (!f.why.trim()) return toast('กรุณาระบุเหตุผล', 'bad');
+  const a = u.apptId ? byId('appointments', u.apptId) : null, sid = u.serviceId;
+  cr.used = Math.max(0, cr.used - 1); db.usages = db.usages.filter(x => x !== u);
+  if (a) {
+    const billed = bills().some(i => i.apptId === a.id);
+    a.dueIds = [...(billed ? [] : a.dueIds || []), sid]; a.status = 'arrived'; delete a.unpaid;
+    if (f.did === '0' && !a.treatmentId) {
+      const logs = db.stockLog.filter(l => l.ref === a.id && l.type === 'use');
+      (byId('services', sid)?.bom || []).forEach(b => { const p = byId('products', b.productId), mine = logs.filter(l => l.productId === b.productId); let q = Math.min(b.qty, -round2(mine.reduce((s, l) => s + l.qty, 0)));
+        for (const l of mine.filter(l => l.qty < 0).reverse()) { if (!p || q <= 0) break; const x = Math.min(q, -l.qty); putBack(p, x, l.lot, l.exp, 'use', 'คืนจากการยกเลิกตัดคอร์ส', a.id); q = round2(q - x); } });
+      if (a.bomDone) (a.bomNeed ||= []).push(sid);
+    } else if (!a.bomDone) a.bomDone = true;
+  }
+  audit('ยกเลิกการตัดคอร์ส', `${custName(u.customerId)} · ${courseOf(cr.courseId)?.name} · ${thDate(u.date)} · ${f.why.trim()}`); save(); closeModal(); route(); toast('คืนคอร์สให้ลูกค้า 1 ครั้งแล้ว', 'ok');
+}
+function putBack(p, qty, lot, exp, type, note, ref) { const l = p.lots.find(x => x.lot === lot); if (l) l.qty = round2(l.qty + qty); else p.lots.push({id:uid(), lot, exp:exp || '', qty}); syncStock(p); logStock(p, qty, type, lot, note, ref, exp); }
+/* ================= Roster: working days, leave, clinic holidays ================= */
+const WD = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'], wday = d => new Date(d + 'T00:00').getDay();
+const clinicOff = d => { const h = db.holidays.find(x => x.date === d); return h ? `คลินิกหยุด ${h.name}` : (db.settings.closedDays || []).includes(wday(d)) ? 'คลินิกหยุดประจำสัปดาห์' : ''; };
+const leaveOf = (sid, d) => db.leaves.find(l => l.staffId === sid && l.from <= d && l.to >= d);
+const hoursOf = sid => { const s = byId('staff', sid); return [toMin(s?.start || toHM(DAY_START)), toMin(s?.end || toHM(DAY_END))]; };
+function staffOff(sid, d) { const s = byId('staff', sid), l = leaveOf(sid, d); return clinicOff(d) || (l ? `ลา ${l.reason || ''}`.trim() : s?.days && !s.days.includes(wday(d)) ? 'วันหยุดประจำ' : ''); }
+function offReason(sid, d, st, en) { const o = staffOff(sid, d), [a, b] = hoursOf(sid); return o || (st < a || en > b ? `อยู่เวร ${toHM(a)}–${toHM(b)}` : ''); }
+const conflicts = () => db.appointments.filter(a => a.status === 'booked' && a.date >= today() && offReason(a.staffId, a.date, toMin(a.time), toMin(a.time) + a.duration)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+function openConflicts() {
+  openModal({title:'นัดที่ตรงกับวันหยุดหรือนอกเวร', body:conflicts().map(a => `<div class="list-row"><div class="grow"><b>${esc(custName(a.customerId))}</b><div class="small muted">${thDate(a.date)} ${a.time} · ${esc(staffName(a.staffId))} · ${esc(offReason(a.staffId, a.date, toMin(a.time), toMin(a.time) + a.duration))}</div></div>${can('appt.edit') ? `<button class="btn sm" onclick="openApptForm(byId('appointments','${a.id}'))">เลื่อนนัด</button>` : ''}</div>`).join('') || '<div class="empty">ไม่มีนัดที่ต้องเลื่อน</div>'});
+}
+let rosterD = '';
+function viewRoster() {
+  const T = today(); rosterD ||= addDays(T, -((wday(T) + 6) % 7)); const ds = Array.from({length:7}, (_, i) => addDays(rosterD, i)), ed = can('roster.edit'), cf = conflicts();
+  $('#pageSub').textContent = `${thDate(ds[0])} – ${thDate(ds[6])}`;
+  $('#topActions').innerHTML = `<button class="btn" onclick="rosterD=addDays(rosterD,-7);route()">‹</button><button class="btn" onclick="rosterD='';route()">สัปดาห์นี้</button><button class="btn" onclick="rosterD=addDays(rosterD,7);route()">›</button>${ed ? '<button class="btn p" onclick="openHoliday()">วันหยุดคลินิก</button>' : ''}`;
+  $('#view').innerHTML = `${cf.length ? `<div class="unpaid-strip"><b>มี ${cf.length} นัดตรงกับวันหยุดหรือนอกเวร</b><button onclick="openConflicts()">ดูและเลื่อนนัด</button></div>` : ''}
+    <div class="card" style="padding:6px 8px;overflow:auto"><table class="roster"><thead><tr><th>พนักงาน</th>${ds.map(d => `<th class="${d === T ? 'now' : ''}">${WD[wday(d)]} ${Number(d.slice(8))}${clinicOff(d) ? '<div class="small" style="color:var(--bad)">หยุด</div>' : ''}</th>`).join('')}</tr></thead><tbody>
+    ${db.staff.map(s => `<tr><td><div style="display:flex;align-items:center;gap:9px"><span class="av sm" style="background:${s.color}1f;color:${s.color}">${esc(ini(s.name))}</span><div><b>${esc(s.name)}</b><div class="small muted">${s.role}${ed ? ` · <a class="lnk" onclick="openHours('${s.id}')">เวลาประจำ</a>` : ''}</div></div></div></td>
+      ${ds.map(d => { const o = staffOff(s.id, d), [a, b] = hoursOf(s.id), n = db.appointments.filter(x => x.date === d && x.staffId === s.id && x.status !== 'cancel').length; return `<td><button class="rcell ${o ? leaveOf(s.id, d) && !clinicOff(d) ? 'leave' : 'off' : ''}" ${ed ? `onclick="openLeave('${s.id}','${d}')"` : 'disabled'}>${o ? esc(o) : `${toHM(a)}–${toHM(b)}`}<small>${n ? n + ' คิว' : '&nbsp;'}</small></button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+    ${ed ? '<p class="small muted">คลิกช่องเพื่อลงวันลา คลิก "เวลาประจำ" เพื่อตั้งวันทำงานและเวลาเข้าเวร ระบบจะไม่ให้จองนัดในวันหยุดหรือนอกเวลาเวร</p>' : ''}`;
+}
+function openLeave(sid, d) {
+  if (!can('roster.edit')) return deny(); const l = leaveOf(sid, d) || {from:d, to:d, reason:''};
+  openModal({title:`วันลา · ${esc(staffName(sid))}`, body:`<form class="form" onsubmit="event.preventDefault();saveLeave('${sid}','${l.id || ''}')"><label>ตั้งแต่<input class="inp" type="date" name="d1" value="${l.from}" required></label><label>ถึง<input class="inp" type="date" name="d2" value="${l.to}" required></label><label class="full">เหตุผล<input class="inp" name="why" value="${esc(l.reason)}" placeholder="เช่น ลาพักร้อน ประชุม"></label><button hidden></button></form>`,
+    foot:`${l.id ? `<button class="btn danger" onclick="delLeave('${l.id}')">ลบวันลา</button><div class="sp"></div>` : ''}<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="$('#modal form').requestSubmit()">บันทึก</button>`});
+}
+const afterRoster = msg => { save(); closeModal(); route(); toast(msg, 'ok'); if (conflicts().length) openConflicts(); };
+function saveLeave(sid, id) {
+  const f = formData(); if (!can('roster.edit')) return deny(); if (f.d2 < f.d1) return toast('วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม', 'bad');
+  const v = {staffId:sid, from:f.d1, to:f.d2, reason:f.why.trim(), by:me.username}; if (id) Object.assign(byId('leaves', id), v); else db.leaves.push({id:uid(), ...v});
+  audit('บันทึกวันลา', `${staffName(sid)} ${f.d1} – ${f.d2} ${v.reason}`); afterRoster('บันทึกวันลาแล้ว');
+}
+function delLeave(id) { if (!can('roster.edit')) return deny(); const l = byId('leaves', id); audit('ลบวันลา', `${staffName(l.staffId)} ${l.from} – ${l.to}`); db.leaves = db.leaves.filter(x => x !== l); afterRoster('ลบวันลาแล้ว'); }
+const dayBoxes = (name, on) => `<div class="svc-pick">${[1, 2, 3, 4, 5, 6, 0].map(n => `<label><input type="checkbox" name="${name}" value="${n}" ${on.includes(n) ? 'checked' : ''}>${WD[n]}</label>`).join('')}</div>`;
+const dayVals = name => [...document.querySelectorAll(`#modal [name=${name}]:checked`)].map(x => Number(x.value));
+function openHours(sid) {
+  if (!can('roster.edit')) return deny(); const s = byId('staff', sid), t = v => { let o = ''; for (let m = DAY_START; m <= DAY_END; m += 30) o += opt(toHM(m), toHM(m), v); return o; }, [a, b] = hoursOf(sid);
+  openModal({title:`เวลาประจำ · ${esc(s.name)}`, body:`<form class="form" onsubmit="event.preventDefault();saveHours('${sid}')"><div class="full"><div class="lbl">วันทำงาน</div>${dayBoxes('wd', s.days || [0, 1, 2, 3, 4, 5, 6])}</div><label>เข้าเวร<select class="inp" name="t1">${t(toHM(a))}</select></label><label>ออกเวร<select class="inp" name="t2">${t(toHM(b))}</select></label><button hidden></button></form>`,
+    foot:`<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="$('#modal form').requestSubmit()">บันทึก</button>`});
+}
+function saveHours(sid) {
+  const f = formData(), s = byId('staff', sid), days = dayVals('wd'); if (!can('roster.edit')) return deny(); if (f.t2 <= f.t1) return toast('เวลาออกต้องหลังเวลาเข้า', 'bad'); if (!days.length) return toast('เลือกวันทำงานอย่างน้อย 1 วัน', 'bad');
+  Object.assign(s, {days, start:f.t1, end:f.t2}); audit('แก้เวลาประจำ', `${s.name} ${days.map(n => WD[n]).join(' ')} ${f.t1}–${f.t2}`); afterRoster('บันทึกเวลาประจำแล้ว');
+}
+function openHoliday() {
+  if (!can('roster.edit')) return deny();
+  openModal({title:'วันหยุดคลินิก', body:`<form class="form" onsubmit="event.preventDefault();addHoliday()"><label>วันที่<input class="inp" type="date" name="hd" min="${today()}" required></label><label>ชื่อวันหยุด<input class="inp" name="hn" placeholder="เช่น ปีใหม่" required></label><div class="full"><button class="btn sm">+ เพิ่มวันหยุด</button></div>
+    <div class="full">${db.holidays.filter(h => h.date >= today()).sort((a, b) => a.date.localeCompare(b.date)).map(h => `<div class="list-row"><div class="grow"><b>${thDate(h.date)}</b> · ${esc(h.name)}</div><button type="button" class="btn sm ghost danger" onclick="delHoliday('${h.id}')">ลบ</button></div>`).join('') || '<div class="small muted">ยังไม่มีวันหยุดที่จะถึง</div>'}</div><div class="full"><div class="lbl">หยุดประจำทุกสัปดาห์</div>${dayBoxes('cd', db.settings.closedDays || [])}</div></form>`,
+    foot:`<button class="btn" onclick="closeModal()">ปิด</button><button class="btn p" onclick="saveClosedDays()">บันทึกวันหยุดประจำ</button>`});
+}
+function addHoliday() { const f = formData(); if (!can('roster.edit')) return deny(); if (db.holidays.some(h => h.date === f.hd)) return toast('มีวันหยุดนี้แล้ว', 'bad'); db.holidays.push({id:uid(), date:f.hd, name:f.hn.trim()}); audit('เพิ่มวันหยุดคลินิก', `${f.hd} ${f.hn}`); afterRoster('เพิ่มวันหยุดแล้ว'); }
+function delHoliday(id) { if (!can('roster.edit')) return deny(); const h = byId('holidays', id); audit('ลบวันหยุดคลินิก', h.date); db.holidays = db.holidays.filter(x => x !== h); save(); route(); openHoliday(); }
+function saveClosedDays() { if (!can('roster.edit')) return deny(); db.settings.closedDays = dayVals('cd'); audit('แก้วันหยุดประจำสัปดาห์', db.settings.closedDays.map(n => WD[n]).join(' ') || '-'); afterRoster('บันทึกแล้ว'); }
+function apptHint() {
+  const f = $('#modal form'), s = byId('services', f.serviceId.value), st = toMin(f.time.value), en = st + (Number(f.duration.value) || Math.ceil((s?.duration || 30) / 30) * 30), why = f.date.value && offReason(f.staffId.value, f.date.value, st, en);
+  $('#apptOff').innerHTML = why ? `<div class="alert warn" style="margin:0">${esc(staffName(f.staffId.value))} ไม่ว่าง: ${esc(why)}</div>` : '';
+}
+/* finance settings */
+function moneyCard(S) {
+  return `<div class="card" style="margin-top:18px"><h3>การเงิน <small>ภาษี ส่วนลด และเงินทอน</small></h3><form class="form" id="moneyForm" onsubmit="event.preventDefault();saveMoney()">
+    <label>เพดานส่วนลดของแคชเชียร์ (%)<input class="inp" type="number" min="0" max="100" name="discCap" value="${S.discCap}"></label><label>เงินทอนตั้งต้นต่อวัน<input class="inp" type="number" min="0" name="cashFloat" value="${S.cashFloat}"></label>
+    <label class="full" style="flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:14px"><input type="checkbox" name="vatOn" ${S.vatOn ? 'checked' : ''}> คลินิกจดทะเบียน VAT (ราคาที่ตั้งไว้รวม VAT แล้ว)</label>
+    <label>อัตรา VAT (%)<input class="inp" type="number" min="0" max="30" step="any" name="vatRate" value="${S.vatRate}"></label><label>เลขประจำตัวผู้เสียภาษี<input class="inp" name="taxId" inputmode="numeric" value="${esc(S.taxId)}"></label><label class="full">สาขา<input class="inp" name="branch" value="${esc(S.branch)}"></label>
+    <div class="full"><div class="lbl">รายการที่คิด VAT</div><div class="svc-pick">${Object.entries(TYPE_TH).map(([k, l]) => `<label><input type="checkbox" name="vt" value="${k}" ${S.vatTypes.includes(k) ? 'checked' : ''}>${l}</label>`).join('')}</div><div class="small muted" style="margin-top:6px">บริการรักษาบางอย่างอาจได้รับยกเว้น VAT ให้ผู้ทำบัญชียืนยันก่อนเปิดใช้</div></div>
+    <div class="full"><button class="btn p">บันทึก</button></div></form></div>`;
+}
+function saveMoney() {
+  if (!can('users.manage')) return deny(); const f = $('#moneyForm'), n = k => Math.max(0, Number(f[k].value) || 0), tid = digits(f.taxId.value);
+  if (f.vatOn.checked && tid.length !== 13) return toast('เลขประจำตัวผู้เสียภาษีต้องมี 13 หลัก', 'bad');
+  Object.assign(db.settings, {discCap:Math.min(100, n('discCap')), cashFloat:n('cashFloat'), vatOn:f.vatOn.checked, vatRate:n('vatRate'), taxId:tid, branch:f.branch.value.trim(), vatTypes:[...f.querySelectorAll('[name=vt]:checked')].map(x => x.value)});
+  audit('แก้ไขการตั้งค่าการเงิน', `VAT ${db.settings.vatOn ? db.settings.vatRate + '%' : 'ปิด'} · เพดานส่วนลด ${db.settings.discCap}%`); save(); toast('บันทึกแล้ว', 'ok');
 }
 
 /* ================= Bill history, corrections and voids ================= */
@@ -1996,14 +2395,14 @@ let billF = {from:'', to:'', method:'', st:'', q:'', mine:false};
 const isToday = i => i.date === today();
 const canEditBill = i => !i.void && (can('bill.void') || (can('bill.edit') && isToday(i)));
 const userName = u => db.users.find(x => x.username === u)?.name || u || '-';
-const billChip = i => i.void ? `<span class="chip bad">ยกเลิกแล้ว</span>${i.void.kind === 'fix' && !i.replacedBy ? ' <span class="chip warn">รอออกบิลใหม่</span>' : ''}` : i.voidReq ? '<span class="chip warn">ขอยกเลิก</span>' : i.edits?.length ? '<span class="chip info">แก้ไขแล้ว</span>' : '<span class="chip ok">ชำระแล้ว</span>';
+const billChip = i => i.void ? `<span class="chip bad">ยกเลิกแล้ว</span>${i.void.kind === 'fix' && !i.replacedBy ? ' <span class="chip warn">รอออกบิลใหม่</span>' : ''}` : i.voidReq ? '<span class="chip warn">ขอยกเลิก</span>' : oweOf(i) > 0 ? `<span class="chip bad">ค้าง ${baht(oweOf(i))}</span>` : i.edits?.length ? '<span class="chip info">แก้ไขแล้ว</span>' : '<span class="chip ok">ชำระแล้ว</span>';
 function billRange(k) {
   const T = today(), r = {today:[T, T], yest:[addDays(T, -1), addDays(T, -1)], week:[addDays(T, -6), T], month:[T.slice(0, 8) + '01', T]}[k];
   [billF.from, billF.to] = r; route();
 }
 function viewBills() {
   const T = today(); billF.from ||= T; billF.to ||= T;
-  $('#topActions').innerHTML = can('pos.sell') ? `<a class="btn p" href="#pos">${IC.cash}ขาย / ชำระเงิน</a>` : '';
+  $('#topActions').innerHTML = (can('cash.close') ? `<a class="btn" href="#close" onclick="closeD=''">${IC.check}ปิดยอดสิ้นวัน</a>` : '') + (can('pos.sell') ? `<a class="btn p" href="#pos">${IC.cash}ขาย / ชำระเงิน</a>` : '');
   $('#pageSub').textContent = billF.from === billF.to ? thLong(billF.from) : `${thDate(billF.from)} – ${thDate(billF.to)}`;
   const pre = [['today', 'วันนี้', T, T], ['yest', 'เมื่อวาน', addDays(T, -1), addDays(T, -1)], ['week', '7 วัน', addDays(T, -6), T], ['month', 'เดือนนี้', T.slice(0, 8) + '01', T]];
   const reqs = can('bill.void') ? db.invoices.filter(i => i.voidReq && !i.void) : [];
@@ -2014,7 +2413,7 @@ function viewBills() {
     <div id="billSum"></div>
     <div class="toolbar" style="margin-top:18px"><input class="inp search" placeholder="ค้นหาเลขที่บิล / ลูกค้า / เบอร์โทร" value="${esc(billF.q)}" oninput="billF.q=this.value;renderBills()">
       <select class="inp" onchange="billF.method=this.value;renderBills()"><option value="">ทุกช่องทาง</option>${METHODS.map(m => opt(m, m, billF.method)).join('')}</select>
-      <select class="inp" onchange="billF.st=this.value;renderBills()"><option value="">ทุกสถานะ</option>${[['ok', 'ชำระแล้ว'], ['req', 'ขอยกเลิก'], ['void', 'ยกเลิกแล้ว']].map(([k, l]) => opt(k, l, billF.st)).join('')}</select>
+      <select class="inp" onchange="billF.st=this.value;renderBills()"><option value="">ทุกสถานะ</option>${[['ok', 'ชำระแล้ว'], ['due', 'ค้างชำระ (ทุกวัน)'], ['req', 'ขอยกเลิก'], ['void', 'ยกเลิกแล้ว']].map(([k, l]) => opt(k, l, billF.st)).join('')}</select>
       <label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" ${billF.mine ? 'checked' : ''} onchange="billF.mine=this.checked;renderBills()"> เฉพาะที่ฉันรับเงิน</label></div>
     <div class="card" style="padding:6px 8px;overflow:auto"><table><thead><tr><th>เลขที่</th><th>วันเวลา</th><th>ลูกค้า</th><th>รายการ</th><th>ผู้รับเงิน</th><th>ชำระโดย</th><th>สถานะ</th><th class="num">ยอดสุทธิ</th></tr></thead><tbody id="billBody"></tbody></table></div>`;
   renderBills();
@@ -2022,13 +2421,13 @@ function viewBills() {
 function renderBills() {
   const q = billF.q.trim().toLowerCase();
   const rows = db.invoices.filter(i => { const c = byId('customers', i.customerId);
-    return i.date >= billF.from && i.date <= billF.to && (!billF.method || i.method === billF.method) && (!billF.mine || i.cashier === me.username)
-      && (!billF.st || (billF.st === 'void' ? i.void : billF.st === 'req' ? i.voidReq && !i.void : !i.void))
+    return (billF.st === 'due' || (i.date >= billF.from && i.date <= billF.to)) && (!billF.method || paysOf(i).some(p => p.method === billF.method)) && (!billF.mine || i.cashier === me.username)
+      && (!billF.st || (billF.st === 'void' ? i.void : billF.st === 'due' ? oweOf(i) > 0 : billF.st === 'req' ? i.voidReq && !i.void : !i.void))
       && (!q || [i.no, c?.name, c?.nick, c?.hn, c?.phone, digits(c?.phone)].join(' ').toLowerCase().includes(q)); })
     .sort((a, b) => (b.date + b.time + b.no).localeCompare(a.date + a.time + a.no));
-  const ok = rows.filter(i => !i.void), vd = rows.filter(i => i.void);
+  const inR = db.invoices.filter(i => i.date >= billF.from && i.date <= billF.to), ok = inR.filter(i => !i.void), vd = inR.filter(i => i.void), mv = cashMoves(billF.from, billF.to), bm = byMethod(mv), owe = ok.reduce((a, i) => a + oweOf(i), 0);
   const box = (l, v, d) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
-  $('#billSum').innerHTML = `<div class="grid g4">${box('ยอดรับสุทธิ', baht(ok.reduce((a, i) => a + i.total, 0)), `${ok.length} บิล${vd.length ? ` · ยกเลิก ${vd.length} บิล (${baht(vd.reduce((a, i) => a + i.total, 0))})` : ''}`)}${METHODS.map(m => { const x = ok.filter(i => i.method === m); return box(m, baht(x.reduce((a, i) => a + i.total, 0)), `${x.length} บิล`); }).join('')}</div>`;
+  $('#billSum').innerHTML = `<div class="grid g4">${box('ยอดขายในช่วงนี้', baht(ok.reduce((a, i) => a + i.total, 0)), `${ok.length} บิล${owe ? ` · ค้างชำระ ${baht(owe)}` : ''}${vd.length ? ` · ยกเลิก ${vd.length}` : ''}`)}${METHODS.map(m => box(`รับจริง · ${m}`, baht(bm[m]), `${mv.filter(x => x.method === m && x.amount > 0).length} รายการ`)).join('')}</div><p class="small muted" style="margin:8px 2px 0">รับจริง = เงินที่เข้าในช่วงนี้ รวมมัดจำและหนี้เก่าที่มาจ่าย หักเงินคืน</p>`;
   $('#billBody').innerHTML = rows.slice(0, 400).map(i => `<tr class="click" onclick="showReceipt('${i.id}')"><td><b>${i.no}</b></td><td style="white-space:nowrap">${thDate(i.date)} <span class="muted">${i.time || ''}</span></td><td>${esc(custName(i.customerId))}</td><td class="small ell" style="max-width:220px">${esc(i.items.map(x => x.name).join(', '))}</td><td class="small">${esc(userName(i.cashier))}</td><td class="small">${i.method}</td><td>${billChip(i)}</td><td class="num"><b style="${i.void ? 'text-decoration:line-through;color:var(--mute)' : ''}">${baht(i.total)}</b></td></tr>`).join('') || '<tr><td colspan="8" class="empty">ไม่มีบิลตามที่เลือก</td></tr>';
 }
 /* status banner, change log and actions shown around the printable receipt */
@@ -2048,6 +2447,8 @@ function billActions(i) {
     else if (i.voidReq.by === me.username) B('', 'rejectVoid', 'ถอนคำขอ');
     return b.join('');
   }
+  if (oweOf(i) > 0 && can('pos.sell')) B('r', 'openPayMore', 'รับชำระเพิ่ม');
+  if (canTax(i)) B('', 'openTax', i.tax ? 'ใบกำกับภาษี' : 'ออกใบกำกับภาษี');
   if (can('bill.void')) B('danger', 'openVoidBill', 'ยกเลิกบิล'); else if (can('bill.edit')) B('danger', 'openVoidBill', 'ขอยกเลิกบิล');
   if (canEditBill(i)) B('', 'openEditBill', 'แก้ไข');
   return b.join('');
@@ -2055,7 +2456,7 @@ function billActions(i) {
 function openEditBill(id) {
   const i = byId('invoices', id); if (!canEditBill(i)) return deny();
   openModal({title:`แก้ไขบิล ${i.no}`, body:`<form class="form" onsubmit="event.preventDefault();saveEditBill('${id}')">
-    <label>ชำระโดย<select class="inp" name="method">${METHODS.map(m => opt(m, m, i.method)).join('')}</select></label>
+    ${paysOf(i).map((p, k) => p.method === DEP ? '' : `<label>${baht2(p.amount)} ชำระโดย<select class="inp" name="pm${k}">${METHODS.map(m => opt(m, m, p.method)).join('')}</select></label>`).join('')}
     <label>ผู้ขาย / ผู้ให้บริการ (คิดค่าคอม)<select class="inp" name="staffId"><option value="">— ไม่ระบุ —</option>${db.staff.map(s => opt(s.id, s.name, i.staffId)).join('')}</select></label>
     <label class="full">เหตุผลที่แก้ *<input class="inp" name="reason" required placeholder="เช่น กดช่องทางชำระผิด"></label>
     <div class="full small muted">ถ้ารายการ ราคา ส่วนลด หรือลูกค้าผิด ให้ยกเลิกบิลแล้วออกบิลใหม่ เพื่อให้ตรวจสอบย้อนหลังได้</div><button hidden></button></form>`,
@@ -2063,13 +2464,13 @@ function openEditBill(id) {
 }
 function saveEditBill(id) {
   const i = byId('invoices', id); if (!canEditBill(i)) return deny();
-  const f = formData(), what = [];
-  if (f.method !== i.method) what.push(`ชำระโดย: ${i.method} → ${f.method}`);
+  const f = formData(), what = [], ps = paysOf(i).map(p => ({...p}));
+  for (const [k, p] of ps.entries()) if (f['pm' + k] && f['pm' + k] !== p.method) { if (dayClosed(p.date || i.date)) return toast('ปิดยอดวันนั้นไปแล้ว ต้องเปิดยอดใหม่ก่อนแก้ช่องทางชำระ', 'bad'); what.push(`ชำระโดย: ${p.method} → ${f['pm' + k]}`); p.method = f['pm' + k]; }
   if (f.staffId !== (i.staffId || '')) what.push(`ผู้ขาย: ${staffName(i.staffId)} → ${staffName(f.staffId)}`);
   if (!what.length) return toast('ยังไม่มีอะไรเปลี่ยน');
   if (!f.reason.trim()) return toast('กรุณาระบุเหตุผล', 'bad');
   if (f.staffId !== (i.staffId || '')) { i.commRate = byId('staff', f.staffId)?.commission ?? 0; db.usages.forEach(u => { if (u.invoiceId === id && !u.txId) u.staffId = f.staffId; }); }
-  i.method = f.method; i.staffId = f.staffId;
+  i.payments = ps; i.method = payLabel(ps, oweOf(i)); i.staffId = f.staffId;
   (i.edits ||= []).push({at:new Date().toISOString(), by:me.username, what:what.join(' · '), reason:f.reason.trim()});
   audit('แก้ไขบิล', `${i.no} · ${what.join(' · ')} · ${f.reason.trim()}`);
   save(); route(); showReceipt(id); toast('แก้ไขบิลแล้ว', 'ok');
@@ -2095,6 +2496,7 @@ function openVoidBill(id) {
   openModal({title:`${boss ? 'ยกเลิกบิล' : 'ขอยกเลิกบิล'} ${i.no}`, body:`<div style="margin-bottom:14px"><b>${esc(custName(i.customerId))}</b> · ${baht(i.total)} · ${i.method}${i.voidReq ? `<div class="small muted">ขอโดย ${esc(userName(i.voidReq.by))}</div>` : ''}</div>
     <form class="form" style="grid-template-columns:1fr" onsubmit="event.preventDefault();submitVoid('${id}')">
     <div class="lbl" style="margin:0">ยกเลิกเพราะอะไร</div>${radio('kind', 'fix', r.kind === 'fix', 'ข้อมูลในบิลผิด', 'ยกเลิกแล้วออกบิลใหม่ที่ถูกต้องแทน')}${radio('kind', 'refund', r.kind === 'refund', 'คืนเงินลูกค้า', 'ระบบบันทึกการยกเลิก ส่วนการคืนเงินจริงทำที่เคาน์เตอร์')}
+    ${i.tax ? `<div class="alert warn" style="margin:0">บิลนี้ออกใบกำกับภาษีเต็มรูป ${i.tax.no} แล้ว ต้องแจ้งผู้ทำบัญชีเพื่อออกใบลดหนี้</div>` : ''}
     ${svc ? opd ? '<div class="small muted">บิลนี้มีบันทึก OPD แล้ว ระบบจะเก็บประวัติการรักษาไว้ และไม่คืนยาที่ใช้ไป</div>' : `<div class="lbl" style="margin:6px 0 0">บริการในบิลนี้ทำไปแล้วหรือยัง</div>${radio('performed', '1', r.performed, 'ทำไปแล้ว', 'เก็บประวัติการรับบริการ ไม่คืนยาและวัสดุ')}${radio('performed', '0', !r.performed, 'ยังไม่ได้ทำ', 'ลบประวัติของบิลนี้ และคืนยาและวัสดุเข้าคลัง')}` : ''}
     <label>เหตุผล *<input class="inp" name="reason" required value="${esc(r.reason)}" placeholder="เช่น เลือกบริการผิด"></label>
     <div class="small muted">สินค้าในบิลจะคืนเข้าคลัง คอร์สที่ซื้อจะถูกยกเลิก และยอดขายกับค่าคอมของบิลนี้จะถูกหักออก${boss ? '' : ' หลังผู้จัดการอนุมัติ'}</div><button hidden></button></form>`,
@@ -2124,6 +2526,7 @@ function returnStock(i, type) {
 function voidBill(id, v) {
   const i = byId('invoices', id); if (!can('bill.void') || i.void) return deny();
   const blk = voidBlock(i); if (blk) return toast(blk, 'bad');
+  if (lockedToday()) return;
   const ap = billAppt(i), used = billUsages(i); v.performed = v.performed || billHasOPD(i);
   if (i.voidReq) v.askedBy = i.voidReq.by;
   returnStock(i, 'sale');
@@ -2131,13 +2534,15 @@ function voidBill(id, v) {
   else { returnStock(i, 'use'); db.usages = db.usages.filter(u => !used.includes(u)); }
   db.credits = db.credits.filter(c => c.invoiceId !== i.id);
   if (ap) { if (!v.performed) { ap.status = v.kind === 'fix' ? 'arrived' : 'cancel'; delete ap.unpaid; ap.bomDone = false; } else if (v.kind === 'fix') ap.unpaid = true; }
+  v.date = today(); v.back = paysOf(i).filter(p => p.method !== DEP).map(p => ({method:p.method, amount:p.amount}));
+  const dep = sumAmt(paysOf(i).filter(p => p.method === DEP)); if (dep) db.deposits.push({id:uid(), no:i.no, customerId:i.customerId, date:today(), time:nowHM(), amount:dep, method:DEP, kind:'return', ref:i.id, by:me.username});
   i.void = v; delete i.voidReq;
   audit('ยกเลิกบิล', `${i.no} · ${baht(i.total)} · ${v.kind === 'fix' ? 'ออกบิลใหม่แทน' : 'คืนเงิน'} · ${v.reason}`);
   save(); route(); showReceipt(id); toast(`ยกเลิกบิล ${i.no} แล้ว`, 'ok');
 }
 function reissueBill(id) {
   const i = byId('invoices', id); if (!can('pos.sell') || !i.void || i.replacedBy) return deny();
-  pos = newPos(); Object.assign(pos, {customerId:i.customerId, staffId:i.staffId, items:i.items.map(x => ({...x})), discount:i.discount, method:i.method, apptId:billAppt(i) ? i.apptId : null, reissueOf:id});
+  pos = newPos(); Object.assign(pos, {customerId:i.customerId, staffId:i.staffId, items:i.items.map(x => ({...x})), discount:i.discount, method:paysOf(i).find(p => p.method !== DEP)?.method || METHODS[0], split:paysOf(i).length !== 1 || paysOf(i)[0].amount !== i.total || paysOf(i)[0].method === DEP, pay:paysOf(i).reduce((o, p) => (o[p.method] = round2((o[p.method] || 0) + p.amount), o), {}), apptId:billAppt(i) ? i.apptId : null, reissueOf:id});
   closeModal(); goPOS();
 }
 /* the voided bill a new sale replaces, whether reissued from the bill or collected again from the unpaid list */
@@ -2153,13 +2558,13 @@ function viewServices() {
   const head = `<div class="toolbar"><div class="tabs"><button class="${svcTab === 'service' ? 'on' : ''}" onclick="svcTab='service';route()">หัตถการ / บริการ (${db.services.length})</button><button class="${svcTab === 'course' ? 'on' : ''}" onclick="svcTab='course';route()">คอร์ส / แพ็กเกจ (${db.courses.length})</button></div></div>`;
   if (svcTab === 'service') {
     $('#view').innerHTML = head + `<p class="small muted" style="margin:-4px 0 14px">BOM (Bill of Materials) คือยาและวัสดุที่ใช้ต่อการทำหัตถการ 1 ครั้ง — ระบบตัดสต็อกตาม BOM อัตโนมัติเมื่อบันทึกการรักษา ตัดคอร์ส หรือขายบริการ</p>` +
-      CATS.map(cat => `<div class="card" style="margin-bottom:16px;padding:16px 8px 6px"><h3 style="padding:0 12px">${CAT_TH[cat]}</h3><table><thead><tr><th>ชื่อบริการ</th><th>เวลา</th><th>วัสดุต่อครั้ง (BOM)</th>${sc ? '<th class="num">ต้นทุนวัสดุ</th><th class="num">กำไรขั้นต้น</th>' : ''}<th class="num">ราคา</th><th></th></tr></thead><tbody>
+      CATS.map(cat => `<div class="card" style="margin-bottom:16px;padding:16px 8px 6px"><h3 style="padding:0 12px">${CAT_TH[cat]}</h3><table><thead><tr><th>ชื่อบริการ</th><th>เวลา</th><th>วัสดุต่อครั้ง (BOM)</th>${sc ? '<th class="num">ต้นทุนวัสดุ</th><th class="num">กำไรขั้นต้น</th>' : ''}<th class="num">ค่ามือ</th><th class="num">ราคา</th><th></th></tr></thead><tbody>
       ${db.services.filter(s => s.cat === cat).map(s => { const cost = bomCost(s), gm = s.price ? Math.round((1 - cost / s.price) * 100) : 0;
         return `<tr><td><b>${esc(s.name)}</b></td><td class="muted small" style="white-space:nowrap">${s.duration} นาที</td><td class="small">${(s.bom || []).length ? s.bom.map(b => { const p = byId('products', b.productId); return p ? `<span class="chip mute" style="margin:1px">${esc(shortName(p.name))} ${fmtNum(b.qty)} ${esc(p.unit)}</span>` : ''; }).join(' ') : '<span class="chip warn">ยังไม่กำหนด BOM</span>'}</td>
-        ${sc ? `<td class="num">${baht(cost)}</td><td class="num"><span class="chip ${gm >= 60 ? 'ok' : gm >= 30 ? 'warn' : 'bad'}">${gm}%</span></td>` : ''}<td class="num"><b>${baht(s.price)}</b></td><td class="num">${ce ? `<button class="btn sm ghost" onclick="openSvcForm(byId('services','${s.id}'))">แก้ไข</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="7" class="empty">ยังไม่มีบริการ</td></tr>'}</tbody></table></div>`).join('');
+        ${sc ? `<td class="num">${baht(cost)}</td><td class="num"><span class="chip ${gm >= 60 ? 'ok' : gm >= 30 ? 'warn' : 'bad'}">${gm}%</span></td>` : ''}<td class="num muted">${feeText(s)}</td><td class="num"><b>${baht(s.price)}</b></td><td class="num">${ce ? `<button class="btn sm ghost" onclick="openSvcForm(byId('services','${s.id}'))">แก้ไข</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="8" class="empty">ยังไม่มีบริการ</td></tr>'}</tbody></table></div>`).join('');
   } else {
-    $('#view').innerHTML = head + `<div class="card" style="padding:6px 8px"><table><thead><tr><th>ชื่อคอร์ส</th><th>บริการ</th><th class="num">จำนวนครั้ง</th><th class="num">ราคาคอร์ส</th><th class="num">เฉลี่ย/ครั้ง</th><th class="num">ประหยัด</th><th></th></tr></thead><tbody>
-      ${db.courses.map(c => { const s = byId('services', c.serviceId); const sv = s ? Math.round((1 - c.price / (s.price * c.sessions)) * 100) : 0; return `<tr><td><b>${esc(c.name)}</b></td><td class="muted">${esc(s?.name || '-')}</td><td class="num">${c.sessions}</td><td class="num"><b>${baht(c.price)}</b></td><td class="num">${baht(c.price / c.sessions)}</td><td class="num">${sv > 0 ? `<span class="chip ok">${sv}%</span>` : '-'}</td><td class="num">${can('catalog.edit') ? `<button class="btn sm ghost" onclick="openCourseForm(byId('courses','${c.id}'))">แก้ไข</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
+    $('#view').innerHTML = head + `<div class="card" style="padding:6px 8px"><table><thead><tr><th>ชื่อคอร์ส</th><th>บริการ</th><th class="num">จำนวนครั้ง</th><th class="num">อายุ</th><th class="num">ราคาคอร์ส</th><th class="num">เฉลี่ย/ครั้ง</th><th class="num">ประหยัด</th><th></th></tr></thead><tbody>
+      ${db.courses.map(c => { const s = byId('services', c.serviceId); const sv = s ? Math.round((1 - c.price / (s.price * c.sessions)) * 100) : 0; return `<tr><td><b>${esc(c.name)}</b></td><td class="muted">${esc(s?.name || '-')}</td><td class="num">${c.sessions}</td><td class="num muted">${c.validDays ? c.validDays + ' วัน' : 'ไม่จำกัด'}</td><td class="num"><b>${baht(c.price)}</b></td><td class="num">${baht(c.price / c.sessions)}</td><td class="num">${sv > 0 ? `<span class="chip ok">${sv}%</span>` : '-'}</td><td class="num">${can('catalog.edit') ? `<button class="btn sm ghost" onclick="openCourseForm(byId('courses','${c.id}'))">แก้ไข</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
   }
 }
 function bomRow(b = {}) {
@@ -2173,6 +2578,7 @@ function openSvcForm(s = {}) {
     <label>หมวดหมู่<select class="inp" name="cat">${CATS.map(c => opt(c, CAT_TH[c], s.cat)).join('')}</select></label>
     <label>ระยะเวลา (นาที)<input class="inp" type="number" name="duration" min="15" step="15" value="${s.duration || 30}" required></label>
     <label>ราคา (บาท)<input class="inp" type="number" name="price" min="0" value="${s.price ?? ''}" required></label>
+    <label>ค่ามือต่อเคสตัดคอร์ส<div style="display:flex;gap:6px"><input class="inp" type="number" name="feeV" min="0" step="any" value="${s.fee?.v || ''}" placeholder="0" style="flex:1"><select class="inp" name="feeT" style="width:auto">${opt('baht', 'บาท/ครั้ง', s.fee?.type)}${opt('pct', '% ของราคาคอร์สต่อครั้ง', s.fee?.type)}</select></div></label>
     <div class="full"><div class="lbl">วัสดุที่ใช้ต่อการทำ 1 ครั้ง (BOM) — ตัดสต็อกอัตโนมัติ</div><div id="bomRows">${(s.bom || []).map(bomRow).join('')}</div>
       <button type="button" class="btn sm" onclick="$('#bomRows').insertAdjacentHTML('beforeend', bomRow())">+ เพิ่มวัสดุ</button></div>
     <button hidden></button></form>`,
@@ -2181,6 +2587,7 @@ function openSvcForm(s = {}) {
 function saveSvc(id) {
   if (!can('catalog.edit')) return deny();
   const f = formData(); f.price = Number(f.price); f.duration = Number(f.duration);
+  f.fee = {type:f.feeT, v:Math.max(0, Number(f.feeV) || 0)}; delete f.feeT; delete f.feeV; if (f.fee.type === 'pct' && f.fee.v > 100) return toast('เปอร์เซ็นต์ค่ามือต้องไม่เกิน 100', 'bad');
   const agg = {};
   document.querySelectorAll('#bomRows .bom-row').forEach(r => { const pid = r.querySelector('select').value, q = Number(r.querySelector('input').value) || 0; if (pid && q > 0) agg[pid] = round2((agg[pid] || 0) + q); });
   f.bom = Object.entries(agg).map(([productId, qty]) => ({productId, qty}));
@@ -2194,12 +2601,12 @@ function openCourseForm(c = {}) {
     <label class="full">ชื่อคอร์ส<input class="inp" name="name" value="${esc(c.name)}" required></label>
     <label class="full">บริการในคอร์ส<select class="inp" name="serviceId">${db.services.map(s => opt(s.id, `${s.name} (${baht(s.price)})`, c.serviceId)).join('')}</select></label>
     <label>จำนวนครั้ง<input class="inp" type="number" name="sessions" min="1" value="${c.sessions || 5}" required></label>
-    <label>ราคาคอร์ส (บาท)<input class="inp" type="number" name="price" min="0" value="${c.price ?? ''}" required></label><button hidden></button></form>`,
+    <label>ราคาคอร์ส (บาท)<input class="inp" type="number" name="price" min="0" value="${c.price ?? ''}" required></label><label>อายุคอร์ส (วัน)<input class="inp" type="number" name="validDays" min="0" value="${c.validDays || ''}" placeholder="ไม่มีวันหมดอายุ"></label><button hidden></button></form>`,
     foot:`${c.id ? `<button class="btn danger" onclick="delItem('courses','${c.id}')">ลบ</button><div class="sp"></div>` : ''}<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="$('#modal form').requestSubmit()">บันทึก</button>`});
 }
 function saveCourse(id) {
   if (!can('catalog.edit')) return deny();
-  const f = formData(); f.price = Number(f.price); f.sessions = Number(f.sessions);
+  const f = formData(); f.price = Number(f.price); f.sessions = Number(f.sessions); f.validDays = Math.max(0, Math.round(Number(f.validDays) || 0));
   if (id) Object.assign(byId('courses', id), f); else db.courses.push({id:uid(), ...f});
   audit(id ? 'แก้ไขคอร์ส' : 'เพิ่มคอร์ส', `${f.name} ${baht(f.price)}`);
   save(); closeModal(); route(); toast('บันทึกแล้ว', 'ok');
@@ -2330,12 +2737,12 @@ function adjustStock(id) {
 let staffMonth = monthOf(today());
 /* commission per bill: the rate is fixed when the bill is made, so changing a rate later does not rewrite past months */
 const rateOf = i => i.commRate ?? byId('staff', i.staffId)?.commission ?? 0;
-const commOf = i => i.total * rateOf(i) / 100;
+const commOf = i => netOf(i) * rateOf(i) / 100;
 function staffStats(id, m) {
   const bs = bills().filter(i => i.staffId === id && monthOf(i.date) === m), cases = db.usages.filter(u => u.staffId === id && monthOf(u.date) === m);
-  const lines = bs.flatMap(i => { const g = i.items.reduce((a, x) => a + x.price * x.qty, 0), k = g ? i.total / g : 0;
+  const lines = bs.flatMap(i => { const g = i.items.reduce((a, x) => a + x.price * x.qty, 0), k = g ? netOf(i) / g : 0;
     return i.items.map(x => { const net = x.price * x.qty * k; return {x, net, comm:net * rateOf(i) / 100, grp:x.type === 'service' ? CAT_TH[byId('services', x.refId)?.cat] || 'บริการอื่น' : TYPE_TH[x.type]}; }); });
-  return {bs, cases, lines, sales:bs.reduce((a, i) => a + i.total, 0), disc:bs.reduce((a, i) => a + (i.discount || 0), 0), comm:bs.reduce((a, i) => a + commOf(i), 0)};
+  return {bs, cases, lines, sales:bs.reduce((a, i) => a + netOf(i), 0), fees:cases.reduce((a, u) => a + feeOf(u), 0), disc:bs.reduce((a, i) => a + (i.discount || 0), 0), comm:bs.reduce((a, i) => a + commOf(i), 0)};
 }
 function viewStaffDetail(id) {
   const s = byId('staff', id), all = can('staff.all');
@@ -2344,24 +2751,25 @@ function viewStaffDetail(id) {
   const [y, mo] = m.split('-').map(Number), nd = new Date(y, mo, 0).getDate(), rates = [...new Set(d.bs.map(rateOf))];
   const group = key => Object.values(d.lines.reduce((o, l) => { const k = key(l), g = o[k] ||= {l:k, v:0, net:0, qty:0, grp:l.grp}; g.v += l.comm; g.net += l.net; g.qty += l.x.qty; return o; }, {})).sort((a, b) => b.v - a.v);
   const items = group(l => l.x.name), open = can('bill.view') || can('cust.spend') || can('pos.sell');
-  const cs = Object.values(d.cases.reduce((o, u) => { const g = o[u.serviceId] ||= {n:svcName(u.serviceId), paid:0, course:0}; g[u.source === 'course' ? 'course' : 'paid']++; return o; }, {})).sort((a, b) => b.paid + b.course - a.paid - a.course);
-  const nCourse = d.cases.filter(u => u.source === 'course').length, diff = d.comm - prev.comm;
+  const cs = Object.values(d.cases.reduce((o, u) => { const g = o[u.serviceId] ||= {n:svcName(u.serviceId), paid:0, course:0, fee:0}; g[u.source === 'course' ? 'course' : 'paid']++; g.fee += feeOf(u); return o; }, {})).sort((a, b) => b.paid + b.course - a.paid - a.course);
+  d.pay = d.comm + d.fees; prev.pay = prev.comm + prev.fees; const cats = group(l => l.grp); if (d.fees) cats.push({l:'ค่ามือเคสตัดคอร์ส', v:d.fees, c:'var(--vio)'});
+  const nCourse = d.cases.filter(u => u.source === 'course').length, diff = d.pay - prev.pay;
   $('#pageTitle').textContent = all ? `ค่าคอม · ${s.name}` : 'รายละเอียดค่าคอมของฉัน';
   $('#pageSub').textContent = `${s.role} · ${new Date(y, mo - 1, 1).toLocaleDateString('th-TH', {month:'long', year:'numeric'})}`;
   $('#topActions').innerHTML = `<a class="btn ghost" href="#staff">${IC.back}${all ? 'พนักงานทั้งหมด' : 'กลับ'}</a><input type="month" class="inp" value="${m}" onchange="staffMonth=this.value||monthOf(today());route()"><button class="btn" onclick="exportComm('${id}')">⬇ ส่งออก CSV</button>`;
   const box = (l, v, t) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${t}</div></div>`;
   $('#view').innerHTML = `<div class="grid g4">
-      ${box('ค่าคอมเดือนนี้', baht(d.comm), prev.comm ? `<b class="${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '▲' : '▼'} ${baht(Math.abs(diff))}</b> จากเดือนก่อน (${baht(prev.comm)})` : 'เดือนก่อนไม่มีค่าคอม')}
-      ${box('ยอดขายสุทธิ', baht(d.sales), `ก่อนหักส่วนลด ${baht(d.sales + d.disc)}`)}
+      ${box('ค่าคอม + ค่ามือ', baht(d.pay), prev.pay ? `<b class="${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '▲' : '▼'} ${baht(Math.abs(diff))}</b> จากเดือนก่อน (${baht(prev.pay)})` : 'เดือนก่อนไม่มีรายการ')}
+      ${box('ยอดขายสุทธิ', baht(d.sales), `ส่วนลดที่ให้ ${baht(d.disc)}`)}
       ${box('จำนวนบิล', fmt(d.bs.length), `เฉลี่ย ${baht(d.bs.length ? d.sales / d.bs.length : 0)} / บิล`)}
       ${box('เคสที่ให้บริการ', fmt(d.cases.length), `ชำระเงิน ${d.cases.length - nCourse} · ตัดคอร์ส ${nCourse}`)}</div>
-    <div class="card" style="margin-top:18px"><b>คิดอย่างไร:</b> ${rates.length > 1 ? 'รวมค่าคอมทีละบิล (เดือนนี้มีหลายอัตรา ดูในตารางบิล)' : `ยอดขายสุทธิ ${baht(d.sales)} × ${rates[0] ?? s.commission}%`} = <b>${baht(d.comm)}</b>
-      <div class="small muted" style="margin-top:4px">คิดจากยอดหลังหักส่วนลด ไม่รวมบิลที่ยกเลิก เคสตัดคอร์สนับเป็นผลงาน แต่ไม่มีค่าคอม เพราะคิดให้ผู้ขายไปแล้วตอนขายคอร์ส</div></div>
-    <div class="grid g12" style="margin-top:18px"><div class="card"><h3>ค่าคอมแยกตามประเภท</h3>${hbars(group(l => l.grp))}</div>
+    <div class="card" style="margin-top:18px"><b>คิดอย่างไร:</b> ${rates.length > 1 ? 'รวมค่าคอมทีละบิล (เดือนนี้มีหลายอัตรา ดูในตารางบิล)' : `ยอดขายสุทธิ ${baht(d.sales)} × ${rates[0] ?? s.commission}%`} = ค่าคอม <b>${baht(d.comm)}</b> + ค่ามือ <b>${baht(d.fees)}</b> จาก ${nCourse} เคสตัดคอร์ส = <b>${baht(d.pay)}</b>
+      <div class="small muted" style="margin-top:4px">ค่าคอมคิดจากยอดหลังหักส่วนลด${d.bs.some(i => i.vat) ? 'และ VAT' : ''} ไม่รวมบิลที่ยกเลิก ส่วนเคสตัดคอร์ส ค่าคอมเป็นของผู้ขายคอร์ส ผู้ทำได้ค่ามือตามที่ตั้งไว้ในแต่ละหัตถการ${d.bs.some(i => oweOf(i) > 0) ? ` เดือนนี้มีบิลที่ลูกค้ายังค้าง ${baht(d.bs.reduce((a, i) => a + oweOf(i), 0))}` : ''}</div></div>
+    <div class="grid g12" style="margin-top:18px"><div class="card"><h3>ค่าคอมแยกตามประเภท</h3>${hbars(cats)}</div>
       <div class="card"><h3>ค่าคอมรายวัน <small>หน่วย: บาท</small></h3>${bars(Array.from({length:nd}, (_, i) => { const k = `${m}-${z(i + 1)}`; return {l:String(i + 1), v:d.bs.filter(b => b.date === k).reduce((a, b) => a + commOf(b), 0), hl:k === today()}; }), 200)}</div></div>
     <div class="grid g21" style="margin-top:18px"><div class="card" style="padding:16px 8px 6px;overflow:auto"><h3 style="padding:0 12px">ค่าคอมแยกตามรายการ</h3><table><thead><tr><th>รายการ</th><th class="num">จำนวน</th><th class="num">ยอดสุทธิ</th><th class="num">ค่าคอม</th><th class="num">สัดส่วน</th></tr></thead><tbody>${items.map(g => `<tr><td>${esc(g.l)}<div class="small muted">${esc(g.grp)}</div></td><td class="num">${fmt(g.qty)}</td><td class="num">${baht(g.net)}</td><td class="num"><b>${baht(g.v)}</b></td><td class="num muted">${d.comm ? Math.round(g.v / d.comm * 100) : 0}%</td></tr>`).join('') || '<tr><td colspan="5" class="empty">ไม่มียอดขายในเดือนนี้</td></tr>'}</tbody></table></div>
-      <div class="card" style="padding:16px 8px 6px"><h3 style="padding:0 12px">เคสแยกตามหัตถการ</h3><table><thead><tr><th>หัตถการ</th><th class="num">ชำระเงิน</th><th class="num">ตัดคอร์ส</th></tr></thead><tbody>${cs.map(c => `<tr><td>${esc(c.n)}</td><td class="num">${c.paid || '-'}</td><td class="num">${c.course || '-'}</td></tr>`).join('') || '<tr><td colspan="3" class="empty">ไม่มีเคส</td></tr>'}</tbody></table></div></div>
-    <div class="card" style="margin-top:18px;padding:16px 8px 6px;overflow:auto"><h3 style="padding:0 12px">บิลที่ได้ค่าคอม <small>${d.bs.length} บิล${open ? ' · คลิกเพื่อดูใบเสร็จ' : ''}</small></h3><table><thead><tr><th>วันที่</th><th>เลขที่</th><th>ลูกค้า</th><th>รายการ</th><th class="num">ส่วนลด</th><th class="num">ยอดสุทธิ</th><th class="num">อัตรา</th><th class="num">ค่าคอม</th></tr></thead><tbody>${d.bs.slice().sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).map(i => `<tr ${open ? `class="click" onclick="showReceipt('${i.id}')"` : ''}><td style="white-space:nowrap">${thDate(i.date)}</td><td class="muted">${i.no}</td><td>${esc(custName(i.customerId))}</td><td class="small">${esc(i.items.map(x => x.name + (x.qty > 1 ? ' ×' + x.qty : '')).join(', '))}</td><td class="num muted">${i.discount ? baht(i.discount) : '-'}</td><td class="num">${baht(i.total)}</td><td class="num muted">${rateOf(i)}%</td><td class="num"><b>${baht(commOf(i))}</b></td></tr>`).join('') || '<tr><td colspan="8" class="empty">ไม่มีบิลในเดือนนี้</td></tr>'}</tbody></table></div>`;
+      <div class="card" style="padding:16px 8px 6px"><h3 style="padding:0 12px">เคสแยกตามหัตถการ</h3><table><thead><tr><th>หัตถการ</th><th class="num">ชำระเงิน</th><th class="num">ตัดคอร์ส</th><th class="num">ค่ามือ</th></tr></thead><tbody>${cs.map(c => `<tr><td>${esc(c.n)}</td><td class="num">${c.paid || '-'}</td><td class="num">${c.course || '-'}</td><td class="num">${c.fee ? baht(c.fee) : '-'}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">ไม่มีเคส</td></tr>'}</tbody></table></div></div>
+    <div class="card" style="margin-top:18px;padding:16px 8px 6px;overflow:auto"><h3 style="padding:0 12px">บิลที่ได้ค่าคอม <small>${d.bs.length} บิล${open ? ' · คลิกเพื่อดูใบเสร็จ' : ''}</small></h3><table><thead><tr><th>วันที่</th><th>เลขที่</th><th>ลูกค้า</th><th>รายการ</th><th class="num">ส่วนลด</th><th class="num">ยอดสุทธิ</th><th class="num">อัตรา</th><th class="num">ค่าคอม</th></tr></thead><tbody>${d.bs.slice().sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).map(i => `<tr ${open ? `class="click" onclick="showReceipt('${i.id}')"` : ''}><td style="white-space:nowrap">${thDate(i.date)}</td><td class="muted">${i.no}</td><td>${esc(custName(i.customerId))}</td><td class="small">${esc(i.items.map(x => x.name + (x.qty > 1 ? ' ×' + x.qty : '')).join(', '))}</td><td class="num muted">${i.discount ? baht(i.discount) : '-'}</td><td class="num">${baht(netOf(i))}</td><td class="num muted">${rateOf(i)}%</td><td class="num"><b>${baht(commOf(i))}</b></td></tr>`).join('') || '<tr><td colspan="8" class="empty">ไม่มีบิลในเดือนนี้</td></tr>'}</tbody></table></div>`;
 }
 function downloadCSV(name, rows) {
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -2370,21 +2778,21 @@ function downloadCSV(name, rows) {
 function exportComm(id) {
   if (!can('staff.all') && id !== me.staffId) return deny();
   const s = byId('staff', id), d = staffStats(id, staffMonth); audit('ส่งออกค่าคอม CSV', `${s.name} ${staffMonth}`);
-  downloadCSV(`commission-${staffMonth}-${s.name.replace(/\s+/g, '_')}.csv`, [['วันที่', 'เลขที่', 'ลูกค้า', 'รายการ', 'ส่วนลด', 'ยอดสุทธิ', 'อัตรา %', 'ค่าคอม'], ...d.bs.map(i => [i.date, i.no, custName(i.customerId), i.items.map(x => `${x.name} x${x.qty}`).join('; '), i.discount, i.total, rateOf(i), round2(commOf(i))])]);
+  downloadCSV(`commission-${staffMonth}-${s.name.replace(/\s+/g, '_')}.csv`, [['วันที่', 'เลขที่', 'ลูกค้า', 'รายการ', 'ส่วนลด', 'ยอดสุทธิ', 'อัตรา %', 'ค่าคอม'], ...d.bs.map(i => [i.date, i.no, custName(i.customerId), i.items.map(x => `${x.name} x${x.qty}`).join('; '), i.discount, netOf(i), rateOf(i), round2(commOf(i))]), ...d.cases.filter(feeOf).map(u => [u.date, 'ค่ามือ', custName(u.customerId), svcName(u.serviceId), '', '', '', feeOf(u)])]);
 }
 function viewStaff(arg) {
   if (arg) return viewStaffDetail(arg);
   const all = can('staff.all'), um = can('users.manage');
   $('#topActions').innerHTML = `<input type="month" class="inp" value="${staffMonth}" onchange="staffMonth=this.value||monthOf(today());route()">${um ? `<button class="btn p" onclick="openStaffForm()">+ เพิ่มพนักงาน</button>` : ''}`;
   if (!all) $('#pageTitle').textContent = 'ผลงาน & ค่าคอมของฉัน';
-  const rows = db.staff.filter(s => all || s.id === me.staffId).map(s => { const d = staffStats(s.id, staffMonth); return {s, sales:d.sales, comm:d.comm, cases:d.cases.length}; });
+  const rows = db.staff.filter(s => all || s.id === me.staffId).map(s => { const d = staffStats(s.id, staffMonth); return {s, sales:d.sales, comm:d.comm, fees:d.fees, cases:d.cases.length}; });
   if (!rows.length) { $('#view').innerHTML = '<div class="card empty">บัญชีนี้ยังไม่ได้เชื่อมกับข้อมูลพนักงาน กรุณาติดต่อผู้จัดการ</div>'; return; }
   $('#view').innerHTML = `<div class="grid g3" style="margin-bottom:18px">
     <div class="card kpi"><div class="l">${all ? 'ยอดขายรวม (มีผู้ขาย)' : 'ยอดขายของฉัน'}</div><div class="v">${baht(rows.reduce((a, b) => a + b.sales, 0))}</div></div>
-    <div class="card kpi"><div class="l">ค่าคอมมิชชันรวม</div><div class="v">${baht(rows.reduce((a, b) => a + b.comm, 0))}</div></div>
+    <div class="card kpi"><div class="l">ค่าคอม + ค่ามือ</div><div class="v">${baht(rows.reduce((a, b) => a + b.comm + b.fees, 0))}</div><div class="d">ค่ามือเคสตัดคอร์ส ${baht(rows.reduce((a, b) => a + b.fees, 0))}</div></div>
     <div class="card kpi"><div class="l">เคสที่ให้บริการ</div><div class="v">${fmt(rows.reduce((a, b) => a + b.cases, 0))}</div><div class="d">รวมการตัดคอร์ส</div></div></div>
-  <div class="card" style="padding:6px 8px"><table><thead><tr><th>พนักงาน</th><th>ตำแหน่ง</th><th>เบอร์โทร</th><th class="num">เคส</th><th class="num">ยอดขาย</th><th class="num">อัตราคอม</th><th class="num">ค่าคอม</th><th></th></tr></thead><tbody>
-    ${rows.map(({s, sales, comm, cases}) => `<tr class="click" onclick="location.hash='#staff/${s.id}'"><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="background:${s.color}22;color:${s.color}">${esc(s.name.replace(/^(พญ\.|นพ\.|คุณ)/, '')[0])}</div><b>${esc(s.name)}</b></div></td><td><span class="chip mute">${s.role}</span></td><td class="muted">${esc(s.phone || '')}</td><td class="num">${cases}</td><td class="num">${baht(sales)}</td><td class="num">${s.commission}%</td><td class="num"><b>${baht(comm)}</b></td><td class="num" style="white-space:nowrap"><span class="lnk">รายละเอียด →</span> ${um ? `<button class="btn sm ghost" onclick="event.stopPropagation();openStaffForm(byId('staff','${s.id}'))">แก้ไข</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  <div class="card" style="padding:6px 8px"><table><thead><tr><th>พนักงาน</th><th>ตำแหน่ง</th><th class="num">เคส</th><th class="num">ยอดขาย</th><th class="num">อัตราคอม</th><th class="num">ค่าคอม</th><th class="num">ค่ามือ</th><th class="num">รวม</th><th></th></tr></thead><tbody>
+    ${rows.map(({s, sales, comm, fees, cases}) => `<tr class="click" onclick="location.hash='#staff/${s.id}'"><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="background:${s.color}22;color:${s.color}">${esc(s.name.replace(/^(พญ\.|นพ\.|คุณ)/, '')[0])}</div><b>${esc(s.name)}</b></div></td><td><span class="chip mute">${s.role}</span></td><td class="num">${cases}</td><td class="num">${baht(sales)}</td><td class="num">${s.commission}%</td><td class="num">${baht(comm)}</td><td class="num">${fees ? baht(fees) : '-'}</td><td class="num"><b>${baht(comm + fees)}</b></td><td class="num" style="white-space:nowrap"><span class="lnk">รายละเอียด →</span> ${um ? `<button class="btn sm ghost" onclick="event.stopPropagation();openStaffForm(byId('staff','${s.id}'))">แก้ไข</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function openStaffForm(s = {}) {
   if (!can('users.manage')) return deny();
@@ -2415,17 +2823,18 @@ function viewReports() {
     const v = it.price * it.qty; byType[it.type] += v; byItem[it.name] = (byItem[it.name] || 0) + v;
     if (it.type === 'service') { const c = byId('services', it.refId)?.cat || 'อื่นๆ'; byCat[c] = (byCat[c] || 0) + v; }
   }));
-  const byM = {}; METHODS.forEach(mm => byM[mm] = 0); inv.forEach(i => byM[i.method] = (byM[i.method] || 0) + i.total);
+  const byM = {}; METHODS.forEach(mm => byM[mm] = 0); inv.forEach(i => { paysOf(i).forEach(p => byM[p.method] = (byM[p.method] || 0) + p.amount); if (oweOf(i) > 0) byM[DEBT] = (byM[DEBT] || 0) + oweOf(i); });
+  const vatSum = inv.reduce((a, i) => a + (i.vat?.amount || 0), 0), rev = total - vatSum;
   const byC = {}; inv.forEach(i => byC[i.customerId] = (byC[i.customerId] || 0) + i.total);
   const topC = Object.entries(byC).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const topI = Object.entries(byItem).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([l, v]) => ({l, v}));
   const custCount = Object.keys(byC).length;
   const ulog = db.stockLog.filter(l => monthOf(l.date) === repMonth);
   const matCost = ulog.filter(l => l.type === 'use').reduce((a, l) => a - l.qty * (l.cost || 0), 0), cogs = ulog.filter(l => l.type === 'sale').reduce((a, l) => a - l.qty * (l.cost || 0), 0), waste = ulog.filter(l => l.type === 'adjust').reduce((a, l) => a - l.qty * (l.cost || 0), 0);
-  const costRow = can('stock.cost') ? `<div class="grid g4" style="margin-top:18px"><div class="card kpi"><div class="l">ต้นทุนยา/วัสดุหัตถการ</div><div class="v">${baht(matCost)}</div><div class="d">ตัดตาม BOM / บันทึกการรักษา</div></div><div class="card kpi"><div class="l">ต้นทุนสินค้าที่ขาย</div><div class="v">${baht(cogs)}</div></div><div class="card kpi"><div class="l">สต็อกตัดเสีย / หมดอายุ</div><div class="v" style="color:${waste ? 'var(--bad)' : 'inherit'}">${baht(waste)}</div></div><div class="card kpi"><div class="l">กำไรขั้นต้น (หลังหักต้นทุน)</div><div class="v">${baht(total - matCost - cogs - waste)}</div><div class="d">${total ? Math.round((total - matCost - cogs - waste) / total * 100) : 0}% ของรายได้</div></div></div>` : '';
+  const costRow = can('stock.cost') ? `<div class="grid g4" style="margin-top:18px"><div class="card kpi"><div class="l">ต้นทุนยา/วัสดุหัตถการ</div><div class="v">${baht(matCost)}</div><div class="d">ตัดตาม BOM / บันทึกการรักษา</div></div><div class="card kpi"><div class="l">ต้นทุนสินค้าที่ขาย</div><div class="v">${baht(cogs)}</div></div><div class="card kpi"><div class="l">สต็อกตัดเสีย / หมดอายุ</div><div class="v" style="color:${waste ? 'var(--bad)' : 'inherit'}">${baht(waste)}</div></div><div class="card kpi"><div class="l">กำไรขั้นต้น (หลังหักต้นทุน)</div><div class="v">${baht(rev - matCost - cogs - waste)}</div><div class="d">${rev ? Math.round((rev - matCost - cogs - waste) / rev * 100) : 0}% ของรายได้${vatSum ? 'ก่อน VAT' : ''}</div></div></div>` : '';
   $('#pageSub').textContent = new Date(y, m - 1, 1).toLocaleDateString('th-TH', {month:'long', year:'numeric'});
   $('#view').innerHTML = `<div class="grid g4">
-    <div class="card kpi"><div class="l"><span class="kic">${IC.cash}</span>รายได้สุทธิ</div><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><div><div class="v">${baht(total)}</div><div class="d">${inv.length} บิล</div></div>${spark(daily.slice(0, Math.max(2, monthOf(today()) === repMonth ? Number(today().slice(8)) : nd)).map(d => d.v))}</div></div>
+    <div class="card kpi"><div class="l"><span class="kic">${IC.cash}</span>รายได้สุทธิ</div><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><div><div class="v">${baht(total)}</div><div class="d">${inv.length} บิล${vatSum ? ` · VAT ขาย ${baht(vatSum)}` : ''}</div></div>${spark(daily.slice(0, Math.max(2, monthOf(today()) === repMonth ? Number(today().slice(8)) : nd)).map(d => d.v))}</div></div>
     <div class="card kpi"><div class="l"><span class="kic vio">${IC.pkg}</span>เฉลี่ยต่อบิล</div><div class="v">${baht(inv.length ? total / inv.length : 0)}</div><div class="d">ต่อการชำระ 1 ครั้ง</div></div>
     <div class="card kpi"><div class="l"><span class="kic ok">${IC.users}</span>ลูกค้าที่ซื้อ</div><div class="v">${custCount}<small>คน</small></div><div class="d">ในเดือนนี้</div></div>
     <div class="card kpi"><div class="l"><span class="kic warn">${IC.alert}</span>ส่วนลดที่ให้</div><div class="v">${baht(disc)}</div><div class="d">${total + disc ? (disc / (total + disc) * 100).toFixed(1) : 0}% ของยอดขาย</div></div></div>
@@ -2433,7 +2842,7 @@ function viewReports() {
   <div class="grid g3" style="margin-top:18px">
     <div class="card"><h3>ตามประเภท</h3>${hbars([{l:'บริการ', v:byType.service, c:'var(--rose)'}, {l:'คอร์ส / แพ็กเกจ', v:byType.course, c:'var(--plum)'}, {l:'สินค้า', v:byType.product, c:'var(--ok)'}])}
       <h3 style="margin-top:22px">บริการตามหมวด</h3>${hbars(CATS.map(c => ({l:CAT_TH[c], v:byCat[c] || 0})))}</div>
-    <div class="card"><h3>ช่องทางชำระเงิน</h3>${donut(Object.entries(byM).map(([l, v], i) => ({l, v, c:['var(--rose)', 'var(--vio)', 'var(--warn)'][i % 3]})), fmt(inv.length), 'บิล')}
+    <div class="card"><h3>ช่องทางชำระเงิน</h3>${donut(Object.entries(byM).map(([l, v], i) => ({l, v, c:l === DEBT ? 'var(--bad)' : l === DEP ? 'var(--ok)' : ['var(--rose)', 'var(--vio)', 'var(--warn)'][i % 3]})), fmt(inv.length), 'บิล')}
       <h3 style="margin-top:22px">รายการขายดี</h3>${hbars(topI)}</div>
     <div class="card"><h3>ลูกค้ายอดซื้อสูงสุด</h3>${topC.map(([id, v], i) => `<div class="list-row click" onclick="openCustomer('${id}')"><div class="avatar" style="width:28px;height:28px;font-size:12px">${i + 1}</div><div class="grow ell">${esc(custName(id))}</div><b>${baht(v)}</b></div>`).join('') || '<div class="empty">ไม่มีข้อมูล</div>'}</div>
   </div>
@@ -2445,7 +2854,7 @@ function exportCSV() {
   audit('ส่งออกรายงาน CSV', repMonth);
   const inv = db.invoices.filter(i => monthOf(i.date) === repMonth);
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const rows = [['เลขที่', 'วันที่', 'เวลา', 'HN', 'ลูกค้า', 'รายการ', 'ผู้ขาย', 'ส่วนลด', 'ยอดสุทธิ', 'ชำระโดย', 'สถานะ']].concat(inv.map(i => [i.no, i.date, i.time, byId('customers', i.customerId)?.hn, custName(i.customerId), i.items.map(x => `${x.name} x${x.qty}`).join('; '), staffName(i.staffId), i.discount, i.void ? 0 : i.total, i.method, i.void ? `ยกเลิก: ${i.void.reason}` : 'ชำระแล้ว']));
+  const rows = [['เลขที่', 'วันที่', 'เวลา', 'HN', 'ลูกค้า', 'รายการ', 'ผู้ขาย', 'ส่วนลด', 'ยอดสุทธิ', 'ชำระโดย', 'สถานะ', 'ค้างชำระ', 'VAT', 'ใบกำกับภาษี']].concat(inv.map(i => [i.no, i.date, i.time, byId('customers', i.customerId)?.hn, custName(i.customerId), i.items.map(x => `${x.name} x${x.qty}`).join('; '), staffName(i.staffId), i.discount, i.void ? 0 : i.total, i.method, i.void ? `ยกเลิก: ${i.void.reason}` : 'ออกบิลแล้ว', oweOf(i), i.void ? 0 : i.vat?.amount || 0, i.tax?.no || '']));
   const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\n')], {type:'text/csv;charset=utf-8'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `esteem-sales-${repMonth}.csv`; a.click();
 }
@@ -2470,12 +2879,12 @@ function viewUsers() {
       </tbody></table></div><p class="small muted">การเปลี่ยนแปลงมีผลทันทีกับผู้ใช้ทุกคนในตำแหน่งนั้น · ตำแหน่งผู้จัดการล็อกไว้ให้มีสิทธิ์ครบเสมอ เพื่อป้องกันไม่ให้ระบบไม่มีผู้ดูแล</p>`;
   } else if (userTab === 'clinic') {
     const S = db.settings;
-    body = `<div class="grid g2"><div class="card"><h3>ข้อมูลคลินิก <small>ใช้บนใบเสร็จและใบประวัติการรักษา</small></h3><form class="form" id="clinicForm" onsubmit="event.preventDefault();saveClinic()">
+    body = `<div class="grid g2" style="align-items:start"><div><div class="card"><h3>ข้อมูลคลินิก <small>ใช้บนใบเสร็จและใบประวัติการรักษา</small></h3><form class="form" id="clinicForm" onsubmit="event.preventDefault();saveClinic()">
       <label class="full">ชื่อคลินิก<input class="inp" name="name" value="${esc(S.name)}" required></label>
       <label class="full">ที่อยู่<input class="inp" name="address" value="${esc(S.address)}"></label>
       <label>โทรศัพท์<input class="inp" name="phone" value="${esc(S.phone)}"></label>
       <label>เลขที่ใบอนุญาตสถานพยาบาล<input class="inp" name="license" value="${esc(S.license || '')}"></label>
-      <div class="full" style="display:flex;gap:8px"><button class="btn p">บันทึก</button><button type="button" class="btn" onclick="printOPDBlank()">พิมพ์ใบประวัติการรักษาเปล่า</button>${can('data.reset') ? '<button type="button" class="btn danger" onclick="resetDemo()">รีเซ็ตข้อมูลตัวอย่าง</button>' : ''}</div></form></div>
+      <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p">บันทึก</button><button type="button" class="btn" onclick="printOPDBlank()">พิมพ์ใบประวัติการรักษาเปล่า</button>${can('data.reset') ? '<button type="button" class="btn danger" onclick="resetDemo()">รีเซ็ตข้อมูลตัวอย่าง</button>' : ''}</div></form></div>${moneyCard(S)}</div>
       <div class="card"><h3>ธีม / ดีไซน์ของโปรแกรม <small>มีผลกับทุกเครื่องที่ใช้ข้อมูลชุดนี้</small></h3><div class="theme-pick">${Object.entries(THEMES).map(([k, t]) => { const v = {plum:'#123a4a', rose:'#1592a5', 'rose-l':'#e3f4f6', bg:'#f1f6f8', ...t.v}; return `<button class="${(S.theme || 'teal') === k ? 'on' : ''}" onclick="setTheme('${k}')"><div class="sw"><i style="background:${v.plum}"></i><i style="background:${v.rose}"></i><i style="background:${v['rose-l']}"></i><i style="background:${v.bg}"></i></div><div class="tx"><b>${t.label}</b><span class="muted small">${t.desc}</span></div></button>`; }).join('')}</div></div></div>`;
   } else {
     body = `<div class="card" style="padding:6px 8px"><table><thead><tr><th>เวลา</th><th>ผู้ใช้</th><th>การกระทำ</th><th>รายละเอียด</th></tr></thead><tbody>
