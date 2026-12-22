@@ -244,6 +244,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f7fbfc}
 .rcell small{display:block;color:var(--mute);font-weight:400;font-size:11px}.rcell:disabled{cursor:default}.rcell.off{background:#eef1f3;color:var(--mute)}.rcell.leave{background:var(--warn-l);border-color:#f0d9ab;color:var(--warn)}
 .offday{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,#eef2f4 0 7px,#e3e9ec 7px 14px);opacity:.85;pointer-events:none;display:flex;justify-content:center;padding-top:14px}.offday span{font-size:12px;font-weight:600;color:#62737c;background:#fff;border-radius:99px;padding:2px 10px;height:max-content;max-width:94%;text-align:center}
 .payrow{display:flex;gap:6px;align-items:center;margin-bottom:7px}.payrow .inp{width:112px;text-align:right;padding:7px 9px}
+.dfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:7px 18px}.form .dfgrid label{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-weight:500;font-size:13px}.form .dfgrid .inp{flex:none;width:92px;text-align:right;padding:6px 9px}
 .denoms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.denoms label{display:flex;align-items:center;gap:8px;font-size:13px}.denoms span{width:44px;text-align:right;font-weight:600;flex:none}.denoms .inp{width:100%;padding:7px 9px}
 .taxdoc{color:#1c2a33}
 /* POS */
@@ -355,7 +356,7 @@ svg.thumb{width:52px;height:auto;flex:none;border:1px solid var(--line);border-r
 .mat th,.mat td{padding:7px 6px;font-size:13px}
 .mat .inp{padding:5px 8px;font-size:13px}
 .bom-row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
-.bom-row select{flex:1}.bom-row input{width:90px}.bom-row .u{width:44px}
+.bom-row select,.form .bom-row select{flex:1;min-width:0;width:auto}.bom-row input,.form .bom-row input{width:90px;flex:none}.bom-row .u{width:44px}
 /* print: OPD card */
 #printArea{display:none}
 .opd-page{width:279mm;height:190mm;font-family:'IBM Plex Sans Thai',sans-serif;color:#1f1f1f;page-break-after:always;display:flex;flex-direction:column;font-size:10pt;overflow:hidden}
@@ -822,6 +823,7 @@ function demoRefresh() {
     db.customers.forEach(c => c.createdAt = mv(c.createdAt));
     db.invoices.forEach(i => { i.payments?.forEach(p => p.date = mv(p.date)); if (i.void?.date) i.void.date = mv(i.void.date); });
     db.credits.forEach(c => { if (c.exp) c.exp = mv(c.exp); });
+    db.staff.forEach(s => s.dayRates?.forEach(r => r.from = mv(r.from)));
     db.leaves.forEach(l => { l.from = mv(l.from); l.to = mv(l.to); });
     db.closings = db.closings.filter(c => c.date < T);
     db.products.forEach(p => p.lots.forEach(l => l.exp = mv(l.exp)));
@@ -836,7 +838,19 @@ function demoRefresh() {
     [...db.invoices, ...db.treatments].forEach(x => { if (x.date === T && x.time > toHM(now)) x.time = toHM(DAY_START + (toMin(x.time) % Math.max(30, now - DAY_START))); });
   }
   if (!db.sampleV) sampleMoney(T, now);
+  if (db.sampleV < 2) sampleDF(T);
   db.demoDay = T; db.demoNow = now;
+}
+/* sample doctor fees: one doctor by procedure with a daily guarantee, one flat per case plus a daily fee */
+function sampleDF(T) {
+  const df = {sv1:500, sv2:1000, sv3:1500, sv4:300, sv5:300, sv6:800, sv7:3000}, from = addDays(T, -130);
+  db.services.forEach(s => { if (!s.df) s.df = {type:'baht', v:df[s.id] || 0}; });
+  [['s1', {mode:'service', amt:0, rates:{}}, {from, amt:3000, mode:'min', count:'roster'}], ['s2', {mode:'flat', amt:500, rates:{}}, {from, amt:1500, mode:'add', count:'case'}]].forEach(([id, f, r]) => {
+    const s = byId('staff', id); if (!s || s.df) return;
+    s.df = f; s.dayRates = [r]; if (s.commission === 10) s.commission = 3;
+    db.usages.filter(u => u.staffId === id).forEach(setPay);
+  });
+  db.sampleV = 2;
 }
 /* sample deposits, debts, hand fees, course expiry, leave and 14 closed days */
 function sampleMoney(T, now) {
@@ -1494,7 +1508,8 @@ function useCredit(aid, cid) {
   due.splice(k, 1); a.dueIds = due; cr.used++;
   if (bomPending(a, sid)) deductBOM([sid], `ตัดคอร์ส · ${byId('customers', a.customerId)?.hn}`, a.id);
   if (a.bomNeed) a.bomNeed = a.bomNeed.filter(x => x !== sid);
-  db.usages.push({id:uid(), date:today(), customerId:a.customerId, serviceId:sid, staffId:byId('treatments', a.treatmentId)?.staffId || a.staffId, fee:feeFor(sid, cr), source:'course', creditId:cid, apptId:aid, by:me.username});
+  db.usages.push({id:uid(), date:today(), customerId:a.customerId, serviceId:sid, staffId:byId('treatments', a.treatmentId)?.staffId || a.staffId, source:'course', creditId:cid, apptId:aid, by:me.username});
+  setPay(db.usages.at(-1));
   audit('ตัดคอร์ส', `${custName(a.customerId)} · ${courseOf(cr.courseId)?.name} (เหลือ ${cr.total - cr.used})`);
   if (!due.length) { a.status = 'done'; a.bomDone = true; }
   save(); closeModal(); route(); toast(`ตัดคอร์สแล้ว เหลือ ${cr.total - cr.used} ครั้ง`, 'ok');
@@ -2048,13 +2063,14 @@ function checkout() {
     (tgt.edits ||= []).push({at:new Date().toISOString(), by:me.username, what:`เพิ่มรายการ: ${lines.map(x => x.name + (x.qty > 1 ? ' ×' + x.qty : '')).join(', ')}`, reason:`ยอดบิล ${baht(was)} → ${baht(tgt.total)}`});
   } else db.invoices.push(inv);
   payments.filter(p => p.method === DEP).forEach(p => spendDeposit(inv.customerId, p.amount, inv));
+  const doer = byId('treatments', byId('appointments', pos.apptId)?.treatmentId)?.staffId || inv.staffId;
   lines.forEach(it => {
     if (it.type === 'product') takeStock(byId('products', it.refId), it.qty, 'sale', inv.no, inv.id);
     if (it.type === 'course') { const c = courseOf(it.refId); for (let q = 0; q < it.qty; q++) db.credits.push({id:uid(), customerId:inv.customerId, courseId:c.id, total:c.sessions, used:0, date:T, invoiceId:inv.id, value:round2(it.price * (sub ? total / sub : 0) / c.sessions), ...(c.validDays ? {exp:addDays(T, c.validDays)} : {})}); }
     if (it.type === 'service') for (let q = 0; q < it.qty; q++) {
       const k = kept.findIndex(u => u.serviceId === it.refId);
-      if (k >= 0) { const u = kept.splice(k, 1)[0]; u.invoiceId = inv.id; u.customerId = inv.customerId; if (!u.txId) u.staffId = inv.staffId; keptSvc.push(it.refId); }
-      else db.usages.push({id:uid(), date:T, customerId:inv.customerId, serviceId:it.refId, staffId:inv.staffId, source:'paid', invoiceId:inv.id});
+      if (k >= 0) { const u = kept.splice(k, 1)[0]; u.invoiceId = inv.id; u.customerId = inv.customerId; if (!u.txId) u.staffId = inv.staffId; setPay(u); keptSvc.push(it.refId); }
+      else { db.usages.push({id:uid(), date:T, customerId:inv.customerId, serviceId:it.refId, staffId:doer, source:'paid', invoiceId:inv.id}); setPay(db.usages.at(-1)); }
     }
   });
   const ap = pos.apptId ? byId('appointments', pos.apptId) : null, apSvc = ap ? (ap.serviceIds || [ap.serviceId]) : [], skip = ap && (ap.treatmentId || ap.bomDone);
@@ -2279,7 +2295,7 @@ function missedClose() {
 const creditDead = c => !!c.exp && c.exp < today();
 const perVal = cr => cr.value ?? (courseOf(cr.courseId)?.price || 0) / (cr.total || 1);
 const feeFor = (sid, cr) => { const f = byId('services', sid)?.fee; return !f?.v ? 0 : f.type === 'pct' ? round2(perVal(cr) * f.v / 100) : f.v; };
-const feeOf = u => u.source === 'course' ? u.fee || 0 : 0;
+const feeOf = u => u.df ?? (u.source === 'course' ? u.fee || 0 : 0);
 const feeText = s => !s.fee?.v ? '-' : s.fee.type === 'pct' ? `${fmtNum(s.fee.v)}%` : baht(s.fee.v);
 const expiring = () => db.credits.filter(c => c.used < c.total && c.exp && !creditDead(c) && c.exp <= addDays(today(), 14)).sort((a, b) => a.exp.localeCompare(b.exp));
 function openExpiring() {
@@ -2301,7 +2317,7 @@ function openUndoCut(uid2) {
   const u = byId('usages', uid2), cr = byId('credits', u?.creditId); if (!canUndoCut(u) || !cr) return deny();
   const a = u.apptId ? byId('appointments', u.apptId) : null, opd = u.txId || a?.treatmentId;
   const radio = (v, on, t, d) => `<label style="flex-direction:row;gap:10px;align-items:flex-start;color:var(--ink);cursor:pointer"><input type="radio" name="did" value="${v}" ${on ? 'checked' : ''} style="margin-top:3px"><span><b>${t}</b><br><span class="small muted" style="font-weight:400">${d}</span></span></label>`;
-  openModal({title:'ยกเลิกการตัดคอร์ส', body:`<p style="margin-top:0"><b>${esc(courseOf(cr.courseId)?.name || '')}</b> · ${esc(custName(u.customerId))}<br><span class="muted small">${thDate(u.date)} · คืนให้ลูกค้า 1 ครั้ง${feeOf(u) ? ` และหักค่ามือ ${baht(feeOf(u))} ของ ${esc(staffName(u.staffId))}` : ''}</span></p>
+  openModal({title:'ยกเลิกการตัดคอร์ส', body:`<p style="margin-top:0"><b>${esc(courseOf(cr.courseId)?.name || '')}</b> · ${esc(custName(u.customerId))}<br><span class="muted small">${thDate(u.date)} · คืนให้ลูกค้า 1 ครั้ง${feeOf(u) ? ` และหัก${caseLabel(byId('staff', u.staffId))} ${baht(feeOf(u))} ของ ${esc(staffName(u.staffId))}` : ''}</span></p>
     <form class="form" style="grid-template-columns:1fr" onsubmit="event.preventDefault();undoCut('${uid2}')">${a && !opd ? `${radio('1', true, 'ทำหัตถการไปแล้ว แต่ตัดผิดคอร์ส', 'นัดจะกลับไปรอปิดเคส เลือกคอร์สหรือเก็บเงินใหม่ได้ ไม่ตัดยาซ้ำ')}${radio('0', false, 'ยังไม่ได้ทำหัตถการ', 'คืนยาและวัสดุเข้าคลัง')}` : a ? '<div class="small muted">ครั้งนี้มีบันทึก OPD แล้ว นัดจะกลับไปรอปิดเคสใหม่ โดยไม่ตัดยาซ้ำ</div>' : '<div class="small muted">ครั้งนี้ไม่ได้มาจากนัดในระบบ ถ้าต้องเก็บเงินแทน ให้ออกบิลที่หน้าขาย</div>'}
     <label>เหตุผล *<input class="inp" name="why" required placeholder="เช่น ตัดผิดคอร์ส"></label><button hidden></button></form>`,
     foot:`<button class="btn" onclick="closeModal()">กลับ</button><button class="btn danger" onclick="$('#modal form').requestSubmit()">ยกเลิกการตัดคอร์ส</button>`});
@@ -2323,6 +2339,66 @@ function undoCut(uid2) {
   audit('ยกเลิกการตัดคอร์ส', `${custName(u.customerId)} · ${courseOf(cr.courseId)?.name} · ${thDate(u.date)} · ${f.why.trim()}`); save(); closeModal(); route(); toast('คืนคอร์สให้ลูกค้า 1 ครั้งแล้ว', 'ok');
 }
 function putBack(p, qty, lot, exp, type, note, ref) { const l = p.lots.find(x => x.lot === lot); if (l) l.qty = round2(l.qty + qty); else p.lots.push({id:uid(), lot, exp:exp || '', qty}); syncStock(p); logStock(p, qty, type, lot, note, ref, exp); }
+/* ================= Doctor fee (DF): per case, per day, or a daily guarantee ================= */
+/* Every case keeps the fee it earned, and daily rates carry a start date, so later changes never rewrite past pay. */
+const pctOrBaht = (f, val) => !f?.v ? 0 : f.type === 'pct' ? round2(val * f.v / 100) : f.v;
+function valOf(u) {
+  if (u.source === 'course') { const c = byId('credits', u.creditId); return c ? round2(perVal(c)) : 0; }
+  const i = byId('invoices', u.invoiceId), x = i?.items.find(x => x.type === 'service' && x.refId === u.serviceId), g = i ? i.items.reduce((a, y) => a + y.price * y.qty, 0) : 0;
+  return x && g ? round2(x.price * netOf(i) / g) : byId('services', u.serviceId)?.price || 0;
+}
+const dfCase = (s, sid, val) => s.df.mode === 'flat' ? s.df.amt : s.df.rates?.[sid] ?? pctOrBaht(byId('services', sid)?.df, val);
+/* staff paid by DF get it for every case; everyone else gets the hand fee for course sessions only */
+function setPay(u) {
+  const s = byId('staff', u.staffId), v = valOf(u);
+  if (s?.df?.mode) { u.df = dfCase(s, u.serviceId, v); delete u.fee; } else { delete u.df; if (u.source === 'course') { const c = byId('credits', u.creditId); u.fee = c ? feeFor(u.serviceId, c) : 0; } }
+}
+const caseLabel = s => s?.df?.mode ? 'DF ต่อเคส' : 'ค่ามือ';
+const dayRate = (s, d) => (s.dayRates || []).filter(r => r.from <= d).at(-1);
+function dayPay(s, m, cases) {
+  const [y, mo] = m.split('-').map(Number), rows = []; if (!s?.dayRates?.length) return {rows, total:0};
+  for (let k = 1; k <= new Date(y, mo, 0).getDate(); k++) {
+    const d = `${m}-${z(k)}`, r = dayRate(s, d); if (d > today()) break; if (!r?.amt) continue;
+    const cs = cases.filter(u => u.date === d), days = r.days || s.days, off = clinicOff(d) || leaveOf(s.id, d) || (days && !days.includes(wday(d)));
+    if (!cs.length && (r.count === 'case' || off)) continue;
+    const earned = round2(cs.reduce((a, u) => a + feeOf(u), 0));
+    rows.push({d, n:cs.length, earned, rate:r.amt, mode:r.mode, pay:r.mode === 'min' ? Math.max(0, round2(r.amt - earned)) : r.amt});
+  }
+  return {rows, total:round2(rows.reduce((a, r) => a + r.pay, 0))};
+}
+const dfText = s => { const r = dayRate(s, today()), a = []; if (s.df?.mode) a.push(s.df.mode === 'flat' ? `${baht(s.df.amt)}/เคส` : 'DF ตามหัตถการ'); if (r?.amt) a.push(`${r.mode === 'min' ? 'การันตี ' : ''}${baht(r.amt)}/วัน`); return a.join(' · '); };
+function openDF(sid) {
+  if (!can('users.manage')) return deny();
+  const s = byId('staff', sid), f = s.df || {}, r = dayRate(s, today()) || {}, sv = db.services.filter(x => s.role === 'แพทย์' || x.cat !== 'Injection');
+  openModal({title:`ตั้งค่า DF · ${esc(s.name)}`, width:680, body:`<form class="form" onsubmit="event.preventDefault();saveDF('${sid}')">
+    <label>DF ต่อเคส<select class="inp" name="caseMode" onchange="dfShow()">${opt('', 'ไม่มี', f.mode || '')}${opt('service', 'ตามหัตถการ', f.mode)}${opt('flat', 'เท่ากันทุกเคส', f.mode)}</select></label>
+    <label id="dfFlat">บาทต่อเคส<input class="inp" type="number" name="caseAmt" min="0" step="any" value="${f.amt || ''}" placeholder="0"></label>
+    <label>DF รายวัน (บาทต่อวัน)<input class="inp" type="number" name="dayAmt" min="0" step="any" value="${r.amt || ''}" placeholder="0" oninput="dfShow()"></label>
+    <label class="dfday">ใช้คู่กับ DF ต่อเคสอย่างไร<select class="inp" name="dayMode">${opt('add', 'ได้ทั้งสองอย่าง', r.mode)}${opt('min', 'การันตีขั้นต่ำ: จ่ายเพิ่มให้ถึงยอดนี้', r.mode)}</select></label>
+    <label class="full dfday">นับเป็นวันทำงานเมื่อ<select class="inp" name="dayCount">${opt('roster', 'มีเวรในตารางเวร แม้ไม่มีเคส', r.count)}${opt('case', 'มีเคสอย่างน้อย 1 เคส', r.count)}</select></label>
+    <label class="full">เริ่มใช้ตั้งแต่วันที่<input class="inp" type="date" name="since" max="${today()}" value="${today()}" required></label>
+    <div class="full" id="dfRates"><div class="lbl">อัตราของคนนี้ (บาทต่อเคส) เว้นว่าง = ใช้ค่ากลางของหัตถการ</div><div class="dfgrid">${sv.map(x => `<label><span class="grow">${esc(x.name)}</span><input class="inp" type="number" min="0" step="any" data-sid="${x.id}" value="${f.rates?.[x.id] ?? ''}" placeholder="${x.df?.v ? x.df.type === 'pct' ? x.df.v + '%' : x.df.v : '0'}"></label>`).join('')}</div></div>
+    <div class="full small muted">เคสตั้งแต่วันที่นี้จะคิดใหม่ตามอัตรานี้ เคสก่อนหน้าไม่เปลี่ยน คนที่ได้ DF ต่อเคสจะไม่ได้ค่ามือเคสตัดคอร์สซ้ำ ส่วนค่าคอมจากยอดขาย (${s.commission}%) ยังได้ตามเดิม ถ้าไม่ต้องการให้ตั้งเป็น 0 ที่หน้าแก้ไขพนักงาน</div><button hidden></button></form>`,
+    foot:`<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="$('#modal form').requestSubmit()">บันทึก</button>`});
+  dfShow();
+}
+function dfShow() {
+  const f = $('#modal form'), m = f.caseMode.value; $('#dfFlat').hidden = m !== 'flat'; $('#dfRates').hidden = m !== 'service';
+  document.querySelectorAll('.dfday').forEach(e => e.hidden = !(Number(f.dayAmt.value) > 0));
+}
+function saveDF(sid) {
+  if (!can('users.manage')) return deny();
+  const s = byId('staff', sid), f = $('#modal form'), n = e => Math.max(0, Number(e.value) || 0), from = f.since.value; if (!from || from > today()) return toast('วันที่เริ่มใช้ต้องไม่เกินวันนี้', 'bad');
+  if (f.caseMode.value === 'flat' && !n(f.caseAmt)) return toast('กรุณาใส่จำนวนบาทต่อเคส', 'bad');
+  s.df = {mode:f.caseMode.value, amt:n(f.caseAmt), rates:Object.fromEntries([...f.querySelectorAll('[data-sid]')].filter(i => i.value !== '').map(i => [i.dataset.sid, n(i)]))};
+  const amt = n(f.dayAmt), keep = (s.dayRates || []).filter(r => r.from < from);
+  s.dayRates = amt || keep.length ? [...keep, {from, amt, mode:f.dayMode.value, count:f.dayCount.value, days:s.days || null}] : [];
+  db.usages.filter(u => u.staffId === sid && u.date >= from).forEach(setPay);
+  audit('ตั้งค่า DF', `${s.name} · ${dfText(s) || 'ไม่มี DF'} · ตั้งแต่ ${from}`); save(); closeModal(); route(); toast('บันทึก DF แล้ว', 'ok');
+}
+function dayCard(d) {
+  return d.day.rows.length ? `<div class="card" style="margin-top:18px;padding:16px 8px 6px;overflow:auto"><h3 style="padding:0 12px">DF รายวัน <small>${d.day.rows.length} วัน · ${baht(d.day.total)}</small></h3><div style="max-height:360px;overflow:auto"><table><thead><tr><th>วันที่</th><th class="num">เคส</th><th class="num">DF ต่อเคสวันนั้น</th><th class="num">อัตรารายวัน</th><th class="num">จ่ายรายวัน</th></tr></thead><tbody>${d.day.rows.slice().reverse().map(r => `<tr><td>${thDate(r.d)}</td><td class="num">${r.n || '-'}</td><td class="num">${baht(r.earned)}</td><td class="num muted">${r.mode === 'min' ? 'การันตี ' : ''}${baht(r.rate)}</td><td class="num"><b>${r.pay ? baht(r.pay) : 'ครบการันตีแล้ว'}</b></td></tr>`).join('')}</tbody></table></div></div>` : '';
+}
 /* ================= Roster: working days, leave, clinic holidays ================= */
 const WD = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'], wday = d => new Date(d + 'T00:00').getDay();
 const clinicOff = d => { const h = db.holidays.find(x => x.date === d); return h ? `คลินิกหยุด ${h.name}` : (db.settings.closedDays || []).includes(wday(d)) ? 'คลินิกหยุดประจำสัปดาห์' : ''; };
@@ -2366,6 +2442,7 @@ function openHours(sid) {
 }
 function saveHours(sid) {
   const f = formData(), s = byId('staff', sid), days = dayVals('wd'); if (!can('roster.edit')) return deny(); if (f.t2 <= f.t1) return toast('เวลาออกต้องหลังเวลาเข้า', 'bad'); if (!days.length) return toast('เลือกวันทำงานอย่างน้อย 1 วัน', 'bad');
+  if (s.dayRates?.length) { s.dayRates.forEach(r => r.days ||= s.days || [0, 1, 2, 3, 4, 5, 6]); const r = s.dayRates.at(-1); if (r.from === today()) s.dayRates.pop(); s.dayRates.push({...r, from:today(), days}); }
   Object.assign(s, {days, start:f.t1, end:f.t2}); audit('แก้เวลาประจำ', `${s.name} ${days.map(n => WD[n]).join(' ')} ${f.t1}–${f.t2}`); afterRoster('บันทึกเวลาประจำแล้ว');
 }
 function openHoliday() {
@@ -2485,7 +2562,7 @@ function saveEditBill(id) {
   if (f.staffId !== (i.staffId || '')) what.push(`ผู้ขาย: ${staffName(i.staffId)} → ${staffName(f.staffId)}`);
   if (!what.length) return toast('ยังไม่มีอะไรเปลี่ยน');
   if (!f.reason.trim()) return toast('กรุณาระบุเหตุผล', 'bad');
-  if (f.staffId !== (i.staffId || '')) { i.commRate = byId('staff', f.staffId)?.commission ?? 0; db.usages.forEach(u => { if (u.invoiceId === id && !u.txId) u.staffId = f.staffId; }); }
+  if (f.staffId !== (i.staffId || '')) { i.commRate = byId('staff', f.staffId)?.commission ?? 0; db.usages.forEach(u => { if (u.invoiceId === id && !u.txId) { u.staffId = f.staffId; setPay(u); } }); }
   i.payments = ps; i.method = payLabel(ps, oweOf(i)); i.staffId = f.staffId;
   (i.edits ||= []).push({at:new Date().toISOString(), by:me.username, what:what.join(' · '), reason:f.reason.trim()});
   audit('แก้ไขบิล', `${i.no} · ${what.join(' · ')} · ${f.reason.trim()}`);
@@ -2574,10 +2651,10 @@ function viewServices() {
   const head = `<div class="toolbar"><div class="tabs"><button class="${svcTab === 'service' ? 'on' : ''}" onclick="svcTab='service';route()">หัตถการ / บริการ (${db.services.length})</button><button class="${svcTab === 'course' ? 'on' : ''}" onclick="svcTab='course';route()">คอร์ส / แพ็กเกจ (${db.courses.length})</button></div></div>`;
   if (svcTab === 'service') {
     $('#view').innerHTML = head + `<p class="small muted" style="margin:-4px 0 14px">BOM (Bill of Materials) คือยาและวัสดุที่ใช้ต่อการทำหัตถการ 1 ครั้ง — ระบบตัดสต็อกตาม BOM อัตโนมัติเมื่อบันทึกการรักษา ตัดคอร์ส หรือขายบริการ</p>` +
-      CATS.map(cat => `<div class="card" style="margin-bottom:16px;padding:16px 8px 6px"><h3 style="padding:0 12px">${CAT_TH[cat]}</h3><table><thead><tr><th>ชื่อบริการ</th><th>เวลา</th><th>วัสดุต่อครั้ง (BOM)</th>${sc ? '<th class="num">ต้นทุนวัสดุ</th><th class="num">กำไรขั้นต้น</th>' : ''}<th class="num">ค่ามือ</th><th class="num">ราคา</th><th></th></tr></thead><tbody>
+      CATS.map(cat => `<div class="card" style="margin-bottom:16px;padding:16px 8px 6px"><h3 style="padding:0 12px">${CAT_TH[cat]}</h3><table><thead><tr><th>ชื่อบริการ</th><th>เวลา</th><th>วัสดุต่อครั้ง (BOM)</th>${sc ? '<th class="num">ต้นทุนวัสดุ</th><th class="num">กำไรขั้นต้น</th>' : ''}<th class="num">ค่ามือ / DF</th><th class="num">ราคา</th><th></th></tr></thead><tbody>
       ${db.services.filter(s => s.cat === cat).map(s => { const cost = bomCost(s), gm = s.price ? Math.round((1 - cost / s.price) * 100) : 0;
         return `<tr><td><b>${esc(s.name)}</b></td><td class="muted small" style="white-space:nowrap">${s.duration} นาที</td><td class="small">${(s.bom || []).length ? s.bom.map(b => { const p = byId('products', b.productId); return p ? `<span class="chip mute" style="margin:1px">${esc(shortName(p.name))} ${fmtNum(b.qty)} ${esc(p.unit)}</span>` : ''; }).join(' ') : '<span class="chip warn">ยังไม่กำหนด BOM</span>'}</td>
-        ${sc ? `<td class="num">${baht(cost)}</td><td class="num"><span class="chip ${gm >= 60 ? 'ok' : gm >= 30 ? 'warn' : 'bad'}">${gm}%</span></td>` : ''}<td class="num muted">${feeText(s)}</td><td class="num"><b>${baht(s.price)}</b></td><td class="num">${ce ? `<button class="btn sm ghost" onclick="openSvcForm(byId('services','${s.id}'))">แก้ไข</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="8" class="empty">ยังไม่มีบริการ</td></tr>'}</tbody></table></div>`).join('');
+        ${sc ? `<td class="num">${baht(cost)}</td><td class="num"><span class="chip ${gm >= 60 ? 'ok' : gm >= 30 ? 'warn' : 'bad'}">${gm}%</span></td>` : ''}<td class="num muted small" style="white-space:nowrap">${feeText(s)} / ${feeText({fee:s.df})}</td><td class="num"><b>${baht(s.price)}</b></td><td class="num">${ce ? `<button class="btn sm ghost" onclick="openSvcForm(byId('services','${s.id}'))">แก้ไข</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="8" class="empty">ยังไม่มีบริการ</td></tr>'}</tbody></table></div>`).join('');
   } else {
     $('#view').innerHTML = head + `<div class="card" style="padding:6px 8px"><table><thead><tr><th>ชื่อคอร์ส</th><th>บริการ</th><th class="num">จำนวนครั้ง</th><th class="num">อายุ</th><th class="num">ราคาคอร์ส</th><th class="num">เฉลี่ย/ครั้ง</th><th class="num">ประหยัด</th><th></th></tr></thead><tbody>
       ${db.courses.map(c => { const s = byId('services', c.serviceId); const sv = s ? Math.round((1 - c.price / (s.price * c.sessions)) * 100) : 0; return `<tr><td><b>${esc(c.name)}</b></td><td class="muted">${esc(s?.name || '-')}</td><td class="num">${c.sessions}</td><td class="num muted">${c.validDays ? c.validDays + ' วัน' : 'ไม่จำกัด'}</td><td class="num"><b>${baht(c.price)}</b></td><td class="num">${baht(c.price / c.sessions)}</td><td class="num">${sv > 0 ? `<span class="chip ok">${sv}%</span>` : '-'}</td><td class="num">${can('catalog.edit') ? `<button class="btn sm ghost" onclick="openCourseForm(byId('courses','${c.id}'))">แก้ไข</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
@@ -2595,6 +2672,8 @@ function openSvcForm(s = {}) {
     <label>ระยะเวลา (นาที)<input class="inp" type="number" name="duration" min="15" step="15" value="${s.duration || 30}" required></label>
     <label>ราคา (บาท)<input class="inp" type="number" name="price" min="0" value="${s.price ?? ''}" required></label>
     <label>ค่ามือต่อเคสตัดคอร์ส<div style="display:flex;gap:6px"><input class="inp" type="number" name="feeV" min="0" step="any" value="${s.fee?.v || ''}" placeholder="0" style="flex:1"><select class="inp" name="feeT" style="width:auto">${opt('baht', 'บาท/ครั้ง', s.fee?.type)}${opt('pct', '% ของราคาคอร์สต่อครั้ง', s.fee?.type)}</select></div></label>
+    <label>ค่า DF ต่อเคส (ค่ากลาง)<div style="display:flex;gap:6px"><input class="inp" type="number" name="dfV" min="0" step="any" value="${s.df?.v || ''}" placeholder="0" style="flex:1"><select class="inp" name="dfT" style="width:auto">${opt('baht', 'บาท/เคส', s.df?.type)}${opt('pct', '% ของราคา', s.df?.type)}</select></div></label>
+    <div class="full small muted">ค่ามือให้คนทั่วไปเฉพาะเคสตัดคอร์ส ส่วน DF ให้คนที่ตั้งเป็น "DF ตามหัตถการ" ทุกเคส การเปลี่ยนตรงนี้มีผลกับเคสใหม่เท่านั้น</div>
     <div class="full"><div class="lbl">วัสดุที่ใช้ต่อการทำ 1 ครั้ง (BOM) — ตัดสต็อกอัตโนมัติ</div><div id="bomRows">${(s.bom || []).map(bomRow).join('')}</div>
       <button type="button" class="btn sm" onclick="$('#bomRows').insertAdjacentHTML('beforeend', bomRow())">+ เพิ่มวัสดุ</button></div>
     <button hidden></button></form>`,
@@ -2603,7 +2682,7 @@ function openSvcForm(s = {}) {
 function saveSvc(id) {
   if (!can('catalog.edit')) return deny();
   const f = formData(); f.price = Number(f.price); f.duration = Number(f.duration);
-  f.fee = {type:f.feeT, v:Math.max(0, Number(f.feeV) || 0)}; delete f.feeT; delete f.feeV; if (f.fee.type === 'pct' && f.fee.v > 100) return toast('เปอร์เซ็นต์ค่ามือต้องไม่เกิน 100', 'bad');
+  f.fee = {type:f.feeT, v:Math.max(0, Number(f.feeV) || 0)}; f.df = {type:f.dfT, v:Math.max(0, Number(f.dfV) || 0)}; ['feeT', 'feeV', 'dfT', 'dfV'].forEach(k => delete f[k]); if (f.df.type === 'pct' && f.df.v > 100) return toast('เปอร์เซ็นต์ DF ต้องไม่เกิน 100', 'bad'); if (f.fee.type === 'pct' && f.fee.v > 100) return toast('เปอร์เซ็นต์ค่ามือต้องไม่เกิน 100', 'bad');
   const agg = {};
   document.querySelectorAll('#bomRows .bom-row').forEach(r => { const pid = r.querySelector('select').value, q = Number(r.querySelector('input').value) || 0; if (pid && q > 0) agg[pid] = round2((agg[pid] || 0) + q); });
   f.bom = Object.entries(agg).map(([productId, qty]) => ({productId, qty}));
@@ -2758,7 +2837,7 @@ function staffStats(id, m) {
   const bs = bills().filter(i => i.staffId === id && monthOf(i.date) === m), cases = db.usages.filter(u => u.staffId === id && monthOf(u.date) === m);
   const lines = bs.flatMap(i => { const g = i.items.reduce((a, x) => a + x.price * x.qty, 0), k = g ? netOf(i) / g : 0;
     return i.items.map(x => { const net = x.price * x.qty * k; return {x, net, comm:net * rateOf(i) / 100, grp:x.type === 'service' ? CAT_TH[byId('services', x.refId)?.cat] || 'บริการอื่น' : TYPE_TH[x.type]}; }); });
-  return {bs, cases, lines, sales:bs.reduce((a, i) => a + netOf(i), 0), fees:cases.reduce((a, u) => a + feeOf(u), 0), disc:bs.reduce((a, i) => a + (i.discount || 0), 0), comm:bs.reduce((a, i) => a + commOf(i), 0)};
+  return {day:dayPay(byId('staff', id), m, cases), bs, cases, lines, sales:bs.reduce((a, i) => a + netOf(i), 0), fees:cases.reduce((a, u) => a + feeOf(u), 0), disc:bs.reduce((a, i) => a + (i.discount || 0), 0), comm:bs.reduce((a, i) => a + commOf(i), 0)};
 }
 function viewStaffDetail(id) {
   const s = byId('staff', id), all = can('staff.all');
@@ -2768,23 +2847,24 @@ function viewStaffDetail(id) {
   const group = key => Object.values(d.lines.reduce((o, l) => { const k = key(l), g = o[k] ||= {l:k, v:0, net:0, qty:0, grp:l.grp}; g.v += l.comm; g.net += l.net; g.qty += l.x.qty; return o; }, {})).sort((a, b) => b.v - a.v);
   const items = group(l => l.x.name), open = can('bill.view') || can('cust.spend') || can('pos.sell');
   const cs = Object.values(d.cases.reduce((o, u) => { const g = o[u.serviceId] ||= {n:svcName(u.serviceId), paid:0, course:0, fee:0}; g[u.source === 'course' ? 'course' : 'paid']++; g.fee += feeOf(u); return o; }, {})).sort((a, b) => b.paid + b.course - a.paid - a.course);
-  d.pay = d.comm + d.fees; prev.pay = prev.comm + prev.fees; const cats = group(l => l.grp); if (d.fees) cats.push({l:'ค่ามือเคสตัดคอร์ส', v:d.fees, c:'var(--vio)'});
+  d.pay = d.comm + d.fees + d.day.total; prev.pay = prev.comm + prev.fees + prev.day.total; const cl = caseLabel(s); const cats = group(l => l.grp); if (d.fees) cats.push({l:cl, v:d.fees, c:'var(--vio)'}); if (d.day.total) cats.push({l:'DF รายวัน', v:d.day.total, c:'var(--warn)'});
   const nCourse = d.cases.filter(u => u.source === 'course').length, diff = d.pay - prev.pay;
   $('#pageTitle').textContent = all ? `ค่าคอม · ${s.name}` : 'รายละเอียดค่าคอมของฉัน';
   $('#pageSub').textContent = `${s.role} · ${new Date(y, mo - 1, 1).toLocaleDateString('th-TH', {month:'long', year:'numeric'})}`;
-  $('#topActions').innerHTML = `<a class="btn ghost" href="#staff">${IC.back}${all ? 'พนักงานทั้งหมด' : 'กลับ'}</a><input type="month" class="inp" value="${m}" onchange="staffMonth=this.value||monthOf(today());route()"><button class="btn" onclick="exportComm('${id}')">⬇ ส่งออก CSV</button>`;
+  $('#topActions').innerHTML = `<a class="btn ghost" href="#staff">${IC.back}${all ? 'พนักงานทั้งหมด' : 'กลับ'}</a><input type="month" class="inp" value="${m}" onchange="staffMonth=this.value||monthOf(today());route()">${can('users.manage') ? `<button class="btn" onclick="openDF('${id}')">ตั้งค่า DF</button>` : ''}<button class="btn" onclick="exportComm('${id}')">⬇ ส่งออก CSV</button>`;
   const box = (l, v, t) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${t}</div></div>`;
   $('#view').innerHTML = `<div class="grid g4">
-      ${box('ค่าคอม + ค่ามือ', baht(d.pay), prev.pay ? `<b class="${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '▲' : '▼'} ${baht(Math.abs(diff))}</b> จากเดือนก่อน (${baht(prev.pay)})` : 'เดือนก่อนไม่มีรายการ')}
+      ${box('รายได้รวมเดือนนี้', baht(d.pay), prev.pay ? `<b class="${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '▲' : '▼'} ${baht(Math.abs(diff))}</b> จากเดือนก่อน (${baht(prev.pay)})` : 'เดือนก่อนไม่มีรายการ')}
       ${box('ยอดขายสุทธิ', baht(d.sales), `ส่วนลดที่ให้ ${baht(d.disc)}`)}
       ${box('จำนวนบิล', fmt(d.bs.length), `เฉลี่ย ${baht(d.bs.length ? d.sales / d.bs.length : 0)} / บิล`)}
       ${box('เคสที่ให้บริการ', fmt(d.cases.length), `ชำระเงิน ${d.cases.length - nCourse} · ตัดคอร์ส ${nCourse}`)}</div>
-    <div class="card" style="margin-top:18px"><b>คิดอย่างไร:</b> ${rates.length > 1 ? 'รวมค่าคอมทีละบิล (เดือนนี้มีหลายอัตรา ดูในตารางบิล)' : `ยอดขายสุทธิ ${baht(d.sales)} × ${rates[0] ?? s.commission}%`} = ค่าคอม <b>${baht(d.comm)}</b> + ค่ามือ <b>${baht(d.fees)}</b> จาก ${nCourse} เคสตัดคอร์ส = <b>${baht(d.pay)}</b>
-      <div class="small muted" style="margin-top:4px">ค่าคอมคิดจากยอดหลังหักส่วนลด${d.bs.some(i => i.vat) ? 'และ VAT' : ''} ไม่รวมบิลที่ยกเลิก ส่วนเคสตัดคอร์ส ค่าคอมเป็นของผู้ขายคอร์ส ผู้ทำได้ค่ามือตามที่ตั้งไว้ในแต่ละหัตถการ${d.bs.some(i => oweOf(i) > 0) ? ` เดือนนี้มีบิลที่ลูกค้ายังค้าง ${baht(d.bs.reduce((a, i) => a + oweOf(i), 0))}` : ''}</div></div>
-    <div class="grid g12" style="margin-top:18px"><div class="card"><h3>ค่าคอมแยกตามประเภท</h3>${hbars(cats)}</div>
+    <div class="card" style="margin-top:18px"><b>คิดอย่างไร:</b> ${rates.length > 1 ? 'รวมค่าคอมทีละบิล (เดือนนี้มีหลายอัตรา ดูในตารางบิล)' : `ยอดขายสุทธิ ${baht(d.sales)} × ${rates[0] ?? s.commission}%`} = ค่าคอม <b>${baht(d.comm)}</b> + ${cl} <b>${baht(d.fees)}</b> (${d.cases.filter(u => feeOf(u)).length} เคส)${d.day.rows.length ? ` + DF รายวัน <b>${baht(d.day.total)}</b> (${d.day.rows.length} วัน)` : ''} = <b>${baht(d.pay)}</b>
+      <div class="small muted" style="margin-top:4px">ค่าคอมคิดจากยอดหลังหักส่วนลด${d.bs.some(i => i.vat) ? 'และ VAT' : ''} ไม่รวมบิลที่ยกเลิก ส่วนเคสตัดคอร์ส ค่าคอมเป็นของผู้ขายคอร์ส ผู้ทำได้ ${cl} ตามที่ตั้งไว้${d.bs.some(i => oweOf(i) > 0) ? ` เดือนนี้มีบิลที่ลูกค้ายังค้าง ${baht(d.bs.reduce((a, i) => a + oweOf(i), 0))}` : ''}</div></div>
+    <div class="grid g12" style="margin-top:18px"><div class="card"><h3>รายได้แยกตามที่มา</h3>${hbars(cats)}</div>
       <div class="card"><h3>ค่าคอมรายวัน <small>หน่วย: บาท</small></h3>${bars(Array.from({length:nd}, (_, i) => { const k = `${m}-${z(i + 1)}`; return {l:String(i + 1), v:d.bs.filter(b => b.date === k).reduce((a, b) => a + commOf(b), 0), hl:k === today()}; }), 200)}</div></div>
     <div class="grid g21" style="margin-top:18px"><div class="card" style="padding:16px 8px 6px;overflow:auto"><h3 style="padding:0 12px">ค่าคอมแยกตามรายการ</h3><table><thead><tr><th>รายการ</th><th class="num">จำนวน</th><th class="num">ยอดสุทธิ</th><th class="num">ค่าคอม</th><th class="num">สัดส่วน</th></tr></thead><tbody>${items.map(g => `<tr><td>${esc(g.l)}<div class="small muted">${esc(g.grp)}</div></td><td class="num">${fmt(g.qty)}</td><td class="num">${baht(g.net)}</td><td class="num"><b>${baht(g.v)}</b></td><td class="num muted">${d.comm ? Math.round(g.v / d.comm * 100) : 0}%</td></tr>`).join('') || '<tr><td colspan="5" class="empty">ไม่มียอดขายในเดือนนี้</td></tr>'}</tbody></table></div>
-      <div class="card" style="padding:16px 8px 6px"><h3 style="padding:0 12px">เคสแยกตามหัตถการ</h3><table><thead><tr><th>หัตถการ</th><th class="num">ชำระเงิน</th><th class="num">ตัดคอร์ส</th><th class="num">ค่ามือ</th></tr></thead><tbody>${cs.map(c => `<tr><td>${esc(c.n)}</td><td class="num">${c.paid || '-'}</td><td class="num">${c.course || '-'}</td><td class="num">${c.fee ? baht(c.fee) : '-'}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">ไม่มีเคส</td></tr>'}</tbody></table></div></div>
+      <div class="card" style="padding:16px 8px 6px"><h3 style="padding:0 12px">เคสแยกตามหัตถการ</h3><table><thead><tr><th>หัตถการ</th><th class="num">ชำระเงิน</th><th class="num">ตัดคอร์ส</th><th class="num">${s.df?.mode ? 'DF' : 'ค่ามือ'}</th></tr></thead><tbody>${cs.map(c => `<tr><td>${esc(c.n)}</td><td class="num">${c.paid || '-'}</td><td class="num">${c.course || '-'}</td><td class="num">${c.fee ? baht(c.fee) : '-'}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">ไม่มีเคส</td></tr>'}</tbody></table></div></div>
+    ${dayCard(d)}
     <div class="card" style="margin-top:18px;padding:16px 8px 6px;overflow:auto"><h3 style="padding:0 12px">บิลที่ได้ค่าคอม <small>${d.bs.length} บิล${open ? ' · คลิกเพื่อดูใบเสร็จ' : ''}</small></h3><table><thead><tr><th>วันที่</th><th>เลขที่</th><th>ลูกค้า</th><th>รายการ</th><th class="num">ส่วนลด</th><th class="num">ยอดสุทธิ</th><th class="num">อัตรา</th><th class="num">ค่าคอม</th></tr></thead><tbody>${d.bs.slice().sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).map(i => `<tr ${open ? `class="click" onclick="showReceipt('${i.id}')"` : ''}><td style="white-space:nowrap">${thDate(i.date)}</td><td class="muted">${i.no}</td><td>${esc(custName(i.customerId))}</td><td class="small">${esc(i.items.map(x => x.name + (x.qty > 1 ? ' ×' + x.qty : '')).join(', '))}</td><td class="num muted">${i.discount ? baht(i.discount) : '-'}</td><td class="num">${baht(netOf(i))}</td><td class="num muted">${rateOf(i)}%</td><td class="num"><b>${baht(commOf(i))}</b></td></tr>`).join('') || '<tr><td colspan="8" class="empty">ไม่มีบิลในเดือนนี้</td></tr>'}</tbody></table></div>`;
 }
 function downloadCSV(name, rows) {
@@ -2794,21 +2874,21 @@ function downloadCSV(name, rows) {
 function exportComm(id) {
   if (!can('staff.all') && id !== me.staffId) return deny();
   const s = byId('staff', id), d = staffStats(id, staffMonth); audit('ส่งออกค่าคอม CSV', `${s.name} ${staffMonth}`);
-  downloadCSV(`commission-${staffMonth}-${s.name.replace(/\s+/g, '_')}.csv`, [['วันที่', 'เลขที่', 'ลูกค้า', 'รายการ', 'ส่วนลด', 'ยอดสุทธิ', 'อัตรา %', 'ค่าคอม'], ...d.bs.map(i => [i.date, i.no, custName(i.customerId), i.items.map(x => `${x.name} x${x.qty}`).join('; '), i.discount, netOf(i), rateOf(i), round2(commOf(i))]), ...d.cases.filter(feeOf).map(u => [u.date, 'ค่ามือ', custName(u.customerId), svcName(u.serviceId), '', '', '', feeOf(u)])]);
+  downloadCSV(`commission-${staffMonth}-${s.name.replace(/\s+/g, '_')}.csv`, [['วันที่', 'เลขที่', 'ลูกค้า', 'รายการ', 'ส่วนลด', 'ยอดสุทธิ', 'อัตรา %', 'ค่าคอม'], ...d.bs.map(i => [i.date, i.no, custName(i.customerId), i.items.map(x => `${x.name} x${x.qty}`).join('; '), i.discount, netOf(i), rateOf(i), round2(commOf(i))]), ...d.cases.filter(feeOf).map(u => [u.date, caseLabel(s), custName(u.customerId), svcName(u.serviceId), '', '', '', feeOf(u)]), ...d.day.rows.filter(r => r.pay).map(r => [r.d, 'DF รายวัน', '', `${r.n} เคส`, '', '', '', r.pay])]);
 }
 function viewStaff(arg) {
   if (arg) return viewStaffDetail(arg);
   const all = can('staff.all'), um = can('users.manage');
   $('#topActions').innerHTML = `<input type="month" class="inp" value="${staffMonth}" onchange="staffMonth=this.value||monthOf(today());route()">${um ? `<button class="btn p" onclick="openStaffForm()">+ เพิ่มพนักงาน</button>` : ''}`;
   if (!all) $('#pageTitle').textContent = 'ผลงาน & ค่าคอมของฉัน';
-  const rows = db.staff.filter(s => all || s.id === me.staffId).map(s => { const d = staffStats(s.id, staffMonth); return {s, sales:d.sales, comm:d.comm, fees:d.fees, cases:d.cases.length}; });
+  const rows = db.staff.filter(s => all || s.id === me.staffId).map(s => { const d = staffStats(s.id, staffMonth); return {s, sales:d.sales, comm:d.comm, fees:d.fees + d.day.total, cases:d.cases.length}; });
   if (!rows.length) { $('#view').innerHTML = '<div class="card empty">บัญชีนี้ยังไม่ได้เชื่อมกับข้อมูลพนักงาน กรุณาติดต่อผู้จัดการ</div>'; return; }
   $('#view').innerHTML = `<div class="grid g3" style="margin-bottom:18px">
     <div class="card kpi"><div class="l">${all ? 'ยอดขายรวม (มีผู้ขาย)' : 'ยอดขายของฉัน'}</div><div class="v">${baht(rows.reduce((a, b) => a + b.sales, 0))}</div></div>
-    <div class="card kpi"><div class="l">ค่าคอม + ค่ามือ</div><div class="v">${baht(rows.reduce((a, b) => a + b.comm + b.fees, 0))}</div><div class="d">ค่ามือเคสตัดคอร์ส ${baht(rows.reduce((a, b) => a + b.fees, 0))}</div></div>
+    <div class="card kpi"><div class="l">รายได้พนักงานรวม</div><div class="v">${baht(rows.reduce((a, b) => a + b.comm + b.fees, 0))}</div><div class="d">ค่ามือ / DF ${baht(rows.reduce((a, b) => a + b.fees, 0))}</div></div>
     <div class="card kpi"><div class="l">เคสที่ให้บริการ</div><div class="v">${fmt(rows.reduce((a, b) => a + b.cases, 0))}</div><div class="d">รวมการตัดคอร์ส</div></div></div>
-  <div class="card" style="padding:6px 8px"><table><thead><tr><th>พนักงาน</th><th>ตำแหน่ง</th><th class="num">เคส</th><th class="num">ยอดขาย</th><th class="num">อัตราคอม</th><th class="num">ค่าคอม</th><th class="num">ค่ามือ</th><th class="num">รวม</th><th></th></tr></thead><tbody>
-    ${rows.map(({s, sales, comm, fees, cases}) => `<tr class="click" onclick="location.hash='#staff/${s.id}'"><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="background:${s.color}22;color:${s.color}">${esc(s.name.replace(/^(พญ\.|นพ\.|คุณ)/, '')[0])}</div><b>${esc(s.name)}</b></div></td><td><span class="chip mute">${s.role}</span></td><td class="num">${cases}</td><td class="num">${baht(sales)}</td><td class="num">${s.commission}%</td><td class="num">${baht(comm)}</td><td class="num">${fees ? baht(fees) : '-'}</td><td class="num"><b>${baht(comm + fees)}</b></td><td class="num" style="white-space:nowrap"><span class="lnk">รายละเอียด →</span> ${um ? `<button class="btn sm ghost" onclick="event.stopPropagation();openStaffForm(byId('staff','${s.id}'))">แก้ไข</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  <div class="card" style="padding:6px 8px"><table><thead><tr><th>พนักงาน</th><th>ตำแหน่ง</th><th class="num">เคส</th><th class="num">ยอดขาย</th><th class="num">อัตราคอม</th><th class="num">ค่าคอม</th><th class="num">ค่ามือ / DF</th><th class="num">รวม</th><th></th></tr></thead><tbody>
+    ${rows.map(({s, sales, comm, fees, cases}) => `<tr class="click" onclick="location.hash='#staff/${s.id}'"><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="background:${s.color}22;color:${s.color}">${esc(s.name.replace(/^(พญ\.|นพ\.|คุณ)/, '')[0])}</div><div><b>${esc(s.name)}</b>${dfText(s) ? `<div class="small muted">${dfText(s)}</div>` : ''}</div></div></td><td><span class="chip mute">${s.role}</span></td><td class="num">${cases}</td><td class="num">${baht(sales)}</td><td class="num">${s.commission}%</td><td class="num">${baht(comm)}</td><td class="num">${fees ? baht(fees) : '-'}</td><td class="num"><b>${baht(comm + fees)}</b></td><td class="num" style="white-space:nowrap"><span class="lnk">รายละเอียด →</span> ${um ? `<button class="btn sm ghost" onclick="event.stopPropagation();openStaffForm(byId('staff','${s.id}'))">แก้ไข</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function openStaffForm(s = {}) {
   if (!can('users.manage')) return deny();
@@ -2816,7 +2896,7 @@ function openStaffForm(s = {}) {
     <label class="full">ชื่อ - นามสกุล<input class="inp" name="name" value="${esc(s.name)}" required></label>
     <label>ตำแหน่ง<select class="inp" name="role">${ROLES.map(r => opt(r, r, s.role)).join('')}</select></label><label>เบอร์โทร<input class="inp" name="phone" value="${esc(s.phone)}"></label>
     <label>อัตราค่าคอม (%)<input class="inp" type="number" min="0" max="100" step="0.5" name="commission" value="${s.commission ?? 5}"></label><label>สีในตาราง<input class="inp" type="color" name="color" value="${s.color || '#b9826a'}" style="height:40px;padding:4px"></label><button hidden></button></form>`,
-    foot:`${s.id ? `<button class="btn danger" onclick="delItem('staff','${s.id}')">ลบ</button><div class="sp"></div>` : ''}<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="$('#modal form').requestSubmit()">บันทึก</button>`});
+    foot:`${s.id ? `<button class="btn" onclick="openDF('${s.id}')">ตั้งค่า DF</button>` : ''}${s.id ? `<button class="btn danger" onclick="delItem('staff','${s.id}')">ลบ</button><div class="sp"></div>` : ''}<button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="$('#modal form').requestSubmit()">บันทึก</button>`});
 }
 function saveStaff(id) {
   if (!can('users.manage')) return deny();
