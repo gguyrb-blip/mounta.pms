@@ -336,7 +336,7 @@ b.rates=[];for(var k=0;k<n;k++)b.rates.push({d:addDays(b.in,k),r:per});
 b.fees=b.fees||[];
 b.payments=b.paid>0?[{via:OTA_CH[b.ch]?'ota':(b.ch==='direct'?'beam':'transfer'),amount:b.paid,at:fd(addDays(b.in,-2))+' 10:2'+(i%10),ref:OTA_CH[b.ch]?CH[b.ch].n+' collected':(b.ch==='direct'?'pay.beamcheckout.com':'Agent transfer')}]:[];
 b.otaRef=OTA_CH[b.ch]?b.ref:'';b.booked=addDays(b.in,-(4+(i*7)%23));b.reqs=[];b.plates=[];b.internal='';b.guestsN=b.adults;b.cxl=null;b.refunded=false;
-b.token=(b.id.replace('MT-','')+'x'+(1000+i*37)).toString(36)+'k'+i;
+b.token=(b.id.replace('BDL','')+'x'+(1000+i*37)).toString(36)+'k'+i;
 b.occ=b.form==='done'&&g&&g.no?[occOf(g)]:[];
 b.actualIn=(b.status==='checked_in'||b.status==='checked_out')?fd(b.in)+' 15:4'+(i%10):null;b.actualOut=b.status==='checked_out'?fd(b.out)+' 10:5'+(i%10):null;
 b.emails=[{kind:'Booking confirmation',lang:g&&g.lang==='th'?'TH':'EN',at:fd(b.booked)+' 09:1'+(i%10),st:'Delivered'}];
@@ -346,10 +346,10 @@ b.ical=OTA_CH[b.ch]?{uid:(b.ref+'@'+{airbnb:'airbnb.com',booking:'booking.com',a
 b.agent=b.ch==='agent'?{name:'Hatyai Tours',contact:'Khun Bee',phone:'081 555 0101',email:'bee@hatyaitours.example',voucher:'HYT-2026-118',rate:15,terms:'Monthly, 15 days after month end'}:null;
 }
 function seedDetails(bookings,guests){bookings.forEach(function(b,i){enrich(b,i,guests);});
-var e=bookings.find(function(b){return b.id==='MT-1042';});e.reqs=['late_checkin'];e.occ.push({name:'James Wilson',nat:'GBR',doc:'Passport',no:'533201876',dob:'1992-08-30',sex:'M'});
-var l=bookings.find(function(b){return b.id==='MT-1043';});l.occ.push({name:'Zhang Min',nat:'CHN',doc:'Passport',no:'E77120938',dob:'1991-04-18',sex:'F'});
-var k=bookings.find(function(b){return b.id==='MT-1045';});k.reqs=['early_checkin'];k.plates=['กข 1234 เชียงใหม่'];k.fees=[{n:'Airport pickup',a:600}];k.payments=[{via:'transfer',amount:3000,at:fd(D(-3))+' 14:05',ref:'KBank transfer · deposit'}];
-var s=bookings.find(function(b){return b.id==='MT-1044';});s.reqs=['extra_bed'];s.fees=[{n:'Extra bed',a:300}];s.payments.push({via:'cash',amount:300,at:fd(D(-1))+' 18:30',ref:'Paid at desk'});s.guestsN=3;
+var e=bookings.find(function(b){return b.id==='BDL01042';});e.reqs=['late_checkin'];e.occ.push({name:'James Wilson',nat:'GBR',doc:'Passport',no:'533201876',dob:'1992-08-30',sex:'M'});
+var l=bookings.find(function(b){return b.id==='BDL01043';});l.occ.push({name:'Zhang Min',nat:'CHN',doc:'Passport',no:'E77120938',dob:'1991-04-18',sex:'F'});
+var k=bookings.find(function(b){return b.id==='BDL01045';});k.reqs=['early_checkin'];k.plates=['กข 1234 เชียงใหม่'];k.fees=[{n:'Airport pickup',a:600}];k.payments=[{via:'transfer',amount:3000,at:fd(D(-3))+' 14:05',ref:'KBank transfer · deposit'}];
+var s=bookings.find(function(b){return b.id==='BDL01044';});s.reqs=['extra_bed'];s.fees=[{n:'Extra bed',a:300}];s.payments.push({via:'cash',amount:300,at:fd(D(-1))+' 18:30',ref:'Paid at desk'});s.guestsN=3;
 bookings.forEach(sync);}
 function reqTags(b){return b.reqs.map(function(k){var q=REQ.find(function(x){return x[0]===k;});return '<span class="pill" style="background:'+q[4]+';color:'+q[3]+'" title="'+q[1]+'">'+q[2]+' · '+q[1]+'</span>';}).join('');}
 function sr(l,v,o){o=o||{};return '<div class="sr'+(o.big?' big':'')+'"><span>'+l+'</span><b class="'+(o.mono?'num':'')+'" style="'+(o.tone?'color:'+o.tone:'')+'">'+v+'</b></div>';}
@@ -368,12 +368,12 @@ function card(t,body,right){return '<section class="card"><div class="ch"><h3>'+
 /* ---------- data ---------- */
 function seed(){
 var rooms=[
-{id:'L1',name:'Loft 1',type:'Loft',cap:2,lock:'ttlock',battery:82,hk:'dirty',hkBy:'Noi'},
-{id:'L2',name:'Loft 2',type:'Loft',cap:2,lock:'ttlock',battery:64,hk:'clean',hkBy:'Noi'},
+{id:'L1',lockId:'23817401',name:'Loft 1',type:'Loft',cap:2,lock:'ttlock',battery:82,hk:'dirty',hkBy:'Noi'},
+{id:'L2',lockId:'23817402',name:'Loft 2',type:'Loft',cap:2,lock:'ttlock',battery:64,hk:'clean',hkBy:'Noi'},
 {id:'G1',name:'Garden 1',type:'Garden',cap:3,lock:'box',box:'3',boxCode:'7720',hk:'inspected',hkBy:'Fon'},
 {id:'G2',name:'Garden 2',type:'Garden',cap:3,lock:'box',box:'4',boxCode:'1958',hk:'dirty',hkBy:'Fon'},
-{id:'S3',name:'Studio 3',type:'Studio',cap:2,lock:'ttlock',battery:91,hk:'cleaning',hkBy:'Noi'},
-{id:'S4',name:'Studio 4',type:'Studio',cap:2,lock:'ttlock',battery:18,hk:'ooo',hkBy:'Fon',ooo:{from:D(-1),to:D(2),why:'Aircon repair'}}];
+{id:'S3',lockId:'23817405',name:'Studio 3',type:'Studio',cap:2,lock:'ttlock',battery:91,hk:'cleaning',hkBy:'Noi'},
+{id:'S4',lockId:'23817406',name:'Studio 4',type:'Studio',cap:2,lock:'ttlock',battery:18,hk:'ooo',hkBy:'Fon',ooo:{from:D(-1),to:D(2),why:'Aircon repair'}}];
 var guests=[
 {id:'g1',name:'Emma Wilson',nat:'GBR',doc:'Passport',no:'534198271',dob:'1994-03-12',lang:'en',phone:'+44 7700 900123',email:'emma.w@example.com'},
 {id:'g2',name:'Li Wei',nat:'CHN',doc:'Passport',no:'E90812344',dob:'1990-07-02',lang:'zh',phone:'+86 138 0000 1234',email:'liwei@example.com'},
@@ -391,30 +391,30 @@ var guests=[
 {id:'g14',name:'Ploy Srisuk',nat:'THA',doc:'Thai ID',no:'',dob:'',lang:'th',phone:'089 111 2233',email:''}];
 function bk(id,g,room,a,b,ch,status,rate,extra){var n=diff(D(a),D(b));var o={id:id,ref:ch==='direct'?id:(ch==='agent'?'HYT-'+id.slice(-3):({airbnb:'HM',booking:'BK',agoda:'AG',trip:'TR'}[ch])+id.slice(-4)),g:g,room:room,in:D(a),out:D(b),ch:ch,status:status,adults:2,total:rate*n,paid:0,form:'none',door:null,pay:null,notes:''};for(var k in extra)o[k]=extra[k];return o;}
 var bookings=[
-bk('MT-1031','g8','L1',-3,0,'airbnb','checked_out',1600,{paid:'all',form:'done'}),
-bk('MT-1029','g11','S3',-4,0,'booking','checked_out',1200,{paid:'all',form:'done'}),
-bk('MT-1033','g10','G2',-2,0,'agoda','checked_in',1400,{paid:'all',form:'done',door:{code:'1958',box:true}}),
-bk('MT-1042','g1','L2',0,3,'airbnb','checked_in',1600,{paid:'all',form:'done',door:{code:'4821',sent:'13:02'},notes:'Arriving around 23:00, extra towel please'}),
-bk('MT-1043','g2','G1',0,2,'booking','checked_in',1400,{paid:'all',form:'done',door:{code:'7720',box:true,sent:'12:40'}}),
-bk('MT-1044','g3','L1',0,2,'airbnb','confirmed',1600,{paid:'all',form:'done'}),
-bk('MT-1045','g4','S3',0,5,'direct','confirmed',1200,{paid:3000,form:'none'}),
-bk('MT-1046','g6','G2',1,4,'agoda','confirmed',1400,{paid:'all',form:'sent'}),
-bk('MT-1047','g5','L1',2,6,'booking','confirmed',1600,{paid:'all',form:'none'}),
-bk('MT-1048','g12','S4',3,6,'airbnb','confirmed',1200,{paid:'all',form:'none'}),
-bk('MT-1049','g7','G1',3,5,'trip','confirmed',1400,{paid:'all',form:'none'}),
-bk('MT-1050','g9','L2',4,7,'direct','confirmed',1600,{paid:0,form:'none'}),
-bk('MT-1051','g14','S3',6,8,'agent','confirmed',1200,{paid:0,form:'none'}),
-bk('MT-1052','g13','G1',6,8,'booking','cancelled',1400,{paid:0,form:'none'}),
-bk('MT-1020','g12','L2',-9,-6,'airbnb','checked_out',1600,{paid:'all',form:'done'}),
-bk('MT-1022','g9','G1',-8,-4,'direct','checked_out',1400,{paid:'all',form:'done'}),
-bk('MT-1025','g7','S3',-7,-5,'trip','checked_out',1200,{paid:'all',form:'done'})];
+bk('BDL01031','g8','L1',-3,0,'airbnb','checked_out',1600,{paid:'all',form:'done'}),
+bk('BDL01029','g11','S3',-4,0,'booking','checked_out',1200,{paid:'all',form:'done'}),
+bk('BDL01033','g10','G2',-2,0,'agoda','checked_in',1400,{paid:'all',form:'done',door:{code:'1958',box:true}}),
+bk('BDL01042','g1','L2',0,3,'airbnb','checked_in',1600,{paid:'all',form:'done',door:{code:'4821',sent:'13:02'},notes:'Arriving around 23:00, extra towel please'}),
+bk('BDL01043','g2','G1',0,2,'booking','checked_in',1400,{paid:'all',form:'done',door:{code:'7720',box:true,sent:'12:40'}}),
+bk('BDL01044','g3','L1',0,2,'airbnb','confirmed',1600,{paid:'all',form:'done'}),
+bk('BDL01045','g4','S3',0,5,'direct','confirmed',1200,{paid:3000,form:'none'}),
+bk('BDL01046','g6','G2',1,4,'agoda','confirmed',1400,{paid:'all',form:'sent'}),
+bk('BDL01047','g5','L1',2,6,'booking','confirmed',1600,{paid:'all',form:'none'}),
+bk('BDL01048','g12','S4',3,6,'airbnb','confirmed',1200,{paid:'all',form:'none'}),
+bk('BDL01049','g7','G1',3,5,'trip','confirmed',1400,{paid:'all',form:'none'}),
+bk('BDL01050','g9','L2',4,7,'direct','confirmed',1600,{paid:0,form:'none'}),
+bk('BDL01051','g14','S3',6,8,'agent','confirmed',1200,{paid:0,form:'none'}),
+bk('BDL01052','g13','G1',6,8,'booking','cancelled',1400,{paid:0,form:'none'}),
+bk('BDL01020','g12','L2',-9,-6,'airbnb','checked_out',1600,{paid:'all',form:'done'}),
+bk('BDL01022','g9','G1',-8,-4,'direct','checked_out',1400,{paid:'all',form:'done'}),
+bk('BDL01025','g7','S3',-7,-5,'trip','checked_out',1200,{paid:'all',form:'done'})];
 bookings.forEach(function(b){if(b.paid==='all')b.paid=b.total;});
 seedDetails(bookings,guests);
 var chats=[
-{b:'MT-1043',unread:1,m:[{f:'g',t:'请问可以提前入住吗？我们中午12点到。',tr:'ขอเช็คอินก่อนเวลาได้ไหม เรามาถึงเที่ยงตรง',at:'09:41'}]},
-{b:'MT-1042',unread:1,m:[{f:'g',t:'Hi! Could we get one more towel tonight?',tr:'สวัสดีค่ะ คืนนี้ขอผ้าเช็ดตัวเพิ่มอีกผืนได้ไหม',at:'21:40'}]},
-{b:'MT-1046',unread:1,m:[{f:'g',t:'내일 도착합니다. 주차 가능한가요?',tr:'พรุ่งนี้จะถึงค่ะ จอดรถได้ไหม',at:'18:05'}]},
-{b:'MT-1031',unread:0,m:[{f:'g',t:'Is there parking nearby?',tr:'มีที่จอดรถใกล้ๆ ไหม',at:'Fri'},{f:'me',t:'มีที่จอดรถฟรีหน้าที่พัก 2 คันค่ะ',tr:'There is free parking for 2 cars in front of the property.',at:'Fri'},{f:'g',t:'Perfect, thanks!',tr:'เยี่ยมเลย ขอบคุณ',at:'Fri'}]}];
+{b:'BDL01043',unread:1,m:[{f:'g',t:'请问可以提前入住吗？我们中午12点到。',tr:'ขอเช็คอินก่อนเวลาได้ไหม เรามาถึงเที่ยงตรง',at:'09:41'}]},
+{b:'BDL01042',unread:1,m:[{f:'g',t:'Hi! Could we get one more towel tonight?',tr:'สวัสดีค่ะ คืนนี้ขอผ้าเช็ดตัวเพิ่มอีกผืนได้ไหม',at:'21:40'}]},
+{b:'BDL01046',unread:1,m:[{f:'g',t:'내일 도착합니다. 주차 가능한가요?',tr:'พรุ่งนี้จะถึงค่ะ จอดรถได้ไหม',at:'18:05'}]},
+{b:'BDL01031',unread:0,m:[{f:'g',t:'Is there parking nearby?',tr:'มีที่จอดรถใกล้ๆ ไหม',at:'Fri'},{f:'me',t:'มีที่จอดรถฟรีหน้าที่พัก 2 คันค่ะ',tr:'There is free parking for 2 cars in front of the property.',at:'Fri'},{f:'g',t:'Perfect, thanks!',tr:'เยี่ยมเลย ขอบคุณ',at:'Fri'}]}];
 return {
 ai:aiSeed(),
 rooms:rooms,guests:guests,bookings:bookings,chats:chats,
@@ -428,10 +428,10 @@ agents:[{name:'Hatyai Tours',contact:'Khun Bee',disc:15,bk:6},{name:'North Trail
 log:[{at:'13:02',who:'System',what:'Door code 4821# issued on TTLock for Loft 2 · Emma Wilson'},{at:'12:40',who:'System',what:'Key box 3 code sent to Li Wei'},{at:'11:20',who:'Mint',what:'Checked out Lucas Martin · Loft 1'},{at:'09:13',who:'System',what:'Check-in link sent to Emma Wilson'},{at:'09:12',who:'System',what:'New booking from Airbnb · Emma Wilson · Loft 2'},{at:'08:55',who:'Noi',what:'Garden 1 marked clean · 4 photos'}],
 audit:{closed:false,counted:''},
 payout:{src:'airbnb',rows:null},bank:null,
-settings:{name:'Baan Doi Loft',addr:'12 Nimman Soi 7, Chiang Mai 50200',cin:'14:00',cout:'12:00',wifi:'BaanDoi_5G',wifipw:'doiloft2026',rules:'Quiet hours 22:00 – 07:00\nNo smoking inside the rooms\nCheck-out by 12:00\nNo parties or events'}
+settings:{name:'Baan Doi Loft',addr:'12 Nimman Soi 7, Chiang Mai 50200',prefix:'BDL',frontLock:'23817400',phone:'081 234 5678',wa:'081 234 5678',line:'@baandoiloft',email:'hello@baandoiloft.com',ig:'@baandoiloft',web:'baandoiloft.com',coTh:'บริษัท บ้านดอย ลอฟท์ จำกัด',coEn:'Baan Doi Loft Co., Ltd.',coAddr:'12 ซอยนิมมาน 7 ต.สุเทพ อ.เมือง จ.เชียงใหม่ 50200',qr:true,cin:'14:00',cout:'12:00',wifi:'BaanDoi_5G',wifipw:'doiloft2026',rules:'Quiet hours 22:00 – 07:00\nNo smoking inside the rooms\nCheck-out by 12:00\nNo parties or events'}
 };}
 var S=seed();
-var UI={route:'overview',drawer:null,modal:null,bFilter:'all',bCh:'',q:'',chat:'MT-1043',hkTab:'today',repTab:'overview',payTab:'ota',roomTab:'rooms',staffSel:1,calStart:0,acTab:'expenses'};
+var UI={route:'overview',drawer:null,modal:null,bFilter:'all',bCh:'',q:'',chat:'BDL01043',hkTab:'today',repTab:'overview',payTab:'ota',roomTab:'rooms',staffSel:1,calStart:0,acTab:'expenses'};
 
 function G(id){return S.guests.find(function(g){return g.id===id;});}
 function B(id){return S.bookings.find(function(b){return b.id===id;});}
@@ -510,7 +510,7 @@ lgRow('#1774ED','Occupied',o.n)+lgRow('#2E7D4F','Vacant',o.cap-o.n)+lgRow('#DC26
 '<div class="grid g3"><div class="card"><div class="ch"><h3>Arrivals today</h3><span class="cap">'+a.length+'</span></div>'+a.map(function(b){return '<div class="row"><div class="g" style="cursor:pointer" data-act="openB" data-id="'+b.id+'"><b>'+esc(G(b.g).name)+'</b><small>'+R(b.room).name+' · '+CH[b.ch].n+'</small></div>'+(b.status==='checked_in'?'<span class="pill ink">Checked in</span>':'<button class="btn sm sec" data-act="openB" data-id="'+b.id+'">Open</button>')+'</div>';}).join('')+'</div>'+
 '<div class="card"><div class="ch"><h3>Recent activity</h3><span class="cap">Live</span></div>'+S.log.slice(0,5).map(function(l){return '<div class="row"><span class="dot" style="background:var(--blue)"></span><div class="g"><b style="font-weight:400">'+esc(l.what)+'</b><small>'+esc(l.who)+' · '+l.at+'</small></div></div>';}).join('')+'</div>'+
 '<div class="card" style="background:linear-gradient(180deg,#fff,#F4F7FB)"><div class="ch"><h3>AI insights</h3><span class="cap">2 suggestions today</span></div>'+
-'<div class="well" style="padding:14px 16px;display:flex;flex-direction:column;gap:6px"><b style="font-weight:500">Kenji Sato has not checked in online</b><span class="cap" style="font-size:13px">Arrives today 15:00. Send the check-in link so his door code goes out on time.</span><button class="btn sm blue" style="align-self:flex-start" data-act="openB" data-id="MT-1045">Open booking</button></div>'+
+'<div class="well" style="padding:14px 16px;display:flex;flex-direction:column;gap:6px"><b style="font-weight:500">Kenji Sato has not checked in online</b><span class="cap" style="font-size:13px">Arrives today 15:00. Send the check-in link so his door code goes out on time.</span><button class="btn sm blue" style="align-self:flex-start" data-act="openB" data-id="BDL01045">Open booking</button></div>'+
 '<div class="well" style="padding:14px 16px;display:flex;flex-direction:column;gap:6px"><b style="font-weight:500">Studio 3 is empty on '+fdw(D(5))+'</b><span class="cap" style="font-size:13px">A gap night between two stays. A lower direct rate often fills it.</span><button class="btn sm sec" style="align-self:flex-start" data-go="rates">Open calendar</button></div></div></div>';};
 function stat(l,v,s){return '<div class="stat"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>';}
 function lgRow(c,l,v){return '<div class="lg"><span class="dot" style="background:'+c+'"></span><span style="flex:1">'+l+'</span><span class="mono" style="color:var(--muted)">'+v+'</span></div>';}
@@ -632,7 +632,7 @@ var id='AI-'+(100+S.chats.length);S.bookings.push({id:id,ref:id,g:gid,room:S.roo
 S.chats.unshift({b:id,unread:1,m:[{f:'g',t:t,tr:AIC.th?t:'(EN) '+t,at:now()}]});AIC.conv.out='handover';AIC.conv.sum='Handed to staff: '+t.slice(0,60);log(S.ai.name,'Handed a website chat to staff');render();}
 function aiBook(name){var q=AIC.q,r=R(AIC.pick);var c=S.bookings.find(function(b){return live(b)&&b.room===r.id&&b.in<q.z&&b.out>q.a;});if(c){AIC.stage='idle';aiSay(AIC.th?'ขออภัยค่ะ ห้องนี้เพิ่งถูกจองไป ลองถามห้องว่างอีกครั้งนะคะ':'Sorry, that room was just taken. Ask me again for free rooms.');return;}
 var gid='gai'+Date.now()%100000;S.guests.push({id:gid,name:name,nat:'',doc:'Passport',no:'',dob:'',lang:AIC.th?'th':'en',phone:'',email:''});
-var id='MT-'+(1053+S.bookings.length);var b={id:id,ref:id,g:gid,room:r.id,in:q.a,out:q.z,ch:'direct',status:'confirmed',adults:q.g,total:aiPrice(r,q.a,q.z),paid:0,form:'none',door:null,pay:null,notes:'Booked by AI Chat'};S.bookings.push(b);enrich(b,S.bookings.length,S.guests);b.rates=[];for(var d=q.a;d<q.z;d=addDays(d,1))b.rates.push({d:d,r:rateFor(r.type,d)});sync(b);b.ai=true;b.pay='https://pay.beamcheckout.com/mounta/'+id.toLowerCase();AIC.bid=id;AIC.stage='pay';
+var id='BDL0'+(1053+S.bookings.length);var b={id:id,ref:id,g:gid,room:r.id,in:q.a,out:q.z,ch:'direct',status:'confirmed',adults:q.g,total:aiPrice(r,q.a,q.z),paid:0,form:'none',door:null,pay:null,notes:'Booked by AI Chat'};S.bookings.push(b);enrich(b,S.bookings.length,S.guests);b.rates=[];for(var d=q.a;d<q.z;d=addDays(d,1))b.rates.push({d:d,r:rateFor(r.type,d)});sync(b);b.ai=true;b.pay='https://pay.beamcheckout.com/mounta/'+id.toLowerCase();AIC.bid=id;AIC.stage='pay';
 log(S.ai.name,'New booking by AI Chat · '+name+' · '+r.name+' · '+id);AIC.conv.out='booked';AIC.conv.sum='Booked '+r.name+' '+fd(q.a)+' for '+name;
 aiSay(esc(AIC.th?'จองให้แล้วค่ะ คุณ '+name+'\n'+r.name+' · '+fdw(q.a)+' → '+fdw(q.z)+'\nยอด '+baht(b.total)+' ชำระผ่านลิงก์นี้ได้เลยค่ะ':'Booked, '+name+'!\n'+r.name+' · '+fdw(q.a)+' → '+fdw(q.z)+'\nTotal '+baht(b.total)+'. Pay with this link:')+'<span style="display:flex;flex-direction:column;gap:6px;margin-top:8px;padding:10px;border-radius:12px;background:#fff"><span class="cap">Beam · card, PromptPay, mobile banking</span><button class="btn sm blue" data-act="aiPay">'+(AIC.th?'ชำระ ':'Pay ')+baht(b.total)+' (demo)</button></span>',true);render();}
 
@@ -683,8 +683,10 @@ S.channels.map(function(c){var n=S.bookings.filter(function(b){return b.ch===c.i
 P.rooms=function(){var t=UI.roomTab;
 var h='<div class="ph"><div><div class="lb">'+S.rooms.length+' rooms · '+S.rooms.filter(function(r){return r.lock==='ttlock';}).length+' smart locks · '+S.rooms.filter(function(r){return r.lock==='box';}).length+' key boxes</div><h1>Rooms &amp; key boxes</h1></div><div class="seg"><button class="'+(t==='rooms'?'on':'')+'" data-act="roomTab" data-v="rooms">Rooms</button><button class="'+(t==='locks'?'on':'')+'" data-act="roomTab" data-v="locks">Locks &amp; key boxes</button></div></div>';
 if(t==='rooms')return h+'<div class="grid g3">'+S.rooms.map(function(r){return '<div class="card"><div style="height:120px;border-radius:20px;background:linear-gradient(135deg,#DCEBFA,#F4F7FB);display:grid;place-items:center;color:var(--soft)">'+ic('bed').replace('<svg','<svg style="width:40px;height:40px;stroke:#8497B0;fill:none;stroke-width:1.5"')+'</div><div class="ch"><div><h3>'+r.name+'</h3><div class="cap">'+r.type+' · up to '+r.cap+' guests · '+baht(S.rates[r.type])+'/night</div></div>'+hkPill(r.hk)+'</div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">Air con</span><span class="pill">Wi-Fi</span><span class="pill">Hot shower</span>'+(r.type!=='Studio'?'<span class="pill">Kitchenette</span>':'')+'</div></div>';}).join('')+'</div>';
-return h+'<div class="card"><div class="tw"><table><thead><tr><th>Room</th><th>Entry</th><th>Status</th><th>Battery</th><th>Current code</th><th></th></tr></thead><tbody>'+S.rooms.map(function(r){var cur=S.bookings.find(function(b){return b.room===r.id&&b.door&&occupying(b,TODAY);});
-return '<tr><td><b style="font-weight:500">'+r.name+'</b></td><td>'+(r.lock==='ttlock'?'TTLock smart lock':'Key box '+r.box)+'</td><td><span class="pill ok">Online</span></td><td>'+(r.lock==='ttlock'?'<span class="num" style="color:'+(r.battery<25?'var(--bad)':'inherit')+'">'+r.battery+'%</span>'+(r.battery<25?' <span class="pill bad">Replace soon</span>':''):'—')+'</td><td class="mono">'+(r.lock==='box'?'Box '+r.box+' · '+r.boxCode:cur?cur.door.code+'# · until '+fd(cur.out):'—')+'</td><td>'+(r.lock==='box'?'<button class="btn sm sec" data-act="newBox" data-id="'+r.id+'">New box code</button>':'')+'</td></tr>';}).join('')+'</tbody></table></div></div>';};
+var fl=S.settings.frontLock;
+h+='<div class="card"><div class="ch"><div><h3>Front door</h3><div class="cap">TTLock lock ID '+(fl?'<b class="mono">'+esc(fl)+'</b>':'not set')+' · a room without its own lock gets its guest code on this door</div></div><button class="btn sm sec" data-act="lockEdit" data-id="front">Edit lock ID</button></div></div>';
+return h+'<div class="card"><div class="tw"><table><thead><tr><th>Room</th><th>Entry</th><th>Lock ID</th><th>Status</th><th>Battery</th><th>Current code</th><th></th></tr></thead><tbody>'+S.rooms.map(function(r){var cur=S.bookings.find(function(b){return b.room===r.id&&b.door&&occupying(b,TODAY);});
+return '<tr><td><b style="font-weight:500">'+r.name+'</b></td><td>'+(r.lock==='ttlock'?'TTLock smart lock':'Key box '+r.box)+'</td><td class="mono">'+(r.lock==='ttlock'?(r.lockId?esc(r.lockId):'<span class="cap">Front door</span>'):'—')+'</td><td><span class="pill ok">Online</span></td><td>'+(r.lock==='ttlock'?'<span class="num" style="color:'+(r.battery<25?'var(--bad)':'inherit')+'">'+r.battery+'%</span>'+(r.battery<25?' <span class="pill bad">Replace soon</span>':''):'—')+'</td><td class="mono">'+(r.lock==='box'?'Box '+r.box+' · '+r.boxCode:cur?cur.door.code+'# · until '+fd(cur.out):'—')+'</td><td>'+(r.lock==='box'?'<button class="btn sm sec" data-act="newBox" data-id="'+r.id+'">New box code</button>':'<button class="btn sm sec" data-act="lockEdit" data-id="'+r.id+'">Lock ID</button>')+'</td></tr>';}).join('')+'</tbody></table></div></div>';};
 function hkPill(s){return {dirty:'<span class="pill bad">Dirty</span>',cleaning:'<span class="pill warn">Cleaning</span>',clean:'<span class="pill ok">Clean</span>',inspected:'<span class="pill ink">Inspected</span>',ooo:'<span class="pill out">OOO</span>'}[s];}
 
 P.agents=function(){return '<div class="ph"><div><div class="lb">Agents book in their own portal at agent rates</div><h1>Travel agents</h1></div><div class="acts"><button class="btn sec" data-act="copyAgent">Copy portal link</button><button class="btn" data-act="addAgent">+ Add agent</button></div></div><div class="card"><div class="tw"><table><thead><tr><th>Agent</th><th>Contact</th><th>Agent discount</th><th>Bookings</th><th></th></tr></thead><tbody>'+S.agents.map(function(a,i){return '<tr><td><b style="font-weight:500">'+esc(a.name)+'</b></td><td>'+esc(a.contact)+'</td><td class="num">−'+a.disc+'%</td><td class="num">'+a.bk+'</td><td><span class="pill ok">Active</span></td></tr>';}).join('')+'</tbody></table></div></div><div class="card"><h3>Example agent rate</h3><div class="row"><div class="g"><b>Loft · '+fdw(D(4))+'</b><small>Public rate '+baht(rateFor('Loft',D(4)))+'</small></div><span class="num">Hatyai Tours pays '+baht(rateFor('Loft',D(4))*.85)+'</span></div></div>';};
@@ -732,8 +734,8 @@ if(t==='manager'){var lines=[['Room revenue',128600,92100],['OTA commission',-17
 var fc=[];for(var i=0;i<30;i++){var o=occ(D(i));fc.push({label:i%5===0?String(D(i).slice(8)):'',parts:[{v:Math.round(o.n/Math.max(1,o.cap)*100),c:'#1774ED'}]});}
 return h+'<div class="card"><div class="ch"><h3>On the books · next 30 days</h3><span class="cap">From confirmed bookings</span></div>'+barChart(fc,{max:100,fmt:function(v){return Math.round(v)+'%';},label:'Occupancy on the books next 30 days'})+'</div>';};
 
-P['gv-checkin']=function(){return gvIntro('Online check-in','The page guests open from the link Mounta sends. Try it as Kenji Sato, who has not checked in yet.','gvCheckin','MT-1045','Open as Kenji Sato');};
-P['gv-pass']=function(){return gvIntro('Stay pass','One link with the door code, Wi-Fi, house guide and requests. Open Emma Wilson’s pass.','gvPass','MT-1042','Open Emma’s stay pass');};
+P['gv-checkin']=function(){return gvIntro('Online check-in','The page guests open from the link Mounta sends. Try it as Kenji Sato, who has not checked in yet.','gvCheckin','BDL01045','Open as Kenji Sato');};
+P['gv-pass']=function(){return gvIntro('Stay pass','One link with the door code, Wi-Fi, house guide and requests. Open Emma Wilson’s pass.','gvPass','BDL01042','Open Emma’s stay pass');};
 P['gv-kiosk']=function(){return gvIntro('Kiosk','A tablet at the counter for walk-in guests and guests who booked. Try a walk-in booking.','gvKiosk','','Open kiosk');};
 function gvIntro(t,d,act,id,btn){return '<div class="ph"><div><div class="lb">Guest view</div><h1>'+t+'</h1><div class="sub">'+d+'</div></div></div><div class="card" style="align-items:flex-start"><button class="btn blue" data-act="'+act+'" data-id="'+id+'">'+btn+'</button><span class="cap">Opens in a device frame. Whatever the guest does updates the admin screens straight away.</span></div>';}
 
@@ -742,7 +744,10 @@ return '<div class="ph"><div><div class="lb">Each person sees only the menus you
 
 P.log=function(){return '<div class="ph"><div><div class="lb">Who did what, and when</div><h1>Activity log</h1></div></div><div class="card"><div class="tw"><table><thead><tr><th>Time</th><th>By</th><th>Action</th></tr></thead><tbody>'+S.log.map(function(l){return '<tr><td class="mono">'+l.at+'</td><td>'+esc(l.who)+'</td><td style="white-space:normal">'+esc(l.what)+'</td></tr>';}).join('')+'</tbody></table></div></div>';};
 
-P.property=function(){var s=S.settings;return '<div class="ph"><div><div class="lb">Shown to guests on check-in and the stay pass</div><h1>Settings</h1></div><div class="acts"><button class="btn" data-act="saveSettings">Save</button></div></div><div class="card"><h3>Property</h3><div class="form">'+fld('s_name','Property name',s.name)+fld('s_addr','Address',s.addr)+fld('s_cin','Check-in from',s.cin)+fld('s_cout','Check-out by',s.cout)+fld('s_wifi','Wi-Fi name',s.wifi)+fld('s_wifipw','Wi-Fi password',s.wifipw)+'</div><label class="f" for="s_rules">House rules · one per line<textarea id="s_rules" class="input">'+esc(s.rules)+'</textarea></label></div><div class="card"><h3>Guest languages</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ink">ไทย</span><span class="pill ink">English</span><span class="pill ink">中文</span></div><span class="cap">Check-in pages and the stay pass appear in the guest’s language.</span></div>';};
+P.property=function(){var s=S.settings;return '<div class="ph"><div><div class="lb">Shown to guests on check-in and the stay pass</div><h1>Settings</h1></div><div class="acts"><button class="btn" data-act="saveSettings">Save</button></div></div><div class="card"><h3>Property</h3><div class="form">'+fld('s_name','Property name',s.name)+fld('s_addr','Address',s.addr)+fld('s_cin','Check-in from',s.cin)+fld('s_cout','Check-out by',s.cout)+fld('s_wifi','Wi-Fi name',s.wifi)+fld('s_wifipw','Wi-Fi password',s.wifipw)+fld('s_frontLock','TTLock lock ID · front door',s.frontLock)+'</div><label class="f" for="s_rules">House rules · one per line<textarea id="s_rules" class="input">'+esc(s.rules)+'</textarea></label></div>'+
+'<div class="card"><h3>Contact channels</h3><span class="cap">Shown to guests on the check-in page, the stay pass and every email. Leave one empty to hide it.</span><div class="form">'+fld('s_phone','Phone',s.phone)+fld('s_wa','WhatsApp',s.wa)+fld('s_line','LINE OA',s.line)+fld('s_email','Email',s.email)+fld('s_ig','Instagram',s.ig)+fld('s_web','Website',s.web)+'</div></div>'+
+'<div class="card"><h3>Company</h3><span class="cap">Printed on the privacy notice and as the issuer of every folio and receipt.</span><div class="form">'+fld('s_coTh','Company name (ไทย)',s.coTh)+fld('s_coEn','Company name (English)',s.coEn)+fld('s_coAddr','Registered address',s.coAddr)+'</div></div>'+
+'<div class="card"><h3>Payments &amp; booking numbers</h3><div class="row"><div class="g"><b>PromptPay QR</b><small>Shown when a guest pays an extra on the check-in form</small></div>'+(s.qr?'<span class="pill ok">Uploaded</span>':'<span class="pill">Not set</span>')+'</div><div class="row"><div class="g"><b>Booking numbers</b><small>One running sequence across every channel · set up by Mounta</small></div><span class="mono">'+esc(s.prefix)+'00001</span></div></div><div class="card"><h3>Guest languages</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ink">ไทย</span><span class="pill ink">English</span><span class="pill ink">中文</span></div><span class="cap">Check-in pages and the stay pass appear in the guest’s language.</span></div>';};
 function fld(id,l,v){return '<label class="f" for="'+id+'">'+l+'<input id="'+id+'" class="input" value="'+esc(v)+'"></label>';}
 
 /* ---------- drawer / modal ---------- */
@@ -822,7 +827,7 @@ function mh(t,sub){return '<div class="mh"><div>'+(sub?'<div class="cap">'+sub+'
 
 /* guest check-in flow */
 var GV={};
-function gvCheckin(id){var b=B(id)||B('MT-1045');GV={b:b.id,step:0};paintGv();}
+function gvCheckin(id){var b=B(id)||B('BDL01045');GV={b:b.id,step:0};paintGv();}
 function paintGv(){var b=B(GV.b),g=G(b.g),s=GV.step,h='';
 if(s===0)h='<span class="cap">Online check-in · '+esc(S.settings.name)+'</span><b style="font-size:20px;font-weight:600">Welcome, '+esc(g.name.split(' ')[0])+'</b><div class="card" style="gap:4px;padding:14px"><div class="row"><div class="g"><b>'+R(b.room).name+'</b><small>'+fd(b.in)+' → '+fd(b.out)+'</small></div></div><div class="row"><div class="g"><small>2 steps · about 2 minutes</small></div></div></div><button class="btn blue" data-act="gvNext">Start check-in</button>';
 if(s===1)h='<span class="cap">Step 1 of 2 · Passport</span><b style="font-size:18px;font-weight:600">Just take a photo of your passport</b><div class="cam'+(GV.scanning?' scan':'')+'"><div class="pass"><i></i><span><em style="width:90%"></em><em style="width:70%"></em><em style="width:80%"></em><em style="width:55%"></em></span></div><div class="line"></div></div>'+(GV.read?'<span class="pill ok" style="align-self:flex-start">✓ Read automatically · no typing</span><div class="card" style="padding:10px 14px;gap:0"><div class="row"><div class="g"><small>Name</small></div><b class="mono" style="font-weight:500">'+esc(g.name.toUpperCase())+'</b></div><div class="row"><div class="g"><small>Nationality</small></div><b class="mono" style="font-weight:500">'+g.nat+'</b></div><div class="row"><div class="g"><small>Passport</small></div><b class="mono" style="font-weight:500">'+esc(g.no)+'</b></div></div><button class="btn blue" data-act="gvNext">Looks right</button>':'<button class="btn blue" data-act="gvScan"'+(GV.scanning?' disabled':'')+'>'+(GV.scanning?'Reading…':'Take photo')+'</button>');
@@ -833,7 +838,7 @@ function passHTML(b,fresh){var g=G(b.g),r=R(b.room);return (fresh?'<div style="w
 '<div class="card" style="padding:14px;gap:4px"><span class="cap">'+(b.door&&b.door.box?'Key box '+r.box+' code':'Main door code')+'</span><span class="code">'+(b.door?b.door.code+(b.door.box?'':'#'):'—')+'</span><span class="cap">'+fd(b.in)+' '+S.settings.cin+' → '+fd(b.out)+' '+S.settings.cout+'</span></div>'+
 '<div class="card" style="padding:12px 14px;flex-direction:row;align-items:center;justify-content:space-between"><span>Wi-Fi · '+esc(S.settings.wifi)+'</span><button class="btn sm sec" data-act="copy" data-v="'+esc(S.settings.wifipw)+'">Copy password</button></div>'+
 '<button class="btn sec" data-act="gvReq" data-id="'+b.id+'" data-w="Clean room">Ask our team to clean your room</button><button class="btn sec" data-act="gvReq" data-id="'+b.id+'" data-w="Fresh towels">Ask for fresh towels</button><button class="btn sec" data-act="gvMsg" data-id="'+b.id+'">Message us</button><span class="cap" style="text-align:center">Check-out by '+S.settings.cout+'</span>';}
-function gvPass(id){var b=B(id)||B('MT-1042');modal('<div class="phone"><div class="notch"><i></i></div><div class="scr">'+passHTML(b,false)+'</div></div><button class="btn sec gv-close" data-act="closeModal">Close guest view</button>','bare');}
+function gvPass(id){var b=B(id)||B('BDL01042');modal('<div class="phone"><div class="notch"><i></i></div><div class="scr">'+passHTML(b,false)+'</div></div><button class="btn sec gv-close" data-act="closeModal">Close guest view</button>','bare');}
 var KS={};
 function gvKiosk(){KS={step:0,room:null};paintKiosk();}
 function paintKiosk(){var s=KS.step,h='';var free=S.rooms.filter(function(r){return !(r.ooo&&r.ooo.from<=TODAY&&r.ooo.to>TODAY)&&!S.bookings.some(function(b){return b.room===r.id&&occupying(b,TODAY);});});
@@ -841,7 +846,7 @@ if(s===0)h='<img src="emblem.png" alt="" style="height:60px;width:auto;align-sel
 if(s===1)h='<h2 style="font-size:24px">Rooms free tonight</h2>'+(free.length?'<div class="grid g3">'+free.map(function(r){return '<button class="card" style="border:0;cursor:pointer;text-align:left" data-act="kRoom" data-id="'+r.id+'"><b style="font-weight:600">'+r.name+'</b><span class="cap">'+r.type+' · up to '+r.cap+'</span><span class="num" style="font-size:20px">'+baht(rateFor(r.type,TODAY))+'</span></button>';}).join('')+'</div>':'<div class="empty">Fully booked tonight.</div>')+'<button class="btn sec" style="align-self:flex-start" data-act="kBack">Back</button>';
 if(s===2){var r=R(KS.room);h='<h2 style="font-size:24px">Pay for '+r.name+'</h2><div class="grid g2"><div class="card" style="align-items:center"><div style="width:170px;height:170px;border-radius:16px;background:repeating-conic-gradient(#0D294A 0 25%,#fff 0 50%) 0 0/22px 22px;border:10px solid #fff;box-shadow:0 0 0 1px var(--line)"></div><span class="cap">Scan with any banking app · PromptPay via Beam</span></div><div class="card"><div class="row"><div class="g"><b>'+r.name+' · 1 night</b><small>'+fdw(TODAY)+'</small></div><span class="num">'+baht(rateFor(r.type,TODAY))+'</span></div><button class="btn blue" data-act="kPaid">Payment received (simulate)</button></div></div>';}
 if(s===3)h='<div style="width:70px;height:70px;border-radius:50%;background:var(--ok-bg);display:grid;place-items:center;align-self:center;color:var(--ok);font-size:32px">✓</div><h2 style="text-align:center;font-size:26px">You’re booked in '+R(KS.room).name+'</h2><div class="card" style="align-items:center"><span class="cap">Your door code</span><span class="code" style="font-size:44px">'+KS.code+'#</span><span class="cap">Valid until tomorrow '+S.settings.cout+'</span></div><button class="btn sec" style="align-self:center" data-act="kDone">Finish</button>';
-if(s===4)h='<h2 style="font-size:24px">Find your booking</h2><label class="f" for="kq">Name or booking number<input id="kq" class="input" placeholder="e.g. สมชาย or MT-1044"></label><button class="btn blue" style="align-self:flex-start" data-act="kFind">Find</button><div id="kres"></div><button class="btn sec" style="align-self:flex-start" data-act="kBack">Back</button>';
+if(s===4)h='<h2 style="font-size:24px">Find your booking</h2><label class="f" for="kq">Name or booking number<input id="kq" class="input" placeholder="e.g. สมชาย or BDL01044"></label><button class="btn blue" style="align-self:flex-start" data-act="kFind">Find</button><div id="kres"></div><button class="btn sec" style="align-self:flex-start" data-act="kBack">Back</button>';
 modal('<div class="tablet">'+h+'</div><button class="btn sec gv-close" data-act="closeModal">Close kiosk</button>','bare');}
 
 /* new booking modal */
@@ -850,7 +855,7 @@ modal(mh('New booking','Direct or walk-in')+'<div class="form"><label class="f" 
 
 /* ---------- actions ---------- */
 var A={};
-A.reset=function(){S=seed();UI.drawer=null;UI.modal=null;UI.chat='MT-1043';paintLayer();render();toast('Demo data reset');};
+A.reset=function(){S=seed();UI.drawer=null;UI.modal=null;UI.chat='BDL01043';paintLayer();render();toast('Demo data reset');};
 A.gvAi=function(){gvAi();};
 A.aiClose=function(){if(AIC.conv&&AIC.conv.m.length>1){if(!AIC.conv.sum)AIC.conv.sum='Asked: '+(AIC.conv.m.filter(function(x){return x[0]==='g';}).map(function(x){return x[1];}).join(' / ')||'—').slice(0,80);S.ai.convs.unshift(AIC.conv);}AIC={};closeModal();render();};
 A.aiSend=function(){var i=document.getElementById('aiIn'),t=(i&&i.value||'').trim();if(!t)return;AIC.m.push({f:'g',h:esc(t)});AIC.conv.m.push(['g',t]);aiReply(t);paintAi();};
@@ -874,7 +879,7 @@ A.saveBooking=function(){var name=document.getElementById('nb_name').value.trim(
 if(!name){msg.innerHTML='<span style="color:var(--bad)">Enter the guest’s name.</span>';return;}
 var clash=S.bookings.find(function(b){return live(b)&&b.room===room&&b.in<out&&b.out>inD;});if(clash){msg.innerHTML='<span style="color:var(--bad)">'+R(room).name+' is taken by '+esc(G(clash.g).name)+' on those dates. Pick another room or date.</span>';return;}
 var gid='g'+(S.guests.length+1)+Date.now()%1000;S.guests.push({id:gid,name:name,nat:document.getElementById('nb_nat').value,doc:'Passport',no:'',dob:'',lang:document.getElementById('nb_nat').value==='THA'?'th':'en',phone:'',email:''});
-var id='MT-'+(1053+S.bookings.length);var total=0;for(var i=0;i<n;i++)total+=rateFor(R(room).type,addDays(inD,i));
+var id='BDL0'+(1053+S.bookings.length);var total=0;for(var i=0;i<n;i++)total+=rateFor(R(room).type,addDays(inD,i));
 S.bookings.push({id:id,ref:id,g:gid,room:room,in:inD,out:out,ch:ch,status:'confirmed',adults:2,total:total,paid:0,form:'none',door:null,pay:null,notes:''});log('Ploy','New '+CH[ch].n+' booking · '+name+' · '+R(room).name);var nb=B(id);enrich(nb,S.bookings.length,S.guests);sync(nb);UI.modal=null;paintLayer();UI.bid=id;go('booking');toast('Booking '+id+' created');};
 A.closeModal=closeModal;
 /* booking detail actions */
@@ -957,6 +962,8 @@ A.sync=function(el){var c=S.channels.find(function(x){return x.id===el.dataset.i
 A.syncAll=function(){S.channels.forEach(function(c){c.last=now();});log('System','All channels synced');render();toast('All channels synced');};
 A.toggleEmail=function(el){var c=S.channels.find(function(x){return x.id===el.dataset.id;});c.email=!c.email;render();};
 A.roomTab=function(el){UI.roomTab=el.dataset.v;render();};
+A.lockEdit=function(el){var id=el.dataset.id,front=id==='front',r=front?null:R(id),v=front?S.settings.frontLock:r.lockId;UI.lockFor=id;modal(mh(front?'Front door lock':r.name+' · room lock','TTLock')+'<div class="form"><label class="f" for="lk_id">Lock ID<input id="lk_id" class="input mono" inputmode="numeric" value="'+esc(v||'')+'" placeholder="e.g. 23817400"></label></div><span class="cap">'+(front?'Guest codes for rooms without their own lock are issued on this door.':'Empty = this room’s guests get their code on the front door.')+' The ID is listed in the TTLock app under the lock’s settings.</span><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button class="btn sec" data-act="closeModal">Cancel</button><button class="btn" data-act="lockSave">Save</button></div>');};
+A.lockSave=function(){var v=(document.getElementById('lk_id').value||'').replace(/\D/g,''),id=UI.lockFor;if(id==='front')S.settings.frontLock=v;else R(id).lockId=v;log('Ploy','TTLock lock ID '+(v||'cleared')+' · '+(id==='front'?'front door':R(id).name));UI.modal=null;paintLayer();render();toast('Lock ID saved');};
 A.newBox=function(el){var r=R(el.dataset.id);r.boxCode=rnd(4);S.bookings.forEach(function(b){if(b.room===r.id&&b.door&&b.door.box&&occupying(b,TODAY))b.door.code=r.boxCode;});log('Ploy','New code for key box '+r.box+': '+r.boxCode);render();toast('Key box '+r.box+' code changed to '+r.boxCode);};
 A.copyAgent=function(){A.copy({dataset:{v:'https://app.mounta.co/agent/baan-doi-loft'}});};
 A.addAgent=function(){modal(mh('Add travel agent')+'<div class="form"><label class="f" for="ag_n">Company<input id="ag_n" class="input"></label><label class="f" for="ag_c">Contact<input id="ag_c" class="input"></label><label class="f" for="ag_d">Agent discount %<input id="ag_d" class="input" type="number" value="10"></label></div><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" data-act="closeModal">Cancel</button><button class="btn" data-act="saveAgent">Add</button></div>');};
@@ -976,7 +983,7 @@ A.lReturn=function(el){S.laundry.hist[+el.dataset.i].status='Returned';render();
 A.closeDay=function(){S.audit.closed=now();log('Ploy','Day closed · night audit '+fd(TODAY));render();toast('Day closed');};
 A.payTab=function(el){UI.payTab=el.dataset.v;render();};
 A.importPayout=function(){var src=S.payout.src;var mine=S.bookings.filter(function(b){return b.ch===src&&live(b)&&b.paid>0;}).slice(0,6);var rows=mine.map(function(b){return {ref:({airbnb:'G-',booking:'BKP-',trip:'TRP-'}[src])+rnd(6),n:G(b.g).name,s:fd(b.in)+' → '+fd(b.out),a:b.total-fee(b),b:b.id};});rows.push({ref:({airbnb:'G-',booking:'BKP-',trip:'TRP-'}[src])+rnd(6),n:'Resolution adjustment',s:'—',a:-350,b:null});S.payout.rows=rows;log('Kwan','Imported '+CH[src].n+' payout · '+rows.length+' lines');render();toast('Matched '+(rows.length-1)+' of '+rows.length+' lines');};
-A.importBank=function(){S.bank=[{d:D(-1),t:'AIRBNB PAYMENTS UK',a:4080,m:'Airbnb payout · MT-1031'},{d:D(-1),t:'BEAM CHECKOUT',a:3400,m:'Beam · 2 payments'},{d:D(-2),t:'BOOKING.COM BV',a:3570,m:'Booking.com payout · MT-1029'},{d:D(-3),t:'TRANSFER FROM NOK S.',a:1200,m:null},{d:D(-5),t:'PEA ELECTRICITY',a:-6420,m:'Expense · Electricity Sep'},{d:D(-6),t:'ATM WITHDRAWAL',a:-2000,m:null}];log('Kwan','Imported KBank statement');render();toast('2 lines need a look');};
+A.importBank=function(){S.bank=[{d:D(-1),t:'AIRBNB PAYMENTS UK',a:4080,m:'Airbnb payout · BDL01031'},{d:D(-1),t:'BEAM CHECKOUT',a:3400,m:'Beam · 2 payments'},{d:D(-2),t:'BOOKING.COM BV',a:3570,m:'Booking.com payout · BDL01029'},{d:D(-3),t:'TRANSFER FROM NOK S.',a:1200,m:null},{d:D(-5),t:'PEA ELECTRICITY',a:-6420,m:'Expense · Electricity Sep'},{d:D(-6),t:'ATM WITHDRAWAL',a:-2000,m:null}];log('Kwan','Imported KBank statement');render();toast('2 lines need a look');};
 A.addExpense=function(){modal(mh('Add expense')+'<div class="form"><label class="f" for="ex_d">Date<input id="ex_d" type="date" class="input" value="'+TODAY+'"></label><label class="f" for="ex_c">Category<select id="ex_c" class="input">'+['Supplies','Laundry','Utilities','Repairs','Staff','Internet','Marketing'].map(function(c){return '<option>'+c+'</option>';}).join('')+'</select></label><label class="f" for="ex_t">Description<input id="ex_t" class="input"></label><label class="f" for="ex_a">Amount (฿)<input id="ex_a" type="number" class="input"></label></div><label class="f" for="ex_s">Slip photo<input id="ex_s" type="file" accept="image/*" class="input"></label><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" data-act="closeModal">Cancel</button><button class="btn" data-act="saveExpense">Save</button></div>');};
 A.saveExpense=function(){var a=parseInt(document.getElementById('ex_a').value,10),t=document.getElementById('ex_t').value.trim();if(!a||!t){toast('Enter a description and amount');return;}S.expenses.unshift({date:document.getElementById('ex_d').value,cat:document.getElementById('ex_c').value,desc:t,amt:a,slip:!!document.getElementById('ex_s').files.length});log('Ploy','Expense '+t+' '+baht(a));closeModal();render();toast('Expense saved');};
 A.exportAcc=function(){var csv='date,category,description,amount,slip\n'+S.expenses.map(function(e){return [e.date,e.cat,'"'+e.desc+'"',e.amt,e.slip?'yes':'no'].join(',');}).join('\n');modal(mh('Export for accountant','Expenses · October 2026')+'<pre class="csv">'+esc(csv)+'</pre><span class="cap">The real system exports a package with slips, or sends it to Google Sheets.</span><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" data-act="copy" data-v="'+esc(csv)+'">Copy</button><button class="btn" data-act="closeModal">Done</button></div>','wide');};
@@ -991,15 +998,15 @@ A.gvMsg=function(el){var b=B(el.dataset.id),c=S.chats.find(function(x){return x.
 A.gvKiosk=function(){gvKiosk();};
 A.kWalk=function(){KS.step=1;paintKiosk();};A.kHave=function(){KS.step=4;paintKiosk();};A.kBack=function(){KS.step=0;paintKiosk();};
 A.kRoom=function(el){KS.room=el.dataset.id;KS.step=2;paintKiosk();};
-A.kPaid=function(){var r=R(KS.room),gid='gk'+Date.now()%10000,id='MT-'+(1053+S.bookings.length);S.guests.push({id:gid,name:'Walk-in guest',nat:'THA',doc:'Thai ID',no:'',dob:'',lang:'th',phone:'',email:''});var b={id:id,ref:id,g:gid,room:r.id,in:TODAY,out:D(1),ch:'direct',status:'checked_in',adults:1,total:rateFor(r.type,TODAY),paid:rateFor(r.type,TODAY),form:'none',door:null,pay:null,notes:'Walk-in at kiosk'};S.bookings.push(b);enrich(b,S.bookings.length,S.guests);sync(b);issue(b);KS.code=b.door.code;log('Kiosk','Walk-in booked '+r.name+' · paid by PromptPay');KS.step=3;paintKiosk();render();};
+A.kPaid=function(){var r=R(KS.room),gid='gk'+Date.now()%10000,id='BDL0'+(1053+S.bookings.length);S.guests.push({id:gid,name:'Walk-in guest',nat:'THA',doc:'Thai ID',no:'',dob:'',lang:'th',phone:'',email:''});var b={id:id,ref:id,g:gid,room:r.id,in:TODAY,out:D(1),ch:'direct',status:'checked_in',adults:1,total:rateFor(r.type,TODAY),paid:rateFor(r.type,TODAY),form:'none',door:null,pay:null,notes:'Walk-in at kiosk'};S.bookings.push(b);enrich(b,S.bookings.length,S.guests);sync(b);issue(b);KS.code=b.door.code;log('Kiosk','Walk-in booked '+r.name+' · paid by PromptPay');KS.step=3;paintKiosk();render();};
 A.kDone=function(){closeModal();};
-A.kFind=function(){var q=document.getElementById('kq').value.trim().toLowerCase();var b=q&&S.bookings.find(function(x){return live(x)&&x.in===TODAY&&(G(x.g).name.toLowerCase().indexOf(q)>=0||x.id.toLowerCase()===q);});document.getElementById('kres').innerHTML=b?'<div class="card"><b style="font-weight:600">'+esc(G(b.g).name)+' · '+R(b.room).name+'</b><span class="cap">'+fd(b.in)+' → '+fd(b.out)+'</span><button class="btn blue" style="align-self:flex-start" data-act="kCheck" data-id="'+b.id+'">Check in now</button></div>':'<div class="empty">No arrival today matches. Try สมชาย or MT-1044.</div>';};
+A.kFind=function(){var q=document.getElementById('kq').value.trim().toLowerCase();var b=q&&S.bookings.find(function(x){return live(x)&&x.in===TODAY&&(G(x.g).name.toLowerCase().indexOf(q)>=0||x.id.toLowerCase()===q);});document.getElementById('kres').innerHTML=b?'<div class="card"><b style="font-weight:600">'+esc(G(b.g).name)+' · '+R(b.room).name+'</b><span class="cap">'+fd(b.in)+' → '+fd(b.out)+'</span><button class="btn blue" style="align-self:flex-start" data-act="kCheck" data-id="'+b.id+'">Check in now</button></div>':'<div class="empty">No arrival today matches. Try สมชาย or BDL01044.</div>';};
 A.kCheck=function(el){var b=B(el.dataset.id);b.status='checked_in';if(!b.door)issue(b);KS.room=b.room;KS.code=b.door.code;log('Kiosk','Checked in '+G(b.g).name);KS.step=3;paintKiosk();render();};
 A.staffSel=function(el){UI.staffSel=+el.dataset.i;render();};
 A.perm=function(el){var s=S.staff[UI.staffSel],m=el.dataset.m,i=s.perms.indexOf(m);if(i>=0)s.perms.splice(i,1);else s.perms.push(m);log('Ploy',s.name+': '+m+(i>=0?' removed':' allowed'));render();};
 A.addStaff=function(){modal(mh('Add staff')+'<div class="form"><label class="f" for="st_n">Name<input id="st_n" class="input"></label><label class="f" for="st_r">Role<select id="st_r" class="input"><option>Front desk</option><option>Housekeeper</option><option>Accountant</option><option>Manager</option></select></label></div><span class="cap">They get a sign-in link by email. You choose their menus next.</span><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" data-act="closeModal">Cancel</button><button class="btn" data-act="saveStaff">Add</button></div>');};
 A.saveStaff=function(){var n=document.getElementById('st_n').value.trim();if(!n)return;var r=document.getElementById('st_r').value;S.staff.push({name:n,role:r,perms:r==='Housekeeper'?['Housekeeping','Laundry']:['Overview','Bookings']});UI.staffSel=S.staff.length-1;log('Ploy','Added staff '+n);closeModal();render();toast('Invite sent to '+n);};
-A.saveSettings=function(){var s=S.settings;['name','addr','cin','cout','wifi','wifipw'].forEach(function(k){s[k]=document.getElementById('s_'+k).value;});s.rules=document.getElementById('s_rules').value;log('Ploy','Settings saved');toast('Settings saved');render();};
+A.saveSettings=function(){var s=S.settings;['name','addr','cin','cout','wifi','wifipw','frontLock','phone','wa','line','email','ig','web','coTh','coEn','coAddr'].forEach(function(k){s[k]=document.getElementById('s_'+k).value;});s.rules=document.getElementById('s_rules').value;log('Ploy','Settings saved');toast('Settings saved');render();};
 
 /* ---------- routing ---------- */
 function go(r){if(!P[r])r='overview';UI.route=r;try{if(location.hash.slice(1)!==r)history.replaceState(null,'','#'+r);}catch(e){}document.getElementById('side').classList.remove('open');document.getElementById('sideScrim').classList.remove('open');render();window.scrollTo(0,0);}
