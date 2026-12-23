@@ -32,6 +32,7 @@ window.NOWN = {
       price: 299,           // from owner
       priceConfirmed: true,
       image: 'room-dorm.jpg',
+      card: 'room-dorm-2.jpg',
       gallery: ['room-dorm.jpg', 'room-dorm-2.jpg', 'bathroom.jpg'],
       desc: { en: 'Your own bed in a 12 bed mixed dorm. Each bunk has a privacy curtain, reading light, power socket and a personal locker.', th: 'เตียงของคุณเองในดอร์มรวม 12 เตียง ทุกเตียงมีม่านส่วนตัว ไฟอ่านหนังสือ ปลั๊กไฟ และล็อกเกอร์ส่วนตัว' },
       amenities: ['curtain', 'locker', 'wifi', 'ac', 'shower'],

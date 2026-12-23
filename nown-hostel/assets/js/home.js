@@ -61,41 +61,56 @@
     await loadFrom(from);
     // The grid shows 35 days and a fetch covers 31: fetch the tail too when it is close.
     if (!S.offline && nights(from, addDays(S.start, 35)) > 31) await loadFrom(addDays(from, 31));
-    renderTypes(); renderCalendar(); renderBook();
+    renderTypes(); renderTonight(); renderCalendar(); renderBook();
   }
 
-  /* ---------- room type picker ---------- */
-  function renderTypes() {
-    const el = $('#types'); if (!el) return;
-    el.innerHTML = C.rooms.map((r, i) => {
-      const left = S.tonight && S.tonight[r.code] != null ? `<span class="t-left${S.tonight[r.code] <= 0 ? ' is-none' : ''}">${I.t('h.type.left', { n: S.tonight[r.code], t: r.units })}</span>` : '';
-      return `<button type="button" role="radio" class="type" aria-checked="${i === S.type}" data-type="${i}">
-        <span class="t-ic">${icon(TYPE_ICON[r.id] || 'bed')}</span>
-        <span class="t-name">${I.t('room.' + r.id)}</span>
-        <span class="t-sub">${r.maxGuests === 1 ? I.t('h.type.sleeps1') : I.t('h.type.sleeps', { n: r.maxGuests })}</span>
-        <span class="t-price"><b>${I.money(r.price)}</b> ${r.unitKind === 'bed' ? I.t('room.perbed') : I.t('room.night')}</span>
-        ${left}
-      </button>`;
-    }).join('');
-    renderRoom();
+  /* ---------- room cards, details window, type picker ---------- */
+  const per = (r) => (r.unitKind === 'bed' ? I.t('room.perbed') : I.t('room.night'));
+  const sleeps = (r) => (r.maxGuests === 1 ? I.t('h.type.sleeps1') : I.t('h.type.sleeps', { n: r.maxGuests }));
+  function renderCards() {
+    $('#cards').innerHTML = C.rooms.map((r, i) => `
+      <article class="card">
+        <img src="assets/img/${r.card || r.image}" alt="" loading="lazy" width="900" height="675">
+        <div class="card-body">
+          <p><b>${I.money(r.price)}</b> ${per(r)}</p>
+          <h3>${I.t('room.' + r.id)}</h3>
+          <ul><li>${icon('users')}${sleeps(r)}</li><li>${icon('bed')}${I.L(r.bed)}</li><li>${icon('shower')}${I.L(r.bath)}</li></ul>
+          <div><a class="btn" href="#availability" data-type="${i}">${I.t('h.card.book')}</a><button class="btn btn-glass" type="button" data-details="${i}">${I.t('h.card.more')}</button></div>
+        </div>
+      </article>`).join('');
   }
+  let shown = 0;
   function renderRoom() {
-    const el = $('#room'); if (!el) return;
-    const r = room();
-    el.innerHTML = `
-      <div class="room-media"><img src="assets/img/${r.image}" alt="" width="900" height="675"></div>
+    const r = C.rooms[shown];
+    $('#room').innerHTML = `
+      <button class="room-x" type="button" data-close aria-label="${I.t('h.card.close')}">${icon('x')}</button>
+      <div class="room-pics">${r.gallery.map((g) => `<img src="assets/img/${g}" alt="" width="900" height="675">`).join('')}</div>
       <div class="room-body">
-        <p class="kicker">${r.maxGuests === 1 ? I.t('h.type.sleeps1') : I.t('h.type.sleeps', { n: r.maxGuests })}</p>
-        <div class="room-top"><h3>${I.t('room.' + r.id)}</h3><p class="room-price"><b>${I.money(r.price)}</b> ${r.unitKind === 'bed' ? I.t('room.perbed') : I.t('room.night')}</p></div>
-        <p class="room-desc">${I.L(r.desc)}</p>
-        <ul class="room-meta">
-          <li>${icon('bed')}${I.L(r.bed)}</li>
-          <li>${icon(r.id === 'private' ? 'door-open' : 'shower')}${I.L(r.bath)}</li>
-          <li>${icon('squares-four')}${I.L(r.size)}</li>
-        </ul>
-        <div class="thumbs">${r.gallery.map((g) => `<img src="assets/img/${g}" alt="" loading="lazy" width="160" height="110">`).join('')}</div>
-        <a class="btn btn-ink" href="#availability">${I.t('h.room.choose')}${icon('arrow-right')}</a>
+        <h3 id="room-name">${I.t('room.' + r.id)}</h3>
+        <p class="room-price"><b>${I.money(r.price)}</b> ${per(r)}</p>
+        <p>${I.L(r.desc)}</p>
+        <ul><li>${icon('users')}${sleeps(r)}</li><li>${icon('bed')}${I.L(r.bed)}</li><li>${icon('shower')}${I.L(r.bath)}</li><li>${icon('squares-four')}${I.L(r.size)}</li></ul>
+        <a class="btn btn-lg" href="#availability" data-type="${shown}" data-close>${I.t('h.room.choose')}</a>
       </div>`;
+  }
+  document.addEventListener('click', (e) => {
+    const d = e.target.closest('[data-details]');
+    if (d) { shown = Number(d.dataset.details); renderRoom(); $('#room').showModal(); return; }
+    if (e.target.closest('[data-close]') || e.target.id === 'room') $('#room').close();
+  });
+  function renderTypes() {
+    $('#types').innerHTML = C.rooms.map((r, i) => {
+      const n = S.tonight ? S.tonight[r.code] : null;
+      return `<button type="button" role="radio" class="type" aria-checked="${i === S.type}" tabindex="${i === S.type ? 0 : -1}" data-type="${i}">
+        ${icon(TYPE_ICON[r.id] || 'bed')}<span><b>${I.t('room.' + r.id)}</b><small>${n == null ? sleeps(r) : I.t('h.type.left', { n, t: r.units })}</small></span></button>`;
+    }).join('');
+  }
+  /** Tonight's free beds and rooms on the hero photo. Not shown when live data is missing. */
+  function renderTonight() {
+    const el = $('#tonight'); el.hidden = !S.tonight; if (!S.tonight) return;
+    const sum = (kind) => C.rooms.filter((r) => r.unitKind === kind).reduce((a, r) => a + Math.max(0, S.tonight[r.code] || 0), 0);
+    const beds = sum('bed'), rooms = sum('room');
+    $('#tonight-text').textContent = beds + rooms ? I.t('h.tonight.free', { beds, rooms }) : I.t('h.tonight.full');
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-type]'); if (!b) return;
@@ -206,10 +221,7 @@
 
   /* ---------- nearby, contact, map, year ---------- */
   function renderNearby() {
-    ['eat', 'see'].forEach((k) => {
-      const el = $('#near-' + k); if (!el || !C.nearby) return;
-      el.innerHTML = C.nearby[k].map((p) => `<li><span>${I.L(p)}</span><small>${I.L(p.note)}</small></li>`).join('');
-    });
+    $('#near').innerHTML = ['eat', 'see'].flatMap((k) => C.nearby[k].map((p) => `<li>${icon(k === 'eat' ? 'cooking-pot' : 'map-pin')}<div><h3>${I.L(p)}</h3><p>${I.L(p.note)}</p></div></li>`)).join('');
   }
   const fillCfg = () => $$('[data-cfg]').forEach((el) => { const v = C[el.dataset.cfg]; el.textContent = typeof v === 'object' ? I.L(v) : v; });
   $$('[data-map]').forEach((a) => { a.href = C.mapUrl; });
@@ -219,7 +231,7 @@
 
   /* ---------- header, mobile menu, reveals ---------- */
   const top = $('#top');
-  const onScroll = () => top.classList.toggle('is-solid', window.scrollY > 40);
+  const onScroll = () => top.classList.toggle('is-solid', window.scrollY > 8);
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 
   const root = document.documentElement, menuBtn = $('.menu-btn'), menu = $('.mobile-menu');
@@ -245,8 +257,11 @@
   links.forEach((a) => { const s = $(a.getAttribute('href')); if (s) nio.observe(s); });
 
   /* ---------- language ---------- */
-  function renderAll() { I.apply(); fillCfg(); renderNearby(); renderTypes(); renderCalendar(); renderBook(); }
-  document.addEventListener('langchange', () => { fillCfg(); renderNearby(); renderTypes(); renderCalendar(); renderBook(); });
-  renderAll();
+  function renderText() {
+    fillCfg(); renderNearby(); renderCards(); renderRoom(); renderTypes(); renderTonight(); renderCalendar(); renderBook();
+    $$('[data-book-now]').forEach((a) => { a.href = bookHref(); });
+  }
+  document.addEventListener('langchange', renderText);
+  I.apply(); renderText();
   refresh();
 })();
