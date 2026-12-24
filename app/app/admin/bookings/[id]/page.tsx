@@ -1058,35 +1058,35 @@ export default function BookingDetailPage() {
           {/* The everyday buttons stay in view; everything else lives in two
               sheets — documents & emails, and the rarely-needed undo / cancel /
               delete — so the header is not a wall of fifteen buttons. */}
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button className="mt-btn" style={{ background: 'var(--mt-terracotta)', color: '#fff' }} onClick={() => setCashierOpen(true)} title="เปิดโฟลิโอ / รับชำระ — เปิดซ้อนบนหน้านี้">
-              🧾 Cashier
-            </button>
-            {/* Straight into this guest's chat thread, with what they have
-                written that nobody has read yet. */}
-            <button className="mt-btn" onClick={() => router.push(`/admin/chat?b=${booking.id}`)}
-              title="แชทกับลูกค้า — เปิดได้ตั้งแต่วันเช็คอินถึงวันเช็คเอาต์" style={{ position: 'relative' }}>
-              💬 แชท
-              {chatUnread > 0 && (
-                <span className="admin-tab-badge" style={{ top: -8, left: 'auto', right: -8 }}>{chatUnread}</span>
-              )}
-            </button>
+          {/* One even row: the status step for today first (full width on a
+              phone), then Cashier, chat, documents and the rest. */}
+          <div className={`bk-acts${['pending', 'confirmed', 'checked_in'].includes(booking.status) ? '' : ' nopri'}`}>
             {booking.status === 'pending' && (
-              <button className="mt-btn" style={{ background: '#16A34A', color: '#fff' }} onClick={() => setStatus('confirmed')}>
+              <button className="mt-btn bk-pri" style={{ background: '#16A34A', color: '#fff' }} onClick={() => setStatus('confirmed')}>
                 ✓ ยืนยันการจอง
               </button>
             )}
             {booking.status === 'confirmed' && (
-              <button className="mt-btn" onClick={() => setStatus('checked_in')}>Check in</button>
+              <button className="mt-btn bk-pri" onClick={() => setStatus('checked_in')}>Check in</button>
             )}
             {booking.status === 'checked_in' && (
-              <button className="mt-btn" onClick={() => setStatus('checked_out')}>Check out</button>
+              <button className="mt-btn bk-pri" onClick={() => setStatus('checked_out')}>Check out</button>
             )}
-            <button style={{ ...btnGhost, display: 'inline-flex', alignItems: 'center', gap: 8 }} onClick={() => setSheet('docs')}>
-              <SheetIcon name="doc" size={18} /> เอกสารและอีเมล
+            <button className="bk-sec" onClick={() => setCashierOpen(true)} title="เปิดโฟลิโอ / รับชำระ — เปิดซ้อนบนหน้านี้">
+              <SheetIcon name="cash" size={17} /> Cashier
             </button>
-            <button style={{ ...btnGhost, display: 'inline-flex', alignItems: 'center', gap: 8 }} onClick={() => setSheet('more')} aria-label="การจัดการอื่น ๆ">
-              <SheetIcon name="more" size={18} /> อื่น ๆ
+            {/* Straight into this guest's chat thread, with what they have
+                written that nobody has read yet. */}
+            <button className="bk-sec" onClick={() => router.push(`/admin/chat?b=${booking.id}`)}
+              title="แชทกับลูกค้า — เปิดได้ตั้งแต่วันเช็คอินถึงวันเช็คเอาต์">
+              <SheetIcon name="chat" size={17} /> แชท
+              {chatUnread > 0 && <span className="bk-badge">{chatUnread}</span>}
+            </button>
+            <button className="bk-sec" onClick={() => setSheet('docs')}>
+              <SheetIcon name="doc" size={17} /> เอกสารและอีเมล
+            </button>
+            <button className="bk-sec" onClick={() => setSheet('more')} aria-label="การจัดการอื่น ๆ">
+              <SheetIcon name="more" size={17} /> อื่น ๆ
             </button>
           </div>
 

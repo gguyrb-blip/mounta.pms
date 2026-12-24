@@ -1266,3 +1266,23 @@
 .folio-voided { font-size: var(--fs-small); color: var(--mt-muted); }
 .folio-voided summary { cursor: pointer; padding: 4px 2px; }
 .folio-row.is-void { opacity: .75; }
+
+/* Booking page action row: status step, then Cashier, chat, documents, more —
+   one even row on a desk, the status step full width over a 2×2 grid on a phone. */
+.bk-acts { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 8px; width: 100%; margin-top: 4px; }
+.bk-acts.nopri { grid-template-columns: repeat(4, 1fr); }
+.bk-acts > button { width: 100%; min-height: 44px; white-space: nowrap; }
+.bk-sec {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: var(--mt-card, #fff); color: var(--mt-ink); border: 1.5px solid var(--mt-line); border-radius: 10px;
+  font: inherit; font-size: 13.5px; font-weight: 700; padding: 10px 12px; cursor: pointer;
+}
+.bk-sec:hover { border-color: var(--mt-terracotta); background: #F4F7FB; }
+.bk-badge {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--mt-terracotta); color: #fff;
+  font-size: 11px; line-height: 18px; text-align: center;
+}
+@media (max-width: 720px) {
+  .bk-acts, .bk-acts.nopri { grid-template-columns: 1fr 1fr; }
+  .bk-acts .bk-pri { grid-column: 1 / -1; }
+}
