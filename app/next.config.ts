@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
     '/api/admin/bookings/[id]/folio-pdf': ['./lib/fonts/*.ttf', './public/images/logo.png', './public/assets/mt-stamp.png'],
     '/api/admin/bookings/[id]/folio-email': ['./lib/fonts/*.ttf', './public/images/logo.png', './public/assets/mt-stamp.png'],
     '/api/admin/tax-invoices/[id]/pdf': ['./lib/fonts/*.ttf', './public/images/logo.png'],
+    '/api/admin/rr4': ['./lib/fonts/*.ttf'],
   },
 }
 

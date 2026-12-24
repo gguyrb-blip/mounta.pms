@@ -141,6 +141,11 @@ export default function Tm30Page() {
             style={{ background: 'var(--mt-terracotta)', color: '#fff', border: 'none', borderRadius: 8, padding: '9px 20px', fontSize: 'var(--fs-small)', fontWeight: 700, cursor: 'pointer', opacity: loading ? 0.6 : 1 }}>
             {loading ? 'กำลังโหลด…' : 'ดึงข้อมูล'}
           </button>
+          <a href={activeId ? `/api/admin/rr4?property_id=${activeId}&from=${from}&to=${to}` : undefined} target="_blank" rel="noreferrer"
+            title="ทะเบียนผู้เข้าพักในโรงแรม (ร.ร.4) ของผู้ที่เข้าพักในช่วงวันที่นี้ ทั้งคนไทยและต่างชาติ พิมพ์ ลงชื่อ แล้วส่งนายทะเบียน"
+            style={{ border: '1px solid var(--mt-line)', background: '#fff', color: 'var(--mt-ink, #0D294A)', borderRadius: 8, padding: '8px 18px', fontSize: 'var(--fs-small)', fontWeight: 700, textDecoration: 'none', pointerEvents: activeId ? 'auto' : 'none', opacity: activeId ? 1 : 0.5 }}>
+            🖨 พิมพ์ ร.ร.4 (ทะเบียนผู้เข้าพัก)
+          </a>
         </div>
 
         {/* Summary + download */}
