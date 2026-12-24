@@ -1163,6 +1163,7 @@
 }
 .action-sheet {
   width: 100%; max-width: 480px; max-height: 86dvh; overflow-y: auto;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
   background: var(--mt-card, #fff); color: var(--mt-ink);
   border-radius: 22px 22px 0 0;
   padding: 6px 16px calc(18px + env(safe-area-inset-bottom));
@@ -1286,3 +1287,6 @@
   .bk-acts, .bk-acts.nopri { grid-template-columns: 1fr 1fr; }
   .bk-acts .bk-pri { grid-column: 1 / -1; }
 }
+
+/* While a sheet is open the page behind must not scroll (iOS scrolls <html>). */
+html:has(.action-sheet-backdrop) { overflow: hidden; }
