@@ -2,9 +2,9 @@
 // The ร.ร.4 guest register as a PDF: every guest who arrived in the range,
 // Thai and foreign, one row each, to print, sign and send to the registrar.
 //
-// Address, occupation, where from and where next are columns on the official
-// form that this system does not collect. They print empty for staff to fill
-// in by hand rather than being left off a form an officer expects to see.
+// Address, occupation, where from and where next come from the lead guest's
+// page of the online check-in form. Left blank there, they print empty for
+// staff to fill in by hand rather than being left off the form.
 import { NextRequest, NextResponse } from 'next/server'
 import { requireStaff } from '@/lib/require-staff'
 import { createClient } from '@/lib/supabase/server'
@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
   if (!prop) return NextResponse.json({ error: 'Property not found' }, { status: 404 })
 
   const { data: bookings, error } = await supabase.from('bookings')
-    .select('id, booking_ref, check_in_date, check_out_date, actual_check_in_at, ota_guest_name, bed_id, guests(full_name, nationality, passport_number), rooms(room_number, key_box_number), beds(bed_code)')
+    .select('id, booking_ref, check_in_date, check_out_date, actual_check_in_at, ota_guest_name, bed_id, guest_address, guest_occupation, arriving_from, going_to, guests(full_name, nationality, passport_number), rooms(room_number, key_box_number), beds(bed_code)')
     .eq('property_id', propertyId)
     .gte('check_in_date', from).lte('check_in_date', to)
     .not('status', 'in', NOT_A_STAY)
@@ -52,7 +52,7 @@ export async function GET(req: NextRequest) {
   for (const b of (bookings ?? []) as any[]) {
     const room = b.beds?.bed_code ? `เตียง ${b.beds.bed_code}` : (b.rooms?.key_box_number?.trim() || b.rooms?.room_number || '')
     const people = byBooking.get(b.id)?.length ? byBooking.get(b.id)! : [{ full_name: b.guests?.full_name ?? b.ota_guest_name ?? '', nationality: b.guests?.nationality ?? '', passport_number: b.guests?.passport_number ?? '' }]
-    for (const g of people) {
+    people.forEach((g: any, k: number) => {
       rows.push({
         arrived: b.actual_check_in_at ? new Date(b.actual_check_in_at).toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' }) : b.check_in_date,
         time: bkkTime(b.actual_check_in_at),
@@ -60,11 +60,13 @@ export async function GET(req: NextRequest) {
         name: g.full_name ?? '',
         nationality: g.nationality ?? '',
         document: g.passport_number ?? '',
-        address: '', occupation: '', from: '', to: '',
+        // Address and occupation are the lead guest's own; the party travels together.
+        address: k === 0 ? b.guest_address ?? '' : '', occupation: k === 0 ? b.guest_occupation ?? '' : '',
+        from: b.arriving_from ?? '', to: b.going_to ?? '',
         departs: b.check_out_date,
         remark: b.booking_ref ?? '',
       })
-    }
+    })
   }
 
   const pdf = await renderRr4Pdf({ hotel: prop.name, address: prop.address ?? '', from, to, rows })

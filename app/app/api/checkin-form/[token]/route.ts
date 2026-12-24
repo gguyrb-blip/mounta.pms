@@ -30,6 +30,7 @@ export async function GET(_req: NextRequest, { params }: Params) {
     .select(`
       id, booking_ref, ota_reservation_number, booking_source, check_in_date, check_out_date, nights, num_guests,
       checkin_form_completed_at, ota_guest_name, status, door_code,
+      guest_address, guest_occupation, arriving_from, going_to,
       guests(full_name, phone, email, gender, nationality, passport_number, date_of_birth, tm30_consent),
       properties(name, address, phone, lockbox_code)
     `)
@@ -126,6 +127,13 @@ export async function POST(req: NextRequest, { params }: Params) {
     num_guests: body.num_guests ?? guestList.length,
     digital_signature: body.signature ?? null,
   }
+  // ร.ร.4 register details, asked once on the lead guest's page. Optional:
+  // a blank answer prints as a ruled line for the desk to fill in.
+  const clip = (v: unknown, n: number) => { const x = typeof v === 'string' ? v.trim().slice(0, n) : ''; return x || null }
+  if ('guest_address' in body) bookingPatch.guest_address = clip(body.guest_address, 300)
+  if ('guest_occupation' in body) bookingPatch.guest_occupation = clip(body.guest_occupation, 100)
+  if ('arriving_from' in body) bookingPatch.arriving_from = clip(body.arriving_from, 120)
+  if ('going_to' in body) bookingPatch.going_to = clip(body.going_to, 120)
   if (!booking.guest_id && guestId) bookingPatch.guest_id = guestId
 
   const { error: uErr } = await supabase.from('bookings').update(bookingPatch).eq('id', booking.id)

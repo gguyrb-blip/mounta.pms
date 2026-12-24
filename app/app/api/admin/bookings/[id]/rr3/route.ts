@@ -32,7 +32,7 @@ export async function GET(_req: NextRequest, { params }: Params) {
   const supabase = await createClient()
 
   const { data: b } = await supabase.from('bookings')
-    .select('id, booking_ref, ota_reservation_number, booking_source, check_in_date, check_out_date, actual_check_in_at, actual_check_out_at, num_guests, nights, status, digital_signature, rules_accepted_at, checkin_form_completed_at, ota_guest_name, room_id, bed_id, guests(full_name, nationality, passport_number, date_of_birth, gender, phone, email), rooms(room_number, key_box_number), properties(name, address, phone)')
+    .select('id, booking_ref, ota_reservation_number, booking_source, check_in_date, check_out_date, actual_check_in_at, actual_check_out_at, num_guests, nights, status, digital_signature, rules_accepted_at, checkin_form_completed_at, ota_guest_name, guest_address, guest_occupation, arriving_from, going_to, room_id, bed_id, guests(full_name, nationality, passport_number, date_of_birth, gender, phone, email), rooms(room_number, key_box_number), properties(name, address, phone)')
     .eq('id', id).maybeSingle()
   if (!b) return NextResponse.json({ error: 'Booking not found' }, { status: 404 })
   const bk = b as any
@@ -65,11 +65,12 @@ export async function GET(_req: NextRequest, { params }: Params) {
     date_of_birth: g.date_of_birth ?? null,
     gender: g.gender ?? null,
     phone: g.phone ?? (g.is_primary ? bk.guests?.phone ?? null : null),
-    // Never collected by this system; printed as a ruled line to fill in.
-    address: null,
-    occupation: null,
-    arriving_from: null,
-    going_to: null,
+    // From the lead guest's page of the check-in form (one answer per stay);
+    // blank prints as a ruled line to fill in.
+    address: g.is_primary || i === 0 ? bk.guest_address ?? null : null,
+    occupation: g.is_primary || i === 0 ? bk.guest_occupation ?? null : null,
+    arriving_from: bk.arriving_from ?? null,
+    going_to: bk.going_to ?? null,
   }))
 
   return NextResponse.json({

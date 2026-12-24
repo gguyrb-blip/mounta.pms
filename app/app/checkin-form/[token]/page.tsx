@@ -91,6 +91,10 @@ interface BookingForGuest {
   ota_guest_name: string | null
   status: string
   door_code?: string | null
+  guest_address?: string | null
+  guest_occupation?: string | null
+  arriving_from?: string | null
+  going_to?: string | null
   guests?: {
     full_name?: string
     phone?: string
@@ -177,6 +181,8 @@ export default function CheckinFormPage() {
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [tm30Consent, setTm30Consent] = useState(false)
+  // ร.ร.4 register details (Hotel Act), asked once on the lead guest's page.
+  const [stay, setStay] = useState({ guest_address: '', guest_occupation: '', arriving_from: '', going_to: '' })
   const [numGuests, setNumGuests] = useState(1)
   const [guests, setGuests] = useState<GuestForm[]>([newGuest()])
   // Children/dependents the AI found on a scanned Border Pass, offered as an
@@ -250,6 +256,7 @@ export default function CheckinFormPage() {
           setEmail(booking.guests.email ?? '')
           setTm30Consent(booking.guests.tm30_consent ?? false)
         }
+        if (booking) setStay({ guest_address: booking.guest_address ?? '', guest_occupation: booking.guest_occupation ?? '', arriving_from: booking.arriving_from ?? '', going_to: booking.going_to ?? '' })
         const n = booking?.num_guests ?? 1
         setNumGuests(n)
         // Already in the house? Then this link is their pass, not a form.
@@ -575,6 +582,7 @@ export default function CheckinFormPage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         phone, email, tm30_consent: tm30Consent, num_guests: numGuests,
+        ...stay,
         guests: guests.map((g, i) => ({
           guest_index: i + 1,
           full_name: g.full_name,
@@ -790,6 +798,26 @@ export default function CheckinFormPage() {
               onChange={(patch) => updateGuest(i, patch)}
               onFile={(file) => handleFileChange(i, file)}
             />
+            {i === 0 && (
+              <section style={{ margin: '0 16px 16px', padding: '16px 16px 4px', background: '#fff', borderRadius: 16, border: '1px solid var(--mt-line)' }}>
+                <div style={{ fontWeight: 700, marginBottom: 4 }}>{t('About your stay', 'ข้อมูลการเข้าพัก')}</div>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)', lineHeight: 1.5, marginBottom: 12 }}>
+                  {t('Thai hotel law asks us to keep these in the guest register. Optional.', 'กฎหมายโรงแรมกำหนดให้บันทึกในทะเบียนผู้เข้าพัก (ร.ร.4) ไม่บังคับกรอก')}
+                </div>
+                <FormField label={t('Home address', 'ที่อยู่ปัจจุบัน')}>
+                  <textarea className="form-input" rows={2} maxLength={300} value={stay.guest_address} onChange={e => setStay(s => ({ ...s, guest_address: e.target.value }))} placeholder={t('Street, city, country', 'บ้านเลขที่ ถนน อำเภอ จังหวัด / ประเทศ')} />
+                </FormField>
+                <FormField label={t('Occupation', 'อาชีพ')}>
+                  <input className="form-input" maxLength={100} value={stay.guest_occupation} onChange={e => setStay(s => ({ ...s, guest_occupation: e.target.value }))} />
+                </FormField>
+                <FormField label={t('Coming from (city or country)', 'มาจาก (อำเภอ จังหวัด หรือประเทศ)')}>
+                  <input className="form-input" maxLength={120} value={stay.arriving_from} onChange={e => setStay(s => ({ ...s, arriving_from: e.target.value }))} placeholder={t('e.g. Bangkok', 'เช่น กรุงเทพฯ')} />
+                </FormField>
+                <FormField label={t('Going next to (city or country)', 'จะไปที่ (อำเภอ จังหวัด หรือประเทศ)')}>
+                  <input className="form-input" maxLength={120} value={stay.going_to} onChange={e => setStay(s => ({ ...s, going_to: e.target.value }))} placeholder={t('e.g. Phuket', 'เช่น ภูเก็ต')} />
+                </FormField>
+              </section>
+            )}
             {pendingDeps && pendingDeps.items.length > 0 && depsBanner}
             <StepNav err={formErr} onBack={() => goStep(step - 1)} onNext={() => nextFromGuest(i)}
               nextLabel={i + 1 < guests.length
