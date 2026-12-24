@@ -237,7 +237,7 @@ function AgentModal({ agent, onClose, onSaved }: { agent?: Agent; onClose: () =>
   }
 
   return (
-    <div {...modal} aria-label={editing ? 'Edit agent' : 'Add agent'} onClick={onClose} style={overlay}>
+    <div {...modal} aria-label={editing ? 'Edit agent' : 'Add agent'} onClick={onClose} className="mt-dialog" style={overlay}>
       <div onClick={e => e.stopPropagation()} style={modalBox}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 18 }}>
           <h2 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)', color: 'var(--mt-terracotta)', margin: 0 }}>

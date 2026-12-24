@@ -2276,7 +2276,7 @@ export default function BookingDetailPage() {
 
         {/* Delete confirmation (2-step, prevents misclicks) */}
         {deleteOpen && (
-          <div
+          <div className="mt-dialog"
             onClick={() => !deleting && setDeleteOpen(false)}
             style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 120, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
           >
@@ -3272,7 +3272,7 @@ function CancelBookingModal({
   }
 
   return (
-    <div onClick={onClose} style={{
+    <div className="mt-dialog" onClick={onClose} style={{
       position: 'fixed', inset: 0, background: 'rgba(0,0,0,.4)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 20,
     }}>
@@ -3488,7 +3488,7 @@ function MoveRoomModal({ bookingId, onClose, onMoved }: {
   }
 
   return (
-    <div onClick={onClose} style={{
+    <div className="mt-dialog" onClick={onClose} style={{
       position: 'fixed', inset: 0, background: 'rgba(0,0,0,.45)', zIndex: 100,
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
     }}>
@@ -3579,7 +3579,7 @@ function MoveRoomModal({ bookingId, onClose, onMoved }: {
       </div>
 
       {askFirst && pick && informed && (
-        <div onClick={e => { e.stopPropagation(); setAskFirst(false) }} style={{
+        <div className="mt-dialog" onClick={e => { e.stopPropagation(); setAskFirst(false) }} style={{
           position: 'fixed', inset: 0, background: 'rgba(0,0,0,.35)', zIndex: 110,
           display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
         }}>
@@ -3634,7 +3634,7 @@ function MoveNoticePopup({ notice, busy, onEmail, onToldOtherwise, onLater }: {
     { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
   const big: React.CSSProperties = { width: '100%', justifyContent: 'center', padding: '11px 14px' }
   return (
-    <div style={{
+    <div className="mt-dialog" style={{
       position: 'fixed', inset: 0, background: 'rgba(0,0,0,.45)', zIndex: 120,
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
     }}>
@@ -3752,7 +3752,7 @@ function RefundModal({ bookingId, bookingRef, cancelled, stayed, onClose, onDone
   )
 
   return (
-    <div onClick={() => !busy && onClose()} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 120, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+    <div className="mt-dialog" onClick={() => !busy && onClose()} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 120, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
       <div onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 16, padding: 22, maxWidth: 480, width: '100%', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,.3)' }}>
         <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--mt-ink)' }}>คืนเงิน · <span style={{ fontFamily: 'var(--ff-mono)' }}>{bookingRef}</span></div>
         {!info && !err && <div style={{ color: 'var(--mt-muted)', marginTop: 12 }}>กำลังโหลด…</div>}

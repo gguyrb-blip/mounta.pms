@@ -859,7 +859,7 @@ function CreateBookingModal({
   }
 
   return (
-    <div {...dialog} aria-label="New booking" onClick={onClose} style={overlay}>
+    <div {...dialog} aria-label="New booking" onClick={onClose} className="mt-dialog" style={overlay}>
       <div onClick={e => e.stopPropagation()} style={modal}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 18 }}>
           <h2 style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-display-sm)', color: 'var(--mt-terracotta)', margin: 0 }}>

@@ -2,7 +2,7 @@
 // Tax invoice forms shared by the Tax invoices tab and the booking page:
 // issue a tax invoice (optionally from a booking's folio) and correct one with
 // a credit note. Both call the same API; the database numbers and locks them.
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 export interface Line { description: string; qty: number; unit_price: number; amount: number }
 export interface Doc {
@@ -42,15 +42,28 @@ export const primary: React.CSSProperties = { ...btn, background: 'var(--mt-ink)
 export const th: React.CSSProperties = { textAlign: 'left', fontSize: 'var(--fs-caption)', fontWeight: 600, color: 'var(--mt-muted)', padding: '10px 10px', whiteSpace: 'nowrap', borderBottom: '1px solid var(--mt-line)' }
 export const td: React.CSSProperties = { padding: '10px 10px', fontSize: 'var(--fs-small)', borderBottom: '1px solid var(--mt-line)', verticalAlign: 'top' }
 
-export function Modal({ title, sub, onClose, children }: { title: string; sub?: string; onClose: () => void; children: React.ReactNode }) {
+export function Modal({ title, sub, onClose, footer, children }: { title: string; sub?: string; onClose: () => void; footer?: React.ReactNode; children: React.ReactNode }) {
+  // Lock the page behind so a phone scrolls the form, not the list under it.
+  // onClose is an inline arrow that changes every render; a ref keeps the
+  // effect from re-running and capturing 'hidden' as the value to restore.
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeRef.current() }
+    document.addEventListener('keydown', onKey)
+    return () => { document.body.style.overflow = prev; document.removeEventListener('keydown', onKey) }
+  }, [])
   return (
-    <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(13,41,74,.35)', zIndex: 50, display: 'grid', placeItems: 'center', padding: 16 }}>
-      <div role="dialog" aria-modal="true" onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 18, width: 'min(860px, 100%)', maxHeight: '92vh', overflowY: 'auto', padding: 22 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
-          <div>{sub && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{sub}</div>}<h2 style={{ margin: 0, fontSize: 20 }}>{title}</h2></div>
-          <button onClick={onClose} aria-label="ปิด" style={{ ...btn, padding: '4px 12px' }}>×</button>
+    <div className="tf-backdrop" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={title} className="tf-panel" onClick={e => e.stopPropagation()}>
+        <div className="tf-head">
+          <div style={{ minWidth: 0 }}>{sub && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>{sub}</div>}<h2 style={{ margin: 0, fontSize: 20 }}>{title}</h2></div>
+          <button onClick={onClose} aria-label="ปิด" className="tf-x">×</button>
         </div>
-        {children}
+        <div className="tf-body">{children}</div>
+        {footer && <div className="tf-foot">{footer}</div>}
       </div>
     </div>
   )
@@ -106,7 +119,23 @@ export function IssueForm({ config, bookingId, onClose, onDone }: { config: Conf
   }
 
   return (
-    <Modal title="ออกใบกำกับภาษี" sub={`${config.seller.name} · เลขประจำตัวผู้เสียภาษี ${config.seller.tax_id}`} onClose={onClose}>
+    <Modal title="ออกใบกำกับภาษี" sub={`${config.seller.name} · เลขประจำตัวผู้เสียภาษี ${config.seller.tax_id}`} onClose={onClose} footer={<>
+        <div className="tf-tot">
+          {[['มูลค่าก่อน VAT', t.subtotal], [`VAT ${config.vat_rate}%`, t.vat]].map(([k, v]) => (
+            <div key={k as string} style={{ display: 'flex', justifyContent: 'space-between', padding: '3px 0', color: 'var(--mt-muted)' }}><span>{k}</span><span>{money(v as number)}</span></div>
+          ))}
+          <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid var(--mt-ink)', marginTop: 4, paddingTop: 6, fontWeight: 700, fontSize: 18 }}><span>รวมทั้งสิ้น</span><span>฿{money(t.total)}</span></div>
+          {over && <div style={{ color: '#B42335', fontSize: 'var(--fs-caption)', marginTop: 6 }}>ยอดเกินกว่าที่ยังไม่ได้ออกใบกำกับของการจองนี้ (฿{money(left ?? 0)})</div>}
+        </div>
+
+        {err && <div style={{ color: '#B42335', fontSize: 'var(--fs-small)' }}>{err}</div>}
+        <div className="tf-btns">
+          <button style={btn} onClick={onClose}>ยกเลิก</button>
+          <button style={{ ...primary, opacity: busy || over || t.total <= 0 || !buyer.name.trim() ? 0.5 : 1 }}
+            disabled={busy || over || t.total <= 0 || !buyer.name.trim() || (company && (buyer.tax_id.length !== 13 || !buyer.address.trim()))}
+            onClick={issue}>{busy ? 'กำลังออก…' : 'ออกใบกำกับภาษี'}</button>
+        </div>
+</>}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap' }}>
           <label style={{ ...lbl, flex: '1 1 220px' }}>เลขที่การจอง (ไม่บังคับ)
@@ -125,9 +154,9 @@ export function IssueForm({ config, bookingId, onClose, onDone }: { config: Conf
 
         <div>
           <div style={{ fontWeight: 600, marginBottom: 8 }}>ผู้ซื้อ</div>
-          <div style={{ display: 'flex', gap: 16, marginBottom: 10, fontSize: 'var(--fs-small)' }}>
-            <label><input type="radio" checked={!company} onChange={() => setCompany(false)} /> บุคคลทั่วไป</label>
-            <label><input type="radio" checked={company} onChange={() => setCompany(true)} /> บริษัท / ผู้มีเลขประจำตัวผู้เสียภาษี</label>
+          <div className="tf-seg" role="radiogroup" aria-label="ประเภทผู้ซื้อ">
+            <button type="button" role="radio" aria-checked={!company} className={company ? '' : 'on'} onClick={() => setCompany(false)}>บุคคลทั่วไป</button>
+            <button type="button" role="radio" aria-checked={company} className={company ? 'on' : ''} onClick={() => setCompany(true)}>บริษัท (มีเลขภาษี)</button>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
             <label style={lbl}>ชื่อ{company ? 'บริษัท' : 'ผู้ซื้อ'} *<input value={buyer.name} onChange={e => setBuyer({ ...buyer, name: e.target.value })} style={inp} /></label>
@@ -139,38 +168,20 @@ export function IssueForm({ config, bookingId, onClose, onDone }: { config: Conf
 
         <div>
           <div style={{ fontWeight: 600, marginBottom: 8 }}>รายการ <span style={{ fontWeight: 400, fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>· ราคา{config.prices_include_vat ? 'รวม' : 'ไม่รวม'} VAT {config.vat_rate}%</span></div>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead><tr><th style={th}>รายการ</th><th style={{ ...th, width: 80 }}>จำนวน</th><th style={{ ...th, width: 130 }}>ราคาต่อหน่วย</th><th style={{ ...th, width: 120, textAlign: 'right' }}>จำนวนเงิน</th><th style={{ ...th, width: 40 }}></th></tr></thead>
-            <tbody>
-              {lines.map((l, i) => (
-                <tr key={i}>
-                  <td style={td}><input value={l.description} onChange={e => setLine(i, { description: e.target.value })} style={inp} /></td>
-                  <td style={td}><input type="number" min={0} step="1" value={l.qty} onChange={e => setLine(i, { qty: Number(e.target.value) })} style={inp} /></td>
-                  <td style={td}><input type="number" min={0} step="0.01" value={l.unit_price} onChange={e => setLine(i, { unit_price: Number(e.target.value) })} style={inp} /></td>
-                  <td style={{ ...td, textAlign: 'right', paddingTop: 18 }}>{money(r2(l.qty * l.unit_price))}</td>
-                  <td style={td}>{lines.length > 1 && <button aria-label="ลบรายการ" style={{ ...btn, padding: '4px 10px' }} onClick={() => setLines(ls => ls.filter((_, j) => j !== i))}>×</button>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="tf-lines">
+            {lines.map((l, i) => (
+              <div className="tf-line" key={i}>
+                <label className="tf-desc">รายการ<input value={l.description} onChange={e => setLine(i, { description: e.target.value })} placeholder="เช่น ค่าห้องพัก" style={inp} /></label>
+                <label>จำนวน<input type="number" inputMode="decimal" min={0} step="1" value={l.qty} onChange={e => setLine(i, { qty: Number(e.target.value) })} style={inp} /></label>
+                <label>ราคาต่อหน่วย<input type="number" inputMode="decimal" min={0} step="0.01" value={l.unit_price} onChange={e => setLine(i, { unit_price: Number(e.target.value) })} style={inp} /></label>
+                <div className="tf-amt"><span>จำนวนเงิน</span><b>{money(r2(l.qty * l.unit_price))}</b></div>
+                {lines.length > 1 && <button aria-label="ลบรายการ" className="tf-rm" onClick={() => setLines(ls => ls.filter((_, j) => j !== i))}>×</button>}
+              </div>
+            ))}
+          </div>
           <button style={{ ...btn, marginTop: 8 }} onClick={() => setLines(ls => [...ls, { description: '', qty: 1, unit_price: 0, amount: 0 }])}>+ เพิ่มรายการ</button>
         </div>
 
-        <div style={{ alignSelf: 'flex-end', minWidth: 300, fontSize: 'var(--fs-small)' }}>
-          {[['มูลค่าก่อน VAT', t.subtotal], [`VAT ${config.vat_rate}%`, t.vat]].map(([k, v]) => (
-            <div key={k as string} style={{ display: 'flex', justifyContent: 'space-between', padding: '3px 0', color: 'var(--mt-muted)' }}><span>{k}</span><span>{money(v as number)}</span></div>
-          ))}
-          <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid var(--mt-ink)', marginTop: 4, paddingTop: 6, fontWeight: 700, fontSize: 18 }}><span>รวมทั้งสิ้น</span><span>฿{money(t.total)}</span></div>
-          {over && <div style={{ color: '#B42335', fontSize: 'var(--fs-caption)', marginTop: 6 }}>ยอดเกินกว่าที่ยังไม่ได้ออกใบกำกับของการจองนี้ (฿{money(left ?? 0)})</div>}
-        </div>
-
-        {err && <div style={{ color: '#B42335', fontSize: 'var(--fs-small)' }}>{err}</div>}
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-          <button style={btn} onClick={onClose}>ยกเลิก</button>
-          <button style={{ ...primary, opacity: busy || over || t.total <= 0 || !buyer.name.trim() ? 0.5 : 1 }}
-            disabled={busy || over || t.total <= 0 || !buyer.name.trim() || (company && (buyer.tax_id.length !== 13 || !buyer.address.trim()))}
-            onClick={issue}>{busy ? 'กำลังออก…' : 'ออกใบกำกับภาษี'}</button>
-        </div>
       </div>
     </Modal>
   )

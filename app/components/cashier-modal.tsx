@@ -84,7 +84,7 @@ export default function CashierModal({
   const settled = balance !== null && balance <= 0.005
 
   return (
-    <div
+    <div className="mt-dialog"
       onClick={close}
       style={{
         position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(24,20,16,.45)',

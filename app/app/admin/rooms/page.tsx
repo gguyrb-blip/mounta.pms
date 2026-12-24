@@ -465,7 +465,7 @@ function RoomModal({ propertyId, room, onClose, onSaved }: {
   const modal = useModal(true, onClose)
 
   return (
-    <div {...modal} aria-label={isNew ? 'Add a room' : 'Edit room'} onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.4)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', zIndex: 100, padding: 20, overflowY: 'auto' }}>
+    <div className="mt-dialog" {...modal} aria-label={isNew ? 'Add a room' : 'Edit room'} onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.4)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', zIndex: 100, padding: 20, overflowY: 'auto' }}>
       <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: 520, background: 'var(--mt-card)', borderRadius: 14, padding: 24, border: '1px solid var(--mt-line)', marginTop: 30, marginBottom: 30 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
           <div style={{ fontFamily: 'var(--ff-serif)', fontSize: 'var(--fs-title)' }}>{isNew ? 'Add a room' : `Edit · ${room!.room_number}`}</div>

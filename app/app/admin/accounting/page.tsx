@@ -964,7 +964,7 @@ export default function AccountingPage() {
 
             {/* Edit confirm */}
             {confirmSave && (
-              <div {...saveDialog} aria-label="ยืนยันการแก้ไขรายจ่าย" onClick={() => !savingEdit && setConfirmSave(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+              <div className="mt-dialog" {...saveDialog} aria-label="ยืนยันการแก้ไขรายจ่าย" onClick={() => !savingEdit && setConfirmSave(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
                 <div onClick={ev => ev.stopPropagation()} style={{ background: '#fff', borderRadius: 14, padding: 22, maxWidth: 420, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,.3)' }}>
                   <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--mt-ink)', marginBottom: 8 }}>ยืนยันการแก้ไขรายจ่าย?</div>
                   <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginBottom: 12 }}>{CAT_LABEL[editDraft.category] ?? editDraft.category} · {THB(Number(editDraft.amount) || 0)} · {editDraft.date}</div>
@@ -980,7 +980,7 @@ export default function AccountingPage() {
 
             {/* Delete confirm (note required) */}
             {delExp && (
-              <div {...delDialog} aria-label="ยืนยันการลบรายจ่าย" onClick={() => !deleting && setDelExp(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+              <div className="mt-dialog" {...delDialog} aria-label="ยืนยันการลบรายจ่าย" onClick={() => !deleting && setDelExp(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
                 <div onClick={ev => ev.stopPropagation()} style={{ background: '#fff', borderRadius: 14, padding: 22, maxWidth: 420, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,.3)' }}>
                   <div style={{ fontSize: 'var(--fs-heading)', fontWeight: 700, color: 'var(--mt-ink)', marginBottom: 8 }}>ยืนยันการลบรายจ่าย?</div>
                   <div style={{ fontSize: 'var(--fs-small)', color: 'var(--mt-muted)', marginBottom: 12 }}>{CAT_LABEL[delExp.category] ?? delExp.category} · {THB(delExp.amount)} · {fmtDay(delExp.date)}{delExp.note ? ' · ' + delExp.note : ''}</div>

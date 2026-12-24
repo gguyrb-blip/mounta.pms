@@ -319,7 +319,7 @@ function Modal({ title, children, onClose }: { title: string; children: React.Re
   // while the dialog is open, so the hook is always on.
   const modal = useModal(true, onClose)
   return (
-    <div {...modal} aria-label={title} onClick={onClose} style={{
+    <div className="mt-dialog" {...modal} aria-label={title} onClick={onClose} style={{
       position: 'fixed', inset: 0, background: 'rgba(0,0,0,.4)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100,
     }}>
