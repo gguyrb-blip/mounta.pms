@@ -2,6 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mounta Cloud Clinic · ทดลองใช้ (Demo)</title>
 <meta name="robots" content="noindex">
@@ -150,6 +151,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f7fbfc}
 .empty{color:var(--mute);text-align:center;padding:26px 0}
 .alert{border-radius:12px;padding:10px 14px;background:var(--bad-l);color:var(--bad);font-weight:600;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
 .alert small{display:block;font-weight:400;opacity:.85}
+.alert.info{background:var(--info-l,#e6f2f8);color:var(--info,#2b6f8f)}
 .alert.warn{background:var(--warn-l);color:var(--warn)}
 /* charts */
 .bars{display:flex;align-items:flex-end;gap:6px}
@@ -436,6 +438,7 @@ svg.thumb{width:52px;height:auto;flex:none;border:1px solid var(--line);border-r
 body.passview{display:block;background:var(--bg);overflow:auto;height:auto;padding:16px 12px 40px}
 .rc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}.rc.bad{border-color:var(--warn);background:var(--warn-l)}
 .rc .rw{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.rc .rw>*{flex:1 1 170px;min-width:0}
+#saveFail{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;margin:0;align-items:center;box-shadow:0 12px 40px rgba(20,40,50,.25)}
 #txMats{overflow-x:auto}
 @media print{.pass{border:0;max-width:none}.pass section{break-inside:avoid}}
 </style>
@@ -512,9 +515,37 @@ const DAY_START = 600, DAY_END = 1200, SH = 30; // 10:00–20:00, 30px per 30 mi
 /* ================= Data store ================= */
 const DB_KEY = 'mounta_clinic_demo_v1';
 let db;
-function save() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+/* One browser keeps about 5 MB (Safari / iPad about half of that for Thai text). A save that fails must never look like a success. */
+const STORE_MAX = /Chrome|Android|Firefox/.test(navigator.userAgent) ? 5.2e6 : 2.5e6;
+let dbSize = 0;
+const storeUsed = () => Math.round(dbSize / STORE_MAX * 100);
+function save() {
+  const s = JSON.stringify(db); dbSize = s.length;
+  try { localStorage.setItem(DB_KEY, s); $('#saveFail')?.remove(); } catch { saveFailed(); }
+}
+function saveFailed() {
+  if ($('#saveFail')) return;
+  const el = document.createElement('div'); el.id = 'saveFail'; el.className = 'alert';
+  el.innerHTML = '<div class="grow">รายการล่าสุดยังไม่ถูกบันทึก เพราะที่เก็บข้อมูลของเบราว์เซอร์เต็ม<small>อย่าปิดหรือรีเฟรชหน้านี้ ให้ผู้จัดการดาวน์โหลดไฟล์สำรองก่อน</small></div><button class="btn sm" onclick="downloadBackup()">ดาวน์โหลดไฟล์สำรอง</button>';
+  document.body.append(el);
+}
+function downloadBackup() {
+  if (!can('data.reset')) return deny();
+  audit('ดาวน์โหลดไฟล์สำรองข้อมูล');
+  saveFile(`mounta-backup-${today()}.json`, JSON.stringify({...db, users:db.users.map(({hash, salt, ...u}) => u)}), 'application/json');
+}
+/* the same program open in two tabs: take over what the other tab saved instead of overwriting it */
+window.addEventListener('storage', e => {
+  if (e.key !== DB_KEY || !db) return;
+  if (!e.newValue) return location.reload();
+  db = JSON.parse(e.newValue); if (!me) return;
+  me = db.users.find(u => u.id === me.id && u.active); if (!me) return logout('บัญชีของคุณถูกปิดใช้งาน', 'bad');
+  if (!$('#mback').classList.contains('show') && !pos.items.length && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) route();
+});
 async function load() {
-  try { db = JSON.parse(localStorage.getItem(DB_KEY)); } catch { db = null; }
+  const raw = localStorage.getItem(DB_KEY);
+  try { db = JSON.parse(raw); } catch { db = null; }
+  if (raw && !db?.customers) { localStorage.removeItem(DB_KEY); localStorage.setItem(DB_KEY + '_unreadable', raw); setTimeout(() => toast('เปิดข้อมูลเดิมไม่ได้ ระบบเก็บสำเนาไว้แล้ว กรุณาติดต่อผู้ดูแล', 'bad'), 500); }
   setDemoClock();
   if (!db || !db.customers) db = seed();
   await ensureAuthData(); migrate(); demoRefresh(); save();
@@ -548,11 +579,11 @@ const PAGE_PERM = {dashboard:null, customer:'cust.view', history:'cust.view', ap
 // Demo accounts for the prototype only — remove before real use.
 const DEMO_USERS = [
   {id:'u1', username:'admin', name:'ผู้จัดการคลินิก', role:'admin', staffId:'', pw:'admin1234'},
-  {id:'u2', username:'dr.nicha', name:'พญ.ณิชา วงศ์สวัสดิ์', role:'doctor', staffId:'s1', pw:'esteem1234'},
-  {id:'u3', username:'dr.theerapat', name:'นพ.ธีรภัทร์ อินทร์แก้ว', role:'doctor', staffId:'s2', pw:'esteem1234'},
-  {id:'u4', username:'mook', name:'คุณมุก ศรีวงศ์', role:'therapist', staffId:'s3', pw:'esteem1234'},
-  {id:'u5', username:'praew', name:'คุณแพรว จันทร์หอม', role:'therapist', staffId:'s4', pw:'esteem1234'},
-  {id:'u6', username:'beam', name:'คุณบีม ทองคำ', role:'reception', staffId:'s5', pw:'esteem1234'},
+  {id:'u2', username:'dr.nicha', name:'พญ.ณิชา วงศ์สวัสดิ์', role:'doctor', staffId:'s1', pw:'demo1234'},
+  {id:'u3', username:'dr.theerapat', name:'นพ.ธีรภัทร์ อินทร์แก้ว', role:'doctor', staffId:'s2', pw:'demo1234'},
+  {id:'u4', username:'mook', name:'คุณมุก ศรีวงศ์', role:'therapist', staffId:'s3', pw:'demo1234'},
+  {id:'u5', username:'praew', name:'คุณแพรว จันทร์หอม', role:'therapist', staffId:'s4', pw:'demo1234'},
+  {id:'u6', username:'beam', name:'คุณบีม ทองคำ', role:'reception', staffId:'s5', pw:'demo1234'},
 ];
 const SESS_KEY = 'mounta_demo_session', IDLE_MS = 30 * 60 * 1000;
 let me = null, loginFails = 0, lockUntil = 0;
@@ -564,16 +595,18 @@ async function hashPw(pw, salt) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pw));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
-async function setPassword(u, pw) { u.salt = uid() + uid(); u.hash = await hashPw(pw, u.salt); delete u.pw; }
+async function setPassword(u, pw) { u.salt = uid() + uid(); u.hash = await hashPw(pw, u.salt); u.defPw = false; delete u.pw; }
 async function ensureAuthData() {
   if (!db.users) db.users = DEMO_USERS.map(u => ({...u, active:true, lastLogin:''}));
   if (!db.rolePerms) db.rolePerms = JSON.parse(JSON.stringify(DEFAULT_ROLE_PERMS));
   if (!db.audit) db.audit = [];
+  if (db.authV !== 2) { for (const d of DEMO_USERS) { const u = db.users.find(x => x.username === d.username); if (u) u.pw = d.pw; } db.authV = 2; }
   for (const u of db.users) if (u.pw) await setPassword(u, u.pw);
+  for (const d of DEMO_USERS) { const u = db.users.find(x => x.username === d.username); if (u) u.defPw = u.hash === await hashPw(d.pw, u.salt); }
 }
 function audit(action, detail = '') {
   db.audit.push({at:new Date().toISOString(), user:me ? me.username : '-', action, detail});
-  if (db.audit.length > 500) db.audit = db.audit.slice(-500);
+  if (db.audit.length > 2000) db.audit = db.audit.slice(-2000);
   save();
 }
 
@@ -619,8 +652,15 @@ async function doLogin(e) {
   startSession(u); audit('เข้าสู่ระบบ');
   location.hash = ''; route();
 }
+/* every list and report opens on today: for each login, and after midnight on a screen left open */
+let viewDay = '';
+function resetViews() {
+  const T = viewDay = today(); apptDate = T; rosterD = closeD = custQ = custTier = ''; staffMonth = repMonth = reconM = monthOf(T);
+  Object.assign(billF, {from:'', to:'', method:'', st:'', q:'', mine:false}); Object.assign(histF, {svc:'', opd:false});
+}
+function newDay() { if (!me || viewDay === today()) return; resetViews(); if (!$('#mback').classList.contains('show') && !pos.items.length) route(); }
 function startSession(u) {
-  me = u; pos = newPos(); apptMine = false;
+  resetViews(); me = u; pos = newPos(); apptMine = false;
   sessionStorage.setItem(SESS_KEY, JSON.stringify({id:u.id, at:Date.now()}));
   document.body.classList.remove('locked'); $('#login').innerHTML = '';
 }
@@ -636,7 +676,7 @@ function restoreSession() {
   } catch {}
   return false;
 }
-['mousedown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (me) sessionStorage.setItem(SESS_KEY, JSON.stringify({id:me.id, at:Date.now()})); }));
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (me) sessionStorage.setItem(SESS_KEY, JSON.stringify({id:me.id, at:Date.now()})); }));
 setInterval(() => {
   if (!me) return;
   const s = JSON.parse(sessionStorage.getItem(SESS_KEY) || 'null');
@@ -658,7 +698,8 @@ async function changePw() {
   if (f.pw !== f.pw2) return toast('ยืนยันรหัสผ่านไม่ตรงกัน', 'bad');
   await setPassword(me, f.pw); audit('เปลี่ยนรหัสผ่านตัวเอง'); save(); closeModal(); toast('เปลี่ยนรหัสผ่านแล้ว', 'ok');
 }
-const byId = (col, id) => db[col].find(x => x.id === id);
+/* deleted products, services, courses and staff move to db.gone, so old records keep their names and lot trace keeps working */
+const byId = (col, id) => db[col].find(x => x.id === id) || db.gone?.[col]?.find(x => x.id === id);
 const custName = id => { const c = byId('customers', id); return c ? c.name + (c.nick ? ` (${c.nick})` : '') : '(ไม่ระบุ)'; };
 const staffName = id => byId('staff', id)?.name || '-';
 const svcName = id => byId('services', id)?.name || '(บริการถูกลบ)';
@@ -925,12 +966,12 @@ function seed() {
     {id:'c5', name:'ทรีตเมนต์สิว 6 ครั้ง', serviceId:'sv10', sessions:6, price:7500},
   ];
   const products = [
-    ['p1','ES-001','กันแดด Esteem SPF50 PA++++',890,250,34,10,'หลอด'],
-    ['p2','ES-002','เซรั่ม Vitamin C 15%',1290,380,8,10,'ขวด'],
-    ['p3','ES-003','ครีมบำรุง Ceramide Barrier',1590,420,15,8,'กระปุก'],
-    ['p4','ES-004','เจลแต้มสิว Acne Clear',390,90,4,8,'หลอด'],
-    ['p5','ES-005','โฟมล้างหน้า Gentle Cleanser',490,120,22,10,'หลอด'],
-    ['p6','ES-006','มาส์ก Hyaluron (กล่อง 5 แผ่น)',690,180,18,6,'กล่อง'],
+    ['p1','RT-001','กันแดด Daily UV SPF50 PA++++',890,250,34,10,'หลอด'],
+    ['p2','RT-002','เซรั่ม Vitamin C 15%',1290,380,8,10,'ขวด'],
+    ['p3','RT-003','ครีมบำรุง Ceramide Barrier',1590,420,15,8,'กระปุก'],
+    ['p4','RT-004','เจลแต้มสิว Acne Clear',390,90,4,8,'หลอด'],
+    ['p5','RT-005','โฟมล้างหน้า Gentle Cleanser',490,120,22,10,'หลอด'],
+    ['p6','RT-006','มาส์ก Hyaluron (กล่อง 5 แผ่น)',690,180,18,6,'กล่อง'],
   ].map(([id,sku,name,price,cost,stock,min,unit]) => ({id,sku,name,kind:'retail',price,cost,min,unit,markType:'',lots:[{id:uid(), lot:'L' + sku.slice(3) + '-' + ri(10, 99), exp:addDays(T, ri(200, 700)), qty:stock}],stock}));
   products.push(...defaultSupplies(T));
   services.forEach(s => s.bom = (DEFAULT_BOM[s.id] || []).map(([productId, qty]) => ({productId, qty})));
@@ -1185,12 +1226,13 @@ function renderShell() {
   tick();
 }
 function tick() { const c = $('#clock'); if (c && me) c.innerHTML = `${IC.cal}${new Date().toLocaleDateString('th-TH', {weekday:'short', day:'numeric', month:'short'})} <span>· ${nowHM()} น.${demoClock ? ' (เวลาจำลอง)' : ''}</span>`; c.title = demoClock ? 'เดโมจำลองเวลาช่วงบ่าย เพื่อให้มีคิวและลูกค้ารอเช็คอินให้ลองเสมอ' : ''; }
-setInterval(tick, 30000);
+setInterval(() => { tick(); newDay(); }, 30000);
 const waitMin = a => Math.max(0, toMin(nowHM()) - toMin(a.arrivedAt || a.time));
 function qLabel(a) { if (a.queueNo) return a.queueNo; const l = db.appointments.filter(x => x.date === a.date && x.status !== 'booked' && x.status !== 'cancel').sort((x, y) => x.time.localeCompare(y.time)); return 'A-' + String(Math.max(0, l.indexOf(a)) + 1).padStart(3, '0'); }
 function alertsList() {
   const out = [], T = today();
   if (can('appt.view')) db.appointments.filter(a => a.date === T && a.status === 'arrived' && waitMin(a) > 20).forEach(a => out.push({cls:'warn', ic:'clock', t:`${custName(a.customerId)} รอนาน ${waitMin(a)} นาที`, s:`${svcName(a.serviceId)} · ${staffName(a.staffId)}`, go:`openAppt('${a.id}')`}));
+  if (can('appt.status')) db.appointments.filter(a => a.date < T && a.status === 'arrived').forEach(a => out.push({cls:'bad', ic:'cash', t:`เคสค้างจากวันที่ ${thDate(a.date)} · ${custName(a.customerId)}`, s:'เช็คอินแล้วแต่ยังไม่ปิดเคส จึงยังไม่ได้เก็บเงิน', go:`openAppt('${a.id}')`}));
   if (can('appt.view')) db.appointments.filter(a => lateMin(a) >= 15).forEach(a => out.push({cls:'bad', ic:'clock', t:`${custName(a.customerId)} ยังไม่มา สาย ${durTH(lateMin(a))}`, s:`นัด ${a.time} · ${svcName(a.serviceId)}`, go:'openCheckin()'}));
   if (can('appt.edit') && conflicts().length) out.push({cls:'bad', ic:'cal', t:`${conflicts().length} นัดตรงกับวันหยุดหรือนอกเวร`, s:'ต้องเลื่อนนัดหรือเปลี่ยนผู้ให้บริการ', go:'openConflicts()'});
   if (can('appt.edit') && expiring().length) out.push({cls:'warn', ic:'pkg', t:`คอร์สใกล้หมดอายุ ${expiring().length} รายการ`, s:'ภายใน 14 วัน โทรชวนลูกค้ามาใช้', go:'openExpiring()'});
@@ -1468,19 +1510,21 @@ function openApptForm(a = {}) {
 }
 function saveAppt(id) {
   if (!can('appt.edit')) return deny();
-  const f = formData(); const s = byId('services', f.serviceId);
+  const f = formData(), s = byId('services', f.serviceId), was = id && byId('appointments', id);
+  if (was && hasCare(was)) return toast(`${careBlock} แก้ไขนัดไม่ได้`, 'bad');
   const duration = Number(f.duration) || Math.ceil(s.duration / 30) * 30;
   const st = toMin(f.time), en = st + duration;
   if (en > DAY_END) return toast('เวลานัดเกินเวลาปิดคลินิก (20:00)', 'bad');
   const clash = db.appointments.find(a => a.id !== id && a.date === f.date && a.staffId === f.staffId && a.status !== 'cancel' && toMin(a.time) < en && toMin(a.time) + a.duration > st);
   if (clash) return toast(`ชนกับคิว ${clash.time} ของ ${custName(clash.customerId)}`, 'bad');
-  const was = id && byId('appointments', id), off = offReason(f.staffId, f.date, st, en);
+  const off = offReason(f.staffId, f.date, st, en);
   if (off && !(was && was.staffId === f.staffId && was.date === f.date && was.time === f.time && was.duration === duration)) return toast(`${staffName(f.staffId)} ไม่ว่าง: ${off}`, 'bad');
   const customerId = custFromForm(f); if (!customerId) return;
   const rec = {customerId, serviceId:f.serviceId, staffId:f.staffId, date:f.date, time:f.time, note:f.note, duration};
-  if (id) Object.assign(byId('appointments', id), rec);
+  const back = was && (was.status === 'cancel' || (was.status === 'arrived' && was.date !== f.date)); // booked again, or moved after check-in
+  if (was) { ['serviceIds', 'dueIds', 'bomNeed', 'bomDone', ...(back ? ['noShow', 'queueNo', 'arrivedAt'] : [])].forEach(k => delete was[k]); Object.assign(was, rec, back ? {status:'booked'} : {}); }
   else db.appointments.push({id:uid(), ...rec, status:'booked', createdBy:me.username});
-  audit(id ? 'แก้ไขนัดหมาย' : 'สร้างนัดหมาย', `${custName(customerId)} ${f.date} ${f.time}`);
+  audit(back ? 'นัดใหม่' : id ? 'แก้ไขนัดหมาย' : 'สร้างนัดหมาย', `${custName(customerId)} ${f.date} ${f.time}`);
   save(); closeModal(); apptDate = f.date;
   toast('บันทึกนัดหมายแล้ว', 'ok');
   if (location.hash !== '#appointments') location.hash = '#appointments'; else route();
@@ -1488,40 +1532,68 @@ function saveAppt(id) {
 function openAppt(id) {
   const a = byId('appointments', id), c = byId('customers', a.customerId), s = byId('services', a.serviceId);
   const cr = creditsOf(a.customerId).filter(x => courseOf(x.courseId)?.serviceId === a.serviceId);
-  const act = [], ed = can('appt.edit'), st = can('appt.status');
+  const care = hasCare(a), act = [], ed = can('appt.edit'), st = can('appt.status') && a.date <= today();
   if (a.treatmentId && can('opd.view')) act.push(`<button class="btn" onclick="openTreatment('${a.treatmentId}')">ดูบันทึกการรักษา</button>`);
-  else if (!a.treatmentId && can('opd.write') && a.status !== 'cancel') act.push(`<button class="btn p" onclick="openTreatmentForm({apptId:'${id}'})">บันทึกการรักษา (OPD)</button>`);
+  else if (!a.treatmentId && can('opd.write') && a.status !== 'cancel' && a.date <= today()) act.push(`<button class="btn p" onclick="openTreatmentForm({apptId:'${id}'})">บันทึกการรักษา (OPD)</button>`);
   if (st && (a.status === 'booked' || a.noShow)) act.push(`<button class="btn" onclick="setStatus('${id}','arrived')">✓ ลูกค้ามาถึงแล้ว</button>`);
   if (st && (a.status === 'booked' || a.status === 'arrived')) act.push(`<button class="btn r" onclick="completeAppt('${id}')">${can('pos.sell') ? 'เสร็จสิ้น / ชำระเงิน' : 'ปิดเคส'}</button>`);
   if (a.unpaid && can('pos.sell')) act.push(`<button class="btn r" onclick="payAppt('${id}')">รับชำระเงิน</button>`);
   openModal({title:'รายละเอียดนัดหมาย', width:680, body:`
     <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="avatar lg">${esc((c?.nick || c?.name || '?')[0])}</div>
-      <div class="grow"><div style="font-size:17px;font-weight:600">${esc(custName(a.customerId))}</div><div class="muted small">${c?.hn || ''} · ${c?.phone || ''}</div></div>${a.unpaid ? '<span class="chip warn">รอชำระเงิน</span> ' : ''}${lateChip(a)} ${a.noShow ? '<span class="chip bad">ไม่มาตามนัด</span>' : statusChip(a.status)}</div>
+      <div class="grow"><div style="font-size:17px;font-weight:600">${esc(custName(a.customerId))}</div><div class="muted small">${c?.hn || ''} · ${esc(c?.phone)}</div></div>${a.unpaid ? '<span class="chip warn">รอชำระเงิน</span> ' : a.status !== 'done' && a.dueIds && !a.dueIds.length ? '<span class="chip ok">ชำระแล้ว</span> ' : ''}${lateChip(a)} ${a.noShow ? '<span class="chip bad">ไม่มาตามนัด</span>' : statusChip(a.status)}</div>
     ${c?.allergy ? `<div class="alert">⚠ ประวัติแพ้: ${esc(c.allergy)}</div>` : ''}
     <dl class="kv"><dt>บริการ</dt><dd>${esc((a.serviceIds || [a.serviceId]).map(svcName).join(', '))}</dd><dt>วันเวลา</dt><dd>${thLong(a.date)} · ${a.time}–${toHM(toMin(a.time) + a.duration)}</dd>
     <dt>ผู้ให้บริการ</dt><dd>${esc(staffName(a.staffId))}</dd><dt>หมายเหตุ</dt><dd>${esc(a.note) || '-'}</dd>
     <dt>คอร์สคงเหลือ</dt><dd>${cr.length ? cr.map(x => `<span class="chip ok">${esc(courseOf(x.courseId).name)} เหลือ ${x.total - x.used}</span>`).join(' ') : '<span class="muted">ไม่มีคอร์สสำหรับบริการนี้</span>'}</dd>${can('pos.sell') ? `<dt>มัดจำ</dt><dd>${baht(depBal(a.customerId))}${a.status === 'booked' ? ` <a class="lnk" onclick="openDeposit('${a.customerId}','${id}')">+ รับมัดจำ</a>` : ''}</dd>` : ''}</dl>${a.status === 'done' || a.dueIds ? visitCtx(a.customerId, a.date, a.serviceIds || [a.serviceId]) : ''}`,
-    foot:`${!ed ? '' : a.status !== 'cancel' && a.status !== 'done' ? `<button class="btn danger" onclick="setStatus('${id}','cancel')">ยกเลิกนัด</button>` : a.unpaid ? '' : `<button class="btn danger" onclick="delAppt('${id}')">ลบ</button>`}
+    foot:`${!ed || care ? '' : a.status !== 'cancel' && a.status !== 'done' ? `<button class="btn danger" onclick="setStatus('${id}','cancel')">ยกเลิกนัด</button>` : a.unpaid ? '' : `<button class="btn danger" onclick="delAppt('${id}')">ลบ</button>`}
       ${can('cust.view') ? `<button class="btn ghost" onclick="openCustomer('${a.customerId}')">ประวัติลูกค้า</button>` : ''}<div class="sp"></div>
-      ${ed && a.status !== 'done' ? `<button class="btn" onclick='openApptForm(${JSON.stringify(a).replace(/'/g, "&#39;")})'>แก้ไข</button>` : ''}${act.join('')}`});
+      ${ed && !care && a.status !== 'done' ? `<button class="btn" onclick="openApptForm(byId('appointments','${id}'))">${a.status === 'cancel' ? 'นัดใหม่' : 'แก้ไข'}</button>` : ''}${act.join('')}`});
 }
+/* a visit with an OPD, a cut course, used materials or a live bill is history: close it, never cancel, move or delete it */
+const hasCare = a => !!a.treatmentId || db.usages.some(u => u.apptId === a.id) || bills().some(i => i.apptId === a.id) || db.stockLog.reduce((s, l) => l.ref === a.id ? s - l.qty : s, 0) > 0.0001;
+const careBlock = 'ครั้งนี้มีบันทึก OPD ตัดยา ตัดคอร์ส หรือออกบิลไปแล้ว';
+const notYet = a => a.date > today() && (toast(`นัดนี้เป็นของวันที่ ${thDate(a.date)} ถ้าลูกค้ามาวันนี้ ให้แก้ไขนัดเป็นวันนี้ก่อน`, 'bad'), true);
+/* an OPD opened from the customer page belongs to the visit that is already waiting today, not to a second one */
+const waitingVisit = cid => db.appointments.filter(a => a.customerId === cid && a.date === today() && !a.treatmentId && ['arrived', 'booked'].includes(a.status)).sort((x, y) => (x.status === 'booked') - (y.status === 'booked') || x.time.localeCompare(y.time))[0];
 function setStatus(id, st) {
   if (!can(st === 'cancel' ? 'appt.edit' : 'appt.status')) return deny();
-  const a = byId('appointments', id); a.status = st; delete a.noShow;
+  const a = byId('appointments', id);
+  if (st === 'cancel' && hasCare(a)) return toast(`${careBlock} ยกเลิกนัดไม่ได้ ให้ปิดเคส แล้วจัดการที่บิล`, 'bad');
+  if (st === 'arrived' && notYet(a)) return;
+  a.status = st; delete a.noShow;
   if (st === 'arrived' && !a.queueNo) { a.arrivedAt = nowHM(); a.queueNo = 'A-' + String(Math.max(0, ...db.appointments.filter(x => x.date === a.date && x !== a && x.status !== 'booked' && x.status !== 'cancel').map(x => Number(qLabel(x).slice(2)) || 0)) + 1).padStart(3, '0'); }
   audit(st === 'cancel' ? 'ยกเลิกนัดหมาย' : 'เช็คอินลูกค้า', `${custName(a.customerId)} ${a.date} ${a.time}`);
   save(); closeModal(); route(); toast('อัปเดตสถานะ: ' + STATUS[st][0], st === 'cancel' ? 'bad' : 'ok');
 }
 function delAppt(id) {
   if (!can('appt.edit')) return deny();
-  const a = byId('appointments', id); audit('ลบนัดหมาย', `${custName(a.customerId)} ${a.date} ${a.time}`);
+  const a = byId('appointments', id); if (hasCare(a)) return toast(`${careBlock} ลบไม่ได้`, 'bad');
+  audit('ลบนัดหมาย', `${custName(a.customerId)} ${a.date} ${a.time}`);
   db.appointments = db.appointments.filter(x => x.id !== id); save(); closeModal(); route(); toast('ลบนัดหมายแล้ว');
 }
 /* services of this visit not yet settled by a course session */
 const dueOf = a => a.dueIds || a.serviceIds || [a.serviceId];
+/* same-day bills made at the counter without opening the visit, for services that no OPD has claimed yet */
+const prepaidBills = (cid, date, sids) => bills().filter(i => !i.apptId && i.customerId === cid && i.date === date && billUsages(i).some(u => !u.txId && sids.includes(u.serviceId)));
+/* attach those bills to the visit, so the customer is not charged twice and materials are not cut twice */
+function linkPrepaid(a, giveBack = true) {
+  prepaidBills(a.customerId, a.date, dueOf(a)).forEach(i => {
+    const got = dueOf(a).filter(s => billUsages(i).some(u => u.serviceId === s && !u.txId)); if (!got.length) return;
+    if (giveBack) returnUse([i.id], bomOf(got.filter(s => !bomPending(a, s))), 'คืนยอดที่ตัดซ้ำกับการรักษา');
+    i.apptId = a.id; a.dueIds = dueOf(a).filter(s => !got.includes(s));
+    audit('เชื่อมบิลกับนัด', `${i.no} · ${custName(a.customerId)} · ${got.map(svcName).join(', ')}`);
+  });
+}
+/* every service of the visit is already settled by a bill or a course: just close it */
+function closePaid(a) {
+  if (!can('appt.status') && !can('pos.sell')) return deny();
+  a.status = 'done'; a.bomDone = true; delete a.unpaid; delete a.bomNeed;
+  audit('ปิดเคส (ชำระแล้ว)', custName(a.customerId)); save(); closeModal(); route(); toast('ปิดเคสแล้ว รายการนี้ชำระเงินไว้แล้ว', 'ok');
+}
 function completeAppt(id) {
   if (!can('appt.status')) return deny();
-  const a = byId('appointments', id);
+  const a = byId('appointments', id); if (notYet(a)) return;
+  linkPrepaid(a); if (!dueOf(a).length) return closePaid(a);
   const due = dueOf(a), cr = creditsOf(a.customerId).find(x => due.includes(courseOf(x.courseId)?.serviceId));
   if (cr) {
     const c = courseOf(cr.courseId);
@@ -1544,7 +1616,9 @@ function useCredit(aid, cid) {
   if (due.length) completeAppt(aid);
 }
 function payAppt(aid) {
-  const a = byId('appointments', aid), s = byId('services', a.serviceId);
+  const a = byId('appointments', aid), s = byId('services', a.serviceId); if (notYet(a)) return;
+  if (a.status === 'done' && !a.unpaid) return toast('นัดนี้ปิดเคสและเก็บเงินแล้ว', 'bad');
+  linkPrepaid(a); if (!dueOf(a).length) return closePaid(a);
   if (!can('pos.sell')) {
     if (!can('appt.status')) return deny();
     if (dueOf(a).some(x => bomPending(a, x))) { deductBOM(dueOf(a).filter(x => bomPending(a, x)), `ปิดเคส · ${byId('customers', a.customerId)?.hn}`, a.id); a.bomDone = true; delete a.bomNeed; }
@@ -1608,6 +1682,7 @@ function saveCust(id) {
   if (!can('cust.edit')) return deny();
   const {first, last, ...f} = formData(), isNew = !id;
   f.name = `${first.trim()} ${last.trim()}`.trim();
+  const dup = isNew && samePhone(f.phone); if (dup && !confirm(`เบอร์นี้เป็นของ ${custName(dup.id)} · ${dup.hn} อยู่แล้ว ต้องการลงทะเบียนเป็นลูกค้าใหม่อีกคนหรือไม่?`)) return;
   if (id) Object.assign(byId('customers', id), f);
   else {
     const max = Math.max(1000, ...db.customers.map(c => Number(c.hn.slice(2)) || 0));
@@ -1672,7 +1747,7 @@ function viewHistoryPage(id) {
     const m = monthOf(v.date), head = m !== lastM ? `<div class="tl-m">${new Date(v.date + 'T00:00').toLocaleDateString('th-TH', {month:'long', year:'numeric'})}</div>` : ''; lastM = m;
     const t = ov ? v.t : null, d = new Date(v.date + 'T00:00');
     const body = t ? `<div class="tl-body"><div class="tl-face" onclick="openTreatment('${t.id}')">${faceSVG(overlay(t.marks, t.strokes))}<div class="fx-sum" style="margin-top:8px">${sumChips(t.marks, '<span class="small muted">ไม่มีการมาร์กจุด</span>')}</div></div>
-        <div style="min-width:0"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h4>${esc(t.serviceIds.map(svcName).join(', '))}</h4><div class="small muted">${esc(staffName(t.staffId))} · ${t.weight ? t.weight + ' กก.' : ''}${t.height ? ' / ' + t.height + ' ซม.' : ''}</div></div><span class="chip teal">${t.no}</span></div>
+        <div style="min-width:0"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h4>${esc(t.serviceIds.map(svcName).join(', '))}</h4><div class="small muted">${esc(staffName(t.staffId))} · ${t.weight ? esc(t.weight) + ' กก.' : ''}${t.height ? ' / ' + esc(t.height) + ' ซม.' : ''}</div></div><span class="chip teal">${t.no}</span></div>
           ${visitCtx(c.id, t.date, t.serviceIds)}
           <div class="soap"><i>S</i><div>${esc(t.complaint) || '<span class="muted">-</span>'}</div></div>
           <div class="soap"><i>O</i><div>${t.marks.length ? esc(totalsText(t.marks)) : t.strokes.length ? 'วาดพื้นที่ทำหัตถการบนแผนภาพ' : '<span class="muted">ไม่มีการมาร์กตำแหน่ง</span>'}</div></div>
@@ -1736,7 +1811,7 @@ function viewCustomerPage(id) {
       <div class="soap"><i>O</i><div>${esc(last.serviceIds.map(svcName).join(', '))}${last.marks.length ? ' — ' + esc(totalsText(last.marks)) : ''}</div></div>
       <div class="soap"><i>A</i><div>${esc(last.note) || '<span class="muted">-</span>'}</div></div>
       <div class="soap"><i>P</i><div>${upc[0] ? `นัดครั้งถัดไป ${thDate(upc[0].date)} ${upc[0].time} · ${esc(svcName(upc[0].serviceId))}` : 'ยังไม่มีนัดครั้งถัดไป'}${(last.addenda || []).length ? `<br><span class="muted">${esc(last.addenda.at(-1).text)}</span>` : ''}</div></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><span class="chip mute">${thDate(last.date)} ${last.time || ''}</span><span class="chip mute">${esc(staffName(last.staffId))}</span>${last.weight ? `<span class="chip mute">${last.weight} กก.</span>` : ''}<span class="chip ok">ลงนามแล้ว</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><span class="chip mute">${thDate(last.date)} ${last.time || ''}</span><span class="chip mute">${esc(staffName(last.staffId))}</span>${last.weight ? `<span class="chip mute">${esc(last.weight)} กก.</span>` : ''}<span class="chip ok">ลงนามแล้ว</span></div>
     </div><div style="width:130px;flex:none;cursor:pointer" onclick="openTreatment('${last.id}')">${faceSVG(overlay(last.marks, last.strokes))}</div></div>` : '<div class="empty">ยังไม่มีบันทึกการรักษา</div>'}</div>` : '';
   const visits = buildVisits(id);
   const hist = `<div class="card"><h3>ประวัติการรับบริการ <span style="display:flex;gap:10px;align-items:center"><small>${visits.length} ครั้ง${ov ? ` · OPD ${visits.filter(v => v.t).length}` : ''}</small><a class="lnk" href="#history/${id}">ดูแบบละเอียด →</a></span></h3><div style="max-height:440px;overflow:auto">${visits.map(v => {
@@ -1837,17 +1912,19 @@ const sigView = (strokes, label, sub = '') => `<div><div class="lbl">${label}</d
 
 function openTreatmentForm({customerId, apptId, date, serviceIds, retro, usageId} = {}) {
   if (!can('opd.write')) return deny();
-  const a = apptId ? byId('appointments', apptId) : null;
+  const a = apptId ? byId('appointments', apptId) : retro ? null : waitingVisit(customerId);
   if (a?.treatmentId) return openTreatment(a.treatmentId);
+  if (a && notYet(a)) return;
   customerId ||= a?.customerId;
   const c = byId('customers', customerId); if (!c) return;
   const last = db.treatments.filter(t => t.customerId === customerId).sort((x, y) => (y.date + y.time).localeCompare(x.date + x.time))[0];
   const prov = db.staff.filter(s => ['แพทย์', 'Therapist', 'พยาบาล'].includes(s.role));
   const staffId = a?.staffId || me.staffId || prov[0]?.id;
   const svcIds = a ? (a.serviceIds || [a.serviceId]) : (serviceIds || []);
-  fx = {customerId, apptId:apptId || '', marks:[], strokes:[], tool:'botox', amt:{botox:4, filler:0.1, thread:1}, note:'', color:'#d23c3c', undo:[], sigP:[], sigD:[], mats:[], why:{}, retro:!!retro, usageId:usageId || ''};
+  fx = {customerId, apptId:a?.id || '', prior:{}, marks:[], strokes:[], tool:'botox', amt:{botox:4, filler:0.1, thread:1}, note:'', color:'#d23c3c', undo:[], sigP:[], sigD:[], mats:[], why:{}, retro:!!retro, usageId:usageId || ''};
   openModal({wide:true, title:`${retro ? 'บันทึก OPD ย้อนหลัง' : 'บันทึกการรักษา'} · ${esc(c.name)} (${c.hn})`, body:`
    ${retro ? '<div class="alert warn" style="margin-top:0">บันทึกย้อนหลังของการรับบริการที่ผ่านมาแล้ว — ระบบจะบันทึกยาและวัสดุไว้เป็นประวัติเท่านั้น ไม่ตัดสต็อกซ้ำ</div>' : ''}
+   ${a && !apptId ? `<div class="small muted" style="margin-bottom:10px">บันทึกนี้เชื่อมกับนัดวันนี้ ${a.time} · ${esc(svcName(a.serviceId))}</div>` : ''}<div id="fxPrior"></div>
    <div class="fx-wrap">
     <div class="fx-card"><div id="fxTools"></div>
       ${faceSVG('', 'face ed', 'id="faceEd" data-pad="face" onpointerdown="padDown(event)" onpointermove="padMove(event)" onpointerup="padUp()" onpointercancel="padUp()"')}
@@ -1855,9 +1932,9 @@ function openTreatmentForm({customerId, apptId, date, serviceIds, retro, usageId
     <form id="txForm" onsubmit="event.preventDefault()">
       ${c.allergy ? `<div class="alert" style="margin-top:0">⚠ แพ้ยา: ${esc(c.allergy)}</div>` : ''}${c.disease ? `<div class="alert warn">โรคประจำตัว: ${esc(c.disease)}</div>` : ''}
       <div class="form f3">
-        <label>วันที่<input class="inp" type="date" name="date" value="${a?.date || date || today()}" required></label>
-        <label>น้ำหนัก (กก.)<input class="inp" type="number" step="0.1" min="0" name="weight" value="${last?.weight || ''}"></label>
-        <label>ส่วนสูง (ซม.)<input class="inp" type="number" step="0.1" min="0" name="height" value="${last?.height || ''}"></label>
+        <label>วันที่<input class="inp" type="date" name="date" max="${today()}" value="${a?.date || date || today()}" required></label>
+        <label>น้ำหนัก (กก.)<input class="inp" type="number" step="0.1" min="0" name="weight" value="${esc(last?.weight)}"></label>
+        <label>ส่วนสูง (ซม.)<input class="inp" type="number" step="0.1" min="0" name="height" value="${esc(last?.height)}"></label>
         <label class="full">แพทย์ / ผู้ทำหัตถการ<select class="inp" name="staffId">${prov.map(s => opt(s.id, `${s.name} (${s.role})`, staffId)).join('')}</select></label>
         <div class="full"><div class="lbl">หัตถการที่ทำ</div><div class="svc-pick">${db.services.map(s => `<label><input type="checkbox" name="svc" value="${s.id}" ${svcIds.includes(s.id) ? 'checked' : ''} onchange="rebuildMats()">${esc(s.name)}</label>`).join('')}</div></div>
         <label class="full">อาการ / ความต้องการของผู้รับบริการ<textarea class="inp" name="complaint" rows="2"></textarea></label>
@@ -1873,6 +1950,8 @@ function openTreatmentForm({customerId, apptId, date, serviceIds, retro, usageId
 function cancelTx() { if ((fx.marks.length || fx.strokes.length || fx.sigD.length) && !confirm('ยังไม่ได้บันทึก ต้องการปิดและทิ้งข้อมูลที่วาดไว้หรือไม่?')) return; fx = null; closeModal(); }
 function rebuildMats() {
   const ids = [...document.querySelectorAll('#txForm input[name=svc]:checked')].map(x => x.value), agg = {};
+  fx.prior = fx.retro ? {} : returnVisitBOM((fx.apptId && byId('appointments', fx.apptId)) || {customerId:fx.customerId, date:$('#txForm').elements.date.value}, ids, '', true);
+  $('#fxPrior').innerHTML = Object.keys(fx.prior).length ? '<div class="alert info" style="margin-top:0">ครั้งนี้ตัดยาและวัสดุตาม BOM ไปแล้วตอนปิดเคสหรือชำระเงิน เมื่อบันทึก ระบบจะคืนยอดเดิมแล้วตัดตามที่ใช้จริงในใบนี้แทน ไม่ตัดซ้ำ</div>' : '';
   ids.forEach(id => (byId('services', id)?.bom || []).forEach(b => agg[b.productId] = round2((agg[b.productId] || 0) + b.qty)));
   fx.mats = Object.entries(agg).map(([productId, qty]) => ({productId, qty, lotId:fefoLot(byId('products', productId))?.id || ''}));
   renderMats();
@@ -1880,7 +1959,7 @@ function rebuildMats() {
 function renderMats() {
   $('#txMats').innerHTML = `<table class="mat"><thead><tr><th>ยา / วัสดุ</th><th>จำนวน</th><th>ล็อต (หมดอายุก่อนใช้ก่อน)</th><th></th></tr></thead><tbody>${fx.mats.map((m, i) => {
     const p = byId('products', m.productId); if (!p) return '';
-    const avail = availQty(p), lots = p.lots.filter(l => l.qty > 0 && expState(l.exp) !== 'expired').sort(lotSort);
+    const avail = round2(availQty(p) + (fx.prior[p.id] || 0)), lots = p.lots.filter(l => l.qty > 0 && expState(l.exp) !== 'expired').sort(lotSort);
     return `<tr><td>${esc(p.name)}<div class="small muted">คงเหลือใช้ได้ ${fmtNum(avail)} ${esc(p.unit)}</div></td>
       <td style="white-space:nowrap"><input class="inp" type="number" min="0" step="any" style="width:78px" value="${m.qty}" onchange="fx.mats[${i}].qty=Number(this.value)||0;renderMats()"> <span class="small muted">${esc(p.unit)}</span>${m.qty > avail ? '<div class="small" style="color:var(--bad)">สต็อกไม่พอ</div>' : ''}</td>
       <td><select class="inp" onchange="fx.mats[${i}].lotId=this.value">${lots.map(l => opt(l.id, `${l.lot}${l.exp ? ' · Exp ' + thDate(l.exp) : ''} (${fmtNum(l.qty)})`, m.lotId)).join('') || '<option value="">ไม่มีสต็อก</option>'}</select></td>
@@ -1905,13 +1984,20 @@ function saveTreatment() {
   if (!can('opd.write') || !fx) return deny();
   const form = $('#txForm'), f = Object.fromEntries(new FormData(form));
   const serviceIds = [...form.querySelectorAll('input[name=svc]:checked')].map(x => x.value);
-  if (!f.date) return toast('กรุณาระบุวันที่', 'bad');
+  if (!f.date || f.date > today()) return toast('วันที่รักษาต้องไม่เกินวันนี้', 'bad');
   if (!serviceIds.length) return toast('กรุณาเลือกหัตถการอย่างน้อย 1 รายการ', 'bad');
   if (!fx.sigD.length) return toast('กรุณาลงลายมือชื่อแพทย์ / ผู้ทำหัตถการ', 'bad');
   const mats = fx.mats.filter(m => m.qty > 0);
-  if (!fx.retro) for (const m of mats) { const p = byId('products', m.productId); if (m.qty > availQty(p)) return toast(`${p.name} สต็อกไม่พอ (เหลือ ${fmtNum(availQty(p))} ${p.unit})`, 'bad'); }
+  if (!fx.retro) for (const m of mats) { const p = byId('products', m.productId), have = round2(availQty(p) + (fx.prior[p.id] || 0)); if (m.qty > have) return toast(`${p.name} สต็อกไม่พอ (เหลือ ${fmtNum(have)} ${p.unit})`, 'bad'); }
   const re = fxReconError(); if (re) { $('#fxRecon').scrollIntoView({block:'center'}); return toast(re, 'bad'); }
   const c = byId('customers', fx.customerId);
+  let a = fx.apptId ? byId('appointments', fx.apptId) : null;
+  if (!a && !fx.retro) {
+    const nm = Math.min(DAY_END - 30, Math.max(DAY_START, Math.floor(toMin(nowHM()) / 30) * 30));
+    a = {id:uid(), date:f.date, time:toHM(nm), duration:30, customerId:fx.customerId, staffId:f.staffId, serviceId:serviceIds[0], status:'arrived', note:'Walk-in (สร้างจากบันทึกการรักษา)', createdBy:me.username};
+    db.appointments.push(a); fx.apptId = a.id;
+  }
+  if (!fx.retro) returnVisitBOM(a, serviceIds, 'คืนยอด BOM เพื่อตัดตามบันทึก OPD');
   const t = {id:uid(), no:`OPD${f.date.replace(/-/g, '').slice(2)}-${z(db.treatments.filter(x => x.date === f.date).length + 1)}`, date:f.date, time:nowHM(), customerId:fx.customerId, apptId:fx.apptId, staffId:f.staffId, serviceIds,
     weight:f.weight, height:f.height, complaint:f.complaint.trim(), note:f.note.trim(), marks:fx.marks, strokes:fx.strokes, sigP:fx.sigP, sigD:fx.sigD, materials:[], addenda:[], fv:2, by:me.username, at:new Date().toISOString()};
   fxDiffs().filter(d => rcOff(d.k, d.diff)).forEach(d => (t.recon ||= {})[d.k] = {...fx.why[d.k]});
@@ -1924,13 +2010,12 @@ function saveTreatment() {
     audit('บันทึก OPD ย้อนหลัง', `${t.no} · ${c.hn} ${c.name} · ${serviceIds.map(svcName).join(', ')} (${thDate(t.date)})`);
     save(); fx = null; closeModal(); route(); return toast(`บันทึก ${t.no} ย้อนหลังแล้ว (ไม่ตัดสต็อกซ้ำ)`, 'ok');
   }
-  let a = fx.apptId ? byId('appointments', fx.apptId) : null;
-  if (!a) {
-    const nm = Math.min(DAY_END - 30, Math.max(DAY_START, Math.floor(toMin(nowHM()) / 30) * 30));
-    a = {id:uid(), date:f.date, time:toHM(nm), duration:30, customerId:fx.customerId, staffId:f.staffId, serviceId:serviceIds[0], status:'arrived', note:'Walk-in (สร้างจากบันทึกการรักษา)', createdBy:me.username};
-    db.appointments.push(a); t.apptId = a.id;
-  }
+  /* the OPD decides what was really done: added procedures still have to be paid for, dropped ones no longer do */
+  const extra = serviceIds.filter(x => !(a.serviceIds || [a.serviceId]).includes(x) && !paidOn(a, x)), settled = a.status === 'done' && !a.unpaid;
+  if (settled) { if (extra.length) { a.dueIds = extra; a.unpaid = true; } }
+  else if (a.dueIds) a.dueIds = [...a.dueIds.filter(x => serviceIds.includes(x)), ...extra];
   a.treatmentId = t.id; a.serviceIds = serviceIds; if (a.status === 'booked') a.status = 'arrived';
+  if (!settled || extra.length) { linkPrepaid(a, false); if (!dueOf(a).length) { a.status = 'done'; delete a.unpaid; } }
   audit('บันทึกการรักษา', `${t.no} · ${c.hn} ${c.name} · ${serviceIds.map(svcName).join(', ')} · วัสดุ ${t.materials.length} รายการ`);
   save(); fx = null; closeModal(); route();
   toast(`บันทึก ${t.no} และตัดสต็อกวัสดุแล้ว`, 'ok');
@@ -1947,7 +2032,7 @@ function openTreatment(id) {
       <div class="muted small">${thLong(t.date)} ${t.time || ''} · ${esc(staffName(t.staffId))}${t.retro ? ' · <span class="chip mute xs">บันทึกย้อนหลัง</span>' : ''}</div>
       ${visitCtx(t.customerId, t.date, t.serviceIds)}
       ${c?.allergy ? `<div class="alert">⚠ แพ้ยา: ${esc(c.allergy)}</div>` : ''}
-      <dl class="kv" style="margin-top:12px;grid-template-columns:130px 1fr"><dt>หัตถการ</dt><dd>${t.serviceIds.map(s => `<span class="chip mute">${esc(svcName(s))}</span>`).join(' ')}</dd><dt>น้ำหนัก / ส่วนสูง</dt><dd>${t.weight || '-'} กก. / ${t.height || '-'} ซม.</dd><dt>อาการ / ความต้องการ</dt><dd>${esc(t.complaint) || '-'}</dd><dt>รายละเอียดการรักษา</dt><dd style="white-space:pre-wrap">${esc(t.note) || '-'}</dd></dl>
+      <dl class="kv" style="margin-top:12px;grid-template-columns:130px 1fr"><dt>หัตถการ</dt><dd>${t.serviceIds.map(s => `<span class="chip mute">${esc(svcName(s))}</span>`).join(' ')}</dd><dt>น้ำหนัก / ส่วนสูง</dt><dd>${esc(t.weight || '-')} กก. / ${esc(t.height || '-')} ซม.</dd><dt>อาการ / ความต้องการ</dt><dd>${esc(t.complaint) || '-'}</dd><dt>รายละเอียดการรักษา</dt><dd style="white-space:pre-wrap">${esc(t.note) || '-'}</dd></dl>
       <div class="lbl" style="margin-top:14px">ยาและวัสดุที่ใช้</div>
       <table class="mat"><thead><tr><th>รายการ</th><th class="num">จำนวน</th><th>ล็อต / วันหมดอายุ</th></tr></thead><tbody>${t.materials.map(m => `<tr><td>${esc(m.name)}</td><td class="num">${fmtNum(m.qty)} ${esc(m.unit)}</td><td class="small">${m.lots.map(l => `${esc(l.lot)}${l.exp ? ' · ' + thDate(l.exp) : ''}${m.lots.length > 1 ? ` (${fmtNum(l.qty)})` : ''}`).join('<br>') || '-'}</td></tr>`).join('') || '<tr><td colspan="3" class="empty">ไม่มี</td></tr>'}</tbody></table>
       <div class="sig-wrap" style="margin-top:14px">${sigView(t.sigP, 'ผู้รับบริการ', esc(c?.name || ''))}${sigView(t.sigD, 'แพทย์ / ผู้ทำหัตถการ', esc(staffName(t.staffId)))}</div>
@@ -2044,13 +2129,13 @@ function renderCatalog() {
 function addItem(type, id) {
   const src = byId(type === 'service' ? 'services' : type === 'course' ? 'courses' : 'products', id);
   const ex = pos.items.find(i => i.type === type && i.refId === id);
-  if (type === 'product' && (ex ? ex.qty : 0) + 1 > src.stock) return toast('สต็อกไม่พอ', 'bad');
+  if (type === 'product' && (ex ? ex.qty : 0) + 1 > availQty(src)) return toast('สต็อกไม่พอ', 'bad');
   if (ex) ex.qty++; else pos.items.push({type, refId:id, name:src.name, price:src.price, qty:1});
   renderCart();
 }
 function chQty(i, d) {
   const it = pos.items[i]; it.qty += d;
-  if (it.type === 'product' && it.qty > byId('products', it.refId).stock) { it.qty--; return toast('สต็อกไม่พอ', 'bad'); }
+  if (it.type === 'product' && it.qty > availQty(byId('products', it.refId))) { it.qty--; return toast('สต็อกไม่พอ', 'bad'); }
   if (it.qty <= 0) pos.items.splice(i, 1);
   renderCart();
 }
@@ -2108,11 +2193,14 @@ function checkout() {
   const bomIds = lines.filter(it => it.type === 'service').flatMap(it => Array(it.qty).fill(it.refId)).filter(id => !(skip && apSvc.includes(id) && !bomPending(ap, id))).filter(id => { const k = keptSvc.indexOf(id); if (k < 0) return true; keptSvc.splice(k, 1); return false; });
   db.usages = db.usages.filter(u => !kept.includes(u)); // services taken off the corrected bill
   if (bomIds.length) deductBOM(bomIds, `${inv.no} · ${byId('customers', inv.customerId)?.hn}`, inv.id);
+  if (!ap) db.appointments.filter(a => a.customerId === inv.customerId && a.date === T && (a.unpaid || a.status === 'arrived' || a.status === 'booked')).forEach(a => { linkPrepaid(a); if (a.unpaid && !dueOf(a).length) { a.status = 'done'; delete a.unpaid; } });
   if (ap) { ap.status = 'done'; delete ap.unpaid; if (!ap.treatmentId) ap.bomDone = true; delete ap.bomNeed; }
   audit(tgt ? 'เพิ่มรายการในบิล' : 'รับชำระเงิน', `${inv.no} · ${custName(inv.customerId)} · ${tgt ? `เพิ่ม ${baht(total)} เป็น ` : ''}${baht(inv.total)}${inv.discount ? ` (ส่วนลด ${baht(inv.discount)})` : ''} · ${inv.method}`);
   save(); pos = newPos(); viewPOS(); showReceipt(inv.id); toast(tgt ? 'เพิ่มรายการแล้ว' : 'ชำระเงินเรียบร้อย', 'ok');
 }
+const canReceipt = () => ['bill.view', 'pos.sell', 'cust.spend', 'revenue.view', 'reports.view', 'bill.void'].some(can);
 function showReceipt(id) {
+  if (!canReceipt()) return deny();
   const i = byId('invoices', id), c = byId('customers', i.customerId);
   const sub = i.items.reduce((a, b) => a + b.price * b.qty, 0);
   openModal({title:`บิล ${i.no}`, body:`${billInfo(i)}<div class="receipt">${i.void ? '<div style="text-align:center;color:#d4574e;border:2px solid;border-radius:8px;padding:4px;font-weight:700;margin-bottom:12px">ยกเลิกแล้ว / VOID</div>' : ''}<div class="rh"><div class="logo">${esc(db.settings.name)}</div><div class="muted small">${esc(db.settings.address)}<br>โทร. ${esc(db.settings.phone)}${i.vat ? `<br>เลขประจำตัวผู้เสียภาษี ${esc(db.settings.taxId)}<br><b>ใบเสร็จรับเงิน / ใบกำกับภาษีอย่างย่อ</b>` : ''}</div></div>
@@ -2361,15 +2449,42 @@ function undoCut(uid2) {
     const billed = bills().some(i => i.apptId === a.id);
     a.dueIds = [...(billed ? [] : a.dueIds || []), sid]; a.status = 'arrived'; delete a.unpaid;
     if (f.did === '0' && !a.treatmentId) {
-      const logs = db.stockLog.filter(l => l.ref === a.id && l.type === 'use');
-      (byId('services', sid)?.bom || []).forEach(b => { const p = byId('products', b.productId), mine = logs.filter(l => l.productId === b.productId); let q = Math.min(b.qty, -round2(mine.reduce((s, l) => s + l.qty, 0)));
-        for (const l of mine.filter(l => l.qty < 0).reverse()) { if (!p || q <= 0) break; const x = Math.min(q, -l.qty); putBack(p, x, l.lot, l.exp, 'use', 'คืนจากการยกเลิกตัดคอร์ส', a.id); q = round2(q - x); } });
+      returnUse([a.id], bomOf([sid]), 'คืนจากการยกเลิกตัดคอร์ส');
       if (a.bomDone) (a.bomNeed ||= []).push(sid);
     } else if (!a.bomDone) a.bomDone = true;
   }
   audit('ยกเลิกการตัดคอร์ส', `${custName(u.customerId)} · ${courseOf(cr.courseId)?.name} · ${thDate(u.date)} · ${f.why.trim()}`); save(); closeModal(); route(); toast('คืนคอร์สให้ลูกค้า 1 ครั้งแล้ว', 'ok');
 }
-function putBack(p, qty, lot, exp, type, note, ref) { const l = p.lots.find(x => x.lot === lot); if (l) l.qty = round2(l.qty + qty); else p.lots.push({id:uid(), lot, exp:exp || '', qty}); syncStock(p); logStock(p, qty, type, lot, note, ref, exp); }
+/* what the BOM of these services takes, per product */
+const bomOf = sids => sids.flatMap(sid => byId('services', sid)?.bom || []).reduce((o, b) => (o[b.productId] = round2((o[b.productId] || 0) + b.qty), o), {});
+/* Put materials cut under these visits or bills back into the lots they came from, at most `want` per product (all of it without `want`).
+   Returns the amount per product; with dry it only counts. */
+function returnUse(refs, want, note, dry = false) {
+  const net = {}, back = {};
+  db.stockLog.forEach(l => { if (l.type !== 'use' || !refs.includes(l.ref)) return; const x = net[[l.productId, l.lot, l.exp || '', l.ref]] ||= {...l, qty:0}; x.qty = round2(x.qty - l.qty); });
+  Object.values(net).reverse().forEach(x => {
+    const p = byId('products', x.productId), had = back[x.productId] || 0, q = round2(Math.min(x.qty, want ? (want[x.productId] || 0) - had : x.qty)); if (!p || q <= 0) return;
+    back[x.productId] = round2(had + q); if (!dry) putBack(p, q, x.lot, x.exp, 'use', note, x.ref);
+  });
+  return back;
+}
+const svcOnBill = i => i.items.filter(x => x.type === 'service').flatMap(x => Array(x.qty).fill(x.refId));
+/* a service of the visit that a live bill or a course cut already settled */
+const paidOn = (a, sid) => db.usages.some(u => !u.txId && u.serviceId === sid && (u.apptId === a.id || bills().some(i => i.id === u.invoiceId && i.apptId === a.id)));
+/* Everything already cut for a visit: under the visit itself, then its services on bills paid from it or paid at the counter first.
+   Other services on those bills keep their materials. `v` is the visit, or just {customerId, date} before there is one. */
+function returnVisitBOM(v, sids, note, dry = false) {
+  const left = [...new Set([...sids, ...(v.id ? v.serviceIds || [v.serviceId] : [])])], out = v.id ? returnUse([v.id], null, note, dry) : {};
+  const linked = v.id ? db.invoices.filter(i => i.apptId === v.id) : [], due = sids.filter(s => !v.id || !paidOn(v, s));
+  [...linked, ...prepaidBills(v.customerId, v.date, due)].forEach(i => {
+    const cut = returnUse([i.id], null, '', true), other = [], mine = linked.includes(i) ? left : left.filter(s => due.includes(s)); if (!Object.keys(cut).length) return;
+    svcOnBill(i).forEach(s => { const k = mine.indexOf(s); if (k < 0) return other.push(s); mine.splice(k, 1); if (mine !== left) left.splice(left.indexOf(s), 1); });
+    const keep = bomOf(other); for (const k in cut) cut[k] = Math.max(0, round2(cut[k] - (keep[k] || 0)));
+    const got = returnUse([i.id], cut, note, dry); for (const k in got) out[k] = round2((out[k] || 0) + got[k]);
+  });
+  return out;
+}
+function putBack(p, qty, lot, exp, type, note, ref) { const same = p.lots.filter(x => x.lot === lot), l = same.find(x => (x.exp || '') === (exp || '')) || same[0]; if (l) l.qty = round2(l.qty + qty); else p.lots.push({id:uid(), lot, exp:exp || '', qty}); syncStock(p); logStock(p, qty, type, lot, note, ref, exp); }
 /* ================= Doctor fee (DF): per case, per day, or a daily guarantee ================= */
 /* Every case keeps the fee it earned, and daily rates carry a start date, so later changes never rewrite past pay. */
 const pctOrBaht = (f, val) => !f?.v ? 0 : f.type === 'pct' ? round2(val * f.v / 100) : f.v;
@@ -2389,7 +2504,7 @@ const dayRate = (s, d) => (s.dayRates || []).filter(r => r.from <= d).at(-1);
 function dayPay(s, m, cases) {
   const [y, mo] = m.split('-').map(Number), rows = []; if (!s?.dayRates?.length) return {rows, total:0};
   for (let k = 1; k <= new Date(y, mo, 0).getDate(); k++) {
-    const d = `${m}-${z(k)}`, r = dayRate(s, d); if (d > today()) break; if (!r?.amt) continue;
+    const d = `${m}-${z(k)}`, r = dayRate(s, d); if (d > today() || (s.goneAt && d > s.goneAt)) break; if (!r?.amt) continue;
     const cs = cases.filter(u => u.date === d), days = r.days || s.days, off = clinicOff(d) || leaveOf(s.id, d) || (days && !days.includes(wday(d)));
     if (!cs.length && (r.count === 'case' || off)) continue;
     const earned = round2(cs.reduce((a, u) => a + feeOf(u), 0));
@@ -2643,7 +2758,7 @@ function rejectVoid(id) {
 /* put stock taken by this bill back into the lots it came from */
 function returnStock(i, type) {
   const logs = db.stockLog.filter(l => l.ref === i.id && l.type === type && l.qty < 0), note = `คืนจากการยกเลิก ${i.no}`;
-  const back = (p, qty, lot, exp) => { const l = p.lots.find(x => x.lot === lot); if (l) l.qty = round2(l.qty + qty); else p.lots.push({id:uid(), lot, exp:exp || '', qty}); syncStock(p); logStock(p, qty, type, lot, note, i.id, exp); };
+  const back = (p, qty, lot, exp) => putBack(p, qty, lot, exp, type, note, i.id);
   logs.forEach(l => { const p = byId('products', l.productId); if (p) back(p, -l.qty, l.lot, l.exp); });
   if (type === 'sale') i.items.filter(x => x.type === 'product').forEach(x => { const p = byId('products', x.refId); if (p && !logs.some(l => l.productId === p.id)) back(p, x.qty, fefoLot(p)?.lot || '-', fefoLot(p)?.exp); });
 }
@@ -2657,7 +2772,7 @@ function voidBill(id, v) {
   if (v.performed) used.forEach(u => u.invoiceId = i.id);
   else { returnStock(i, 'use'); db.usages = db.usages.filter(u => !used.includes(u)); }
   db.credits = db.credits.filter(c => c.invoiceId !== i.id);
-  if (ap) { if (!v.performed) { ap.status = v.kind === 'fix' ? 'arrived' : 'cancel'; delete ap.unpaid; ap.bomDone = false; } else if (v.kind === 'fix') ap.unpaid = true; }
+  if (ap) { if (!v.performed) { ap.dueIds = [...new Set([...dueOf(ap), ...i.items.filter(x => x.type === 'service').map(x => x.refId).filter(s => (ap.serviceIds || [ap.serviceId]).includes(s))])]; ap.status = v.kind === 'fix' ? 'arrived' : 'cancel'; delete ap.unpaid; ap.bomDone = false; } else if (v.kind === 'fix') { ap.dueIds = [...(ap.unpaid ? dueOf(ap) : []), ...i.items.filter(x => x.type === 'service').flatMap(x => Array(x.qty).fill(x.refId))]; ap.unpaid = true; } }
   v.date = today(); v.back = paysOf(i).filter(p => p.method !== DEP).map(p => ({method:p.method, amount:p.amount}));
   const dep = sumAmt(paysOf(i).filter(p => p.method === DEP)); if (dep) db.deposits.push({id:uid(), no:i.no, customerId:i.customerId, date:today(), time:nowHM(), amount:dep, method:DEP, kind:'return', ref:i.id, by:me.username});
   i.void = v; delete i.voidReq;
@@ -2743,9 +2858,11 @@ function delItem(col, id) {
   const msg = col === 'courses' && db.credits.some(c => c.courseId === id && c.used < c.total) ? 'มีลูกค้าที่ยังใช้คอร์สนี้ไม่ครบ ลบไม่ได้'
     : col === 'staff' && db.appointments.some(a => a.staffId === id && a.status === 'booked' && a.date >= today()) ? 'พนักงานยังมีนัดที่จะถึง ลบไม่ได้'
     : col === 'products' && db.services.some(s => (s.bom || []).some(b => b.productId === id)) ? 'รายการนี้ถูกใช้ใน BOM ของหัตถการ — นำออกจาก BOM ก่อน'
+    : col === 'services' && db.courses.some(c => c.serviceId === id) ? 'มีคอร์สที่ใช้บริการนี้อยู่ ลบคอร์สก่อน'
+    : col === 'services' && db.appointments.some(a => (a.serviceIds || [a.serviceId]).includes(id) && (a.unpaid || a.status === 'arrived' || (a.status === 'booked' && a.date >= today()))) ? 'ยังมีนัดที่จะถึงหรือเคสที่ยังไม่ปิดของบริการนี้ ลบไม่ได้'
     : col === 'products' && byId('products', id).stock > 0 ? 'ยังมีสต็อกคงเหลือ — ปรับลดสต็อกให้เป็น 0 ก่อน' : '';
   if (msg) return toast(msg, 'bad');
-  confirmBox('ยืนยันการลบ', 'ต้องการลบรายการนี้หรือไม่? ประวัติเดิมจะยังคงอยู่', () => { audit('ลบ' + {services:'บริการ', courses:'คอร์ส', products:'รายการสต็อก', staff:'พนักงาน'}[col], byId(col, id)?.name || ''); db[col] = db[col].filter(x => x.id !== id); save(); closeModal(); route(); toast('ลบแล้ว'); }, 'ลบ');
+  confirmBox('ยืนยันการลบ', 'ต้องการลบรายการนี้หรือไม่? ประวัติเดิมจะยังคงอยู่', () => { audit('ลบ' + {services:'บริการ', courses:'คอร์ส', products:'รายการสต็อก', staff:'พนักงาน'}[col], byId(col, id)?.name || ''); ((db.gone ||= {})[col] ||= []).push({...byId(col, id), goneAt:today()}); db[col] = db[col].filter(x => x.id !== id); save(); closeModal(); route(); toast('ลบแล้ว'); }, 'ลบ');
 }
 
 /* ================= Inventory ================= */
@@ -2902,10 +3019,13 @@ function viewStaffDetail(id) {
     ${dayCard(d)}
     <div class="card" style="margin-top:18px;padding:16px 8px 6px;overflow:auto"><h3 style="padding:0 12px">บิลที่ได้ค่าคอม <small>${d.bs.length} บิล${open ? ' · คลิกเพื่อดูใบเสร็จ' : ''}</small></h3><table><thead><tr><th>วันที่</th><th>เลขที่</th><th>ลูกค้า</th><th>รายการ</th><th class="num">ส่วนลด</th><th class="num">ยอดสุทธิ</th><th class="num">อัตรา</th><th class="num">ค่าคอม</th></tr></thead><tbody>${d.bs.slice().sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).map(i => `<tr ${open ? `class="click" onclick="showReceipt('${i.id}')"` : ''}><td style="white-space:nowrap">${thDate(i.date)}</td><td class="muted">${i.no}</td><td>${esc(custName(i.customerId))}</td><td class="small">${esc(i.items.map(x => x.name + (x.qty > 1 ? ' ×' + x.qty : '')).join(', '))}</td><td class="num muted">${i.discount ? baht(i.discount) : '-'}</td><td class="num">${baht(netOf(i))}</td><td class="num muted">${rateOf(i)}%</td><td class="num"><b>${baht(commOf(i))}</b></td></tr>`).join('') || '<tr><td colspan="8" class="empty">ไม่มีบิลในเดือนนี้</td></tr>'}</tbody></table></div>`;
 }
-function downloadCSV(name, rows) {
-  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\n')], {type:'text/csv;charset=utf-8'})); a.download = name; a.click();
+function saveFile(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
+/* a cell that starts like a formula would run in Excel, so it is written as text */
+const csvCell = v => { const s = String(v ?? ''); return `"${(/^[=+\-@\t\r]/.test(s) && !/^-?[\d.]+$/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`; };
+const downloadCSV = (name, rows) => saveFile(name, '\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\n'), 'text/csv;charset=utf-8');
 function exportComm(id) {
   if (!can('staff.all') && id !== me.staffId) return deny();
   const s = byId('staff', id), d = staffStats(id, staffMonth); audit('ส่งออกค่าคอม CSV', `${s.name} ${staffMonth}`);
@@ -2916,14 +3036,14 @@ function viewStaff(arg) {
   const all = can('staff.all'), um = can('users.manage');
   $('#topActions').innerHTML = `<input type="month" class="inp" value="${staffMonth}" onchange="staffMonth=this.value||monthOf(today());route()">${um ? `<button class="btn p" onclick="openStaffForm()">+ เพิ่มพนักงาน</button>` : ''}`;
   if (!all) $('#pageTitle').textContent = 'ผลงาน & ค่าคอมของฉัน';
-  const rows = db.staff.filter(s => all || s.id === me.staffId).map(s => { const d = staffStats(s.id, staffMonth); return {s, sales:d.sales, comm:d.comm, fees:d.fees + d.day.total, cases:d.cases.length}; });
+  const rows = [...db.staff, ...(db.gone?.staff || [])].filter(s => all || s.id === me.staffId).map(s => { const d = staffStats(s.id, staffMonth); return {s, sales:d.sales, comm:d.comm, fees:d.fees + d.day.total, cases:d.cases.length}; }).filter(r => !r.s.goneAt || r.sales || r.fees || r.cases);
   if (!rows.length) { $('#view').innerHTML = '<div class="card empty">บัญชีนี้ยังไม่ได้เชื่อมกับข้อมูลพนักงาน กรุณาติดต่อผู้จัดการ</div>'; return; }
   $('#view').innerHTML = `<div class="grid g3" style="margin-bottom:18px">
     <div class="card kpi"><div class="l">${all ? 'ยอดขายรวม (มีผู้ขาย)' : 'ยอดขายของฉัน'}</div><div class="v">${baht(rows.reduce((a, b) => a + b.sales, 0))}</div></div>
     <div class="card kpi"><div class="l">รายได้พนักงานรวม</div><div class="v">${baht(rows.reduce((a, b) => a + b.comm + b.fees, 0))}</div><div class="d">ค่ามือ / DF ${baht(rows.reduce((a, b) => a + b.fees, 0))}</div></div>
     <div class="card kpi"><div class="l">เคสที่ให้บริการ</div><div class="v">${fmt(rows.reduce((a, b) => a + b.cases, 0))}</div><div class="d">รวมการตัดคอร์ส</div></div></div>
   <div class="card" style="padding:6px 8px"><table><thead><tr><th>พนักงาน</th><th>ตำแหน่ง</th><th class="num">เคส</th><th class="num">ยอดขาย</th><th class="num">อัตราคอม</th><th class="num">ค่าคอม</th><th class="num">ค่ามือ / DF</th><th class="num">รวม</th><th></th></tr></thead><tbody>
-    ${rows.map(({s, sales, comm, fees, cases}) => `<tr class="click" onclick="location.hash='#staff/${s.id}'"><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="background:${s.color}22;color:${s.color}">${esc(s.name.replace(/^(พญ\.|นพ\.|คุณ)/, '')[0])}</div><div><b>${esc(s.name)}</b>${dfText(s) ? `<div class="small muted">${dfText(s)}</div>` : ''}</div></div></td><td><span class="chip mute">${s.role}</span></td><td class="num">${cases}</td><td class="num">${baht(sales)}</td><td class="num">${s.commission}%</td><td class="num">${baht(comm)}</td><td class="num">${fees ? baht(fees) : '-'}</td><td class="num"><b>${baht(comm + fees)}</b></td><td class="num" style="white-space:nowrap"><span class="lnk">รายละเอียด →</span> ${um ? `<button class="btn sm ghost" onclick="event.stopPropagation();openStaffForm(byId('staff','${s.id}'))">แก้ไข</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+    ${rows.map(({s, sales, comm, fees, cases}) => `<tr class="click" onclick="location.hash='#staff/${s.id}'"><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="background:${s.color}22;color:${s.color}">${esc(s.name.replace(/^(พญ\.|นพ\.|คุณ)/, '')[0])}</div><div><b>${esc(s.name)}</b>${s.goneAt ? ' <span class="chip mute xs">ลบแล้ว</span>' : ''}${dfText(s) ? `<div class="small muted">${dfText(s)}</div>` : ''}</div></div></td><td><span class="chip mute">${s.role}</span></td><td class="num">${cases}</td><td class="num">${baht(sales)}</td><td class="num">${s.commission}%</td><td class="num">${baht(comm)}</td><td class="num">${fees ? baht(fees) : '-'}</td><td class="num"><b>${baht(comm + fees)}</b></td><td class="num" style="white-space:nowrap"><span class="lnk">รายละเอียด →</span> ${um && !s.goneAt ? `<button class="btn sm ghost" onclick="event.stopPropagation();openStaffForm(byId('staff','${s.id}'))">แก้ไข</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function openStaffForm(s = {}) {
   if (!can('users.manage')) return deny();
@@ -2950,8 +3070,8 @@ function viewReports() {
   const [y, m] = repMonth.split('-').map(Number), nd = new Date(y, m, 0).getDate();
   const daily = Array.from({length:nd}, (_, i) => { const d = `${repMonth}-${z(i + 1)}`; return {l:String(i + 1), v:inv.filter(x => x.date === d).reduce((a, b) => a + b.total, 0)}; });
   const byType = {service:0, course:0, product:0}, byCat = {}, byItem = {};
-  inv.forEach(i => i.items.forEach(it => {
-    const v = it.price * it.qty; byType[it.type] += v; byItem[it.name] = (byItem[it.name] || 0) + v;
+  inv.forEach(i => i.items.forEach((it, _, l) => {
+    const v = it.price * it.qty * i.total / (l.reduce((a, x) => a + x.price * x.qty, 0) || 1); byType[it.type] += v; byItem[it.name] = (byItem[it.name] || 0) + v;
     if (it.type === 'service') { const c = byId('services', it.refId)?.cat || 'อื่นๆ'; byCat[c] = (byCat[c] || 0) + v; }
   }));
   const byM = {}; METHODS.forEach(mm => byM[mm] = 0); inv.forEach(i => { paysOf(i).forEach(p => byM[p.method] = (byM[p.method] || 0) + p.amount); if (oweOf(i) > 0) byM[DEBT] = (byM[DEBT] || 0) + oweOf(i); });
@@ -2971,7 +3091,7 @@ function viewReports() {
     <div class="card kpi"><div class="l"><span class="kic warn">${IC.alert}</span>ส่วนลดที่ให้</div><div class="v">${baht(disc)}</div><div class="d">${total + disc ? (disc / (total + disc) * 100).toFixed(1) : 0}% ของยอดขาย</div></div></div>
   ${costRow}<div class="card" style="margin-top:18px"><h3>รายได้รายวัน <small>${repMonth === monthOf(today()) ? 'เดือนนี้' : ''}</small></h3>${bars(daily, 200)}</div>
   <div class="grid g3" style="margin-top:18px">
-    <div class="card"><h3>ตามประเภท</h3>${hbars([{l:'บริการ', v:byType.service, c:'var(--rose)'}, {l:'คอร์ส / แพ็กเกจ', v:byType.course, c:'var(--plum)'}, {l:'สินค้า', v:byType.product, c:'var(--ok)'}])}
+    <div class="card"><h3>ตามประเภท <small>หลังหักส่วนลด</small></h3>${hbars([{l:'บริการ', v:byType.service, c:'var(--rose)'}, {l:'คอร์ส / แพ็กเกจ', v:byType.course, c:'var(--plum)'}, {l:'สินค้า', v:byType.product, c:'var(--ok)'}])}
       <h3 style="margin-top:22px">บริการตามหมวด</h3>${hbars(CATS.map(c => ({l:CAT_TH[c], v:byCat[c] || 0})))}</div>
     <div class="card"><h3>ช่องทางชำระเงิน</h3>${donut(Object.entries(byM).map(([l, v], i) => ({l, v, c:l === DEBT ? 'var(--bad)' : l === DEP ? 'var(--ok)' : ['var(--rose)', 'var(--vio)', 'var(--warn)'][i % 3]})), fmt(inv.length), 'บิล')}
       <h3 style="margin-top:22px">รายการขายดี</h3>${hbars(topI)}</div>
@@ -2984,10 +3104,7 @@ function exportCSV() {
   if (!can('reports.view')) return deny();
   audit('ส่งออกรายงาน CSV', repMonth);
   const inv = db.invoices.filter(i => monthOf(i.date) === repMonth);
-  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const rows = [['เลขที่', 'วันที่', 'เวลา', 'HN', 'ลูกค้า', 'รายการ', 'ผู้ขาย', 'ส่วนลด', 'ยอดสุทธิ', 'ชำระโดย', 'สถานะ', 'ค้างชำระ', 'VAT', 'ใบกำกับภาษี']].concat(inv.map(i => [i.no, i.date, i.time, byId('customers', i.customerId)?.hn, custName(i.customerId), i.items.map(x => `${x.name} x${x.qty}`).join('; '), staffName(i.staffId), i.discount, i.void ? 0 : i.total, i.method, i.void ? `ยกเลิก: ${i.void.reason}` : 'ออกบิลแล้ว', oweOf(i), i.void ? 0 : i.vat?.amount || 0, i.tax?.no || '']));
-  const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\n')], {type:'text/csv;charset=utf-8'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `esteem-sales-${repMonth}.csv`; a.click();
+  downloadCSV(`sales-${repMonth}.csv`, [['เลขที่', 'วันที่', 'เวลา', 'HN', 'ลูกค้า', 'รายการ', 'ผู้ขาย', 'ส่วนลด', 'ยอดสุทธิ', 'ชำระโดย', 'สถานะ', 'ค้างชำระ', 'VAT', 'ใบกำกับภาษี']].concat(inv.map(i => [i.no, i.date, i.time, byId('customers', i.customerId)?.hn, custName(i.customerId), i.items.map(x => `${x.name} x${x.qty}`).join('; '), staffName(i.staffId), i.discount, i.void ? 0 : i.total, i.method, i.void ? `ยกเลิก: ${i.void.reason}` : 'ออกบิลแล้ว', oweOf(i), i.void ? 0 : i.vat?.amount || 0, i.tax?.no || ''])));
 }
 
 /* ================= Users & permissions ================= */
@@ -3015,7 +3132,7 @@ function viewUsers() {
       <label class="full">ที่อยู่<input class="inp" name="address" value="${esc(S.address)}"></label>
       <label>โทรศัพท์<input class="inp" name="phone" value="${esc(S.phone)}"></label>
       <label>เลขที่ใบอนุญาตสถานพยาบาล<input class="inp" name="license" value="${esc(S.license || '')}"></label>
-      <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p">บันทึก</button><button type="button" class="btn" onclick="printOPDBlank()">พิมพ์ใบประวัติการรักษาเปล่า</button>${can('data.reset') ? '<button type="button" class="btn danger" onclick="resetDemo()">รีเซ็ตข้อมูลตัวอย่าง</button>' : ''}</div></form></div>${moneyCard(S)}</div>
+      <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p">บันทึก</button><button type="button" class="btn" onclick="printOPDBlank()">พิมพ์ใบประวัติการรักษาเปล่า</button>${can('data.reset') ? '<button type="button" class="btn danger" onclick="resetDemo()">รีเซ็ตข้อมูลตัวอย่าง</button>' : ''}</div>${can('data.reset') ? `<div class="full small muted">ที่เก็บข้อมูลในเครื่องนี้ใช้ไป ${storeUsed()}% · <a class="lnk" onclick="downloadBackup()">ดาวน์โหลดไฟล์สำรอง</a></div>` : ''}</form></div>${moneyCard(S)}</div>
       <div class="card"><h3>ธีม / ดีไซน์ของโปรแกรม <small>มีผลกับทุกเครื่องที่ใช้ข้อมูลชุดนี้</small></h3><div class="theme-pick">${Object.entries(THEMES).map(([k, t]) => { const v = {plum:'#123a4a', rose:'#1592a5', 'rose-l':'#e3f4f6', bg:'#f1f6f8', ...t.v}; return `<button class="${(S.theme || 'teal') === k ? 'on' : ''}" onclick="setTheme('${k}')"><div class="sw"><i style="background:${v.plum}"></i><i style="background:${v.rose}"></i><i style="background:${v['rose-l']}"></i><i style="background:${v.bg}"></i></div><div class="tx"><b>${t.label}</b><span class="muted small">${t.desc}</span></div></button>`; }).join('')}</div></div></div>`;
   } else {
     body = `<div class="card" style="padding:6px 8px"><table><thead><tr><th>เวลา</th><th>ผู้ใช้</th><th>การกระทำ</th><th>รายละเอียด</th></tr></thead><tbody>
@@ -3040,6 +3157,7 @@ function toggleRolePerm(role, perm, on) {
   toast('บันทึกสิทธิ์แล้ว', 'ok');
 }
 function resetRolePerms() {
+  if (!can('users.manage')) return deny();
   confirmBox('คืนค่าสิทธิ์เริ่มต้น', 'สิทธิ์ของทุกตำแหน่งจะกลับเป็นค่าเริ่มต้นของระบบ ต้องการดำเนินการต่อหรือไม่?', () => {
     db.rolePerms = JSON.parse(JSON.stringify(DEFAULT_ROLE_PERMS)); audit('คืนค่าสิทธิ์เริ่มต้น'); closeModal(); route(); toast('คืนค่าแล้ว', 'ok');
   });
@@ -3073,6 +3191,7 @@ async function saveUser(id) {
   save(); closeModal(); route(); toast('บันทึกผู้ใช้แล้ว', 'ok');
 }
 function delUser(id) {
+  if (!can('users.manage')) return deny();
   const u = byId('users', id);
   if (id === me.id) return toast('ไม่สามารถลบบัญชีของตัวเองได้', 'bad');
   if (u.role === 'admin' && !activeAdmins(id)) return toast('ต้องมีผู้จัดการที่ใช้งานอยู่อย่างน้อย 1 คน', 'bad');
@@ -3089,10 +3208,10 @@ function drugUse() {
   db.stockLog.forEach(l => { if (l.type === 'use' && l.ref && !ids.has(l.ref)) (refs[l.ref] ||= []).push(l); });
   db.treatments.forEach(t => { const g = {id:t.id, date:t.date, customerId:t.customerId, staffId:t.staffId, sids:t.serviceIds, tx:[t], cut:[]}; of[t.id] = g; groups.add(g); });
   Object.entries(refs).forEach(([ref, logs]) => {
-    const a = byId('appointments', ref), i = a ? null : byId('invoices', ref), src = a || i; if (!src) return;
+    const a = byId('appointments', ref), i = a ? null : byId('invoices', ref), src = a || i, visit = a ? ref : i?.apptId; if (!src) return;
     const us = db.usages.filter(u => u.apptId === ref || u.invoiceId === ref), sids = a ? a.serviceIds || [a.serviceId] : us.map(u => u.serviceId);
     const cut = logs.map(l => ({productId:l.productId, lot:l.lot, exp:l.exp || '', qty:-l.qty}));
-    const ts = db.treatments.filter(t => us.some(u => u.txId === t.id) || t.apptId === ref || (t.customerId === src.customerId && t.date === src.date && t.serviceIds.some(s => sids.includes(s))));
+    const ts = db.treatments.filter(t => us.some(u => u.txId === t.id) || (visit && t.apptId === visit) || (!(t.apptId && visit) && t.customerId === src.customerId && t.date === src.date && t.serviceIds.some(s => sids.includes(s))));
     if (!ts.length) return groups.add({id:ref, date:src.date, customerId:src.customerId, staffId:us[0]?.staffId || src.staffId, sids, tx:[], cut});
     const g = of[ts[0].id]; g.cut.push(...cut);
     ts.slice(1).forEach(t => { const o = of[t.id]; if (o === g || !t.retro) return; g.tx.push(...o.tx); g.cut.push(...o.cut); g.sids = [...new Set([...g.sids, ...o.sids])]; o.tx.forEach(x => of[x.id] = g); groups.delete(o); });
