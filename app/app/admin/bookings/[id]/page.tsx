@@ -11,6 +11,7 @@ import { SasaniTag } from '@/components/sasani-tag'
 import { SPECIAL_REQUESTS, RequestTags } from '@/lib/special-requests'
 import { VehicleTag, cleanPlates } from '@/lib/vehicle'
 import CashierModal from '@/components/cashier-modal'
+import { BookingTaxInvoices, OPEN_TAX_INVOICE } from '@/components/booking-tax-invoices'
 import { ActionSheet, ActionGroup, ActionRow, SheetIcon } from '@/components/action-sheet'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
@@ -1115,6 +1116,10 @@ export default function BookingDetailPage() {
                 <ActionRow icon={<SheetIcon name="mail" />} label="ส่งใบ Folio ทางอีเมล" sub="แนบ PDF ไปกับอีเมลถึงลูกค้า"
                   onClick={() => { setSheet(null); sendFolioEmail(docLang) }} />
               </ActionGroup>
+              <ActionGroup label="ใบกำกับภาษี">
+                <ActionRow icon={<SheetIcon name="doc" />} label="ออกใบกำกับภาษี" sub="ดึงรายการจาก folio ของการจองนี้"
+                  onClick={() => { setSheet(null); window.dispatchEvent(new Event(OPEN_TAX_INVOICE)) }} />
+              </ActionGroup>
               <ActionGroup label="เช็คอิน">
                 {booking.status !== 'cancelled' && (
                   <ActionRow icon={<SheetIcon name="key" />} label={sendingCheckin ? 'กำลังส่ง…' : 'ส่งอีเมลเช็คอิน'}
@@ -2197,6 +2202,9 @@ export default function BookingDetailPage() {
                 🧾 รับชำระ / ตัดจ่ายที่ Cashier
               </button>
             </Card>
+
+            <BookingTaxInvoices bookingId={params.id as string}
+              wrap={content => <Card><CardHeader title="ใบกำกับภาษี" />{content}</Card>} />
 
 
             {/* Travel Agent panel — only show when TA booking */}

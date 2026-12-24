@@ -119,6 +119,7 @@ const NAV_INSIGHTS: NavItem[] = [
   { href: '/admin/insights/manager-report',  icon: ChartIcon, label: 'Manager report',  perm: 'reports' },
   { href: '/admin/reports',     icon: MoneyIcon, label: 'Reports',          perm: 'reports' },
   { href: '/admin/accounting',  icon: MoneyIcon, label: 'Accounting',  perm: 'accounting' },
+  { href: '/admin/tax-invoices', icon: MoneyIcon, label: 'Tax invoices', perm: 'tax_invoices' },
 ]
 
 const NAV_ADMIN: NavItem[] = [

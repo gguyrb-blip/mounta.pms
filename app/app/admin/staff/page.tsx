@@ -49,6 +49,7 @@ const PERM_LABELS: Record<PermissionKey, string> = {
   rates:       'Rate calendar',
   tm30:        'TM30',
   activity_log:'Activity log',
+  tax_invoices:'Tax invoices',
 }
 
 export default function StaffPage() {

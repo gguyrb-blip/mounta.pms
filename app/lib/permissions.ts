@@ -48,6 +48,7 @@ const PATH_PERMISSION: [string, PermissionKey][] = [
   ['/admin/marketing',             'bookings'],
   ['/admin/activity-log',          'activity_log'],
   ['/admin/accounting',            'accounting'],
+  ['/admin/tax-invoices',          'tax_invoices'],
   ['/admin/night-audit',           'night_audit'],
   ['/admin/properties',            'properties'],
   ['/admin/ai-insights',           'ai_insights'],

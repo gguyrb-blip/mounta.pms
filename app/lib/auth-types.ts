@@ -27,6 +27,9 @@ export const PERMISSION_KEYS = [
   'rates',
   'tm30',
   'activity_log',
+  // Issuing tax invoices is front-desk work at check-out; correcting them with
+  // a credit note stays with Accounting.
+  'tax_invoices',
 ] as const
 
 export type PermissionKey = typeof PERMISSION_KEYS[number]
@@ -47,6 +50,7 @@ export const PERMISSION_FALLBACK: Partial<Record<PermissionKey, PermissionKey>> 
   rates:        'bookings',
   tm30:         'bookings',
   activity_log: 'staff',
+  tax_invoices: 'accounting',
 }
 export type StaffRole = 'owner' | 'manager' | 'staff' | 'housekeeper'
 
@@ -71,6 +75,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<StaffRole, Partial<Record<Permissi
     // Runs the floor, but the audit trail is what the owner reads to check
     // the floor — including them.
     activity_log: false,
+    tax_invoices: true,
   },
   staff: {
     dashboard: true, bookings: true, walkins: true, guests: true,
@@ -81,6 +86,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<StaffRole, Partial<Record<Permissi
     // part of the job; the books and the night audit are not.
     tm30: true, rates: true,
     accounting: false, night_audit: false, activity_log: false,
+    tax_invoices: true,
   },
   housekeeper: {
     dashboard: true, housekeeping: true, help: true,
@@ -88,5 +94,6 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<StaffRole, Partial<Record<Permissi
     revenue: false, channels: false, agents: false, ai_insights: false, experience: false,
     reports: false, properties: false, settings: false, staff: false,
     accounting: false, night_audit: false, rates: false, tm30: false, activity_log: false,
+    tax_invoices: false,
   },
 }

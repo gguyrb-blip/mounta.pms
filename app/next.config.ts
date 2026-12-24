@@ -21,10 +21,11 @@ const nextConfig: NextConfig = {
   // from disk, which file tracing cannot see.
   serverExternalPackages: ['pdfkit'],
   outputFileTracingIncludes: {
-    '/api/admin/bookings/[id]/confirmation-pdf': ['./lib/fonts/*.ttf', './public/assets/sann-logo.png'],
-    '/api/admin/bookings/[id]/confirm-email': ['./lib/fonts/*.ttf', './public/assets/sann-logo.png'],
-    '/api/admin/bookings/[id]/folio-pdf': ['./lib/fonts/*.ttf', './public/assets/sann-logo.png', './public/assets/sann-stamp.png'],
-    '/api/admin/bookings/[id]/folio-email': ['./lib/fonts/*.ttf', './public/assets/sann-logo.png', './public/assets/sann-stamp.png'],
+    '/api/admin/bookings/[id]/confirmation-pdf': ['./lib/fonts/*.ttf', './public/images/logo.png'],
+    '/api/admin/bookings/[id]/confirm-email': ['./lib/fonts/*.ttf', './public/images/logo.png'],
+    '/api/admin/bookings/[id]/folio-pdf': ['./lib/fonts/*.ttf', './public/images/logo.png', './public/assets/mt-stamp.png'],
+    '/api/admin/bookings/[id]/folio-email': ['./lib/fonts/*.ttf', './public/images/logo.png', './public/assets/mt-stamp.png'],
+    '/api/admin/tax-invoices/[id]/pdf': ['./lib/fonts/*.ttf', './public/images/logo.png'],
   },
 }
 

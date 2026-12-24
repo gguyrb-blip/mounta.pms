@@ -80,6 +80,19 @@ export const HOTEL_CONTACT_LINE = [
 export const COMPANY_ADDRESS_TH = env(process.env.NEXT_PUBLIC_COMPANY_ADDRESS_TH, '')
 export const COMPANY_ADDRESS_EN = env(process.env.NEXT_PUBLIC_COMPANY_ADDRESS_EN, COMPANY_ADDRESS_TH)
 
+/**
+ * VAT registration of the hotel company, for tax invoices (lib/tax-invoice).
+ * Leave COMPANY_TAX_ID empty when the company is not VAT-registered: the tax
+ * invoice screen then explains why it is off instead of issuing documents the
+ * company has no right to issue.
+ */
+export const COMPANY_TAX_ID = (process.env.COMPANY_TAX_ID ?? '').replace(/\D/g, '')
+/** "สำนักงานใหญ่" or a branch number such as "00001". */
+export const COMPANY_BRANCH = env(process.env.COMPANY_BRANCH, 'สำนักงานใหญ่')
+/** Room prices are quoted including VAT unless this is set to "false". */
+export const PRICES_INCLUDE_VAT = (process.env.PRICES_INCLUDE_VAT ?? 'true').trim().toLowerCase() !== 'false'
+export const VAT_RATE = Number(env(process.env.VAT_RATE, '7'))
+
 /** The hotel's PromptPay QR image (absolute URL or /path in public/). Hidden when unset. */
 export const PAYMENT_QR_URL = env(process.env.NEXT_PUBLIC_PAYMENT_QR_URL, '')
 
