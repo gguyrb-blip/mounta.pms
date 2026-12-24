@@ -394,7 +394,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <div class="lg"><img src="emblem.png" alt="">MOUNTA</div>
 <div class="ni on">Overview</div><div class="ni">Room board</div><div class="ni">Bookings</div><div class="ni">Chat</div><div class="ni">Guests</div><div class="ni">Calendar</div><div class="ni">OTA channels</div><div class="ni">TM30</div>
 <div class="grp">HK Manager</div><div class="ni">Housekeeping</div><div class="ni">Laundry</div>
-<div class="grp">Insights</div><div class="ni">Reports</div><div class="ni">Accounting</div>
+<div class="grp">Insights</div><div class="ni">Reports</div><div class="ni">Accounting</div><div class="ni">Tax invoices</div>
 </div>
 <div class="main">
 <div class="greet"><small>Tuesday, 27 October</small><h4>Good morning, <span>Ploy</span>.</h4></div>
@@ -689,6 +689,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <li>ปิดยอดรายวัน (Night audit) และใบเสร็จ</li>
 <li>นำไฟล์ payout ของ Airbnb, Booking.com, Trip.com เข้ามากระทบยอด</li>
 <li>บันทึกรายจ่ายแนบสลิป ส่งออกให้นักบัญชีหรือ Google Sheet</li>
+<li>ออกใบกำกับภาษีและใบลดหนี้จากหน้าการจอง พร้อมรายงานภาษีขายรายเดือน</li>
 </ul>
 </div>
 <div class="shot ui">
@@ -722,13 +723,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <div class="wrap">
 <div class="head">
 <p class="eyebrow">ทำเพื่อที่พักในไทยโดยเฉพาะ</p>
-<h2 id="law-h">ตม.30 และ ร.ร.3 เสร็จตั้งแต่แขกยังเดินทางไม่ถึง</h2>
+<h2 id="law-h">ตม.30, ร.ร.3 และ ร.ร.4 เสร็จตั้งแต่แขกยังเดินทางไม่ถึง</h2>
 <p>ข้อมูลที่แขกกรอกตอนเช็คอินออนไลน์ถูกจัดรูปแบบไว้พร้อมส่ง คุณไม่ต้องพิมพ์ชื่อและเลขพาสปอร์ตซ้ำอีกรอบ</p>
 </div>
 <div class="grid">
 <div class="txt">
 <div class="item"><b>24h</b><div><h3>ส่งออกไฟล์ ตม.30</h3><p>เจ้าบ้านต้องแจ้งที่พักของคนต่างชาติภายใน 24 ชั่วโมง Mounta รวบรายชื่อแขกต่างชาติของวันนั้นให้ ส่งออกเป็นไฟล์ได้ในคลิกเดียว</p></div></div>
 <div class="item"><b>ร.ร.3</b><div><h3>บัตรทะเบียนผู้พัก</h3><p>พิมพ์บัตร ร.ร.3 จากข้อมูลชุดเดียวกัน ไม่ต้องให้แขกเขียนบัตรที่เคาน์เตอร์</p></div></div>
+<div class="item"><b>ร.ร.4</b><div><h3>ทะเบียนผู้เข้าพักในโรงแรม</h3><p>พิมพ์ ร.ร.4 ตามช่วงวันที่ ครบทั้งแขกไทยและต่างชาติ ตามแบบฟอร์มทางการ พร้อมลงชื่อแล้วส่งนายทะเบียน</p></div></div>
 <div class="item"><b>1×</b><div><h3>คนหนึ่งคน ลงทะเบียนครั้งเดียว</h3><p>ระบบเตือนเมื่อพาสปอร์ตเล่มเดียวกันถูกสแกนซ้ำ รายงานที่ส่งให้ ตม. จึงไม่มีชื่อซ้ำ</p></div></div>
 </div>
 <div class="shot ui">
@@ -745,7 +747,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </tbody>
 </table>
 </div>
-<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><span class="pill ink">Export TM30 file</span><span class="pill">Print ร.ร.3 cards</span></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><span class="pill ink">Export TM30 file</span><span class="pill">Print ร.ร.3 cards</span><span class="pill">ร.ร.4 register</span></div>
 </div>
 </div>
 </div>
@@ -779,7 +781,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <li><b>Smart lock</b><small>สร้างรหัส TTLock ให้อัตโนมัติตามช่วงเวลาที่จอง ไม่ต้องตั้งเองในแอป</small></li>
 <li><b>AI Chat · add-on</b><small>ตอบแขกและรับจองบนเว็บไซต์และ LINE OA ตลอด 24 ชม. (เร็ว ๆ นี้)</small></li>
 <li><b>Stay pass</b><small>รหัส Wi-Fi คู่มือ ขอทำความสะอาด แชท</small></li>
-<li><b>TM30 &amp; ร.ร.3</b><small>ส่งออกไฟล์ ตม.30 และพิมพ์บัตรทะเบียนผู้พัก</small></li>
+<li><b>TM30 · ร.ร.3 · ร.ร.4</b><small>ส่งออกไฟล์ ตม.30 พิมพ์บัตรทะเบียนผู้พักและทะเบียนผู้เข้าพัก</small></li>
 </ul></div>
 <div class="mod"><h3>HK Manager <span>04</span></h3><ul>
 <li><b>Housekeeping</b><small>บอร์ดงานแม่บ้าน สถานะห้องแบบโรงแรม</small></li>
@@ -787,11 +789,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <li><b>Laundry</b><small>นับผ้า ส่งซัก แจ้งร้านซักรีด</small></li>
 <li><b>Housekeepers</b><small>แอปแม่บ้านผ่านลิงก์ ส่งรูปห้องที่ทำเสร็จ</small></li>
 </ul></div>
-<div class="mod"><h3>การเงิน <span>04</span></h3><ul>
+<div class="mod"><h3>การเงิน <span>05</span></h3><ul>
 <li><b>Payments</b><small>ลิงก์ชำระเงินผ่าน Beam รับบัตร PromptPay โมบายแบงก์กิ้ง e-wallet และกันห้องระหว่างรอจ่าย</small></li>
 <li><b>Night audit</b><small>ปิดยอดรายวัน เงินสดในมือ</small></li>
 <li><b>Payout import</b><small>กระทบยอด OTA และ statement ธนาคาร</small></li>
 <li><b>Accounting</b><small>รายจ่ายแนบสลิป งบการเงิน ส่งออกให้นักบัญชี</small></li>
+<li><b>Tax invoices</b><small>ออกใบกำกับภาษีและใบลดหนี้จากหน้าการจอง เลขที่รันต่อเนื่อง รายงานภาษีขายรายเดือน (สำหรับที่พักที่จด VAT)</small></li>
 </ul></div>
 <div class="mod"><h3>Insights &amp; Admin <span>05</span></h3><ul>
 <li><b>Reports &amp; forecast</b><small>รายงานรายวัน พยากรณ์รายได้</small></li>
