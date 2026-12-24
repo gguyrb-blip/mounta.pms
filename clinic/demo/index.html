@@ -395,13 +395,16 @@ svg.thumb{width:52px;height:auto;flex:none;border:1px solid var(--line);border-r
   .side{width:72px;padding:14px 8px}.brand .wm,.tenant,.nav .sec,.nav a span,.nav .bd,.duty,.side-foot .who,.side-foot .ibtn.hide-sm{display:none}
   .brand{justify-content:center}.nav a{justify-content:center}.nav a.on:before{left:-8px}.side-foot{flex-direction:column}
   .g3,.g2,.g12,.g21,.fx-wrap,.tl-body{grid-template-columns:minmax(0,1fr)!important}.fx-card{position:static}
-  #view,.phead,.topbar{padding-left:16px;padding-right:16px}.datechip{display:none}
+  #view,.phead,.topbar{padding-left:16px;padding-right:16px}
 }
 @media (max-width:760px){.lg-card{grid-template-columns:1fr}.lg-brand{display:none}}
 /* small screens: nothing may push past its container */
 .demo-pill i{font-style:normal}
 .gsearch{min-width:210px}.tenant .grow{min-width:0}.tenant small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1400px){.datechip span{display:none}.demo-pill i{display:none}.demo-pill{overflow:visible}}
+/* tablets: the top bar keeps search, alerts and the new-visit button; the date and the demo links give way */
+@media (max-width:1100px){.topbar{gap:8px}.datechip{display:none}}
+@media (max-width:1000px){.topbar .btn.ghost{display:none}}
 @media (max-height:900px){.duty{display:none}}
 .grid>*,.pt-grid>*,.pos>*,.fx-wrap>*,.tl-body>*,.form>*{min-width:0}
 .vits{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
@@ -411,7 +414,7 @@ svg.thumb{width:52px;height:auto;flex:none;border:1px solid var(--line);border-r
 @media (max-width:1180px){.g21,.pos{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   .vits,.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.card .sched{margin:0}
-  .topbar{gap:8px}.topbar .btn.ghost{display:none}.gsearch{flex:1 1 auto;min-width:0}.gsearch kbd{display:none}.gsearch input{padding-right:12px}
+  .gsearch{flex:1 1 auto;min-width:0}.gsearch kbd{display:none}.gsearch input{padding-right:12px}
   .search{min-width:0;flex:1 1 180px}
 }
 @media (max-width:640px){
