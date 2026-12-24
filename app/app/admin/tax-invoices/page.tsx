@@ -48,10 +48,7 @@ function TaxInvoicesBody() {
         {config && !config.enabled && (
           <div style={{ ...card, background: '#FFF7E8', borderColor: '#F2D9A6', color: '#7A4B00', lineHeight: 1.7 }}>
             <b>ยังออกใบกำกับภาษีไม่ได้</b><br />{config.blocker}<br />
-            <span style={{ fontSize: 'var(--fs-caption)' }}>
-              ตั้งค่าใน Vercel → Environment Variables: <code>COMPANY_TAX_ID</code> (13 หลัก), <code>COMPANY_BRANCH</code> (เช่น สำนักงานใหญ่ หรือ 00001),{' '}
-              <code>NEXT_PUBLIC_COMPANY_NAME_TH</code> และ <code>NEXT_PUBLIC_COMPANY_ADDRESS_TH</code> แล้ว deploy ใหม่
-            </span>
+            <a href="/admin/settings#company" style={{ ...btn, marginTop: 8 }}>ไปที่ ตั้งค่า › บริษัท</a>
           </div>
         )}
         {config?.enabled && (
@@ -63,7 +60,8 @@ function TaxInvoicesBody() {
             </div>
             <div style={{ color: 'var(--mt-muted)', fontSize: 'var(--fs-caption)', lineHeight: 1.6 }}>
               VAT {config.vat_rate}% · ราคา{config.prices_include_vat ? 'รวม' : 'ไม่รวม'} VAT<br />
-              เลขที่รันต่อเนื่อง แก้ไขหรือลบไม่ได้ · แก้ไขด้วยใบลดหนี้
+              เลขที่รันต่อเนื่อง แก้ไขหรือลบไม่ได้ · แก้ไขด้วยใบลดหนี้<br />
+              <a href="/admin/settings#company" style={{ color: 'inherit' }}>แก้ข้อมูลบริษัท</a>
             </div>
           </div>
         )}

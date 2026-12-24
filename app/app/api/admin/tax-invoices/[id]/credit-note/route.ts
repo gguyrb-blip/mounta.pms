@@ -8,20 +8,21 @@ import { requirePermission } from '@/lib/require-permission'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentStaff } from '@/lib/auth'
 import { audit } from '@/lib/audit'
-import { currentSeller, r2, taxInvoiceBlocker, toDoc, vatTotals } from '@/lib/tax-invoice'
+import { loadSeller, r2, taxInvoiceBlocker, toDoc, vatTotals } from '@/lib/tax-invoice'
 
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const guard = await requirePermission('accounting'); if (guard) return guard
-  const blocker = taxInvoiceBlocker()
+  const supabase = await createClient()
+  const seller = await loadSeller(supabase)
+  const blocker = taxInvoiceBlocker(seller)
   if (blocker) return NextResponse.json({ error: blocker }, { status: 400 })
   const { id } = await params
   const body = await req.json().catch(() => ({}))
   const reason = String(body.reason ?? '').trim()
   if (!reason) return NextResponse.json({ error: 'กรอกเหตุผลที่ลดหนี้' }, { status: 400 })
 
-  const supabase = await createClient()
   const { data: row } = await supabase.from('tax_documents').select('*').eq('id', id).maybeSingle()
   if (!row || row.kind !== 'invoice') return NextResponse.json({ error: 'ไม่พบใบกำกับภาษี' }, { status: 404 })
   const inv = toDoc(row)
@@ -43,7 +44,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     p_doc: {
       kind: 'credit_note', ref_doc_id: inv.id, reason,
       property_id: inv.property_id, booking_id: inv.booking_id, booking_ref: inv.booking_ref,
-      seller: currentSeller(),
+      seller,
       buyer_name: inv.buyer_name, buyer_address: inv.buyer_address ?? '', buyer_tax_id: inv.buyer_tax_id ?? '', buyer_branch: inv.buyer_branch ?? '',
       lines, prices_include_vat: inv.prices_include_vat, vat_rate: inv.vat_rate, ...totals,
       issued_by: me?.full_name ?? me?.email ?? null,

@@ -5,6 +5,7 @@ import { useAdminProperty, AdminTopbar } from '../admin-shell'
 import { BrandLoader } from '@/components/brand-loader'
 import { SasaniCard } from './sasani-card'
 import { GuestNoticesCard } from './guest-notices-card'
+import { CompanyCard } from './company-card'
 import { otaBrand } from '@/lib/ota-brand'
 
 type ChannelKey = 'direct' | 'walk_in' | 'airbnb' | 'booking_com' | 'agoda' | 'trip_com' | 'line_oa' | 'travel_agent'
@@ -478,6 +479,9 @@ export default function SettingsPage() {
             )}
             {!doors && !doorErr && <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--mt-muted)' }}>กำลังตรวจสถานะ…</div>}
           </div>
+
+          {/* Company on tax invoices — saves on its own (see company-card). */}
+          <CompanyCard />
 
           {/* Sasani — saves on its own (see sasani-card). */}
           <SasaniCard propertyId={activeId} />

@@ -10,7 +10,7 @@ import { createClient } from '@/lib/supabase/server'
 import { getCurrentStaff } from '@/lib/auth'
 import { audit } from '@/lib/audit'
 import {
-  cleanLines, currentSeller, draftFromBooking, r2, taxConfig, taxInvoiceBlocker, toDoc, validTaxId, vatTotals,
+  cleanLines, draftFromBooking, loadSeller, r2, taxConfig, taxInvoiceBlocker, toDoc, validTaxId, vatTotals,
 } from '@/lib/tax-invoice'
 import { PRICES_INCLUDE_VAT, VAT_RATE } from '@/lib/brand'
 
@@ -79,14 +79,16 @@ export async function GET(req: NextRequest) {
   }
 
   return NextResponse.json({
-    month, config: taxConfig(), summary,
+    month, config: taxConfig(await loadSeller(supabase)), summary,
     docs: docs.map(d => ({ ...d, credited: credited[d.id] ?? 0, ref_doc_no: d.ref_doc_id ? refNo[d.ref_doc_id] ?? null : null })),
   })
 }
 
 export async function POST(req: NextRequest) {
   const guard = await requirePermission('tax_invoices'); if (guard) return guard
-  const blocker = taxInvoiceBlocker()
+  const supabase = await createClient()
+  const seller = await loadSeller(supabase)
+  const blocker = taxInvoiceBlocker(seller)
   if (blocker) return NextResponse.json({ error: blocker }, { status: 400 })
   const body = await req.json().catch(() => ({}))
 
@@ -102,7 +104,6 @@ export async function POST(req: NextRequest) {
   if (!lines.length) return NextResponse.json({ error: 'ต้องมีรายการอย่างน้อย 1 รายการ' }, { status: 400 })
   const totals = vatTotals(lines)
 
-  const supabase = await createClient()
   let booking: { id: string; ref: string; property_id: string | null } | null = null
   if (body.booking_id) {
     const draft = await draftFromBooking(supabase, String(body.booking_id))
@@ -123,7 +124,7 @@ export async function POST(req: NextRequest) {
       kind: 'invoice',
       property_id: booking?.property_id ?? body.property_id ?? null,
       booking_id: booking?.id ?? null, booking_ref: booking?.ref ?? null,
-      seller: currentSeller(),
+      seller,
       buyer_name, buyer_address, buyer_tax_id, buyer_branch: buyer_tax_id ? (buyer_branch || 'สำนักงานใหญ่') : '',
       lines, prices_include_vat: PRICES_INCLUDE_VAT, vat_rate: VAT_RATE, ...totals,
       issued_by: me?.full_name ?? me?.email ?? null,

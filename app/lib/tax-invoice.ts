@@ -5,7 +5,7 @@
 // who the seller is, how VAT is split out, and what a booking's invoice should
 // say by default.
 //
-// Off unless COMPANY_TAX_ID is set. Only a VAT-registered company may issue a
+// Off until the company's tax ID is set (Settings › บริษัท, or COMPANY_TAX_ID). Only a VAT-registered company may issue a
 // tax invoice, and a non-registered one that does owes the VAT printed on it.
 import {
   COMPANY_ADDRESS_TH, COMPANY_BRANCH, COMPANY_NAME_EN, COMPANY_NAME_TH, COMPANY_TAX_ID,
@@ -44,20 +44,36 @@ export interface TaxDocument {
 export const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
 
 /** Why tax invoices are off, or null when they may be issued. */
-export function taxInvoiceBlocker(): string | null {
-  if (!COMPANY_TAX_ID) return 'ยังไม่ได้ตั้งเลขประจำตัวผู้เสียภาษีของบริษัท (COMPANY_TAX_ID) · ออกใบกำกับภาษีได้เฉพาะบริษัทที่จดทะเบียนภาษีมูลค่าเพิ่ม'
-  if (!/^\d{13}$/.test(COMPANY_TAX_ID)) return 'เลขประจำตัวผู้เสียภาษีของบริษัท (COMPANY_TAX_ID) ต้องเป็นตัวเลข 13 หลัก'
-  if (!COMPANY_ADDRESS_TH) return 'ยังไม่ได้ตั้งที่อยู่บริษัท (NEXT_PUBLIC_COMPANY_ADDRESS_TH) · ใบกำกับภาษีต้องมีที่อยู่ผู้ขาย'
+export function taxInvoiceBlocker(seller: Seller): string | null {
+  if (!seller.tax_id) return 'ยังไม่ได้ตั้งเลขประจำตัวผู้เสียภาษีของบริษัท (ตั้งค่า › บริษัท) · ออกใบกำกับภาษีได้เฉพาะบริษัทที่จดทะเบียนภาษีมูลค่าเพิ่ม'
+  if (!/^\d{13}$/.test(seller.tax_id)) return 'เลขประจำตัวผู้เสียภาษีของบริษัทต้องเป็นตัวเลข 13 หลัก (ตั้งค่า › บริษัท)'
+  if (!seller.name.trim()) return 'ยังไม่ได้ตั้งชื่อบริษัท (ตั้งค่า › บริษัท)'
+  if (!seller.address.trim()) return 'ยังไม่ได้ตั้งที่อยู่บริษัท (ตั้งค่า › บริษัท) · ใบกำกับภาษีต้องมีที่อยู่ผู้ขาย'
   return null
 }
 
-export function currentSeller(): Seller {
+/** The seller from environment variables alone: the fallback for any field
+ *  Settings › บริษัท leaves empty, and all of it before that table exists. */
+export function envSeller(): Seller {
   return { name: COMPANY_NAME_TH, name_en: COMPANY_NAME_EN, address: COMPANY_ADDRESS_TH, tax_id: COMPANY_TAX_ID, branch: COMPANY_BRANCH }
 }
 
-export const taxConfig = () => ({
-  enabled: !taxInvoiceBlocker(), blocker: taxInvoiceBlocker(),
-  seller: currentSeller(), vat_rate: VAT_RATE, prices_include_vat: PRICES_INCLUDE_VAT,
+/** The seller to print on a new document: Settings › บริษัท over the env vars. */
+export async function loadSeller(supabase: any): Promise<Seller> {
+  const env = envSeller()
+  const { data } = await supabase.from('company_settings').select('name_th, name_en, address_th, tax_id, branch').eq('id', 1).maybeSingle()
+  if (!data) return env // no row yet, or the migration has not run
+  const pick = (v: string | null | undefined, fb: string) => (v && v.trim() ? v.trim() : fb)
+  return {
+    name: pick(data.name_th, env.name), name_en: pick(data.name_en, env.name_en),
+    address: pick(data.address_th, env.address), tax_id: pick(data.tax_id, env.tax_id).replace(/\D/g, ''),
+    branch: pick(data.branch, env.branch),
+  }
+}
+
+export const taxConfig = (seller: Seller) => ({
+  enabled: !taxInvoiceBlocker(seller), blocker: taxInvoiceBlocker(seller),
+  seller, vat_rate: VAT_RATE, prices_include_vat: PRICES_INCLUDE_VAT,
 })
 
 /** 13 digits, and the last one is the Revenue Department's check digit. */
