@@ -4,7 +4,7 @@ Stay • Live • Enjoy. A static site (no build step) for NowN Hostel, kept sep
 
 ## Pages
 
-- `index.html`: website (reasons to stay, room cards with a details window, live availability calendar, gallery, nearby, contact, questions). English and Thai, switch at the top right. Styles in `assets/css/home.css`, script in `assets/js/home.js`, page text in `assets/js/home-i18n.js`, illustrations drawn for NowN in `assets/img/spots.svg`.
+- `index.html`: website (dates on the first screen, room cards with photo arrows, live availability calendar, door code steps, nearby places, photos, postcard contact, questions). English and Thai. Styles in `assets/css/home.css`, script in `assets/js/home.js`, page text in `assets/js/home-i18n.js`, drawings made for NowN in `assets/img/spots.svg`.
 - The calendar reads free beds and rooms and nightly prices from the Mounta PMS public API (`apiBase` in `assets/js/config.js`). If it cannot load, guests can still pick dates and the booking page shows what is free.
 - Places in the Nearby section are in `nearby` in `assets/js/config.js`.
 - Booking: every Book button opens the real booking engine of Mounta PMS (`bookingUrl` in `assets/js/config.js`, now https://app.mounta.co/nownhostel), with the dates, guests and language the visitor chose. `book/` only forwards old links there.
@@ -31,7 +31,7 @@ All prices, inventory, address and contact details live in `assets/js/config.js`
 
 ## Design
 
-Home page: warm grey page, large rounded shapes, centred headings in Quicksand (Mitr for Thai), Inter and Anuphan for text, colours from the logo. `policies.html` and `404.html` still use the older `site.css` (Poppins).
+Home page: a cheerful picture book of Hat Yai. Wavy colour bands, tilted photos in white frames, round stickers and own drawings. Fredoka (Mitr for Thai) for headings, Nunito Sans and Anuphan for text, colours from the logo. A link in the footer stops the moving parts. `policies.html` and `404.html` still use the older `site.css` (Poppins).
 
 Logo files: `assets/img/logo-transparent.png` (full size, background removed), `logo.png`, `emblem.png`, `favicon.png`, `og.jpg`.
 

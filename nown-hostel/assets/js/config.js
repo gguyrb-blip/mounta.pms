@@ -32,8 +32,7 @@ window.NOWN = {
       price: 299,           // from owner
       priceConfirmed: true,
       image: 'room-dorm.jpg',
-      card: 'room-dorm-2.jpg',
-      gallery: ['room-dorm.jpg', 'room-dorm-2.jpg', 'bathroom.jpg'],
+      gallery: ['room-dorm-2.jpg', 'room-dorm.jpg', 'bathroom.jpg'],
       desc: { en: 'Your own bed in a 12 bed mixed dorm. Each bunk has a privacy curtain, reading light, power socket and a personal locker.', th: 'เตียงของคุณเองในดอร์มรวม 12 เตียง ทุกเตียงมีม่านส่วนตัว ไฟอ่านหนังสือ ปลั๊กไฟ และล็อกเกอร์ส่วนตัว' },
       amenities: ['curtain', 'locker', 'wifi', 'ac', 'shower'],
       size: { en: '6 bunk beds, 12 beds', th: 'เตียงสองชั้น 6 ชุด รวม 12 เตียง' },
@@ -77,14 +76,14 @@ window.NOWN = {
   // Around the hostel. TODO: confirm names and add walking or driving times with the owner.
   nearby: {
     eat: [
-      { en: 'Kim Yong Market', th: 'ตลาดกิมหยง', note: { en: 'Snacks, dried goods, local sweets', th: 'ของกิน ของแห้ง ขนมพื้นเมือง' } },
-      { en: 'Asean Night Bazaar', th: 'ตลาดนัดอาเซียนไนท์บาซาร์', note: { en: 'Evening street food and shopping', th: 'สตรีทฟู้ดและช้อปปิ้งตอนเย็น' } },
-      { en: 'Dim sum breakfast in the Niphat Uthit area', th: 'ติ่มซำมื้อเช้า ย่านถนนนิพัทธ์อุทิศ', note: { en: 'A Hat Yai morning classic', th: 'มื้อเช้าสไตล์หาดใหญ่' } }
+      { art: 'market', en: 'Kim Yong Market', th: 'ตลาดกิมหยง', note: { en: 'Snacks, dried goods, local sweets', th: 'ของกิน ของแห้ง ขนมพื้นเมือง' } },
+      { art: 'night', en: 'Asean Night Bazaar', th: 'ตลาดนัดอาเซียนไนท์บาซาร์', note: { en: 'Evening street food and shopping', th: 'สตรีทฟู้ดและช้อปปิ้งตอนเย็น' } },
+      { art: 'dim', en: 'Dim sum breakfast in the Niphat Uthit area', th: 'ติ่มซำมื้อเช้า ย่านถนนนิพัทธ์อุทิศ', note: { en: 'A Hat Yai morning classic', th: 'มื้อเช้าสไตล์หาดใหญ่' } }
     ],
     see: [
-      { en: 'Hat Yai Municipal Park', th: 'สวนสาธารณะเทศบาลนครหาดใหญ่', note: { en: 'Cable car and city views', th: 'กระเช้าลอยฟ้าและวิวเมือง' } },
-      { en: 'Hat Yai Junction railway station', th: 'สถานีรถไฟชุมทางหาดใหญ่', note: { en: 'Trains north to Bangkok and south to Malaysia', th: 'รถไฟขึ้นกรุงเทพฯ และลงมาเลเซีย' } },
-      { en: 'Songkhla old town and Samila Beach', th: 'เมืองเก่าสงขลาและหาดสมิหลา', note: { en: 'An easy half day trip', th: 'ไปเที่ยวครึ่งวันได้สบาย' } }
+      { art: 'park', en: 'Hat Yai Municipal Park', th: 'สวนสาธารณะเทศบาลนครหาดใหญ่', note: { en: 'Cable car and city views', th: 'กระเช้าลอยฟ้าและวิวเมือง' } },
+      { art: 'station', en: 'Hat Yai Junction railway station', th: 'สถานีรถไฟชุมทางหาดใหญ่', note: { en: 'Trains north to Bangkok and south to Malaysia', th: 'รถไฟขึ้นกรุงเทพฯ และลงมาเลเซีย' } },
+      { art: 'beach', en: 'Songkhla old town and Samila Beach', th: 'เมืองเก่าสงขลาและหาดสมิหลา', note: { en: 'An easy half day trip', th: 'ไปเที่ยวครึ่งวันได้สบาย' } }
     ]
   }
 };

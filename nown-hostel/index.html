@@ -10,12 +10,12 @@
 <meta property="og:image" content="assets/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#EEEDEA">
+<meta name="theme-color" content="#1E3328">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Inter:wght@400;500;600&family=Mitr:wght@400;500&family=Anuphan:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Mitr:wght@400;500&family=Anuphan:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/home.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Hostel","name":"NowN Hostel","slogan":"Stay, Live, Enjoy","telephone":"+66874753844","email":"Nownhostel.hatyai@gmail.com","address":{"@type":"PostalAddress","streetAddress":"86 Thai Arkarn Road","postalCode":"90110","addressLocality":"Hat Yai","addressRegion":"Songkhla","addressCountry":"TH"},"hasMap":"https://maps.app.goo.gl/qkKsiDAAfETHeKnNA","priceRange":"฿299+","image":"assets/img/og.jpg"}
@@ -24,57 +24,62 @@
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
+<div class="strip"><div class="wrap">
+  <a id="tonight" href="#availability" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-moon-stars"/></svg><b data-i18n="h.tonight"></b> <span id="tonight-text"></span></a>
+  <span class="strip-end"><a data-tel href="#"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"/></svg><span data-cfg="phone"></span></a><a data-mail href="#"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-envelope-simple"/></svg><span data-cfg="email"></span></a></span>
+</div></div>
 <header class="top" id="top">
   <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="index.html" aria-label="NowN Hostel home"><img src="assets/img/emblem.png" alt="" width="38" height="30"><span>Now<b>N</b> Hostel</span></a>
-    <ul class="links"><li><a href="#hostel" data-i18n="h.nav.why"></a></li><li><a href="#rooms" data-i18n="h.nav.rooms"></a></li><li><a href="#nearby" data-i18n="h.nav.nearby"></a></li><li><a href="#know" data-i18n="h.nav.know"></a></li><li><a href="#contact" data-i18n="h.nav.contact"></a></li></ul>
+    <ul class="links"><li><a href="#rooms" data-i18n="h.nav.rooms"></a></li><li><a href="#availability" data-i18n="h.nav.avail"></a></li><li><a href="#hostel" data-i18n="h.nav.hostel"></a></li></ul>
+    <a class="brand" href="index.html" aria-label="NowN Hostel home"><img src="assets/img/emblem.png" alt="" width="58" height="46"><span>Now<b>N</b> Hostel</span></a>
     <div class="nav-end">
+      <ul class="links"><li><a href="#nearby" data-i18n="h.nav.nearby"></a></li><li><a href="#know" data-i18n="h.nav.know"></a></li><li><a href="#contact" data-i18n="h.nav.contact"></a></li></ul>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="th" aria-pressed="false">TH</button>
       </div>
-      <a class="btn nav-cta" href="#availability" data-i18n="h.cta">Check availability</a>
+      <a class="btn btn-sun nav-cta" href="#availability"><span data-i18n="h.nav.book"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </nav>
-  <div class="mobile-menu" id="menu"><a href="#hostel" data-i18n="h.nav.why"></a><a href="#rooms" data-i18n="h.nav.rooms"></a><a href="#nearby" data-i18n="h.nav.nearby"></a><a href="#know" data-i18n="h.nav.know"></a><a href="#contact" data-i18n="h.nav.contact"></a><a class="btn" href="#availability" data-i18n="h.cta"></a></div>
+  <div class="mobile-menu" id="menu"><a href="#rooms" data-i18n="h.nav.rooms"></a><a href="#availability" data-i18n="h.nav.avail"></a><a href="#hostel" data-i18n="h.nav.hostel"></a><a href="#nearby" data-i18n="h.nav.nearby"></a><a href="#know" data-i18n="h.nav.know"></a><a href="#contact" data-i18n="h.nav.contact"></a><a class="btn btn-sun" href="#availability" data-i18n="h.cta"></a></div>
 </header>
 
 <main id="main">
-  <!-- Hero: one rounded photo, centred words, tonight's free beds and a phone number in the corners -->
   <section class="hero wrap" aria-labelledby="hero-title">
-    <img class="hero-img" src="assets/img/hero.jpg" alt="" width="1365" height="1161" fetchpriority="high">
-    <div class="hero-body">
-      <h1 id="hero-title" data-i18n="h.hero.title">A quiet bed in Hat&nbsp;Yai, from 299&nbsp;baht</h1>
-      <p data-i18n="h.hero.sub"></p>
-      <a class="btn btn-lg" href="#availability" data-i18n="h.cta"></a>
+    <div class="hero-words">
+      <p class="eyebrow" data-i18n="h.hero.eyebrow"></p>
+      <h1 id="hero-title"><span data-i18n="h.hero.a"></span> <span data-i18n="h.hero.b"></span> <span class="mark" data-i18n="h.hero.c"></span></h1>
+      <p class="lead" data-i18n="h.hero.sub"></p>
+      <form class="dates" id="dates">
+        <label><span data-i18n="h.dates.in"></span><input type="date" id="d-in" required></label>
+        <label><span data-i18n="h.dates.out"></span><input type="date" id="d-out" required></label>
+        <label><span data-i18n="h.dates.guests"></span><select id="d-guests"></select></label>
+        <button class="btn btn-lg" type="submit"><span data-i18n="h.cta"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></button>
+      </form>
     </div>
-    <div class="hero-foot">
-      <a class="tonight" id="tonight" href="#availability" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-moon-stars"/></svg><span><b data-i18n="h.tonight"></b><span id="tonight-text"></span></span></a>
-      <a class="ask" data-tel href="#"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"/></svg><span><b data-i18n="h.ask"></b><span data-cfg="phone"></span></span></a>
+    <div class="hero-pics">
+      <div class="tilt big" id="slides"><img class="on" src="assets/img/hero.jpg" alt="" fetchpriority="high" width="900" height="675"><img src="assets/img/room-dorm-2.jpg" alt="" loading="lazy" width="900" height="675"><img src="assets/img/hatyai.jpg" alt="" loading="lazy" width="900" height="675"></div>
+      <p class="sticker mint" data-i18n="h.stick.hero"></p>
+      <div class="offer"><img src="assets/img/room-dorm.jpg" alt="" loading="lazy" width="900" height="675"><div><p class="eyebrow" data-i18n="h.offer.k"></p><h2><span data-i18n="room.bunk"></span></h2><p><b id="offer-price"></b> <span data-i18n="room.perbed"></span></p><a class="btn btn-sun" href="#availability" data-type="0" data-i18n="h.offer.go"></a></div></div>
     </div>
   </section>
 
-  <section id="hostel" class="section wrap" aria-labelledby="why-title">
-    <div class="head reveal"><h2 id="why-title" data-i18n="h.why.title"></h2><p class="sub" data-i18n="h.why.sub"></p></div>
-    <ul class="why reveal">
-        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-bunk"/></svg><h3 data-i18n="h.why.bunk"></h3><p data-i18n="h.why.bunk.d"></p></li>
-        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-phone"/></svg><h3 data-i18n="h.why.phone"></h3><p data-i18n="h.why.phone.d"></p></li>
-        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-locker"/></svg><h3 data-i18n="h.why.locker"></h3><p data-i18n="h.why.locker.d"></p></li>
-        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-shower"/></svg><h3 data-i18n="h.why.shower"></h3><p data-i18n="h.why.shower.d"></p></li>
-        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-coffee"/></svg><h3 data-i18n="h.why.coffee"></h3><p data-i18n="h.why.coffee.d"></p></li>
-        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-ac"/></svg><h3 data-i18n="h.why.ac"></h3><p data-i18n="h.why.ac.d"></p></li>
-    </ul>
+  <div class="ribbon" aria-hidden="true"><div><span data-i18n="h.rib.1"></span><i>✳</i><span data-i18n="h.rib.2"></span><i>✳</i><span data-i18n="h.rib.3"></span><i>✳</i><span data-i18n="h.rib.4"></span><i>✳</i><span data-i18n="h.rib.1"></span><i>✳</i><span data-i18n="h.rib.2"></span><i>✳</i><span data-i18n="h.rib.3"></span><i>✳</i><span data-i18n="h.rib.4"></span><i>✳</i><span data-i18n="h.rib.1"></span><i>✳</i><span data-i18n="h.rib.2"></span><i>✳</i><span data-i18n="h.rib.3"></span><i>✳</i><span data-i18n="h.rib.4"></span><i>✳</i><span data-i18n="h.rib.1"></span><i>✳</i><span data-i18n="h.rib.2"></span><i>✳</i><span data-i18n="h.rib.3"></span><i>✳</i><span data-i18n="h.rib.4"></span><i>✳</i></div></div>
+
+  <section class="intro wrap reveal" aria-labelledby="intro-title">
+    <div class="intro-pics"><div class="tilt a"><img src="assets/img/room-dorm-2.jpg" alt="" loading="lazy" width="900" height="675"></div><div class="tilt b"><img src="assets/img/hatyai.jpg" alt="" loading="lazy" width="900" height="675"></div><p class="sticker sun" data-i18n="h.stick.intro"></p></div>
+    <div><h2 id="intro-title"><span data-i18n="h.intro.a"></span> <span data-i18n="h.intro.b"></span> <span data-i18n="h.intro.c"></span></h2><p data-i18n="h.intro.p"></p><a class="more" href="#hostel"><span data-i18n="h.intro.go"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a><svg class="doodle" aria-hidden="true"><use href="assets/img/spots.svg#s-sun"/></svg></div>
   </section>
 
-  <!-- Rooms: cards and the details window are drawn by home.js from config.js -->
-  <section id="rooms" class="section wrap" aria-labelledby="rooms-title">
-    <div class="head reveal"><h2 id="rooms-title" data-i18n="h.rooms.title"></h2><p class="sub" data-i18n="h.rooms.sub"></p></div>
+  <section id="rooms" class="block wrap" aria-labelledby="rooms-title">
+    <div class="head reveal"><h2 id="rooms-title"><span data-i18n="h.rooms.a"></span> <span data-i18n="h.rooms.b"></span></h2><p data-i18n="h.rooms.sub"></p></div>
     <div class="cards reveal" id="cards"></div>
   </section>
 
-  <section id="availability" class="section wrap" aria-labelledby="avail-title">
-    <div class="head reveal"><h2 id="avail-title" data-i18n="h.avail.title"></h2><p class="sub" data-i18n="h.avail.sub"></p></div>
+  <div class="wave" style="--c:var(--peach)" aria-hidden="true"><svg class="rider r-moon" aria-hidden="true" style="left:80%;width:84px"><use href="assets/img/spots.svg#s-moon"/></svg><svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path d="M0 26Q120-6 240 18T480 22 720 18 960 22 1200 18 1440 24V45H0Z"/></svg></div>
+  <section id="availability" class="band peach" aria-labelledby="avail-title"><div class="wrap">
+    <div class="head reveal"><h2 id="avail-title"><span data-i18n="h.avail.a"></span> <span data-i18n="h.avail.b"></span></h2><p data-i18n="h.avail.sub"></p></div>
     <div class="types reveal" id="types" role="radiogroup" aria-labelledby="avail-title"></div>
     <div class="avail reveal">
         <div class="cal-card">
@@ -108,50 +113,59 @@
           <p class="book-small" data-i18n="h.book.small">Pay at the hostel or online. Check in from 14:00, check out by 12:00. You confirm everything on the next page.</p>
         </aside>
     </div>
-  </section>
+  </div></section>
+  <div class="wave" style="--c:var(--mint)" aria-hidden="true"><svg class="rider r-basket" aria-hidden="true" style="left:12%;width:96px"><use href="assets/img/spots.svg#s-basket"/></svg><svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path d="M0 26Q120-6 240 18T480 22 720 18 960 22 1200 18 1440 24V45H0Z"/></svg></div>
 
-  <section id="look" class="section wrap" aria-labelledby="look-title">
-    <div class="head reveal"><h2 id="look-title" data-i18n="h.look.title"></h2><p class="sub" data-i18n="h.look.sub"></p></div>
-    <div class="gallery reveal">
-        <figure class="g-a"><img src="assets/img/room-dorm.jpg" alt="" loading="lazy" width="900" height="675"><figcaption data-i18n="h.look.dorm"></figcaption></figure>
-        <figure class="g-b"><img src="assets/img/room-dorm-2.jpg" alt="" loading="lazy" width="900" height="675"><figcaption data-i18n="h.look.bunks"></figcaption></figure>
-        <figure class="g-c"><img src="assets/img/room-shared-2.jpg" alt="" loading="lazy" width="900" height="675"><figcaption data-i18n="h.look.room"></figcaption></figure>
-        <figure class="g-d"><img src="assets/img/room-shared.jpg" alt="" loading="lazy" width="900" height="675"><figcaption data-i18n="h.look.shared"></figcaption></figure>
-        <figure class="g-e"><img src="assets/img/bathroom.jpg" alt="" loading="lazy" width="900" height="675"><figcaption data-i18n="h.look.bath"></figcaption></figure>
-        <figure class="g-f"><img src="assets/img/hatyai.jpg" alt="" loading="lazy" width="900" height="675"><figcaption data-i18n="h.look.street"></figcaption></figure>
+  <section id="hostel" class="band mint" aria-labelledby="door-title"><div class="wrap">
+    <div class="door reveal">
+      <div><h2 id="door-title"><span data-i18n="h.door.a"></span> <span data-i18n="h.door.b"></span></h2><ol><li><b data-i18n="h.door.1"></b><span data-i18n="h.door.1.d"></span></li><li><b data-i18n="h.door.2"></b><span data-i18n="h.door.2.d"></span></li><li><b data-i18n="h.door.3"></b><span data-i18n="h.door.3.d"></span></li></ol></div>
+      <div class="door-pic"><div class="tilt"><svg class="scene" aria-hidden="true"><use href="assets/img/spots.svg#s-door"/></svg></div><p class="sticker sun" data-i18n="h.stick.door"></p></div>
     </div>
-  </section>
+    <div class="head mid reveal"><h2 id="why-title"><span data-i18n="h.why.a"></span> <span data-i18n="h.why.b"></span></h2></div>
+    <ul class="why reveal">
+        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-bunk"/></svg><h3 data-i18n="h.why.bunk"></h3><p data-i18n="h.why.bunk.d"></p></li>
+        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-locker"/></svg><h3 data-i18n="h.why.locker"></h3><p data-i18n="h.why.locker.d"></p></li>
+        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-shower"/></svg><h3 data-i18n="h.why.shower"></h3><p data-i18n="h.why.shower.d"></p></li>
+        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-coffee"/></svg><h3 data-i18n="h.why.coffee"></h3><p data-i18n="h.why.coffee.d"></p></li>
+        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-ac"/></svg><h3 data-i18n="h.why.ac"></h3><p data-i18n="h.why.ac.d"></p></li>
+        <li><svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-wifi"/></svg><h3 data-i18n="h.why.wifi"></h3><p data-i18n="h.why.wifi.d"></p></li>
+    </ul>
+  </div></section>
+  <div class="wave" style="--c:var(--deep)" aria-hidden="true"><svg class="rider r-tuk" aria-hidden="true" style="left:14%;width:112px"><use href="assets/img/spots.svg#s-tuk"/></svg><svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path d="M0 26Q120-6 240 18T480 22 720 18 960 22 1200 18 1440 24V45H0Z"/></svg></div>
 
-  <section id="nearby" class="wrap" aria-labelledby="near-title">
-    <div class="band reveal">
-      <div class="head"><h2 id="near-title" data-i18n="h.near.title"></h2><p class="sub" data-i18n="h.near.sub"></p></div>
-      <ul class="near" id="near" tabindex="0" aria-labelledby="near-title"></ul>
-    </div>
-  </section>
+  <section id="nearby" class="band deep" aria-labelledby="near-title"><div class="wrap">
+    <div class="head reveal"><h2 id="near-title"><span data-i18n="h.near.a"></span> <span data-i18n="h.near.b"></span></h2><p data-i18n="h.near.sub"></p><div class="arrows"><button type="button" data-scroll="near" data-dir="-1" data-i18n-aria="h.prev" aria-label="Previous"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-left"/></svg></button><button type="button" data-scroll="near" data-dir="1" data-i18n-aria="h.next" aria-label="Next"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></button></div></div>
+    <ul class="near reveal" id="near" tabindex="0" aria-labelledby="near-title"></ul>
+  </div></section>
+  <div class="wave" style="--c:var(--paper)" aria-hidden="true"><svg class="rider r-train" aria-hidden="true" style="left:66%;width:140px"><use href="assets/img/spots.svg#s-train"/></svg><svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path d="M0 26Q120-6 240 18T480 22 720 18 960 22 1200 18 1440 24V45H0Z"/></svg></div>
 
-  <section class="wrap" aria-labelledby="go-title">
-    <div class="go reveal">
-      <svg class="spot" aria-hidden="true"><use href="assets/img/spots.svg#s-case"/></svg>
-      <div><h2 id="go-title" data-i18n="h.go.title"></h2><p data-i18n="h.go.sub"></p><a class="btn btn-lg" href="#availability" data-i18n="h.cta"></a></div>
+  <section id="look" class="block wrap" aria-labelledby="look-title">
+    <div class="head mid reveal"><h2 id="look-title"><span data-i18n="h.look.a"></span> <span data-i18n="h.look.b"></span></h2><p data-i18n="h.look.sub"></p></div>
+    <div class="snaps reveal">
+        <button type="button" class="snap" data-zoom="room-dorm-2" data-cap="h.look.bunks"><img src="assets/img/room-dorm-2.jpg" alt="" loading="lazy" width="900" height="675"><span data-i18n="h.look.bunks"></span></button>
+        <button type="button" class="snap" data-zoom="room-shared" data-cap="h.look.shared"><img src="assets/img/room-shared.jpg" alt="" loading="lazy" width="900" height="675"><span data-i18n="h.look.shared"></span></button>
+        <button type="button" class="snap" data-zoom="hatyai" data-cap="h.look.street"><img src="assets/img/hatyai.jpg" alt="" loading="lazy" width="900" height="675"><span data-i18n="h.look.street"></span></button>
+        <button type="button" class="snap" data-zoom="room-dorm" data-cap="h.look.dorm"><img src="assets/img/room-dorm.jpg" alt="" loading="lazy" width="900" height="675"><span data-i18n="h.look.dorm"></span></button>
+        <button type="button" class="snap" data-zoom="room-shared-2" data-cap="h.look.room"><img src="assets/img/room-shared-2.jpg" alt="" loading="lazy" width="900" height="675"><span data-i18n="h.look.room"></span></button>
+        <button type="button" class="snap" data-zoom="bathroom" data-cap="h.look.bath"><img src="assets/img/bathroom.jpg" alt="" loading="lazy" width="900" height="675"><span data-i18n="h.look.bath"></span></button>
     </div>
   </section>
 
   <section id="contact" class="wrap" aria-labelledby="contact-title">
-    <div class="touch reveal">
-      <div><h2 id="contact-title" data-i18n="h.touch.title"></h2><p data-i18n="h.touch.sub"></p>
-        <div class="touch-go"><a class="btn btn-lg" data-tel href="#"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"/></svg><span data-i18n="h.touch.call"></span></a><a class="btn btn-line btn-lg" data-mail href="#"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-envelope-simple"/></svg><span data-i18n="h.touch.mail"></span></a></div>
+    <div class="post reveal">
+      <div class="post-pic"><svg class="scene" aria-hidden="true"><use href="assets/img/spots.svg#s-post"/></svg><b class="tag" data-i18n="h.post.tag"></b><p class="wish" data-i18n="h.post.wish"></p></div>
+      <div class="post-text">
+        <div class="stamp" aria-hidden="true"><svg class="" aria-hidden="true"><use href="assets/img/spots.svg#s-tuk"/></svg><span>HAT YAI</span></div>
+        <h2 id="contact-title"><span data-i18n="h.touch.a"></span> <span data-i18n="h.touch.b"></span></h2><p data-i18n="h.touch.sub"></p>
+        <a class="btn btn-lg" data-tel href="#"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"/></svg><span><span data-i18n="h.touch.call"></span> <span data-cfg="phone"></span></span></a>
+        <a class="btn btn-lg btn-line" data-mail href="#"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-envelope-simple"/></svg><span data-cfg="email"></span></a>
+        <ul><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-map-pin"/></svg><span><span data-cfg="address"></span><br><a data-map href="#" target="_blank" rel="noopener" data-i18n="loc.open"></a></span></li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-clock"/></svg><span data-i18n="loc.hours"></span></li></ul>
       </div>
-      <ul>
-        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"/></svg><a data-tel href="#" data-cfg="phone"></a></li>
-        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-envelope-simple"/></svg><a data-mail href="#" data-cfg="email"></a></li>
-        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-map-pin"/></svg><span><span data-cfg="address"></span><br><a data-map href="#" target="_blank" rel="noopener" data-i18n="loc.open"></a></span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-clock"/></svg><span data-i18n="loc.hours"></span></li>
-      </ul>
     </div>
   </section>
 
-  <section id="know" class="section wrap" aria-labelledby="know-title">
-    <div class="head reveal"><h2 id="know-title" data-i18n="h.know.title"></h2><p class="sub" data-i18n="h.know.sub"></p></div>
+  <section id="know" class="block wrap" aria-labelledby="know-title">
+    <div class="head mid reveal"><h2 id="know-title"><span data-i18n="h.know.a"></span> <span data-i18n="h.know.b"></span></h2></div>
     <div class="faq reveal">
         <details><summary><span data-i18n="faq.q1"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-caret-down"/></svg></summary><p data-i18n="faq.a1"></p></details>
         <details><summary><span data-i18n="faq.q2"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-caret-down"/></svg></summary><p data-i18n="faq.a2"></p></details>
@@ -161,22 +175,20 @@
         <details><summary><span data-i18n="faq.q7"></span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-caret-down"/></svg></summary><p data-i18n="faq.a7"></p></details>
     </div>
   </section>
-  <dialog class="room" id="room" aria-labelledby="room-name"></dialog>
 </main>
-
-<footer class="foot wrap">
-  <img src="assets/img/hatyai.jpg" alt="" loading="lazy" width="1000" height="625">
-  <div class="foot-top"><h2 data-i18n="h.foot.title"></h2><p data-i18n="h.foot.sub"></p><a class="btn btn-lg" href="#" data-book-now data-i18n="h.foot.go"></a></div>
-  <div class="foot-card">
-    <div class="foot-grid">
-      <div><a class="brand" href="index.html" aria-label="NowN Hostel home"><img src="assets/img/emblem.png" alt="" width="38" height="30"><span>Now<b>N</b> Hostel</span></a><p data-i18n="h.foot.line"></p></div>
-      <div><h3 data-i18n="h.foot.site"></h3><ul><li><a href="#hostel" data-i18n="h.nav.why"></a></li><li><a href="#rooms" data-i18n="h.nav.rooms"></a></li><li><a href="#nearby" data-i18n="h.nav.nearby"></a></li><li><a href="#know" data-i18n="h.nav.know"></a></li></ul></div>
-      <div><h3 data-i18n="h.foot.contact"></h3><ul><li><a data-tel href="#" data-cfg="phone"></a></li><li><a data-mail href="#" data-cfg="email"></a></li><li><a data-map href="#" target="_blank" rel="noopener" data-i18n="loc.open"></a></li></ul></div>
-      <div><h3 data-i18n="foot.policies"></h3><ul><li><a href="policies.html#terms" data-i18n="foot.terms"></a></li><li><a href="policies.html#privacy" data-i18n="foot.privacy"></a></li></ul></div>
-    </div>
-    <p class="foot-end"><span>© <span data-year></span> NowN Hostel. <span data-i18n="foot.rights"></span></span><span><span data-i18n="foot.powered"></span> <a href="https://mounta.co" target="_blank" rel="noopener">Mounta.co</a></span></p>
+<div class="wave" style="--c:var(--sun)" aria-hidden="true"><svg class="rider r-sun" aria-hidden="true" style="left:78%;width:84px"><use href="assets/img/spots.svg#s-sun"/></svg><svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path d="M0 26Q120-6 240 18T480 22 720 18 960 22 1200 18 1440 24V45H0Z"/></svg></div>
+<footer class="foot">
+  <div class="wrap">
+    <h2 data-i18n="h.foot.title"></h2>
+    <a class="brand tall" href="index.html" aria-label="NowN Hostel home"><img src="assets/img/emblem.png" alt="" width="58" height="46"><span>Now<b>N</b> Hostel</span></a>
+    <p data-cfg="address"></p>
+    <p><a data-tel href="#" data-cfg="phone"></a> · <a data-mail href="#" data-cfg="email"></a></p>
+    <a class="btn btn-lg" href="#" data-book-now data-i18n="h.foot.go"></a>
+    <p class="foot-end"><a href="policies.html#terms" data-i18n="foot.terms"></a><a href="policies.html#privacy" data-i18n="foot.privacy"></a><button type="button" id="calm" aria-pressed="false" data-i18n="h.calm"></button></p>
+    <p class="foot-small">© <span data-year></span> NowN Hostel · <span data-i18n="foot.powered"></span> <a href="https://mounta.co" target="_blank" rel="noopener">Mounta.co</a></p>
   </div>
 </footer>
+<dialog class="zoom" id="zoom"><button type="button" data-close data-i18n-aria="h.close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-x"/></svg></button><img src="data:," alt="" width="900" height="675"><p></p></dialog>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/i18n.js"></script>
