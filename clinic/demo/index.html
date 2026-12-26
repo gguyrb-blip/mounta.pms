@@ -409,7 +409,11 @@ svg.thumb{width:52px;height:auto;flex:none;border:1px solid var(--line);border-r
 .grid>*,.pt-grid>*,.pos>*,.fx-wrap>*,.tl-body>*,.form>*{min-width:0}
 .vits{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
 .card:has(> table),.card > div:has(> table),#invBody{overflow-x:auto}
-.toolbar .tabs{max-width:100%;overflow-x:auto}.tabs button{white-space:nowrap}
+.tabs{max-width:100%;flex-wrap:wrap}.tabs button{white-space:nowrap}
+/* a table wider than the screen scrolls, but its action buttons stay in view on the right */
+@media (max-width:1180px){
+  table:not(.roster):has(td:last-child .btn) tr>:last-child{position:sticky;right:0;background:#fff;box-shadow:-10px 0 12px -10px rgba(16,57,74,.22)}
+}
 @media (max-width:1280px){.pt-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1180px){.g21,.pos{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
@@ -421,11 +425,17 @@ svg.thumb{width:52px;height:auto;flex:none;border:1px solid var(--line);border-r
   body{display:block}
   .side{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;height:60px;flex-direction:row;align-items:center;gap:4px;padding:6px 8px;border-right:0;border-top:1px solid var(--line);z-index:40}
   .side #brandBox{display:none}.nav{display:flex;gap:2px;margin:0;padding:0;overflow-x:auto;overflow-y:hidden}.nav a{padding:12px 13px;margin:0;flex:none}.nav a.on:before{display:none}.side-foot{padding:0;flex:none;flex-direction:row}.side-foot .av{display:none}.nav{flex:1;min-width:0}
-  main{height:calc(100dvh - 60px)}
+  main{height:calc(100dvh - var(--bar))}
+  /* every menu item visible: long menus take two rows instead of scrolling out of sight */
+  body{--bar:60px}body:has(.nav a:nth-of-type(8)){--bar:100px}
+  .side{height:var(--bar)!important}.nav{flex-wrap:wrap;overflow:visible!important}.nav a{flex:1 0 15%!important;padding:11px 0!important}
+  td:last-child:has(.btn+.btn) .btn{display:flex;justify-content:center;margin:3px 0 3px auto}
+  #txMats table,#txMats tbody{display:block}#txMats select{min-width:0;width:100%}#txMats thead{display:none}#txMats tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;border-bottom:1px solid var(--line);padding:6px 0}
+  #txMats td{border:0;padding:5px 6px;position:static!important;box-shadow:none!important}#txMats td:nth-child(1){grid-column:1/3}#txMats td:nth-child(2){grid-area:2/1}#txMats td:nth-child(3){grid-area:2/2/3/4}#txMats td:nth-child(4){grid-area:1/3}#txMats td.empty{grid-column:1/-1}
   .topbar{padding:10px 14px}#newApptBtn .btn{font-size:0;gap:0;padding:10px}.phead{padding:18px 14px 2px}#view{padding:14px 14px 28px}.phead h1{font-size:21px}
   .card{padding:16px}.vits,.g5,.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpi{padding:13px 14px}.kpi .v,.vit .v{font-size:21px;overflow-wrap:anywhere}
   .form,.form.f3,.form.f4{grid-template-columns:minmax(0,1fr)}.form .s2,.form .s3{grid-column:auto}.sig-wrap,.stat3,.theme-pick{grid-template-columns:minmax(0,1fr)}.denoms{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mback{padding:10px 8px 70px}.mh,.mb,.mf{padding-left:16px;padding-right:16px}.mb .list-row{flex-wrap:wrap}.mb .list-row .grow{min-width:55%}
+  .mback{padding:10px 8px calc(var(--bar) + 10px)}.mh,.mb,.mf{padding-left:16px;padding-right:16px}.mb .list-row{flex-wrap:wrap}.mb .list-row .grow{min-width:55%}
   .kv{grid-template-columns:92px minmax(0,1fr)!important}.chip{white-space:normal}.mb{overflow-x:auto}.donut-wrap{flex-wrap:wrap}.tl:before{display:none}.tl-m{margin-left:0}.tl-item{grid-template-columns:52px minmax(0,1fr);gap:10px}.tl-dot{display:none}.tl-date{text-align:left}
   .bval,.bars .blab{font-size:8px}.bars{gap:2px}.bom-row{flex-wrap:wrap}.bom-row select{flex:1 1 100%}
   .lg-form{padding:28px 20px}.card h3{flex-wrap:wrap}.topbar .sp{display:none}
