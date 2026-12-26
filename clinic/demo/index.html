@@ -186,7 +186,8 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f7fbfc}
 .ablock b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ablock span{color:#5d6f78;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ablock.booked{background:#eef7f9;border-color:#7cc3cf}
-.ablock.arrived{background:#fff6e6;border-color:#f0b54a}
+.ablock.arrived{background:#d5f2e2;border-color:#168a55;border-left-width:5px;box-shadow:inset 0 0 0 1px #8fd3b1}.ablock.arrived b{color:#0c5a36}
+.inq{background:#168a55;color:#fff;border-radius:5px;padding:1px 5px;font-size:10px;font-weight:700;font-style:normal;margin-right:5px}
 .ablock.done{background:#f1f3f9;border-color:#a6b2e6;opacity:.85}
 .ablock.cancel{background:#f6f6f7;border-color:#d5d9dc;opacity:.55;text-decoration:line-through}
 .ablock.cur{box-shadow:0 0 0 2px var(--rose);background:#fff}
@@ -201,6 +202,8 @@ tr.click{cursor:pointer} tr.click:hover td{background:#f7fbfc}
 .serving .r{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:600}
 .serving .r span{font-size:11.5px;background:rgba(255,255,255,.18);border-radius:99px;padding:2px 9px;font-weight:500}
 .qrow{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #eef3f5;cursor:pointer;border-radius:8px}
+.qrow.in{background:#e4f6ec;border:1px solid #a9dcc1;border-left:5px solid #168a55;padding:10px;margin-bottom:8px;border-radius:12px}.qrow.in .qno{background:#168a55;color:#fff;font-size:13px}.qrow.in .qw b{color:#0c5a36}.qrow.in:hover{background:#d8f1e4}
+.qhead{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;margin:2px 0 8px}.qhead i{width:10px;height:10px;border-radius:50%;background:#168a55;flex:none}.qhead.wait{color:var(--mute);margin-top:16px}.qhead.wait i{background:none;border:2px solid #b4c1c8}
 .qrow:hover{background:#f7fbfc}.qrow:last-child{border-bottom:none}
 .qno{font-weight:700;font-size:12px;color:#53646e;background:#f1f5f7;border-radius:8px;padding:4px 7px;font-variant-numeric:tabular-nums;flex:none}
 .qw{text-align:right;font-size:12px;color:var(--mute);line-height:1.2;flex:none}.qw b{display:block;color:var(--ink);font-size:13px}
@@ -520,7 +523,7 @@ function toast(msg, type = '') {
 const CATS = ['Injection', 'Laser', 'Facial', 'Body'];
 const CAT_TH = {Injection:'งานฉีด', Laser:'เลเซอร์ / เครื่อง', Facial:'ทรีตเมนต์หน้า', Body:'ผิวกาย / ดริป'};
 const ROLES = ['แพทย์', 'Therapist', 'พยาบาล', 'พนักงานต้อนรับ', 'เซลล์ / ที่ปรึกษา'];
-const STATUS = {booked:['นัดแล้ว','info'], arrived:['มาถึงแล้ว','warn'], done:['เสร็จสิ้น','ok'], cancel:['ยกเลิก','bad']};
+const STATUS = {booked:['นัดแล้ว','info'], arrived:['เช็คอินแล้ว','ok'], done:['เสร็จสิ้น','ok'], cancel:['ยกเลิก','bad']};
 const METHODS = ['เงินสด', 'โอน / QR', 'บัตรเครดิต'];
 const TYPE_TH = {service:'บริการ', course:'คอร์ส', product:'สินค้า'};
 const DAY_START = 600, DAY_END = 1200, SH = 30; // 10:00–20:00, 30px per 30 min
@@ -1456,11 +1459,12 @@ function viewDashboard() {
   ];
   const prov = db.staff.filter(s => s.role === 'แพทย์' || s.role === 'Therapist');
   const serving = arrived.find(a => stageOf(a) === 'doing') || arrived[0];
-  const qRow = (a, right, no) => `<div class="qrow" onclick="openAppt('${a.id}')"><span class="qno">${no || qLabel(a)}</span><div class="grow"><b class="ell" style="display:block">${esc(custName(a.customerId))}</b><div class="small muted ell">${esc(visitName(a))} · ${esc(staffName(a.staffId))}</div></div><div class="qw">${right}</div></div>`;
-  const queue = `<div class="card"><h3>คิวในคลินิก <span class="chip warn">${arrived.length} รอ</span></h3>
-    ${serving ? `<div class="serving" onclick="openAppt('${serving.id}')"><small>${STAGE[stageOf(serving)][0]} · ${esc(staffName(serving.staffId))}</small><div class="q">${qLabel(serving)}</div><div class="r">${esc(custName(serving.customerId).split(' (')[0])}<span>ตั้งแต่ ${serving.arrivedAt || serving.time}</span></div></div>` : `<div class="empty" style="padding:18px 0">ยังไม่มีลูกค้ารอในคลินิก</div>`}
-    ${arrived.filter(a => a !== serving).map(a => qRow(a, `<b>${waitMin(a)} นาที</b>${STAGE[stageOf(a)][0]}`)).join('')}
-    ${booked.length ? `<div class="lbl" style="margin-top:14px">นัดถัดไป</div>${booked.slice(0, 4).map(a => qRow(a, lateChip(a) || `<b>${a.time}</b>${a.duration} นาที`, a.time)).join('')}` : ''}
+  const qRow = (a, right, no) => `<div class="qrow${a.status === 'arrived' ? ' in' : ''}" onclick="openAppt('${a.id}')"><span class="qno">${no || qLabel(a)}</span><div class="grow"><b class="ell" style="display:block">${esc(custName(a.customerId))}</b><div class="small muted ell">${esc(visitName(a))} · ${esc(staffName(a.staffId))}</div></div><div class="qw">${right}</div></div>`;
+  const queue = `<div class="card"><h3>คิวในคลินิก <span class="chip ok">เช็คอินแล้ว ${arrived.length} คน</span></h3>
+    ${arrived.length ? '<div class="qhead"><i></i>เช็คอินแล้ว อยู่ในคลินิก</div>' : ''}
+    ${serving ? `<div class="serving" onclick="openAppt('${serving.id}')"><small>${STAGE[stageOf(serving)][0]} · ${esc(staffName(serving.staffId))}</small><div class="q">${qLabel(serving)}</div><div class="r">${esc(custName(serving.customerId).split(' (')[0])}<span>✓ เช็คอิน ${serving.arrivedAt || serving.time}</span></div></div>` : `<div class="empty" style="padding:18px 0">ยังไม่มีลูกค้ารอในคลินิก</div>`}
+    ${arrived.filter(a => a !== serving).map(a => qRow(a, `<b>${STAGE[stageOf(a)][0]}</b>✓ ${a.arrivedAt || a.time} · ${waitMin(a)} นาที`)).join('')}
+    ${booked.length ? `<div class="qhead wait"><i></i>ยังไม่เช็คอิน</div>${booked.slice(0, 4).map(a => qRow(a, lateChip(a) || `<b>${a.time}</b>${a.duration} นาที`, a.time)).join('')}` : ''}
     ${can('pos.sell') && up.length ? `<div class="lbl" style="margin-top:14px">รอชำระเงิน</div>${up.slice(0, 4).map(a => `<div class="qrow" onclick="payAppt('${a.id}')"><span class="qno">฿</span><div class="grow"><b class="ell" style="display:block">${esc(custName(a.customerId))}</b><div class="small muted ell">${esc(visitName(a))}</div></div><span class="lnk">เก็บเงิน →</span></div>`).join('')}` : ''}
   </div>`;
   let chart;
@@ -1501,7 +1505,7 @@ function scheduleHTML(d, prov, {sh = SH, compact = false, edit = false} = {}) {
     ${prov.map(s => `<div class="gcol"><div class="ghead"><span class="av sm" style="background:${s.color}1f;color:${s.color}">${esc(ini(s.name))}</span><div style="min-width:0"><b class="ell">${esc(s.name)}</b><small>${s.role} · ${list.filter(a => a.staffId === s.id && a.status !== 'cancel').length} คิว</small></div></div>
       <div class="gbody ${edit ? '' : 'ro'}" style="height:${slots * sh}px;background-size:100% ${sh * 2}px" onclick="gridClick(event,'${s.id}',${sh},'${d}')">${nowY !== null ? `<div class="nowline" style="top:${nowY}px"></div>` : ''}${(() => { const o = staffOff(s.id, d), [h1, h2] = hoursOf(s.id), blk = (t, h, l = '') => h > 0 ? `<div class="offday" style="top:${t}px;height:${h}px">${l ? `<span>${esc(l)}</span>` : ''}</div>` : ''; return o ? blk(0, slots * sh, o) : blk(0, (h1 - DAY_START) / 30 * sh) + blk((h2 - DAY_START) / 30 * sh, (DAY_END - h2) / 30 * sh); })()}
       ${list.filter(a => a.staffId === s.id).map(a => { const top = (toMin(a.time) - DAY_START) / 30 * sh, h = Math.max(sh, a.duration / 30 * sh) - 4;
-        return `<div class="ablock ${a.status}" style="top:${top + 2}px;height:${h}px" title="${a.time} ${esc(custName(a.customerId))} · ${esc(visitName(a))}" onclick="event.stopPropagation();openAppt('${a.id}')"><b>${esc(custName(a.customerId).split(' (')[0])}${a.unpaid ? ' <span class="chip warn xs">รอชำระ</span>' : ''}</b>${h >= 34 ? `<span>${a.time}–${toHM(toMin(a.time) + a.duration)} · ${esc(visitName(a))}</span>` : ''}</div>`; }).join('')}</div></div>`).join('')}
+        return `<div class="ablock ${a.status}" style="top:${top + 2}px;height:${h}px" title="${a.time} ${esc(custName(a.customerId))} · ${esc(visitName(a))}" onclick="event.stopPropagation();openAppt('${a.id}')"><b>${a.status === 'arrived' ? `<i class="inq">✓ ${qLabel(a)}</i>` : ''}${esc(custName(a.customerId).split(' (')[0])}${a.unpaid ? ' <span class="chip warn xs">รอชำระ</span>' : ''}</b>${h >= 34 ? `<span>${a.time}–${toHM(toMin(a.time) + a.duration)} · ${esc(visitName(a))}</span>` : ''}</div>`; }).join('')}</div></div>`).join('')}
   </div>`;
 }
 function viewAppts() {
@@ -1517,7 +1521,7 @@ function viewAppts() {
   const list = db.appointments.filter(a => a.date === d), cnt = s => list.filter(a => a.status === s).length;
   $('#view').innerHTML = `<div class="card" style="padding:16px 16px 10px">
     <div class="toolbar" style="margin-bottom:8px;padding:0 4px">
-      <div class="legend"><span><i style="background:#7cc3cf"></i>นัดแล้ว ${cnt('booked')}</span><span><i style="background:#f0b54a"></i>มาถึงแล้ว ${cnt('arrived')}</span><span><i style="background:#a6b2e6"></i>เสร็จสิ้น ${cnt('done')}</span><span><i style="background:#d5d9dc"></i>ยกเลิก ${cnt('cancel')}</span></div>
+      <div class="legend"><span><i style="background:#7cc3cf"></i>นัดแล้ว ${cnt('booked')}</span><span><i style="background:#168a55"></i>เช็คอินแล้ว ${cnt('arrived')}</span><span><i style="background:#a6b2e6"></i>เสร็จสิ้น ${cnt('done')}</span><span><i style="background:#d5d9dc"></i>ยกเลิก ${cnt('cancel')}</span></div>
       <div class="sp"></div><span class="small muted">${ed ? 'คลิกช่องว่างเพื่อเพิ่มนัด · ' : ''}คลิกนัดเพื่อดูรายละเอียด</span></div>
     ${scheduleHTML(d, prov, {edit:ed})}</div>`;
 }
