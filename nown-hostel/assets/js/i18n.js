@@ -19,7 +19,7 @@
 
       'rooms.eyebrow': 'Rooms', 'rooms.title': 'Three ways to stay',
       'rooms.sub': 'Pick a bed in the dorm, or a room of your own with a 5 ft bed.',
-      'room.bunk': 'Bunk bed dorm', 'room.shared': 'Standard room, shared bathroom', 'room.private': 'Standard room, private bathroom',
+      'room.bunk': 'Bed in Mixed Dormitory Room', 'room.shared': 'Double Room with Shared Bathroom', 'room.private': 'Standard room, private bathroom',
       'room.bunk.desc': 'A bed of your own in a 12 bed dorm, with a curtain, reading light and power socket.',
       'room.shared.desc': 'A private room with a 5 ft bed for one or two. Bathrooms are just down the hall.',
       'room.private.desc': 'Our only room with its own bathroom. The quietest way to stay at NowN.',
@@ -50,9 +50,9 @@
       'faq.q1': 'What time is check in and check out?', 'faq.a1': 'Check in from {in}. Check out by {out}. We can keep your bags if you arrive early or leave late.',
       'faq.q2': 'How do I pay?', 'faq.a2': 'Pay in cash or by PromptPay when you arrive, or pay by PromptPay right after booking.',
       'faq.q3': 'Can I cancel?', 'faq.a3': 'Free cancellation up to 48 hours before check in. After that, the first night is charged. (Draft policy, to confirm.)',
-      'faq.q4': 'Is the dorm mixed?', 'faq.a4': 'Yes. The 12 bed dorm is mixed. If you prefer privacy, book one of the three standard rooms.',
+      'faq.q4': 'Is the dorm mixed?', 'faq.a4': 'Yes. The dorm is mixed. If you prefer privacy, book a double room.',
       'faq.q5': 'Are towels included?', 'faq.a5': 'Bed linen is included. Towels can be rented at the front desk.',
-      'faq.q6': 'Can two people share a standard room?', 'faq.a6': 'Yes. Both standard rooms and the private bathroom room sleep two on a 5 ft bed.',
+      'faq.q6': 'Can two people share a double room?', 'faq.a6': 'Yes. Every double room sleeps two on a 5 ft bed. The bathroom is shared.',
       'faq.q7': 'Do I need to show ID?', 'faq.a7': 'Yes. Thai law requires a passport or Thai ID card for every guest at check in.',
 
       'cta.title': 'Your bed is waiting', 'cta.sub': 'Only 15 units, so weekends fill up early.',
@@ -105,7 +105,7 @@
 
       'rooms.eyebrow': 'ห้องพัก', 'rooms.title': 'เลือกพักได้ 3 แบบ',
       'rooms.sub': 'เลือกเตียงในห้องดอร์ม หรือห้องส่วนตัวพร้อมเตียง 5 ฟุต',
-      'room.bunk': 'เตียง\u2060สอง\u2060ชั้น ห้องดอร์ม', 'room.shared': 'ห้องสแตนดาร์ด ห้องน้ำรวม', 'room.private': 'ห้องสแตนดาร์ด ห้องน้ำในตัว',
+      'room.bunk': 'เตียงดอร์มรวม', 'room.shared': 'ห้องเตียงใหญ่ ห้องน้ำรวม', 'room.private': 'ห้องสแตนดาร์ด ห้องน้ำในตัว',
       'room.bunk.desc': 'เตียงของคุณเองในดอร์ม 12 เตียง มีม่านส่วนตัว ไฟอ่านหนังสือ และปลั๊กไฟ',
       'room.shared.desc': 'ห้องส่วนตัวเตียง 5 ฟุต พักได้ 1 ถึง 2 คน ห้องน้ำอยู่ใกล้ห้อง',
       'room.private.desc': 'ห้องเดียวที่มีห้องน้ำในตัว เงียบและเป็นส่วนตัวที่สุดของ NowN',
@@ -136,9 +136,9 @@
       'faq.q1': 'เช็คอินและเช็คเอาท์กี่โมง', 'faq.a1': 'เช็คอินตั้งแต่ {in} เช็คเอาท์ก่อน {out} หากมาถึงก่อนหรือออกช้า ฝากกระเป๋าไว้กับเราได้',
       'faq.q2': 'ชำระเงินอย่างไร', 'faq.a2': 'ชำระด้วยเงินสดหรือ PromptPay เมื่อมาถึง หรือชำระผ่าน PromptPay ทันทีหลังจอง',
       'faq.q3': 'ยกเลิกการจองได้ไหม', 'faq.a3': 'ยกเลิกฟรีก่อนวันเช็คอิน 48 ชั่วโมง หลังจากนั้นคิดค่าห้องคืนแรก (นโยบายฉบับร่าง รอยืนยัน)',
-      'faq.q4': 'ห้องดอร์มเป็นแบบรวมชายหญิงไหม', 'faq.a4': 'ใช่ ดอร์ม 12 เตียงเป็นแบบรวม หากต้องการความเป็นส่วนตัว เลือกจองห้องสแตนดาร์ดได้',
+      'faq.q4': 'ห้องดอร์มเป็นแบบรวมชายหญิงไหม', 'faq.a4': 'ใช่ ดอร์มเป็นแบบรวมชายหญิง หากต้องการความเป็นส่วนตัว เลือกจองห้องเตียงใหญ่ได้',
       'faq.q5': 'มีผ้าเช็ดตัวให้ไหม', 'faq.a5': 'มีชุดเครื่องนอนให้ ผ้าเช็ดตัวเช่าได้ที่เคาน์เตอร์',
-      'faq.q6': 'ห้องสแตนดาร์ดพัก 2 คนได้ไหม', 'faq.a6': 'ได้ ห้องสแตนดาร์ดทุกห้องมีเตียง 5 ฟุต พักได้ 2 คน',
+      'faq.q6': 'ห้องเตียงใหญ่พัก 2 คนได้ไหม', 'faq.a6': 'ได้ ทุกห้องมีเตียง 5 ฟุต พักได้ 2 คน ใช้ห้องน้ำรวม',
       'faq.q7': 'ต้องแสดงบัตรประชาชนไหม', 'faq.a7': 'ต้องแสดง ตามกฎหมาย ผู้เข้าพักทุกคนต้องแสดงพาสปอร์ตหรือบัตรประชาชนตอนเช็คอิน',
 
       'cta.title': 'เตียงของคุณรออยู่', 'cta.sub': 'มีเพียง 15 ยูนิต วันหยุดเต็มเร็ว',

@@ -11,13 +11,12 @@ Stay • Live • Enjoy. A static site (no build step) for NowN Hostel, kept sep
 - `policies.html`: booking terms, cancellation, house rules, privacy (draft).
 - `404.html`: branded not found page.
 
-## Inventory (15 units)
+## Room types
 
-| Type | Units | Guests | Price / night |
+| Type | Mounta code | Guests | Price / night |
 |---|---|---|---|
-| Bunk bed dorm | 12 beds | 1 per bed | 299 (confirmed) |
-| Standard room, shared bathroom, 5 ft bed | 2 rooms | 2 | 490 (confirmed) |
-| Standard room, private bathroom, 5 ft bed | 1 room | 2 | 690 (confirmed) |
+| Bed in Mixed Dormitory Room | `dorm` | 1 per bed | 299 |
+| Double Room with Shared Bathroom, 5 ft bed | `standard-shared` | 2 | 499 |
 
 All prices, inventory, address and contact details live in `assets/js/config.js`. Change them there only.
 
@@ -25,7 +24,6 @@ All prices, inventory, address and contact details live in `assets/js/config.js`
 
 - Confirm check in and out times, facilities, cancellation policy.
 - Fill the full street address (and its English spelling), phone, email, LINE in `config.js`. The map link already points to the owner's Google Maps pin.
-- Replace the stock photos with real NowN photos (same file names in `assets/img/`, or update `config.js`). The current photos are free Unsplash photos of other properties; the second dorm photo even shows a sea view. Do not launch with them.
 - To move the booking page to another address, change `bookingUrl` in `assets/js/config.js`, and the fallback link in `book/index.html`.
 - Connect online payment (PromptPay QR and card). The QR shown today is a drawing, not a real payment code.
 
@@ -43,4 +41,4 @@ Logo files: `assets/img/logo-transparent.png` (full size, background removed), `
 
 ## Photo credits
 
-Free photos from Unsplash (Unsplash License, no attribution required), picked by the owner: `hero.jpg` and `room-private.jpg` (wooden floor bedroom), `room-shared.jpg` (wooden floor bedroom), `room-dorm.jpg` (wooden bunk beds), `room-dorm-2.jpg` (hostel dorm, Pondicherry), `room-shared-2.jpg`, `bathroom.jpg`, `hatyai.jpg` (Hat Yai street, Kelvin Zyteng). The old drawings (`*.svg` other than `icons.svg`) are kept as fallbacks.
+`room-dorm.jpg`, `room-double.jpg`, `bathroom.jpg`, `reception.jpg`, `lobby.jpg` and `front.jpg` were supplied by the owner. The old drawings (`*.svg` other than `icons.svg` and `spots.svg`) are kept as fallbacks.

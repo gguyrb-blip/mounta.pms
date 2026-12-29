@@ -98,6 +98,8 @@ html:lang(th) .hero h1 { font-size: clamp(42px, 5.4vw, 74px); }
 .hero-pics .big { position: absolute; inset: 0 0 34px 60px; border-radius: 170px 44px 44px 44px; transform: rotate(1.6deg); }
 #slides img { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s; }
 #slides img.on { opacity: 1; }
+#slides img.low { object-position: 50% 88%; }
+.snap img[src*="front"] { object-position: 50% 92%; }
 .hero-pics .sticker { right: -14px; top: 26px; }
 .offer { position: absolute; left: 0; bottom: 0; width: 244px; background: var(--white); padding: 9px; border-radius: 16px; transform: rotate(-4deg); box-shadow: var(--shadow); }
 .offer img { border-radius: 10px; aspect-ratio: 4/3; object-fit: cover; }
@@ -133,7 +135,7 @@ html:lang(th) .hero h1 { font-size: clamp(42px, 5.4vw, 74px); }
 .arrows button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid currentColor; background: none; display: grid; place-items: center; }
 .arrows button:hover { background: #F7F4E9; color: var(--ink); }
 
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 30px; padding: 8px; display: flex; flex-direction: column; box-shadow: 0 6px 20px rgba(30, 51, 40, .06); transition: transform .25s; }
 .card:nth-child(odd):hover { transform: rotate(-.8deg) translateY(-4px); } .card:nth-child(even):hover { transform: rotate(.8deg) translateY(-4px); }
 .card-pic { position: relative; }
@@ -150,7 +152,7 @@ html:lang(th) .hero h1 { font-size: clamp(42px, 5.4vw, 74px); }
 .card-body > div p { font-size: 15px; } .card-body b { font: 600 28px/1 var(--display); }
 
 /* ---------- availability ---------- */
-.types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
 .type { display: flex; align-items: center; gap: 14px; text-align: left; padding: 13px 20px; border: 2.5px solid transparent; border-radius: 22px; background: var(--card); }
 .type .icon { width: 28px; height: 28px; color: var(--ink-3); }
 .type b { display: block; line-height: 1.35; font-weight: 700; font-size: 16px; }
@@ -237,7 +239,7 @@ html:lang(th) .hero h1 { font-size: clamp(42px, 5.4vw, 74px); }
 .snap span { display: block; padding: 13px 0 15px; font: 500 19px/1.3 var(--display); }
 .zoom { width: min(980px, 100% - 32px); padding: 12px; border: 0; border-radius: 26px; background: var(--white); color: var(--ink); }
 .zoom::backdrop { background: rgba(18, 32, 24, .72); }
-.zoom img { width: 100%; max-height: 74dvh; object-fit: cover; border-radius: 16px; }
+.zoom img { width: 100%; height: auto; max-height: 74dvh; object-fit: contain; border-radius: 16px; }
 .zoom p { text-align: center; font: 500 20px/1.3 var(--display); padding: 14px 0 8px; }
 .zoom button { position: absolute; right: 22px; top: 22px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--white); display: grid; place-items: center; }
 
