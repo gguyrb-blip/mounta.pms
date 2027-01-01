@@ -25,7 +25,7 @@ All prices, inventory, address and contact details live in `assets/js/config.js`
 
 - After any change to `index.html`, `config.js`, `i18n.js`, `home-i18n.js` or `lib/seo.mjs`, run `node tools/prerender.mjs`. It writes the words into `index.html` (English) and `th.html` (Thai), so they can be read without running scripts.
 - Title, description and share photo: `lib/seo.mjs`. Share photo: `assets/img/og.jpg` (1200 x 630).
-- `middleware.js` (Vercel) puts the texts the hotel saves in Mounta, SEO menu, over those of `lib/seo.mjs` when the page is opened. With nothing saved, or Mounta out of reach, the page goes out as it is. The `x-nown-seo` response header says which: `mounta`, `own`, `unavailable` or `failed`.
+- `middleware.js` (Vercel) puts the texts the hotel saves in Mounta, SEO menu, over those of `lib/seo.mjs` when the page is opened. With nothing saved, or Mounta out of reach, the page goes out as it is. The `x-nown-seo` response header says which: `mounta`, `own`, `unavailable` or `failed`. It runs in Vercel's Node.js runtime and needs `package.json` (`type: module`); without that Vercel turns it into CommonJS and the home page answers 500. Try changes on a test address first (another path in `matcher`).
 - `sitemap.xml` and `robots.txt` list the pages for search engines. Add a new page to the sitemap.
 
 ## Before launch
