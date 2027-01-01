@@ -1,3 +1,4 @@
+// {from} and {rooms} are filled from Mounta's Rooms and Beds.
 // What search engines and link previews read in <head>. Used by tools/prerender.mjs
 // (the texts below, baked into the pages) and by middleware.js (the texts the hotel
 // typed in Mounta, SEO menu, put over them).
@@ -5,12 +6,12 @@ export const SITE = 'https://www.nownhostel.com';
 
 export const DEFAULTS = {
   title: {
-    en: 'NowN Hostel Hat Yai | Dorm beds from 299 baht',
-    th: 'NowN Hostel โฮสเทลหาดใหญ่ | เตียงดอร์ม 299 บาท',
+    en: 'NowN Hostel Hat Yai | Stay from {from} baht',
+    th: 'NowN Hostel โฮสเทลหาดใหญ่ | เริ่มต้น {from} บาทต่อคืน',
   },
   description: {
-    en: 'NowN Hostel, Hat Yai: a small hostel in the Thai Arkarn area. Dorm beds from 299 baht a night and double rooms from 499 baht. Book direct with no booking fee.',
-    th: 'โฮสเทลเล็ก ๆ ย่านไทยอาคาร หาดใหญ่ เตียงดอร์ม 299 บาท ห้องเตียงใหญ่ 499 บาทต่อคืน เช็กห้องว่างและจองตรงกับที่พัก ไม่มีค่าธรรมเนียมจอง',
+    en: 'NowN Hostel, Hat Yai: a small hostel in the Thai Arkarn area. {rooms}. Book direct with no booking fee.',
+    th: 'โฮสเทลเล็ก ๆ ย่านไทยอาคาร หาดใหญ่ {rooms} เช็กห้องว่างและจองตรงกับที่พัก ไม่มีค่าธรรมเนียมจอง',
   },
   image: SITE + '/assets/img/og.jpg',
   google: '',
@@ -19,10 +20,33 @@ export const DEFAULTS = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const text = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '');
 
+const baht = (n) => Number(n).toLocaleString('en-US');
+/** Room types as the public API of Mounta gives them: only those on sale. */
+export const onSale = (list) => (Array.isArray(list) ? list : []).filter((r) => r && r.code && r.units > 0 && Number(r.base_price) > 0);
+const lowest = (rooms) => Math.min(...rooms.map((r) => Number(r.base_price)));
+const fillIn = (s, rooms, lang) => s
+  .replace('{from}', () => baht(lowest(rooms)))
+  .replace('{rooms}', () => rooms.map((r) => (lang === 'th' ? `${r.name.th || r.name.en} ${baht(r.base_price)} บาท` : `${r.name.en} (${baht(r.base_price)} baht)`)).join(', '));
+
+/** Puts the room types into the page: prices in the texts and for Google, and, when live, the whole list for the scripts. */
+export function withRooms(html, rooms, live) {
+  const prices = rooms.map((r) => Number(r.base_price));
+  const range = [...new Set([Math.min(...prices), Math.max(...prices)])].map((n) => '฿' + baht(n)).join('-');
+  let h = html
+    .replace(/(data-from="([^"]*)"[^>]*>)[^<]*/g, (m, open, tpl) => open + tpl.replace('{from}', baht(lowest(rooms))))
+    .replace(/"priceRange":"[^"]*"/, () => `"priceRange":"${range}"`);
+  if (live) {
+    const json = JSON.stringify(rooms).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ' ');
+    h = h.replace(/<!-- rooms -->[\s\S]*?<!-- \/rooms -->/, () => `<script>window.NOWN_LIVE = true; window.NOWN_ROOMS = ${json};</script>`);
+  }
+  return h;
+}
+
 /** The hotel's own texts where it has any, ours where it has none. */
-export function merge(own) {
+export function merge(own, rooms) {
   const o = own || {};
-  const two = (k) => ({ en: text(o[k] && o[k].en) || DEFAULTS[k].en, th: text(o[k] && o[k].th) || DEFAULTS[k].th });
+  const one = (k, l) => text(o[k] && o[k][l]) || fillIn(DEFAULTS[k][l], rooms, l);
+  const two = (k) => ({ en: one(k, 'en'), th: one(k, 'th') });
   return {
     title: two('title'),
     description: two('description'),

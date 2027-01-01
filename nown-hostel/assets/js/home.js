@@ -12,7 +12,7 @@
   const nights = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
   const today = iso(new Date());
   const locale = () => (I.lang === 'th' ? 'th-TH' : 'en-GB');
-  const TYPE_ICON = { bunk: 'bed', shared: 'door-open', private: 'shower' };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);   // room texts are typed by the hotel
 
   /* ---------- state ---------- */
   const S = {
@@ -67,29 +67,31 @@
   /* ---------- room cards, details window, type picker ---------- */
   const per = (r) => (r.unitKind === 'bed' ? I.t('room.perbed') : I.t('room.night'));
   const sleeps = (r) => (r.maxGuests === 1 ? I.t('h.type.sleeps1') : I.t('h.type.sleeps', { n: r.maxGuests }));
-  const pic = C.rooms.map(() => 0);   // photo shown on each room card
+  const pic = [];   // photo shown on each room card
   function renderCards() {
-    $('#cards').innerHTML = C.rooms.map((r, i) => `
+    $('#cards').innerHTML = C.rooms.map((r, i) => { pic[i] = pic[i] || 0; return `
       <article class="card">
-        <div class="card-pic"><img src="assets/img/${r.gallery[pic[i]]}" alt="" loading="lazy" width="900" height="675">
+        <div class="card-pic"><img src="${esc(r.gallery[pic[i]])}" alt="" loading="lazy" width="900" height="675">
           <button type="button" data-pic="${i}" data-dir="-1" aria-label="${I.t('h.prev')}">${icon('arrow-left')}</button><button type="button" data-pic="${i}" data-dir="1" aria-label="${I.t('h.next')}">${icon('arrow-right')}</button>
           <small>${pic[i] + 1} / ${r.gallery.length}</small></div>
         <div class="card-body">
-          <p class="eyebrow">${I.t('h.card.' + r.id)}</p>
-          <h3>${I.t('room.' + r.id)}</h3>
-          <p>${I.L(r.desc)}</p>
-          <ul><li>${icon('users')}${sleeps(r)}</li><li>${icon('bed')}${I.L(r.bed)}</li><li>${icon('shower')}${I.L(r.bath)}</li></ul>
+          <p class="eyebrow">${I.t('h.card.' + r.unitKind)}</p>
+          <h3>${esc(I.L(r.name))}</h3>
+          <p>${esc(I.L(r.desc))}</p>
+          <ul><li>${icon('users')}${sleeps(r)}</li>${I.L(r.bed) ? `<li>${icon('bed')}${esc(I.L(r.bed))}</li>` : ''}${I.L(r.bath) ? `<li>${icon('shower')}${esc(I.L(r.bath))}</li>` : ''}</ul>
           <div><p><b>${I.money(r.price)}</b> ${per(r)}</p><a class="btn btn-line" href="#availability" data-type="${i}">${I.t('h.card.book')}${icon('arrow-right')}</a></div>
         </div>
-      </article>`).join('');
-    $('#offer-price').textContent = I.money(C.rooms[0].price);
+      </article>`; }).join('');
+    const bed = C.rooms.findIndex((r) => r.unitKind === 'bed');
+    $('#offer').hidden = bed < 0;
+    if (bed >= 0) { $('#offer-name').textContent = I.L(C.rooms[bed].name); $('#offer-price').textContent = I.money(C.rooms[bed].price); $('#offer-go').dataset.type = bed; }
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-pic]');
     if (b) {
       const i = Number(b.dataset.pic), g = C.rooms[i].gallery, box = b.parentElement;
       pic[i] = (pic[i] + Number(b.dataset.dir) + g.length) % g.length;
-      $('img', box).src = 'assets/img/' + g[pic[i]]; $('small', box).textContent = `${pic[i] + 1} / ${g.length}`;
+      $('img', box).src = g[pic[i]]; $('small', box).textContent = `${pic[i] + 1} / ${g.length}`;
       return;
     }
     const z = e.target.closest('[data-zoom]'), box = $('#zoom');
@@ -102,7 +104,7 @@
     $('#types').innerHTML = C.rooms.map((r, i) => {
       const n = S.tonight ? S.tonight[r.code] : null;
       return `<button type="button" role="radio" class="type" aria-checked="${i === S.type}" tabindex="${i === S.type ? 0 : -1}" data-type="${i}">
-        ${icon(TYPE_ICON[r.id] || 'bed')}<span><b>${I.t('room.' + r.id)}</b><small>${n == null ? sleeps(r) : I.t('h.type.left', { n, t: r.units })}</small></span></button>`;
+        ${icon(r.unitKind === 'bed' ? 'bed' : 'door-open')}<span><b>${esc(I.L(r.name))}</b><small>${n == null ? sleeps(r) : I.t('h.type.left', { n, t: r.units })}</small></span></button>`;
     }).join('');
   }
   /** Tonight's free beds and rooms on the hero photo. Not shown when live data is missing. */
@@ -173,7 +175,7 @@
   function unitsFor(g) { const r = room(); return Math.ceil(g / r.maxGuests); }
   function renderBook() {
     const r = room();
-    $('#b-type').textContent = I.t('room.' + r.id);
+    $('#b-type').textContent = I.L(r.name);
     $('#b-guests').textContent = S.guests;
     $$('[data-g]').forEach((b) => { b.disabled = (b.dataset.g === '-1' && S.guests <= 1) || (b.dataset.g === '1' && S.guests >= maxGuests()); });
     const df = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' });
@@ -292,5 +294,7 @@
   }
   document.addEventListener('langchange', renderText);
   I.apply(); renderText();
+  // The list was not put into the page on the way here: ask Mounta now.
+  if (!window.NOWN_LIVE) fetch(C.apiBase).then((r) => r.json()).then((j) => { if (C.useRooms(j.room_types)) { S.type = 0; pic.length = 0; I.apply(); renderText(); } }).catch(() => {});
   refresh();
 })();

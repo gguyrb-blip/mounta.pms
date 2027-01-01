@@ -21,42 +21,6 @@ window.NOWN = {
   // One rate plan for now. Add more (for example non refundable) here when the owner sets them.
   ratePlan: { en: 'Flexible rate', th: 'ราคายืดหยุ่น' },
 
-  // Two room types: beds in the 12 bed mixed dorm, and double rooms with a shared bathroom.
-  rooms: [
-    {
-      id: 'bunk',
-      code: 'dorm',         // room type code in Mounta PMS
-      units: 12,            // sold per bed
-      unitKind: 'bed',
-      maxGuests: 1,
-      price: 299,           // from owner
-      priceConfirmed: true,
-      image: 'room-dorm.jpg',
-      gallery: ['room-dorm.jpg', 'bathroom.jpg', 'lobby.jpg'],
-      desc: { en: 'Your own bed in a 12 bed mixed dorm. Each bed has its own reading light and shelf, with a storage basket underneath.', th: 'เตียงของคุณเองในดอร์มรวม 12 เตียง ทุกเตียงมีไฟอ่านหนังสือและชั้นวางของ มีตะกร้าเก็บของใต้เตียง' },
-      amenities: ['wifi', 'ac', 'shower'],
-      size: { en: '6 bunk beds, 12 beds', th: 'เตียงสองชั้น 6 ชุด รวม 12 เตียง' },
-      bed: { en: 'Single bunk bed', th: 'เตียงเดี่ยวสองชั้น' },
-      bath: { en: 'Shared bathroom', th: 'ห้องน้ำรวม' }
-    },
-    {
-      id: 'shared',
-      code: 'standard-shared',
-      units: 2,
-      unitKind: 'room',
-      maxGuests: 2,
-      price: 499,           // from owner
-      priceConfirmed: true,
-      image: 'room-double.jpg',
-      gallery: ['room-double.jpg', 'bathroom.jpg', 'reception.jpg'],
-      desc: { en: 'A private room with a 5 ft bed for one or two guests. Clean shared bathrooms are a few steps away.', th: 'ห้องส่วนตัวเตียง 5 ฟุต พักได้ 1 ถึง 2 คน ห้องน้ำรวมสะอาดอยู่ใกล้ห้อง' },
-      amenities: ['wifi', 'ac', 'shower'],
-      size: { en: '2 rooms', th: '2 ห้อง' },
-      bed: { en: '5 ft double bed', th: 'เตียงคู่ 5 ฟุต' },
-      bath: { en: 'Shared bathroom', th: 'ห้องน้ำรวม' }
-    }
-  ],
-
   // Around the hostel. TODO: confirm names and add walking or driving times with the owner.
   nearby: {
     eat: [
@@ -71,3 +35,26 @@ window.NOWN = {
     ]
   }
 };
+
+/*
+  Room types: names, prices, texts and photos all come from Mounta PMS, menu Rooms and Beds.
+  middleware.js puts today's list into the page (NOWN_ROOMS, NOWN_LIVE). rooms.js is only the
+  last copy, for when that could not be done; home.js then asks Mounta once more.
+*/
+window.NOWN.useRooms = function (list) {
+  const site = new URL(this.apiBase).origin;
+  const photo = (u) => (/^\/(?!\/)/.test(u) ? site + u : /^https:\/\//.test(u) ? u : '');
+  const rooms = (Array.isArray(list) ? list : []).filter((r) => r && r.code && r.units > 0).map((r) => {
+    const gallery = (r.images || []).map(photo).filter(Boolean);
+    return {
+      code: r.code, name: r.name, units: r.units, unitKind: r.kind, maxGuests: r.max_guests, price: Number(r.base_price),
+      desc: r.description, bed: r.bed, bath: r.bath, gallery: gallery.length ? gallery : ['assets/img/front.jpg']
+    };
+  });
+  if (!rooms.length) return false;
+  this.rooms = rooms;
+  this.live = { from: Math.min(...rooms.map((r) => r.price)).toLocaleString('en-US') };   // {from} in the texts
+  return true;
+};
+window.NOWN.rooms = [];
+window.NOWN.useRooms(window.NOWN_ROOMS);

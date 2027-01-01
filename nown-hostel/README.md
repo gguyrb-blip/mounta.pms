@@ -14,18 +14,19 @@ Stay • Live • Enjoy. A static site (no build step on Vercel) for NowN Hostel
 
 ## Room types
 
-| Type | Mounta code | Guests | Price / night |
-|---|---|---|---|
-| Bed in Mixed Dormitory Room | `dorm` | 1 per bed | 299 |
-| Double Room with Shared Bathroom, 5 ft bed | `standard-shared` | 2 | 499 |
+Names, prices, texts, photos, number of units and order all come from Mounta, menu Rooms and Beds. Change them there only; the site follows within a few minutes (the public API is cached for 1 minute, then renewed in the background).
 
-All prices, inventory, address and contact details live in `assets/js/config.js`. Change them there only.
+- `middleware.js` puts the list into the page before it is sent, with the lowest price in the first text, the title and description, and the price range for Google.
+- Without the middleware `home.js` asks Mounta from the browser. `assets/js/rooms.js` is the spare copy for when Mounta does not answer; `node tools/prerender.mjs` renews it.
+- Keep room names and prices out of the other texts of the site. Use `{from}` for the lowest price.
+
+Address and contact details live in `assets/js/config.js`.
 
 ## Search engines (SEO)
 
 - After any change to `index.html`, `config.js`, `i18n.js`, `home-i18n.js` or `lib/seo.mjs`, run `node tools/prerender.mjs`. It writes the words into `index.html` (English) and `th.html` (Thai), so they can be read without running scripts.
 - Title, description and share photo: `lib/seo.mjs`. Share photo: `assets/img/og.jpg` (1200 x 630).
-- `middleware.js` (Vercel) puts the texts the hotel saves in Mounta, SEO menu, over those of `lib/seo.mjs` when the page is opened. With nothing saved, or Mounta out of reach, the page goes out as it is. The `x-nown-seo` response header says which: `mounta`, `own`, `unavailable` or `failed`. It runs in Vercel's Node.js runtime and needs `package.json` (`type: module`); without that Vercel turns it into CommonJS and the home page answers 500. Try changes on a test address first (another path in `matcher`).
+- `middleware.js` (Vercel) puts the texts the hotel saves in Mounta, SEO menu, over those of `lib/seo.mjs` when the page is opened. The `x-nown-seo` response header says what happened: `mounta` (saved texts), `own` (ours), and, when the page went out as it is in the repository, `no-rooms`, `unavailable` or `failed`. It runs in Vercel's Node.js runtime and needs `package.json` (`type: module`); without that Vercel turns it into CommonJS and the home page answers 500. Try changes on a test address first (another path in `matcher`).
 - `sitemap.xml` and `robots.txt` list the pages for search engines. Add a new page to the sitemap.
 
 ## Before launch
