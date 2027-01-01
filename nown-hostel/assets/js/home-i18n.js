@@ -1,6 +1,9 @@
 /* Text for the home page. Shared keys (room.*, faq.*, loc.*, foot.*) stay in i18n.js. */
 window.I18N.add({
   en: {
+    'h.alt.double': 'Double room at NowN Hostel Hat Yai',
+    'h.alt.front': 'Front of NowN Hostel on Thai Arkarn Road, Hat Yai',
+    'h.alt.dorm': 'Bunk beds in the mixed dorm at NowN Hostel Hat Yai',
     'h.look.double': 'Double room',
     'h.look.lobby': 'Lobby',
     'h.look.desk': 'Front desk',
@@ -125,6 +128,9 @@ window.I18N.add({
     'h.know.b': 'Straight answers.',
   },
   th: {
+    'h.alt.double': 'ห้องเตียงใหญ่ที่ NowN Hostel หาดใหญ่',
+    'h.alt.front': 'หน้า NowN Hostel ถนนไทยอาคาร หาดใหญ่',
+    'h.alt.dorm': 'เตียงสองชั้นในห้องดอร์มรวมที่ NowN Hostel หาดใหญ่',
     'h.look.double': 'ห้องเตียงใหญ่',
     'h.look.lobby': 'ล็อบบี้',
     'h.look.desk': 'เคาน์เตอร์ต้อนรับ',

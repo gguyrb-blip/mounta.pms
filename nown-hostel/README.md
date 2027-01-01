@@ -1,6 +1,6 @@
 # NowN Hostel website and booking engine
 
-Stay • Live • Enjoy. A static site (no build step) for NowN Hostel, kept separate from the Mounta site so it can be deployed as its own project on its own domain.
+Stay • Live • Enjoy. A static site (no build step on Vercel) for NowN Hostel, kept separate from the Mounta site so it can be deployed as its own project on its own domain.
 
 ## Pages
 
@@ -8,6 +8,7 @@ Stay • Live • Enjoy. A static site (no build step) for NowN Hostel, kept sep
 - The calendar reads free beds and rooms and nightly prices from the Mounta PMS public API (`apiBase` in `assets/js/config.js`). If it cannot load, guests can still pick dates and the booking page shows what is free.
 - Places in the Nearby section are in `nearby` in `assets/js/config.js`.
 - Booking: every Book button opens the real booking engine of Mounta PMS (`bookingUrl` in `assets/js/config.js`, now https://app.mounta.co/nownhostel), with the dates, guests and language the visitor chose. `book/` only forwards old links there.
+- `th.html`: the same home page in Thai, at `/th`. Made by `node tools/prerender.mjs`; do not edit it by hand.
 - `policies.html`: booking terms, cancellation, house rules, privacy (draft).
 - `404.html`: branded not found page.
 
@@ -19,6 +20,12 @@ Stay • Live • Enjoy. A static site (no build step) for NowN Hostel, kept sep
 | Double Room with Shared Bathroom, 5 ft bed | `standard-shared` | 2 | 499 |
 
 All prices, inventory, address and contact details live in `assets/js/config.js`. Change them there only.
+
+## Search engines (SEO)
+
+- After any change to `index.html`, `config.js`, `i18n.js`, `home-i18n.js` or `lib/seo.mjs`, run `node tools/prerender.mjs`. It writes the words into `index.html` (English) and `th.html` (Thai), so they can be read without running scripts.
+- Title, description and share photo: `lib/seo.mjs`. Share photo: `assets/img/og.jpg` (1200 x 630).
+- `sitemap.xml` and `robots.txt` list the pages for search engines. Add a new page to the sitemap.
 
 ## Before launch
 

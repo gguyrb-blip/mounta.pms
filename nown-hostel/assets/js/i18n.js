@@ -176,7 +176,9 @@
   };
 
   let saved = null; try { saved = localStorage.getItem('nown.lang'); } catch (e) { /* storage blocked */ }
-  let lang = saved || ((navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en');
+  // th.html is the Thai page (/th): always Thai, whatever was chosen before.
+  const page = document.documentElement.dataset.page;
+  let lang = page === 'th' ? 'th' : saved || ((navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en');
   const vars = { in: C.checkInFrom, out: C.checkOutBy, n: C.maxNights };
 
   function t(key, v) {
@@ -191,10 +193,14 @@
     root.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
     root.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     root.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+    root.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
+    document.documentElement.classList.remove('swap');
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   }
   function set(l) {
     lang = l; try { localStorage.setItem('nown.lang', l); } catch (e) { /* storage blocked */ } apply();
+    // Keep the address in step, so a copied link opens in the same language.
+    if (page && /^\/(th)?$/.test(location.pathname)) history.replaceState(history.state, '', (l === 'th' ? '/th' : '/') + location.search + location.hash);
     document.dispatchEvent(new CustomEvent('langchange', { detail: l }));
   }
   function L(obj) { return obj ? (obj[lang] || obj.en) : ''; }
